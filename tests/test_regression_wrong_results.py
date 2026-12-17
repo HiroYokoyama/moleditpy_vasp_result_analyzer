@@ -104,9 +104,14 @@ class TestForceConvergence(unittest.TestCase):
         self.assertAlmostEqual(conv["value"], 0.005)
         self.assertEqual(conv["converged"], "YES")
 
-    def test_partial_flags_of_a_skew_cell_are_not_cartesian(self):
+    def test_partial_flags_of_a_skew_cell_fix_a_cell_vector(self):
         # Selective dynamics fixes fractional coordinates: on the fcc cell
-        # "x fixed" is a fixed a1 coordinate, not a zero Cartesian x force.
+        # "F T T" fixes the a1 coordinate. VASP removes the a1 part of the
+        # force, in the basis a1, a2, a3 (si_seldyn_direct and _cart, where
+        # only that rule reproduces the step VASP called converged). By hand,
+        # F = (-0.005, 0, 0) = c1 a1 + c2 a2 + c3 a3 with a_i of length
+        # 2.715 * sqrt(2): c1 = 0.005 / 5.43, c2 = c3 = -c1; without c1 it is
+        # (-0.005, -0.0025, -0.0025), of norm 0.005 * sqrt(1.5).
         text = synthetic.si_relax().replace(
             "<v type=\"logical\">F F F </v>", "<v type=\"logical\">T T T </v>", 1
         ).replace("<v type=\"logical\">T T T </v>\n  </varray>", "<v type=\"logical\">F T T </v>\n  </varray>")
@@ -114,8 +119,14 @@ class TestForceConvergence(unittest.TestCase):
             data = parse_text(text, os.path.join(tmp, "vasprun.xml")).data
         self.assertEqual(data["free_axes"][1], [False, True, True])
         last = data["scan_steps"][-1]
-        self.assertAlmostEqual(last["gradients"][1]["vector"][0], 0.005)
-        self.assertAlmostEqual(last["convergence"]["max gradient"]["value"], 0.005)
+        for got, want in zip(last["gradients"][1]["vector"], (0.005, 0.0025, 0.0025)):
+            self.assertAlmostEqual(got, want, places=9)
+        self.assertNotIn("fixed_axes", last["gradients"][1])
+        self.assertAlmostEqual(
+            last["convergence"]["max gradient"]["value"],
+            0.005 * math.sqrt(1.5),
+            places=9,
+        )
 
 
 class TestRelaxStatus(unittest.TestCase):

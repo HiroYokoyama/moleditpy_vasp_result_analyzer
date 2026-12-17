@@ -149,7 +149,7 @@ class VASPParser:
             "species": {},
             "isolated_molecule": False,
             "structures": [],
-            "free_axes": None,  # per atom [x, y, z] from selective dynamics
+            "free_axes": None,  # per atom [a, b, c] (fractional) from selective dynamics
             "scf_traces": [],
             "energies_ry": [],
             "final_energy_ry": None,
@@ -474,11 +474,9 @@ class VASPParser:
         """One record per complete ionic step: energy, forces, stress, MD terms."""
         params = self.data["parameters"]
         md = (self.data["calculation"] or "").endswith("md")
+        # Selective-dynamics flags fix fractional coordinates, whether the
+        # POSCAR is Direct or Cartesian (si_seldyn_direct / _cart move alike).
         free_axes = list(self.data["free_axes"] or [])
-        if free_axes and not _axis_aligned(self.data["lattice"]):
-            # The flags fix fractional coordinates; along a skew cell vector
-            # they are no Cartesian component, so forces are taken as given.
-            free_axes = [axes if not any(axes) else [True] * 3 for axes in free_axes]
         # VASP applies EDIFFG to relaxations (IBRION 1, 2, 3) and the dimer method (44).
         relax = (self.data["calculation"] or "").endswith("relax") or (
             self.data["calculation"] == "ts-search"
@@ -500,6 +498,11 @@ class VASPParser:
             structure = self._structure(calc.find("structure"))
             energy = _named(calc.find("energy"))
             e_ev = energy.get("e_fr_energy")
+            if structure is None and not energy and calc.find("scstep") is None:
+                # A response calculation (ALGO = CHI, GW): VASP writes its
+                # eigenvalues, DOS and dielectric functions in a calculation
+                # without structure, energy or SCF steps. No ionic step.
+                continue
             if structure is None:
                 skipped.append({"ionic_step": n, "reason": "no readable structure"})
                 continue
@@ -511,6 +514,11 @@ class VASPParser:
             energies.append(e_ry)
             # VASP's own unit, eV/Angstrom, as the windows show it.
             forces = _varray(calc, "forces")
+            # VASP writes the full forces; it moves atoms, and tests EDIFFG,
+            # on what is left once the fixed lattice directions are removed.
+            free_forces, force_axes = _free_forces(
+                forces, free_axes, structure["lattice"]
+            )
             step = {
                 "type": "md_step" if md else "opt_cycle",
                 "scan_step_id": 1,
@@ -521,8 +529,8 @@ class VASPParser:
                 "coords": structure["coords"],
                 "lattice": structure["lattice"],
                 "volume": cell_volume(structure["lattice"]),
-                "convergence": _convergence(forces, free_axes, thresholds),
-                "gradients": gradient_records(forces, free_axes),
+                "convergence": _convergence(free_forces, force_axes, thresholds),
+                "gradients": gradient_records(free_forces, force_axes),
             }
             if forces:
                 step["forces_ev_a"] = forces
@@ -1288,13 +1296,61 @@ def _axis_aligned(lattice, tol=1e-6):
     return all(abs(lattice[i][j]) < tol for i in range(3) for j in range(3) if i != j)
 
 
+def _free_forces(forces, free_axes, lattice):
+    """(forces on the free directions, per-atom Cartesian axes for the windows).
+
+    A flag fixes a fractional coordinate, so the fixed part of a force is
+    its coefficient along that cell vector: write the force in the basis of
+    the cell vectors, zero the fixed coefficients, and go back. On a cell
+    whose vectors lie along x, y, z this zeroes the Cartesian components,
+    which keep their axis marks; on a skew cell a partly fixed atom has no
+    Cartesian component that is fixed, and is marked free.
+    """
+    if not free_axes or len(lattice or []) != 3:
+        return forces, free_axes
+    aligned = _axis_aligned(lattice)
+    try:
+        inverse = _inverse3([list(row) for row in zip(*lattice)])
+    except ZeroDivisionError:
+        return forces, free_axes
+    out, axes_out = [], []
+    for i, force in enumerate(forces):
+        axes = _axes_of(free_axes, i)
+        if all(axes) or not any(axes) or len(force) != 3:
+            out.append(force)
+            axes_out.append(axes)
+            continue
+        coef = [sum(inverse[r][k] * force[k] for k in range(3)) for r in range(3)]
+        coef = [c if free else 0.0 for c, free in zip(coef, axes)]
+        out.append([sum(coef[r] * lattice[r][k] for r in range(3)) for k in range(3)])
+        axes_out.append(list(axes) if aligned else [True] * 3)
+    return out, axes_out
+
+
+def _inverse3(m):
+    """Inverse of a 3x3 matrix (rows); ZeroDivisionError when singular."""
+    a, b, c = m
+    det = (
+        a[0] * (b[1] * c[2] - b[2] * c[1])
+        - a[1] * (b[0] * c[2] - b[2] * c[0])
+        + a[2] * (b[0] * c[1] - b[1] * c[0])
+    )
+    if abs(det) < 1e-12:
+        raise ZeroDivisionError("singular cell")
+    cof = [
+        [b[1] * c[2] - b[2] * c[1], a[2] * c[1] - a[1] * c[2], a[1] * b[2] - a[2] * b[1]],
+        [b[2] * c[0] - b[0] * c[2], a[0] * c[2] - a[2] * c[0], a[2] * b[0] - a[0] * b[2]],
+        [b[0] * c[1] - b[1] * c[0], a[1] * c[0] - a[0] * c[1], a[0] * b[1] - a[1] * b[0]],
+    ]
+    return [[v / det for v in row] for row in cof]
+
+
 def gradient_records(forces, free_axes=None):
     """Gradient records for the Forces window: minus the force, eV/Angstrom.
 
-    VASP zeroes the forces on fixed components itself; fixed atoms are still
-    marked for the window. *free_axes* is per atom and Cartesian (parse_steps
-    passes the selective-dynamics flags only for an axis-aligned cell, or for
-    atoms fixed in all three directions).
+    *forces* are those on the free directions (``_free_forces``); fixed
+    atoms are still marked for the window. *free_axes* is per atom and
+    Cartesian (``_free_forces`` gives the marks).
     """
     records = []
     for i, force in enumerate(forces):

@@ -597,9 +597,15 @@ IONIC_NAME = "Ionic ε(ω), lattice only (no ε∞)"
 TOTAL_NAME = "Total ε∞ + ionic ε(ω)"
 
 
-def is_inverse_label(comment):
-    """True for VASP's "INVERSE MACROSCOPIC DIELECTRIC TENSOR ..." (ALGO=CHI, GW)."""
-    return "INVERSE" in (comment or "").upper()
+def is_screened_coulomb_label(comment):
+    """True for VASP's "screened Coulomb potential" block (ALGO=CHI, GW).
+
+    It holds ε⁻¹ - 1 (W/v - 1 of the head): in si_chi_inverse it is exactly
+    1/ε - 1 of the "INVERSE MACROSCOPIC DIELECTRIC TENSOR" block at every
+    frequency. That block, despite its name, is ε itself (15.35 at 0 eV for
+    Si), the macroscopic ε got by inverting the microscopic matrix.
+    """
+    return "SCREENED COULOMB" in (comment or "").upper()
 
 
 def _follows_dielectric_ion(children, pos):
@@ -708,9 +714,10 @@ def read_optics(parser):
     with LEPSILON) is the ionic ε(ω) on an angular-frequency axis (2 pi THz):
     it becomes the variant IONIC_NAME in cm^-1, without EELS, and with the
     ``epsilon`` tensor also the variant TOTAL_NAME, ε∞ + ionic ε(ω), with its
-    EELS. A block VASP labels "INVERSE ..." (ALGO=CHI and the GW algorithms)
-    holds the inverse function by that label: its parts carry "inverse" and
-    get no EELS. The components are the diagonal (xx, yy, zz); EELS is
+    EELS. VASP's "screened Coulomb potential" block (ALGO=CHI and the GW
+    algorithms) holds ε⁻¹ - 1: its parts carry "inverse" and "minus_one" and
+    get no EELS; its "INVERSE MACROSCOPIC ..." block is ε and is read as any
+    other. The components are the diagonal (xx, yy, zz); EELS is
     Im(-1/ε) of each. "energies" holds the x values in the unit of "x_label".
     """
     calc = _last_calculation(parser)
@@ -748,10 +755,11 @@ def read_optics(parser):
                 name = "Unlabelled block"
             else:
                 name = f"Unlabelled block {unlabelled.index(pos) + 1}"
-            if is_inverse_label(comment):
-                # Labelled ε⁻¹ by VASP, so Im(-1/x) of it would not be the loss.
+            if is_screened_coulomb_label(comment):
+                # ε⁻¹ - 1, so Im(-1/x) of it would not be the loss.
                 for part in parts.values():
                     part["inverse"] = True
+                    part["minus_one"] = True
             else:
                 _with_eels(parts, name)
             variants = {name: parts}

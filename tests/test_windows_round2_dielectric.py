@@ -1,9 +1,12 @@
 """
 tests/test_windows_round2_dielectric.py
 
-A dielectric block VASP labels "INVERSE MACROSCOPIC DIELECTRIC TENSOR"
-(ALGO=CHI, GW) is drawn as written and labelled ε⁻¹, with no EELS derived
-from it. Expected numbers come from si_optics' OUTCAR and vasprun.xml text.
+The dielectric blocks of an ALGO=CHI run (si_chi_inverse, VASP 6.5.1).
+"INVERSE MACROSCOPIC DIELECTRIC TENSOR" is, despite its name, ε itself (the
+macroscopic ε got by inverting the microscopic matrix): 15.35 at 0 eV for
+Si. "screened Coulomb potential" is ε⁻¹ - 1: at every frequency it equals
+1/ε - 1 of that block. The first is read as any ε, with its EELS; the second
+is drawn as written, labelled ε⁻¹ - 1, with no EELS.
 """
 
 import importlib.util
@@ -11,7 +14,6 @@ import os
 import sys
 import types
 import unittest
-import xml.etree.ElementTree as ET
 
 sys.path.insert(0, os.path.dirname(__file__))
 import gui_harness
@@ -28,96 +30,89 @@ _spec.loader.exec_module(PP)
 W = gui_harness.load_isolated("postproc_windows")
 
 SAMPLES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sample_outputs")
-HAVE_SAMPLES = os.path.isdir(os.path.join(SAMPLES, "si_optics"))
+HAVE_SAMPLES = os.path.isdir(os.path.join(SAMPLES, "si_chi_inverse"))
 INVERSE = (
     "INVERSE MACROSCOPIC DIELECTRIC TENSOR (including local field effects in RPA "
     "(Hartree))"
 )
+SCREENED = "screened Coulomb potential"
 
 
 def sample_path(case):
     return os.path.join(SAMPLES, case, "vasprun.xml")
 
 
-def sample_text(case):
-    with open(sample_path(case), encoding="latin-1") as f:
-        return f.read()
-
-
-def parsed(case, text=None):
+def parsed(case):
     parser = P.VASPParser()
-    parser.load_from_memory(
-        text if text is not None else sample_text(case), sample_path(case)
-    )
+    with open(sample_path(case), encoding="latin-1") as f:
+        parser.load_from_memory(f.read(), sample_path(case))
     return parser
 
 
-def _first_row(text, comment, tag):
-    """The first <r> of the <tag> part of the block *comment*, read from the text."""
-    start = text.index(f'<dielectricfunction comment="{comment}">')
-    end = text.index("</dielectricfunction>", start)
-    block = ET.fromstring(text[start : end + len("</dielectricfunction>")])
-    return [float(v) for v in block.find(f"{tag}/array/set/r").text.split()]
-
-
 @unittest.skipUnless(HAVE_SAMPLES, "no sample outputs")
-class TestInverseDielectric(unittest.TestCase):
+class TestChiDielectricBlocks(unittest.TestCase):
     def setUp(self):
-        self.text = sample_text("si_optics").replace(
-            '<dielectricfunction comment="current-current">',
-            f'<dielectricfunction comment="{INVERSE}">',
+        self.variants = PP.read_optics(parsed("si_chi_inverse"))
+
+    def test_four_blocks_in_vasp_order(self):
+        self.assertEqual(
+            list(self.variants),
+            [
+                "HEAD OF MICROSCOPIC DIELECTRIC TENSOR (INDEPENDENT PARTICLE)",
+                "1 + v P,  with REDUCIBLE POLARIZABILTY P=P_0 (1 -(v+f) P_0)^-1",
+                INVERSE,
+                SCREENED,
+            ],
         )
-        self.variants = PP.read_optics(parsed("si_optics", self.text))
 
-    def test_block_is_marked_and_has_no_eels(self):
-        inverse = self.variants[INVERSE]
-        self.assertNotIn("eels", inverse)
-        self.assertTrue(inverse["epsr"]["inverse"])
-        self.assertTrue(inverse["epsi"]["inverse"])
-        # The LOPTICS block beside it keeps its EELS and is not marked.
-        dd = self.variants["density-density"]
-        self.assertIn("eels", dd)
-        self.assertNotIn("inverse", dd["epsr"])
+    def test_inverse_macroscopic_block_is_epsilon(self):
+        eps = self.variants[INVERSE]
+        # vasprun.xml at 0 eV: 15.3517 (local fields lower the IP head, 16.9557).
+        self.assertAlmostEqual(eps["epsr"]["components"]["x"][0], 15.3517, places=4)
+        self.assertNotIn("inverse", eps["epsr"])
+        self.assertIn("eels", eps)
 
-    def test_values_are_drawn_as_written(self):
-        # OUTCAR of si_optics, current-current REAL at 0 eV: 16.781514.
-        inverse = self.variants[INVERSE]
-        self.assertAlmostEqual(
-            inverse["epsr"]["components"]["x"][0], 16.781514, places=4
-        )
-        row = _first_row(self.text, INVERSE, "imag")
-        self.assertEqual(inverse["epsi"]["components"]["z"][0], row[3])
+    def test_screened_coulomb_is_inverse_minus_one(self):
+        eps = self.variants[INVERSE]
+        w = self.variants[SCREENED]
+        self.assertNotIn("eels", w)
+        self.assertTrue(w["epsr"]["minus_one"] and w["epsi"]["inverse"])
+        n = len(eps["epsr"]["energies"])
+        self.assertEqual(len(w["epsr"]["energies"]), n)
+        for i in range(n):
+            z = complex(eps["epsr"]["components"]["x"][i], eps["epsi"]["components"]["x"][i])
+            if abs(z) < 1e-3:
+                continue
+            expected = 1 / z - 1
+            # Both are printed with 4 decimals; the rounding of ε reaches 1/ε
+            # multiplied by 1/|ε|^2.
+            tol = 1e-4 * (1 + 2 / abs(z) ** 2)
+            self.assertAlmostEqual(w["epsr"]["components"]["x"][i], expected.real, delta=tol)
+            self.assertAlmostEqual(w["epsi"]["components"]["x"][i], expected.imag, delta=tol)
 
-    def test_window_labels_it_inverse(self):
+    def test_window_labels(self):
         hub = types.SimpleNamespace(
-            parser=parsed("si_optics", self.text),
-            file_path=sample_path("si_optics"),
+            parser=parsed("si_chi_inverse"),
+            file_path=sample_path("si_chi_inverse"),
             postproc_windows=[],
         )
         dialog = W.EpsilonDialog(hub)
         names = list(dialog.variants)
-        dialog.combo_variant.setCurrentIndex(names.index(INVERSE))
         dialog.checks["eels"].setChecked(True)
+        dialog.combo_variant.setCurrentIndex(names.index(SCREENED))
         dialog.update_plot()
-        headers = dialog.table[0]
-        self.assertEqual(headers[1:], ["Re ε⁻¹", "Im ε⁻¹"])
-        note = W.optics_note(INVERSE, dialog.variants[INVERSE])
-        self.assertIn("ε⁻¹", note)
+        self.assertEqual(dialog.table[0][1:], ["Re ε⁻¹ − 1", "Im ε⁻¹ − 1"])
+        note = W.optics_note(SCREENED, dialog.variants[SCREENED])
+        self.assertIn("ε⁻¹ - 1", note)
         self.assertIn("no EELS", note)
-        dialog.combo_variant.setCurrentIndex(names.index("density-density"))
+        dialog.combo_variant.setCurrentIndex(names.index(INVERSE))
         dialog.update_plot()
         self.assertEqual(dialog.table[0][1:], ["Re ε", "Im ε", "EELS"])
 
     def test_label_test(self):
-        self.assertTrue(PP.is_inverse_label(INVERSE))
-        self.assertTrue(
-            PP.is_inverse_label(
-                "INVERSE MACROSCOPIC DIELECTRIC TENSOR (test charge-test charge, "
-                "local field effects in DFT)"
-            )
-        )
-        for comment in ("density-density", "current-current", "", None):
-            self.assertFalse(PP.is_inverse_label(comment))
+        self.assertTrue(PP.is_screened_coulomb_label(SCREENED))
+        for comment in (INVERSE, "density-density", "current-current", "", None):
+            self.assertFalse(PP.is_screened_coulomb_label(comment))
 
 
 if __name__ == "__main__":

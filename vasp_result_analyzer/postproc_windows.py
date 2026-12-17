@@ -1078,11 +1078,11 @@ def optics_note(name, data):
         )
     if any(data.get(k, {}).get("inverse") for k in ("epsr", "epsi")):
         return (
-            f"vasprun.xml labels this function {name!r}: by VASP's label it is the "
-            "inverse dielectric function ε⁻¹ of a response (ALGO=CHI) or GW run, "
-            "not ε. Its real and imaginary parts are drawn exactly as written, and "
-            "no EELS is derived from them, because Im(-1/ε) is the loss function "
-            "only for ε itself."
+            f"vasprun.xml labels this function {name!r}. It is ε⁻¹ - 1 of a "
+            "response (ALGO=CHI) or GW run (W/v - 1), not ε: its real and "
+            "imaginary parts are drawn exactly as written, and no EELS is derived "
+            "from them, because Im(-1/ε) is the loss function only for ε itself; "
+            "-Im of this function is the loss function."
         )
     if str(name).startswith("Unlabelled block"):
         return (
@@ -1149,7 +1149,10 @@ class EpsilonDialog(PlotDialog):
             postproc.X_ENERGY,
         )
         inverse = any(data[k].get("inverse") for k in ("epsr", "epsi") if k in data)
-        symbol = "ε⁻¹" if inverse else "ε"
+        minus_one = any(
+            data[k].get("minus_one") for k in ("epsr", "epsi") if k in data
+        )
+        symbol = ("ε⁻¹ − 1" if minus_one else "ε⁻¹") if inverse else "ε"
         comp = self.combo_comp.currentData()
         headers, columns = [], []
         colours = {"epsr": "#1f77b4", "epsi": "#d62728", "eels": "#2ca02c"}
