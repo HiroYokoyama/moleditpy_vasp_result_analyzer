@@ -1,0 +1,20 @@
+"""Energy terms: the terms pw.x lists after the converged total energy.
+
+Shown as the Energy Terms tab of the Properties window. pw.x prints them in Ry
+(one-electron, Hartree, xc, Ewald, smearing -TS, and dispersion, Hubbard or
+PAW terms when the run has them); the tab shows Ry and eV.
+"""
+
+from .parser_electronic import RY_TO_EV
+
+
+def energy_rows(data):
+    """[term, Ry, eV] rows, with the total energy last; empty when none printed."""
+    rows = []
+    for c in data.get("energy_components") or []:
+        value = c["value"]
+        rows.append([c["label"], f"{value:.8f}", f"{value * RY_TO_EV:.6f}"])
+    total = data.get("final_energy_ry")
+    if rows and total is not None:
+        rows.append(["Total energy", f"{total:.8f}", f"{total * RY_TO_EV:.6f}"])
+    return rows

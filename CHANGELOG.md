@@ -1,0 +1,523 @@
+# Changelog
+
+Compiled from the git history; dates are those of the releases. Bugs that
+gave wrong results are marked **Wrong results**, with the versions they
+affected.
+
+## 1.1.1 — 2026-12-16
+
+- **Supercell buttons rearranged**: Show sits beside the a, b and c boxes; the
+  second row is Box: cell / whole, 1x1x1, 2x2x2 and 3x3x3. 1x1x1 replaces
+  Reset (back to the cell itself).
+
+## 1.1.0 — 2026-12-16
+
+- **Supercell shortcuts**: `2x2x2` and `3x3x3` buttons set the a, b and c
+  repeats and show the supercell at once.
+- **Narrower main window**: the supercell controls are grouped in one
+  "Supercell" box (a, b, c on the first row; the shortcuts, Show and Reset on
+  the second), so the window is as narrow as the ORCA Result Analyzer's
+  (minimum width 572 px down to 450 px).
+- **Cell box of a supercell**: the 3D view keeps drawing the original cell
+  around the repeated atoms instead of one box around the whole supercell.
+  The new Box button (Box: cell / Box: whole) switches to the large box; the
+  choice is remembered.
+
+## 1.0.4 — 2026-12-16
+
+- `PLUGIN_SUPPORTED_PYTHON_VERSION` is now `">=3.9"` (was `">=3.9, <3.15"`): the plugin no longer declares an upper Python bound, so the Plugin Installer stops warning on Python 3.15 and later. Metadata only; no code or behaviour changes.
+- CI also runs the test suite on Python 3.15.
+
+## 1.0.3 — 2026-12-14
+
+Metadata release: add CITATION.cff so Zenodo records list the author
+correctly. No code or behaviour changes.
+
+## 1.0.2 — 2026-12-14
+
+Metadata release: README carries the Zenodo concept DOI badge
+(10.5281/zenodo.25158909), including in the shipped ZIP. No code or
+behaviour changes.
+
+## 1.0.1 — 2026-12-14
+
+Metadata release: Zenodo DOI archiving enabled for this repository. No code
+or behaviour changes.
+
+## 1.0.0 — 2026-12-13
+
+First stable major release. Code and behaviour are identical to `0.5.0`; this
+milestone marks the completion of the full scientific audit against real
+Quantum ESPRESSO 7.4.1 outputs, complete QE `ibrav` Bravais lattice support,
+and the headless CLI.
+
+Users upgrading from `0.4.1` or earlier should review the `0.4.2` **Wrong
+results** entries below (especially non-magnetic spin-orbit runs, band-gap
+overlap handling, SOC PDOS/fat-bands, quoted `/` paths in namelists, and
+CIF/POSCAR export fixes).
+
+## 0.5.0 — 2026-12-13
+
+Graduated from `[Under development]`, added complete QE Bravais lattice support
+for post-processing files, and added a headless command-line interface.
+
+### Added
+
+- **All Quantum ESPRESSO Bravais lattices (`ibrav`)**: `postproc.cubic_axes`
+  now implements every QE `ibrav` index (`1..14`, `-3`, `-5`, `-9`, `-12`,
+  `-13`, `91`) matching `Modules/latgen.f90` verbatim, so phonon/mode files
+  from non-cubic cells (hexagonal, trigonal, tetragonal, orthorhombic,
+  monoclinic, triclinic) reconstruct the exact lattice vectors.
+- **Headless CLI** (`moleditpy -r quantum_espresso_result_analyzer` /
+  `python -m quantum_espresso_result_analyzer`): `parse` (human-readable
+  summary or `--json`, filterable with `-s/--section`) and `xyz` (final
+  structure or `--all` ionic steps as multi-frame XYZ).
+
+### Changed
+
+- Removed the `[Under development]` label from plugin metadata, About dialog,
+  and documentation.
+
+## 0.4.2 — 2026-12-13
+
+Full scientific and UI audit fixes: eight wrong-results fixes, Fortran
+fused-column parser hardening, and display/lifecycle fixes.
+
+### Wrong results
+
+- **Non-magnetic spin-orbit (`lspinorb = .true.`) runs treated as 2 electrons per band**
+  (0.4.1 and earlier): when `starting_magnetization` is not set, `pw.x` prints
+  `"Non magnetic calculation with spin-orbit"` instead of `"Noncollinear calculation"`,
+  leaving `data["noncollinear"]` false and halving the electron-count occupied
+  band index in `bands` runs.
+
+- **Negative band gap for overlapping bands** (0.4.1 and earlier): even-electron
+  metals/semimetals in `bands` runs (electron-count mode) and spin-polarized
+  two-Fermi-energy runs with cross-channel band overlap reported a negative gap
+  instead of metallic behaviour.
+- **SOC PDOS grouping by element or atom** (0.4.1 and earlier): `group_pdos`
+  appended `j=...` even for `"element"` and `"atom"` groupings, merging
+  different-$l$ orbitals of the same $j$. `j` is now appended only for
+  orbital-resolved (`element_l`, `atom_l`) groupings.
+- **SOC `projwfc.x` fat-bands reader** (0.4.1 and earlier): `_STATE` did not
+  accept `j=...` before `l=...`, failing on every `lspinorb = .true.`
+  `projwfc.x` output.
+- **Quoted paths with `/` in namelists** (0.4.1 and earlier): `_namelist_value`
+  stopped at `/`, truncating paths like `'./si444.fc'` and skipping
+  $1/\sqrt{M}$ mass-weighting for `fleig` eigenvectors, `E_F` discovery, and
+  `matdyn_lattice`.
+- **Default `matdyn.modes`/`matdyn.eig` writer mismatch** (0.4.1 and earlier):
+  `_matdyn_writer` matched any `&input` file (such as `dynmat.in` or `q2r.in`),
+  dropping 3D structure/labels and skipping `fleig` mass-weighting.
+- **Blank lines in `&plot` files (`filband`, `flfrq`)** (0.4.1 and earlier):
+  empty lines shifted all subsequent k-points and eigenvalues/frequencies.
+- **CIF / POSCAR export** (0.4.1 and earlier): left-handed cells (`det < 0`)
+  are now converted to right-handed cells with identical Cartesian coordinates;
+  non-orthogonal cells with partial `if_pos` constraints write POSCAR in
+  `Cartesian` mode so VASP `Selective dynamics` matches QE's Cartesian axes.
+
+### Fixed
+
+- **Complex phonon 3D arrows**: static arrows now pick the global phase that
+  maximizes the real displacement norm so modes near $\pm i$ do not vanish.
+- **Gamma-point phonon spectrum & CSV**: imaginary modes (`< 0 cm⁻¹`) are no
+  longer clipped at 0, and `fildyn`-only CSV export writes the actual modes.
+- **Fortran fused-column parsing**: large negative forces (`<= -1000 Ry/Bohr`),
+  high-pressure kbar stress tensors (`<= -10 GPa`), adjacent overflowed k-point
+  asterisks, and `nk >= 100000` k-point indices now parse cleanly.
+- **Lifecycle & display**: close `postproc_windows` on file change/close/`File -> New`;
+  do not resurrect the closed QE structure on `File -> New`; guard `save_gif()`
+  against mid-export close; restore final structure/supercell when `ForceViewerDialog`
+  closes; clamp log-scale highlight marker at `1e-7`; handle RGB frames in
+  `encode_frames_to_gif`; skip missing components in `EpsilonDialog`; omit
+  `"(after step 1)"` on single-row MD summaries.
+
+## 0.4.1 — 2026-12-12
+
+Display fixes: what the windows showed or labelled was wrong or missing,
+while the numbers behind them were right.
+
+### Fixed
+
+- **Supercell and the 3D view**: after Show 2x2x2, switching Attach Unit Cell
+  or closing the Optimization / MD window drew one cell while the boxes still
+  read 2, 2, 2. Those redraws now keep the supercell the boxes show.
+- **DOS window on large runs**: every eigenvalue was evaluated on the whole
+  energy grid, which froze the window for runs with many k points and bands.
+  Each level now only touches the grid within 6 σ of it, and the width is
+  applied once it is entered rather than at every typed digit.
+- **Threshold graph without thresholds**: pw.x's energy, force and pressure
+  thresholds (etot_conv_thr, forc_conv_thr, press_conv_thr) are now read
+  from the header. The graph draws them, the Forces window and the CSV mark
+  each test YES or NO as pw.x compares them, and the RMS force, which has no
+  threshold, stays informational.
+- **"Scan Points" for a relax or MD run**: a pw.x run is one scan point, so
+  the Scan Points / All Trajectory choice is now hidden; it showed a single
+  point.
+- **OpenMP runs**: the MPI processes row was missing for hybrid MPI & OpenMP
+  and serial multi-threaded builds. Properties now shows the MPI processes
+  and the OpenMP threads per process.
+- **Running nscf shown as "bands"**: until an nscf run printed its Fermi
+  energy it was called a bands run. A run still in progress now takes its
+  type from the input file beside the output.
+- **Labels and units**: the DOS width is labelled "Gaussian σ"; its count
+  names the spin of each number; the DOS and Bands CSVs give the reference
+  level (shifted-energy columns, or the level of each row); the Bands CSV
+  gives k and path length in 2π/alat; the site moments and the k-point table
+  give their units.
+- **Forces window wording**: an MD run's step box reads "MD Trajectory" and
+  an SCF's "Computed Structures (1 step)", and the threshold graph's axis
+  names MD steps, rather than "Optimization Trajectory (1 steps)".
+- **Bohr radius**: 0.529177210903 Å, the value of QE 7 (CODATA 2018), in
+  place of 0.52917720859.
+
+## 0.4.0 — 2026-12-12
+
+The band gap, an MD tab and CIF / POSCAR export; a shorter main window; and
+fixes for five wrong results found in a review of 0.3.2.
+
+### Wrong results
+
+- **Forces on fixed atoms** (0.3.2 and earlier): pw.x prints the whole force
+  on an atom whose `if_pos` flags fix it, then zeroes those components before
+  the total force and the optimizer see them. The RMS and largest force, the
+  force arrows and the force table counted them anyway. They now count only
+  the components that may move, and the table marks fixed atoms, for example
+  "O1 (fixed)" or "Pt3 (z fixed)".
+- **Converged damped relax called unconverged** (0.3.2): a damped-dynamics
+  relax that reached its thresholds has no "bfgs converged" line, so the
+  Forces window said the run did not converge and opened on the last step
+  instead of the optimized structure.
+- **k points of a vc-relax** (0.3.2 and earlier): the k-point list and its
+  weights came from the first SCF, in the starting cell, while the
+  eigenvalues come from the final SCF in the new cell. The DOS weights and
+  the k coordinates now come from the final list.
+- **One-step band segments drawn as jumps** (0.3.2 and earlier): a weight of
+  1 in a `*_b` path was always taken as a jump, so a real segment of one
+  step (`X 1` then `W`) lost its length and was drawn as `X|W`. Only a step
+  much longer than the path's others is now a jump.
+- **Named k points dropped on straight paths** (0.3.2 and earlier): a point
+  that the input names but where the path does not turn, like Γ between X'
+  and X, had no tick. Every point the input names is now a tick.
+
+### Added
+
+- **Band gap**: the gap, direct or indirect, and the band and k point of each
+  band edge, in Properties and above the Bands plot, with the two edges
+  marked. A `bands` run, which prints no Fermi energy, can now be drawn with
+  the valence band maximum at zero.
+- **MD tab** in the Optimization / MD window for `md` and `vc-md`:
+  temperature, kinetic, potential and conserved energy against time, the
+  mean temperature and the drift of the conserved energy, with CSV export.
+- **CIF and POSCAR export** of the final structure (File > Export Structure)
+  or of any step (Save Frame), with the cell. Fixed atoms become Selective
+  dynamics in a POSCAR.
+
+### Changed
+
+- The main window's file panel shows the same lines as the ORCA Result
+  Analyzer: the file, its folder, the status, when it changed and the
+  Quantum ESPRESSO version. The calculation type, energies and Fermi level
+  it also listed are in Properties, which now gives the number of BFGS
+  steps too.
+
+## 0.3.2 — 2026-12-12
+
+Fixes found with real pw.x 7.4.1 outputs of damped dynamics, variable-cell
+MD, thermostat and Langevin MD, and BFGS runs that fail or stop at nstep.
+
+### Wrong results
+
+- **Damped dynamics shown as vc-relax** (0.3.1 and earlier): with
+  `ion_dynamics = 'damp'` pw.x prints the cell in its final block even when
+  the cell is fixed, so the run read as vc-relax. A damped run stopped at
+  `nstep` read as an SCF run that ended normally, with the input structure
+  as its result. It now reads as relax, "not converged" when stopped, with
+  the last computed structure.
+- **Variable-cell MD read as SCF** (0.3.1 and earlier): `calculation =
+  'vc-md'` has no "Molecular Dynamics Calculation" header. Its steps were
+  typed as optimisation cycles with no MD step, time, temperature or
+  conserved energy, and the structure and cell shown were the one pw.x
+  prints after its last step but never computes. All of these now come
+  from the run.
+- **Cell volume after a vc-md run** (0.3.1): the settings table showed the
+  volume of that uncomputed cell; it now shows the last computed one.
+
+### Fixed
+
+- A hybrid-functional run that is still in its first outer loop showed each
+  inner SCF as a separate step; it now shows one.
+- A run killed while printing forces gave a step with fewer forces than
+  atoms; that step now has no forces.
+- A damped relax killed while printing its final block read as vc-relax.
+
+## 0.3.1 — 2026-12-12
+
+Fixes from a review of the pw.x and post-processing readers against 0.3.0.
+
+### Wrong results
+
+- **More than 9999 atoms**: pw.x writes the atom number as four digits, so
+  from atom 10000 on the force rows read `atom ****` and were not read. The
+  force list stopped at 9999, and the RMS and largest force left the rest
+  out. The rows are now read, as are the starting positions and per-site
+  moments with the same overflow. Affected all earlier versions.
+- **Time of an MD step**: pw.x adds the time step before it prints
+  "Entering Dynamics", so each step was shown at the time of the next
+  geometry (the first step at 0.0010 ps instead of 0). Steps now start at 0,
+  and a run that continues an earlier one keeps its offset. Affected all
+  earlier versions.
+- **Band symmetry and phonon DOS paired by guess**: with no bands.x or
+  matdyn input beside the files, the first filband or DOS file in the folder
+  was taken, even when it came from another run. A file is now taken only
+  when it is the only candidate; otherwise the band symmetry window asks for
+  the bands.x input, and the phonon window shows no DOS. Affected all
+  earlier versions.
+- **Settings of a vc-relax**: the Properties showed the first value of each
+  summary line, so the unit-cell volume, k points and threshold were those
+  of the input cell. They now come from the last summary (the final SCF), or
+  from the last "new unit-cell volume" when the run stopped before it.
+  Affected all earlier versions.
+
+### Fixed
+
+- A converged relax no longer keeps its final geometry twice in the list of
+  structures (the frames shown were not affected).
+- Ionic steps and SCF cycles are numbered without gaps when an SCF has no
+  structure or no iterations.
+
+## 0.3.0 — 2026-12-12
+
+Checked against real QE 7.4.1 outputs of cases the samples did not cover
+(hybrid functional, unconverged SCF in relax and MD, noncollinear with and
+without spin-orbit, noncollinear and k-resolved PDOS), and against the QE
+6.x output format.
+
+### Wrong results
+
+- **SCF stopped at electron_maxstep with `scf_must_converge = .false.`**:
+  pw.x 7.x prints "convergence has been achieved" anyway, and the run was
+  shown as "Terminated normally". The final estimated accuracy is now
+  compared with conv_thr (and every "new conv_thr" of a relax); the status
+  reads "Terminated (SCF not converged)" and the Properties list the cycles.
+  Affected all earlier versions.
+- **Projected DOS of a noncollinear run without spin-orbit**: each
+  projection used only the first spinor component (`ldosup`), so the atom
+  and orbital curves were too small (by about a third at the Fe d peak). They
+  are now `ldosup + ldosdw` and add up to the total. Affected all earlier
+  versions.
+
+### Added
+
+- Per-site charges and moments of noncollinear runs (QE 6.x and 7.x
+  formats), with the moment vector and its length; the total magnetization
+  of a noncollinear run shows its vector, and the SCF window plots its
+  length per iteration.
+- A note on the moments of relax and MD runs from pw.x before 6.6, which
+  integrated them around the starting positions (fixed in QE 6.6).
+
+## 0.2.0 — 2026-12-12
+
+Fixes from a full review of the pw.x parser, the analysis windows, the
+post-processing readers and the hub, each with a regression test.
+
+### Wrong results
+
+- **Several runs in one output file** (a restarted job, scf then nscf
+  appended with `>>`): data from different runs was mixed, e.g. one run's
+  Fermi level with another's energy and atoms. Only the last run is read now.
+  Affected all earlier versions.
+- **Energy Terms tab**: "internal energy E=F+TS", "total all-electron energy",
+  the PAW "->" breakdown and BFGS/EXX lines were listed as terms, so the column
+  did not add up to the total energy. Only additive terms are listed now.
+- **Hybrid functionals**: each outer EXX loop's "!" energy counted as its own
+  ionic step. Only the "!!" energies count when present.
+- **An SCF without a "!" line** (`scf_must_converge=.false.`) gave its forces
+  and stress to the previous step. Each SCF now keeps its own.
+- **Final structure**: for MD runs and relaxations that stopped before
+  "Begin final coordinates", the shown structure was the next, never-computed
+  geometry, not the one the final energy and forces belong to. The Forces
+  window's final view takes its geometry and forces from the same last step
+  and says when the run is MD or not converged.
+- **alat** is read from `celldm(1)` (6 decimals), not the 4-decimal summary
+  line; the initial cell was off by a few parts per million.
+- **Species**: one unexpected row emptied the pseudopotential table, and atom
+  labels such as `Hw` or `Ow` became non-elements. Labels are now checked
+  against the element symbols.
+- **Eigenvalues of 1000 eV or more** touching their neighbour were split
+  wrongly; rows are now read as pw.x's fixed 9-character fields.
+- **Band-structure path**: k points printed to 4 decimals made straight
+  segments look bent, adding false corners and labels (bcc, hexagonal paths).
+  The 7-decimal k list is used, with a tolerance that allows for rounding.
+  Jumps in the path (`U|K`) no longer add distance or draw lines across.
+- **DOS**: the fixed 1200-point grid undersampled narrow broadenings and wide
+  energy ranges, and the trapezoid count missed states; "States below E_F" was
+  off (10.1 instead of 13 in one test). The grid now follows the broadening
+  and the count is exact. Insulators count to midgap.
+- **Two Fermi energies** (spin-polarized, fixed magnetization): Bands and DOS
+  lost their zero line and count; each spin now uses its own level.
+- **Status**: "SCF not converged" only when the last SCF did not converge; a
+  relaxation that hit the step limit or failed BFGS now reads
+  "Terminated (geometry not converged)" instead of "Terminated normally".
+  A run still in its first SCF is recognised as relax/md from its header.
+- **Post-processing**: noncollinear PDOS (`pdosup`/`pdosdw` columns) was read
+  as spin-polarized; phonon dispersions named "*band*" or below 100 cm⁻¹ were
+  read as electronic bands; the phonon DOS was not rescaled when the axis
+  changed to THz or meV; bands.x and matdyn companion files were paired by
+  name order instead of from their inputs. k-resolved PDOS files are refused
+  with a message instead of reading the k index as the energy.
+- **Optimization/MD window**: closing it left the first step's geometry in the
+  main window; it now restores the final structure. Step numbers count from 1
+  in the plot and tooltip as everywhere else.
+- **Opening a file with no structure** left the previous molecule on screen.
+
+### Crashes and input handling
+
+- A stress block cut short in a running job, a k coordinate or plane-wave
+  count printed as asterisks, all-NaN eigenvalues, and matdyn frequencies of
+  -1000 cm⁻¹ or below no longer stop the parser or the windows.
+- UTF-16 output (Windows PowerShell) is recognised by the file opener;
+  files that are not pw.x output are refused with a message.
+- Long MD outputs parse in linear time (an 8000-step run: 39 s before, 2 s now).
+- The post-processing window is closed with the others on reload.
+- Cell CSV is written with a BOM so Excel shows Å and °; a pure shear of the
+  cell now shows the Cell tab.
+
+## 0.1.3 — 2026-12-11
+
+- The analyzer keeps its light look when the operating system is in dark mode. The main window and every analysis dialog opened from it had turned black, with some menu, label and button text drawn white on light backgrounds and unreadable.
+
+## 0.1.2 — 2026-12-11
+
+Fixes from an outside review of the pw.x parser, and arrow settings.
+
+- **nscf and bands runs are told apart.** Both were reported as
+  "nscf/bands". pw.x prints the same "Band Structure Calculation" section for
+  both, but only nscf then reports the Fermi level or the highest occupied
+  level, which now decides. An nscf run on a k grid has real k-point weights,
+  so the DOS window is now available for it; a bands run still opens the
+  Bands window on the path.
+- **Isolated molecule in a skewed cell.** Whether the atoms form one molecule
+  with vacuum around it was judged by comparing their Cartesian extent with
+  the length of each cell vector, which is wrong for strongly skewed
+  (triclinic) cells: long vectors with closely spaced lattice planes counted as
+  vacuum. The vacuum is now measured between lattice planes, from fractional
+  coordinates, and a molecule cut by the cell boundary counts as whole. The
+  judgement sets bond orders and the Forces window's view.
+- **Eigenvalues printed side by side or too wide.** pw.x prints eigenvalues
+  in fixed 9-character fields; a value too wide for its field (asterisks) was
+  skipped, shifting every later band at that k point by one. It now keeps its
+  place as a missing value, which the Bands window leaves as a gap and the DOS
+  ignores. Numbers with an exponent are read too.
+- Every result key exists from the start (`fermi_energies_ev`,
+  `optimized_energy_ry`, `optimized_quantity`, `bfgs`, `alat_bohr`, `species`
+  were added only by some runs).
+- Numbers throughout the pw.x parser are read with one pattern that accepts
+  signs, exponents and Fortran `D` exponents. The Bohr radius and the
+  Rydberg come from one place, with Quantum ESPRESSO's own values; the k-point
+  labels and the post-processing readers used a slightly different Bohr radius.
+- Forces and phonon-mode arrows: a colour button and a resolution setting
+  (sides of each arrow's shaft and tip), both saved for the next time. The
+  mode-arrow controls moved to a row of their own.
+- README: a download-count badge.
+
+## 0.1.1 — 2026-12-11
+
+- Hub icons: Bands shows a band structure (a valence and a conduction band
+  across a k path) instead of an orbital, and Post-processing has its own
+  icon (a result file with a chart) instead of the DOS button's.
+
+## 0.1.0 — 2026-12-10
+
+Fixes from a full debug pass: every post-processing window driven offscreen
+on every sample, the readers fed truncated and damaged files.
+
+- bands.x window: opening it raised an error inside Qt (the representation
+  choice redrew the plot before the "Zero at E_F" box existed). The window
+  still appeared, but the error went to the console.
+- Phonon modes in 3D: when a mode's displacement vector was cut short (an
+  output still being written), the atoms after it were dropped from the
+  view. They now stay at rest.
+- Phonon modes in 3D: hexagonal, trigonal R, tetragonal (P and I) and
+  orthorhombic P cells (ibrav 4 to 8) now get their lattice from the dyn or
+  force-constant file. Before, only the cubic ones did, so the supercell
+  could not be built for the others.
+- matdyn.x `fleig` files (eigenvectors of the dynamical matrix, laid out like
+  `flvec`) open in the Modes window and are divided by the square root of the
+  mass into displacements, with a note in the window. Their q-path labels are
+  read too.
+- A damaged dyn or force-constant header (unreadable basis vectors, missing
+  species or atom lines) gives a "Could not read" message instead of an
+  unhandled error.
+- Tests: a real-Qt offscreen run opens every sample window and drives every
+  control, the mode animation and GIF export (skipped without PySide6).
+
+## 0.0.9 — 2026-12-10
+
+- Modes along the q path: matdyn.x's `flvec` file opens in the Modes window,
+  with the structure from the force constants its input read. The dispersion
+  is drawn; a click on a branch picks the q point and mode.
+- 3D view of a mode, at Gamma or along the path: an arrow on each atom, or
+  the mode moving, on an a x b x c supercell where each cell moves with its
+  phase exp(iq·R). One period can be saved as a GIF.
+- **Wrong results, 0.0.8: mode displacements were divided by sqrt(mass)
+  twice.** ph.x prints displacements, not eigenvectors, so the light atoms
+  moved too far (C 3.6 times as far as Si in 3C-SiC's optical mode instead of
+  2.34). Only the 3D animation was affected; frequencies, IR and Raman were
+  right.
+
+## 0.0.8 — 2026-12-10
+
+- Post-processing: a Post-processing button and menu entry list the files
+  beside the output, and they can be dropped on the window.
+  - projwfc.x: projected DOS by element, atom or orbital, spin up and down;
+    fat bands and Löwdin charges from its standard output.
+  - dos.x DOS and integrated DOS; bands.x band structure with the symmetry of
+    each level; matdyn.x phonon dispersion and phonon DOS in cm-1, THz or meV.
+  - ph.x / dynmat.x at Gamma: frequencies, IR and Raman activities, a
+    broadened spectrum and the mode in 3D; epsilon.x dielectric function.
+  - E_F is taken from the run with the same prefix, never from another run.
+- README with a screenshot of each window.
+
+## 0.0.7 — 2026-12-10
+
+- Band-structure path corners labelled, by the names in the pw.x input's
+  K_POINTS comments, the standard names of the cubic lattices, or
+  coordinates.
+- The input is found by the name pw.x prints in "Reading input from".
+- GitHub Pages site.
+
+## 0.0.6 — 2026-12-10
+
+- The cell is drawn as a box in the main 3D view (moleditpy-periodic-shared)
+  and follows each step during playback; a supercell row repeats the final
+  structure. The Large System Viewer hand-off is gone.
+- Hub buttons follow the order pw.x prints the results.
+
+## 0.0.5 — 2026-12-10
+
+- Fixes found by driving every window on complete and cut-off outputs: the
+  vc-relax convergence graph raised KeyError; the Bands window failed when an
+  output ended inside the eigenvalue listing.
+
+## 0.0.4 — 2026-12-10
+
+- Six hub buttons; cell changes and energy terms became tabs.
+- Forces and convergence values in pw.x's own units (Ry/Bohr, Ry).
+
+## 0.0.3 — 2026-12-10
+
+- DOS estimated from the SCF eigenvalues, Cell window (a, b, c, angles,
+  volume, pressure per step), magnetization in the SCF trace, k-point and
+  timing tabs.
+
+## 0.0.2 — 2026-12-10
+
+- Optimization / MD steps, forces, band structure, energy terms, properties
+  (pressure, stress, magnetization, wall time).
+
+## 0.0.1 — 2026-12-10
+
+- First release: reads pw.x output (status, structure and cell, SCF trace,
+  energies, Fermi level), with the final cell stored for the periodic
+  plugins.
