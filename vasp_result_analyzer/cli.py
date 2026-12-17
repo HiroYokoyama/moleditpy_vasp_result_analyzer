@@ -13,7 +13,7 @@ import sys
 from collections import Counter
 
 from . import PLUGIN_VERSION
-from .bandgap import band_gap
+from .bandgap import band_gap, gap_kind
 from .loading import read_vasp_text
 from .parser import VASPParser
 from .results import cell_parameters
@@ -130,6 +130,11 @@ def _append_electronic_lines(lines, data):
         )
     elif fermi is not None:
         lines.append(f"Fermi:       {fermi:.4f} eV")
+    elif data.get("nscf_fermi_energy_ev") is not None:
+        lines.append(
+            f"E-fermi:     {data['nscf_fermi_energy_ev']:.4f} eV"
+            " (non-SCF run; along a band path not the Fermi level)"
+        )
 
     homo = data.get("homo_ev")
     lumo = data.get("lumo_ev")
@@ -143,8 +148,7 @@ def _append_electronic_lines(lines, data):
         if gap.get("metal"):
             lines.append("Band gap:    none (metal)")
         elif gap.get("gap") is not None:
-            kind = "direct" if gap.get("direct") else "indirect"
-            lines.append(f"Band gap:    {gap['gap']:.4f} eV ({kind})")
+            lines.append(f"Band gap:    {gap['gap']:.4f} eV ({gap_kind(gap)})")
 
     _append_magnetization_and_bands(lines, data)
 

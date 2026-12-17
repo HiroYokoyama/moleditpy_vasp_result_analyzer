@@ -669,7 +669,7 @@ class VASPParser:
         self.data["unconverged_scf"] = missed
 
     def parse_bands(self):
-        """K points, eigenvalues, Fermi energy and the magnetization they give."""
+        """K points, eigenvalues and the Fermi energy (E-fermi of a non-SCF run kept apart)."""
         root = self.root
         if root is None:
             return
@@ -683,12 +683,17 @@ class VASPParser:
         self.data["kpoints_fractional"] = fractional
         if mode == "listgenerated" and self.data["calculation"] == "nscf":
             self.data["calculation"] = "bands"
+        # A hybrid band structure: the grid with weights, then the path with weight 0.
+        zero = [i for i, w in enumerate(weights) if w == 0]
+        weighted = len(zero) < len(weights)
+        self.data["band_path_indices"] = zero if weighted and len(zero) >= 2 else []
         cartesian = _cartesian_kpoints(fractional, lattice)
         spin = self.data["parameters"].get("ISPIN") or 1
         # The DOS windows (from the QE analyzer) expect weights that hold the spin degeneracy.
         factor = 2.0 if spin == 1 and not self.data["noncollinear"] else 1.0
         self.data["kpoint_list"] = [
-            {"k": k, "weight": w * factor} for k, w in zip(cartesian, weights)
+            {"k": k, "weight": w * factor, "vasp_weight": w}
+            for k, w in zip(cartesian, weights)
         ]
         self.data["settings"].append(["k points", str(len(fractional))])
         if lattice:
@@ -699,10 +704,16 @@ class VASPParser:
         if calc is None:
             return
         dos = calc.find("dos")
+        self.data["nscf_fermi_energy_ev"] = None
         if dos is not None:
             fermi = _named(dos).get("efermi")
             if fermi is not None and math.isfinite(fermi):
-                self.data["fermi_energy_ev"] = fermi
+                if (self.data["parameters"].get("ICHARG") or 0) >= 10:
+                    # Re-bisected on this run's own k points (a path's spacing
+                    # in line mode): not the Fermi level of the SCF run.
+                    self.data["nscf_fermi_energy_ev"] = fermi
+                else:
+                    self.data["fermi_energy_ev"] = fermi
         channels = _eigenvalues(calc.find("eigenvalues"))
         if not channels:
             return

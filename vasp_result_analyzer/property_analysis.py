@@ -47,6 +47,12 @@ def property_rows(data):
     fermi = data.get("fermi_energy_ev")
     if fermi is not None:
         rows.append(["Fermi energy", f"{fermi:.4f} eV"])
+    if data.get("nscf_fermi_energy_ev") is not None:
+        text = (
+            f"{data['nscf_fermi_energy_ev']:.4f} eV (bisected again on this run's k points;"
+            " along a band path not the Fermi level, which the SCF run gives)"
+        )
+        rows.append(["E-fermi of this non-SCF run", text])
     for spin, value in zip(("up", "down"), data.get("fermi_energies_ev") or []):
         rows.append([f"Fermi energy (spin {spin})", f"{value:.4f} eV"])
     if data.get("homo_ev") is not None:
@@ -113,9 +119,13 @@ def property_rows(data):
 
 
 def kpoint_rows(data):
-    """[n, kx, ky, kz, weight] rows of the k-point list (cartesian, 2pi/alat)."""
+    """[n, kx, ky, kz, weight] rows of the k-point list (cartesian, 2pi/alat).
+
+    The weight is VASP's (summing to 1), not the one with the spin factor
+    that the DOS uses.
+    """
     return [
-        [n, *(f"{v:.7f}" for v in p["k"]), f"{p['weight']:.7f}"]
+        [n, *(f"{v:.7f}" for v in p["k"]), f"{p.get('vasp_weight', p['weight']):.7f}"]
         for n, p in enumerate(data.get("kpoint_list") or [], start=1)
     ]
 
