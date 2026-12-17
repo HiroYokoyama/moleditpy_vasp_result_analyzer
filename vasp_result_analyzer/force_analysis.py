@@ -1,9 +1,9 @@
 """Force Analysis dialog: gradient/force table, 3D vector overlay and convergence graph.
 
-Copied from the Gaussian Result Analyzer. pw.x prints forces in Ry/Bohr; the
-window shows them in that unit (gradients are minus the forces), with the
-BFGS energy and gradient errors as the convergence values in Ry and Ry/Bohr
-(pw.x prints no thresholds beside them).
+Copied from the Gaussian Result Analyzer by way of the Quantum ESPRESSO one.
+VASP writes forces in eV/Angstrom; the window shows them in that unit
+(gradients are minus the forces), with the largest and RMS force as the
+convergence values and a negative EDIFFG as the threshold of the largest.
 """
 
 import logging
@@ -30,6 +30,7 @@ from PySide6.QtWidgets import (
     QVBoxLayout,
 )
 
+from .constants import RY_TO_EV
 from .loading import load_vasp_parser
 from .arrow_style import ArrowStyle
 from .settings import load_section, save_section
@@ -71,9 +72,9 @@ class ConvergenceGraphDialog(QDialog):
         self.metric_combo.addItem("All")
         self.metric_combo.addItems(
             [
-                "RMS Force (Ry/Bohr)",
-                "Max Force (Ry/Bohr)",
-                "Energy Error (Ry)",
+                "RMS Force (eV/Å)",
+                "Max Force (eV/Å)",
+                "Energy Error (eV)",
                 "Cell Grad (kbar)",
             ]
         )
@@ -110,11 +111,11 @@ class ConvergenceGraphDialog(QDialog):
         from PySide6.QtWidgets import QFileDialog
 
         display_keys = {
-            "rms gradient": "RMS Force (Ry/Bohr)",
-            "max gradient": "Max Force (Ry/Bohr)",
+            "rms gradient": "RMS Force (eV/Å)",
+            "max gradient": "Max Force (eV/Å)",
             "rms step": "RMS Step",
             "max step": "MAX Step",
-            "energy change": "Energy Error (Ry)",
+            "energy change": "Energy Error (eV)",
             "cell gradient": "Cell Grad (kbar)",
         }
 
@@ -170,11 +171,11 @@ class ConvergenceGraphDialog(QDialog):
         # current_idx is unused: the graph has no per-step highlight, unlike the trajectory plot.
         """Draw the selected convergence metric(s) with threshold lines and markers."""
         display_keys = {
-            "rms gradient": "RMS Force (Ry/Bohr)",
-            "max gradient": "Max Force (Ry/Bohr)",
+            "rms gradient": "RMS Force (eV/Å)",
+            "max gradient": "Max Force (eV/Å)",
             "rms step": "RMS Step",
             "max step": "MAX Step",
-            "energy change": "Energy Error (Ry)",
+            "energy change": "Energy Error (eV)",
             "cell gradient": "Cell Grad (kbar)",
         }
 
@@ -461,7 +462,7 @@ class ForceViewerDialog(QDialog):
         main_layout.addWidget(view_group)
 
         # Force and Gradient Table
-        table_label = QLabel("Forces from vasprun.xml, converted to Ry/Bohr; gradient = -force:")
+        table_label = QLabel("Forces from vasprun.xml (eV/Å); gradient = -force:")
         main_layout.addWidget(table_label)
 
         self.force_table = QTableWidget()
@@ -814,7 +815,7 @@ class ForceViewerDialog(QDialog):
             energy = step.get("energy_ry")
             self.traj_label.setText(f"Step {val + 1}/{num_steps}")
             self.traj_info.setText(
-                f"Energy: {energy:.8f} Ry"
+                f"Energy: {energy * RY_TO_EV:.6f} eV"
                 if energy is not None
                 else "Energy: not available"
             )
@@ -853,11 +854,11 @@ class ForceViewerDialog(QDialog):
 
         # Map specific keys to display names (keys are now lowercased from parser)
         display_keys = {
-            "rms gradient": "RMS Force (Ry/Bohr)",
-            "max gradient": "Max Force (Ry/Bohr)",
+            "rms gradient": "RMS Force (eV/Å)",
+            "max gradient": "Max Force (eV/Å)",
             "rms step": "RMS Step",
             "max step": "MAX Step",
-            "energy change": "Energy Error (Ry)",
+            "energy change": "Energy Error (eV)",
             "cell gradient": "Cell Grad (kbar)",
         }
 

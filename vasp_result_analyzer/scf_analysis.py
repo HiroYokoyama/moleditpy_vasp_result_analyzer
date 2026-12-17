@@ -1,4 +1,4 @@
-"""SCF Trace window: total energy, estimated scf accuracy or magnetization per iteration."""
+"""SCF Trace window: total energy or its change per electronic step (eV), from vasprun.xml."""
 
 import csv
 import logging
@@ -41,7 +41,7 @@ def has_magnetization(scf_traces):
 
 
 class SCFTraceDialog(QDialog):
-    """Plots the total energy or the estimated scf accuracy of each SCF block."""
+    """Plots the free energy or its change at each electronic step of every ionic step."""
 
     def __init__(self, parent, scf_traces):
         super().__init__(parent)
@@ -79,8 +79,8 @@ class SCFTraceDialog(QDialog):
 
         ctrl_layout.addWidget(QLabel("Show:"))
         self.combo_quantity = QComboBox()
-        self.combo_quantity.addItem("Total energy (Ry)", "energy")
-        self.combo_quantity.addItem("Estimated scf accuracy (Ry)", "accuracy")
+        self.combo_quantity.addItem("Total energy (eV)", "energy")
+        self.combo_quantity.addItem("Energy change |ΔE| (eV)", "accuracy")
         if has_magnetization(self.scf_traces):
             for key, label in _MAGNETIZATION:
                 self.combo_quantity.addItem(label, key)
@@ -257,8 +257,8 @@ class SCFTraceDialog(QDialog):
                             "Cumulative Iteration",
                             "Block",
                             "Internal Iter",
-                            "Total energy (Ry)",
-                            "Estimated scf accuracy (Ry)",
+                            "Total energy (eV)",
+                            "Energy change |ΔE| (eV)",
                         ]
                         + mag_headers
                     )
@@ -284,8 +284,8 @@ class SCFTraceDialog(QDialog):
                     writer.writerow(
                         [
                             "Iteration",
-                            "Total energy (Ry)",
-                            "Estimated scf accuracy (Ry)",
+                            "Total energy (eV)",
+                            "Energy change |ΔE| (eV)",
                         ]
                         + mag_headers
                     )

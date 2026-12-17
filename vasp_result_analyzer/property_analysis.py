@@ -32,7 +32,7 @@ def property_rows(data):
         rows.append(["Symmetry", data["symmetry"]])
     energy = data.get("final_energy_ry")
     if energy is not None:
-        rows.append(["Total energy", f"{energy:.8f} Ry ({energy * RY_TO_EV:.6f} eV)"])
+        rows.append(["Total energy", f"{energy * RY_TO_EV:.6f} eV ({energy:.8f} Ry)"])
     if data.get("optimized_energy_ry") is not None:
         label = f"Final {data.get('optimized_quantity') or 'energy'}"
         rows.append([label, f"{data['optimized_energy_ry']:.10f} Ry"])
@@ -51,8 +51,8 @@ def property_rows(data):
     if data.get("lumo_ev") is not None:
         rows.append(["Lowest unoccupied level", f"{data['lumo_ev']:.4f} eV"])
     rows.extend(gap_rows(data))
-    if data.get("total_force_ry") is not None:
-        rows.append(["Total force", f"{data['total_force_ry']:.6f} Ry/Bohr"])
+    if data.get("total_force_ev_a") is not None:
+        rows.append(["Total force", f"{data['total_force_ev_a']:.6f} eV/Å"])
     if data.get("pressure_kbar") is not None:
         rows.append(["Pressure", f"{data['pressure_kbar']:.2f} kbar"])
     for axis, row in zip("xyz", data.get("stress_kbar") or []):

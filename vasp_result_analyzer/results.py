@@ -2,6 +2,8 @@
 
 import math
 
+from .constants import RY_TO_EV
+
 
 def _angle(u, v):
     dot = sum(x * y for x, y in zip(u, v))
@@ -78,11 +80,12 @@ def dos_available(data):
 
 
 def md_rows(steps):
-    """One dict per MD step that pw.x printed its thermodynamics for.
+    """One dict per MD step with its temperature and energies, in eV.
 
-    Keys: step, time_ps, temperature_k, ekin_ry, energy_ry (the SCF total
-    energy, the potential energy of the ions) and constant_ry (pw.x's
-    "Ekin + Etot (const)", conserved by plain Verlet dynamics).
+    Keys: step, time_ps, temperature_k, ekin_ev, energy_ev (the free energy
+    of the electrons, the potential energy of the ions) and constant_ev
+    (VASP's "total" of the step: kinetic + potential, plus the thermostat's
+    energy; conserved by plain Verlet dynamics).
     """
     rows = []
     for n, step in enumerate(steps, start=1):
@@ -93,9 +96,9 @@ def md_rows(steps):
                 "step": n,
                 "time_ps": step.get("time_ps"),
                 "temperature_k": step.get("temperature_k"),
-                "ekin_ry": step.get("ekin_ry"),
-                "energy_ry": step.get("energy_ry"),
-                "constant_ry": step.get("constant_ry"),
+                "ekin_ev": _ev(step.get("ekin_ry")),
+                "energy_ev": _ev(step.get("energy_ry")),
+                "constant_ev": _ev(step.get("constant_ry")),
             }
         )
     return rows
@@ -106,8 +109,12 @@ def md_available(steps):
     return len(md_rows(steps)) >= 2
 
 
-def drift_per_ps(rows, key="constant_ry"):
-    """Least-squares slope of *key* against time, Ry per ps, or None."""
+def _ev(value_ry):
+    return None if value_ry is None else value_ry * RY_TO_EV
+
+
+def drift_per_ps(rows, key="constant_ev"):
+    """Least-squares slope of *key* against time, eV per ps, or None."""
     points = [
         (r["time_ps"], r[key])
         for r in rows

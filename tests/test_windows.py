@@ -52,7 +52,7 @@ class TestProperties(unittest.TestCase):
         self.assertEqual(rows["VASP version"], "6.4.2")
         self.assertEqual(rows["Calculation"], "scf")
         self.assertEqual(rows["Fermi energy"], "6.2000 eV")
-        self.assertTrue(rows["Total energy"].endswith(f"({-10.851:.6f} eV)"))
+        self.assertTrue(rows["Total energy"].startswith(f"{-10.851:.6f} eV ("))
 
     def test_kpoint_rows(self):
         rows = PROPS.kpoint_rows(parsed("si_scf.xml").data)
@@ -129,7 +129,7 @@ class TestMD(unittest.TestCase):
         rows = R.md_rows(parsed("si_md.xml").data["scan_steps"])
         self.assertEqual(len(rows), 3)
         self.assertTrue(R.md_available(parsed("si_md.xml").data["scan_steps"]))
-        self.assertAlmostEqual(rows[0]["constant_ry"], -10.75 / RY)
+        self.assertAlmostEqual(rows[0]["constant_ev"], -10.75)
 
 
 class TestScf(unittest.TestCase):

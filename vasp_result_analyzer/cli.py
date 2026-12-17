@@ -178,7 +178,7 @@ def summary_lines(path, data):
         e_ev = data.get("final_energy_ev")
         if e_ev is None:
             e_ev = e_ry * _RY_TO_EV
-        lines.append(f"Energy:      {e_ry:.8f} Ry ({e_ev:.6f} eV)")
+        lines.append(f"Energy:      {e_ev:.6f} eV ({e_ry:.8f} Ry)")
 
     opt_e = data.get("optimized_energy_ry")
     if opt_e is not None:
@@ -187,8 +187,8 @@ def summary_lines(path, data):
 
     _append_electronic_lines(lines, data)
 
-    if data.get("total_force_ry") is not None:
-        lines.append(f"Total force: {data['total_force_ry']:.6f} Ry/Bohr")
+    if data.get("total_force_ev_a") is not None:
+        lines.append(f"Total force: {data['total_force_ev_a']:.6f} eV/A")
     if data.get("pressure_kbar") is not None:
         lines.append(f"Pressure:    {data['pressure_kbar']:.2f} kbar")
 
@@ -314,7 +314,7 @@ def _step_comment(step, index):
     step_num = step.get("step", index)
     parts = [f"step {step_num}"]
     if step.get("energy_ry") is not None:
-        parts.append(f"E = {step['energy_ry']:.8f} Ry")
+        parts.append(f"E = {step['energy_ry'] * _RY_TO_EV:.6f} eV")
     elif step.get("energy") is not None:
         parts.append(f"E = {step['energy']:.10f} Eh")
     if step.get("time_ps") is not None:
@@ -342,7 +342,7 @@ def _xyz_command(args):
             return 1
         comment = name
         if data.get("final_energy_ry") is not None:
-            comment += f"  E = {data['final_energy_ry']:.8f} Ry"
+            comment += f"  E = {data['final_energy_ry'] * _RY_TO_EV:.6f} eV"
         frames = [xyz_frame(data["atoms"], data["coords"], comment)]
     _write(args, "\n".join(frames))
     return 0

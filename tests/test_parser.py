@@ -58,7 +58,8 @@ class TestSCF(unittest.TestCase):
         (trace,) = self.data["scf_traces"]
         self.assertEqual([d["iter"] for d in trace["iterations"]], [1, 2, 3, 4])
         self.assertIsNone(trace["iterations"][0]["accuracy"])
-        self.assertAlmostEqual(trace["iterations"][-1]["accuracy"], 0.001 / RY)
+        # eV, VASP's unit.
+        self.assertAlmostEqual(trace["iterations"][-1]["accuracy"], 0.001)
         self.assertEqual(self.data["unconverged_scf"], [])
 
     def test_stress_and_pressure(self):
@@ -130,13 +131,13 @@ class TestRelax(unittest.TestCase):
         self.assertEqual(len(self.data["scan_steps"]), 2)
         self.assertEqual(len(self.data["structures"]), 3)  # initial + 2 steps
 
-    def test_forces_in_ry_bohr_with_fixed_atoms(self):
+    def test_forces_in_ev_per_angstrom_with_fixed_atoms(self):
         step = self.data["scan_steps"][0]
-        self.assertAlmostEqual(step["forces_ry"][1][0], -0.5 * BOHR / RY)
+        self.assertAlmostEqual(step["forces_ev_a"][1][0], -0.5)
         self.assertEqual(self.data["free_axes"], [[False] * 3, [True] * 3])
         self.assertEqual(step["gradients"][0]["fixed_axes"], ["x", "y", "z"])
         conv = step["convergence"]["max gradient"]
-        self.assertAlmostEqual(conv["tolerance"], 0.01 * BOHR / RY)
+        self.assertAlmostEqual(conv["tolerance"], 0.01)
         self.assertEqual(conv["converged"], "NO")
         last = self.data["scan_steps"][-1]["convergence"]["max gradient"]
         self.assertEqual(last["converged"], "YES")

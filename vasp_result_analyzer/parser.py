@@ -1,11 +1,11 @@
 """VASPParser: reads vasprun.xml into one ``data`` dict, step by step.
 
 The dict has the keys the windows copied from the Quantum ESPRESSO Result
-Analyzer read, in its units: energies in Ry, forces in Ry/Bohr, stress in
-kbar, eigenvalues in eV, k points cartesian in 2 pi / alat with alat the
-length of the first cell vector. VASP writes eV and eV/Angstrom; the parser
-converts, so every window works unchanged. Showing VASP's own units is a
-later step (docs/DESIGN.md).
+Analyzer read. Forces and the SCF trace keep VASP's units (eV/Angstrom, eV)
+and the windows show them so; the step energies are also kept in Ry
+(``energy_ry``) for the copied trajectory code, which converts them to the
+unit chosen there. Stress is in kbar, eigenvalues in eV, k points cartesian
+in 2 pi / alat with alat the length of the first cell vector.
 
 A file that is still being written, or that VASP left when it stopped, ends
 inside an element: everything up to the last complete ionic step is kept.
@@ -21,8 +21,6 @@ from .geometry import cell_volume, frac_to_cart, is_isolated
 
 __all__ = ["ParseCancelled", "VASPParser"]
 
-#: eV/Angstrom to Ry/Bohr.
-EV_A_TO_RY_BOHR = BOHR_TO_ANGSTROM / RY_TO_EV
 RY_TO_HARTREE = 0.5
 #: Boltzmann constant in eV/K (CODATA 2018).
 KB_EV = 8.617333262e-5
@@ -158,8 +156,8 @@ class VASPParser:
             "lumo_ev": None,
             "scan_steps": [],
             "gradients": [],
-            "forces_ry": [],
-            "total_force_ry": None,
+            "forces_ev_a": [],
+            "total_force_ev_a": None,
             "pressure_kbar": None,
             "stress_kbar": None,
             "energy_components": [],
@@ -403,9 +401,8 @@ class VASPParser:
                 continue
             e_ry = e_ev / RY_TO_EV
             energies.append(e_ry)
-            forces_ry = [
-                [v * EV_A_TO_RY_BOHR for v in row] for row in _varray(calc, "forces")
-            ]
+            # VASP's own unit, eV/Angstrom, as the windows show it.
+            forces = _varray(calc, "forces")
             step = {
                 "type": "md_step" if md else "opt_cycle",
                 "scan_step_id": 1,
@@ -416,13 +413,13 @@ class VASPParser:
                 "coords": structure["coords"],
                 "lattice": structure["lattice"],
                 "volume": cell_volume(structure["lattice"]),
-                "convergence": _convergence(forces_ry, free_axes, thresholds),
-                "gradients": gradient_records(forces_ry, free_axes),
+                "convergence": _convergence(forces, free_axes, thresholds),
+                "gradients": gradient_records(forces, free_axes),
             }
-            if forces_ry:
-                step["forces_ry"] = forces_ry
-                step["total_force_ry"] = math.sqrt(
-                    sum(v * v for row in forces_ry for v in row)
+            if forces:
+                step["forces_ev_a"] = forces
+                step["total_force_ev_a"] = math.sqrt(
+                    sum(v * v for row in forces for v in row)
                 )
             stress = _varray(calc, "stress")
             if len(stress) == 3:
@@ -448,8 +445,8 @@ class VASPParser:
             self.data["final_energy_ev"] = energies[-1] * RY_TO_EV
         last = steps[-1] if steps else {}
         self.data["gradients"] = last.get("gradients", [])
-        self.data["forces_ry"] = last.get("forces_ry", [])
-        self.data["total_force_ry"] = last.get("total_force_ry")
+        self.data["forces_ev_a"] = last.get("forces_ev_a", [])
+        self.data["total_force_ev_a"] = last.get("total_force_ev_a")
         self.data["pressure_kbar"] = last.get("pressure_kbar")
         self.data["stress_kbar"] = last.get("stress_kbar")
         if last and not any(s.get("name") == "finalpos" for s in self.root.findall("structure")):
@@ -458,10 +455,10 @@ class VASPParser:
 
     @staticmethod
     def _thresholds(params):
-        """{convergence key: threshold, Ry/Bohr} of a force-based EDIFFG."""
+        """{convergence key: threshold, eV/Angstrom} of a force-based EDIFFG."""
         ediffg = params.get("EDIFFG")
         if isinstance(ediffg, float) and ediffg < 0:
-            return {"max gradient": -ediffg * EV_A_TO_RY_BOHR}
+            return {"max gradient": -ediffg}
         return {}
 
     def _energy_terms(self):
@@ -495,15 +492,15 @@ class VASPParser:
                 energy = _named(scstep.find("energy")).get("e_fr_energy")
                 if energy is None or not math.isfinite(energy):
                     continue
-                e_ry = energy / RY_TO_EV
+                # eV, VASP's unit, as the SCF Trace window shows it.
                 iterations.append(
                     {
                         "iter": i,
-                        "energy": e_ry,
-                        "accuracy": abs(e_ry - previous) if previous is not None else None,
+                        "energy": energy,
+                        "accuracy": abs(energy - previous) if previous is not None else None,
                     }
                 )
-                previous = e_ry
+                previous = energy
             if iterations:
                 traces.append(
                     {
@@ -620,7 +617,7 @@ class VASPParser:
             ediffg = 10 * (self.data["parameters"].get("EDIFF") or 1e-4)
         if ediffg < 0:
             largest = steps[-1]["convergence"].get("max gradient", {}).get("value")
-            return largest is not None and largest / EV_A_TO_RY_BOHR < -ediffg
+            return largest is not None and largest < -ediffg
         if len(steps) < 2:
             return False
         change = abs(steps[-1]["energy_ry"] - steps[-2]["energy_ry"]) * RY_TO_EV
@@ -855,14 +852,14 @@ def _axes_of(free_axes, i):
     return [True, True, True]
 
 
-def gradient_records(forces_ry, free_axes=None):
-    """Gradient records for the Forces window: minus the force, Ry/Bohr.
+def gradient_records(forces, free_axes=None):
+    """Gradient records for the Forces window: minus the force, eV/Angstrom.
 
     VASP zeroes the forces on fixed components itself; fixed atoms are still
     marked for the window.
     """
     records = []
-    for i, force in enumerate(forces_ry):
+    for i, force in enumerate(forces):
         axes = _axes_of(free_axes, i)
         record = {
             "atom_idx": i,
@@ -874,11 +871,11 @@ def gradient_records(forces_ry, free_axes=None):
     return records
 
 
-def _convergence(forces_ry, free_axes=None, thresholds=None):
+def _convergence(forces, free_axes=None, thresholds=None):
     """The largest and RMS force on the free components, in the window's keys."""
     components = [
         v
-        for i, force in enumerate(forces_ry)
+        for i, force in enumerate(forces)
         for v, free in zip(force, _axes_of(free_axes, i))
         if free
     ]

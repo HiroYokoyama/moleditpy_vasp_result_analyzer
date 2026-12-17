@@ -124,7 +124,7 @@ class TestStatus(unittest.TestCase):
     def test_linear_response_steps_are_not_the_scf(self):
         (trace,) = parsed("sic_phonon_gamma")["scf_traces"]
         self.assertLess(len(trace["iterations"]), 60)
-        self.assertAlmostEqual(trace["converged_energy"] * P.RY_TO_EV, -15.052617, places=5)
+        self.assertAlmostEqual(trace["converged_energy"], -15.052617, places=5)
 
 
 @unittest.skipUnless(CASES, "no sample outputs")

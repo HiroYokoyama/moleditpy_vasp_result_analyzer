@@ -100,8 +100,8 @@ class TestExportCsv(unittest.TestCase):
                 "Cumulative Iteration",
                 "Block",
                 "Internal Iter",
-                "Total energy (Ry)",
-                "Estimated scf accuracy (Ry)",
+                "Total energy (eV)",
+                "Energy change |ΔE| (eV)",
             ],
         )
         # 3 data rows total (2 + 1), cumulative index 1..3
@@ -120,7 +120,7 @@ class TestExportCsv(unittest.TestCase):
             with open(out, newline="", encoding="utf-8") as f:
                 rows = list(csv.reader(f))
         self.assertEqual(
-            rows[0], ["Iteration", "Total energy (Ry)", "Estimated scf accuracy (Ry)"]
+            rows[0], ["Iteration", "Total energy (eV)", "Energy change |ΔE| (eV)"]
         )
         self.assertEqual([r[0] for r in rows[1:]], ["1", "2"])
         self.assertEqual(rows[1][1], "-76.0")

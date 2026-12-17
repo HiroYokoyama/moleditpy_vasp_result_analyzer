@@ -29,7 +29,6 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from .constants import RY_TO_EV
 from .results import drift_per_ps, md_rows, mean_of
 from .tables import _make_table
 from .utils import get_default_export_path, notify
@@ -38,31 +37,31 @@ from .utils import get_default_export_path, notify
 COLUMNS = (
     ("time_ps", "Time (ps)"),
     ("temperature_k", "Temperature (K)"),
-    ("ekin_ry", "Kinetic energy (Ry)"),
-    ("energy_ry", "Potential energy (Ry)"),
-    ("constant_ry", "Conserved energy (Ry)"),
+    ("ekin_ev", "Kinetic energy (eV)"),
+    ("energy_ev", "Potential energy (eV)"),
+    ("constant_ev", "Conserved energy (eV)"),
 )
 
 #: Plot choices: (title, keys, as the change from the first step in meV).
 PLOTS = (
     ("Temperature (K)", ("temperature_k",), False),
-    ("Energies, change from the start (meV)", ("ekin_ry", "energy_ry", "constant_ry"), True),
-    ("Conserved energy, change from the start (meV)", ("constant_ry",), True),
-    ("Kinetic energy (Ry)", ("ekin_ry",), False),
-    ("Potential energy (Ry)", ("energy_ry",), False),
+    ("Energies, change from the start (meV)", ("ekin_ev", "energy_ev", "constant_ev"), True),
+    ("Conserved energy, change from the start (meV)", ("constant_ev",), True),
+    ("Kinetic energy (eV)", ("ekin_ev",), False),
+    ("Potential energy (eV)", ("energy_ev",), False),
 )
 
 _COLOURS = {
     "temperature_k": "#c0392b",
-    "ekin_ry": "#d2691e",
-    "energy_ry": "#1f4e9c",
-    "constant_ry": "#1f7a3a",
+    "ekin_ev": "#d2691e",
+    "energy_ev": "#1f4e9c",
+    "constant_ev": "#1f7a3a",
 }
 
 _SHORT = {
-    "ekin_ry": "Kinetic",
-    "energy_ry": "Potential",
-    "constant_ry": "Conserved",
+    "ekin_ev": "Kinetic",
+    "energy_ev": "Potential",
+    "constant_ev": "Conserved",
     "temperature_k": "Temperature",
 }
 
@@ -82,7 +81,7 @@ def summary_text(rows):
             parts.append(f"Mean temperature {mean_t:.1f} K{suffix}")
     drift = drift_per_ps(rows)
     if drift is not None:
-        parts.append(f"conserved-energy drift {drift * RY_TO_EV * 1000:.3f} meV/ps")
+        parts.append(f"conserved-energy drift {drift * 1000:.3f} meV/ps")
     return ", ".join(parts) if parts else "No MD data"
 
 
@@ -101,7 +100,7 @@ def series(rows, keys, relative):
         xs, ys = zip(*points)
         ys = list(ys)
         if relative:
-            ys = [(y - ys[0]) * RY_TO_EV * 1000 for y in ys]
+            ys = [(y - ys[0]) * 1000 for y in ys]
         out[key] = (list(xs), ys)
     return out, use_time
 
@@ -131,7 +130,7 @@ class MDPanel(QWidget):
 
         self.lbl_summary = QLabel(summary_text(self.rows))
         self.lbl_summary.setToolTip(
-            "Drift: least-squares slope of Ekin + Etot (const) against time. "
+            "Drift: least-squares slope of the conserved energy against time. "
             "A thermostat exchanges energy with the ions, so it need not be zero then."
         )
         layout.addWidget(self.lbl_summary)
@@ -151,9 +150,9 @@ class MDPanel(QWidget):
             + [
                 _fmt(r["time_ps"], 5),
                 _fmt(r["temperature_k"], 2),
-                _fmt(r["ekin_ry"], 8),
-                _fmt(r["energy_ry"], 8),
-                _fmt(r["constant_ry"], 8),
+                _fmt(r["ekin_ev"], 8),
+                _fmt(r["energy_ev"], 8),
+                _fmt(r["constant_ev"], 8),
             ]
             for r in self.rows
         ]

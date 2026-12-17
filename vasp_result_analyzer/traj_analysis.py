@@ -132,7 +132,7 @@ class TrajectoryResultDialog(QDialog):
         # pylint: disable-next=no-member
         self._periodic_table = Chem.GetPeriodicTable() if Chem else None
 
-        self.current_unit = "kJ/mol"
+        self.current_unit = "eV"  # VASP's own unit
         self.global_min_e = (
             min([s["energy"] for s in self.all_steps]) if self.all_steps else 0
         )
@@ -241,7 +241,7 @@ class TrajectoryResultDialog(QDialog):
         self.chk_log.setChecked(self.use_log_scale)
 
         self.combo_unit = QComboBox()
-        self.combo_unit.addItems(["kJ/mol", "kcal/mol", "eV", "Eh"])
+        self.combo_unit.addItems(["eV", "kJ/mol", "kcal/mol", "Eh"])
         self.combo_unit.currentTextChanged.connect(self.on_unit_changed)
 
         # Add to layout
