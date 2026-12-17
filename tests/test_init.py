@@ -107,7 +107,7 @@ class TestMetadata(unittest.TestCase):
         self.assertEqual(M.PLUGIN_LICENSE, "LGPL-3.0-or-later")
 
     def test_description_is_not_marked_under_development(self):
-        # Released as 1.0.0 once real VASP outputs had checked every window.
+        # Released as 0.3.0 once real VASP outputs had checked every window.
         self.assertNotIn("Under dev", M.PLUGIN_DESCRIPTION)
 
 

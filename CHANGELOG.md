@@ -3,7 +3,7 @@
 Dates are those of the releases. Bugs that gave wrong results are marked
 **Wrong results**, with the versions they affected.
 
-## 1.0.0 — 2026-12-17
+## 0.3.0 — 2026-12-17
 
 No longer marked as under development: the parser and readers are checked
 against 35 real VASP 6.5.1 runs, and every window has been opened on each of
