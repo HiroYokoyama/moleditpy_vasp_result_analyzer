@@ -1,10 +1,10 @@
 {
-  "source": "quantum_espresso_result_analyzer/__init__.py",
-  "title": "Quantum ESPRESSO Result Analyzer",
-  "package": "quantum_espresso_result_analyzer",
-  "archive": "quantum_espresso_result_analyzer_{version}.zip",
+  "source": "vasp_result_analyzer/__init__.py",
+  "title": "VASP Result Analyzer",
+  "package": "vasp_result_analyzer",
+  "archive": "vasp_result_analyzer_{version}.zip",
   "assets": [
-    "quantum_espresso_result_analyzer_{version}.zip"
+    "vasp_result_analyzer_{version}.zip"
   ],
   "include": [
     "README.md",

@@ -53,7 +53,7 @@ does not fail the build on it — use the number as a guide, not a gate. To chec
 locally:
 
 ```bash
-python run_tests.py -p pytest_cov --cov=quantum_espresso_result_analyzer --cov-report=term-missing
+python run_tests.py -p pytest_cov --cov=vasp_result_analyzer --cov-report=term-missing
 ```
 
 `-p pytest_cov` is required because plugin autoload is off.

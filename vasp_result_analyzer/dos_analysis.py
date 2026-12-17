@@ -1,4 +1,4 @@
-"""DOS window: a density of states built from the eigenvalues pw.x printed.
+"""DOS window: a density of states built from the eigenvalues in vasprun.xml.
 
 Each eigenvalue is broadened with a Gaussian and weighted by its k point's
 weight ``wk``. pw.x's weights sum to 2 for a non-spin-polarized run (both spins
@@ -330,7 +330,7 @@ class DOSDialog(QDialog):
             self.ax.legend(loc="best", fontsize=9)
         self.ax.set_xlabel("E - E_ref (eV)" if shift else "Energy (eV)")
         self.ax.set_ylabel("DOS (states/eV/cell)")
-        self.ax.set_title("Density of States (from pw.x's eigenvalues)")
+        self.ax.set_title("Density of States (from the eigenvalues in vasprun.xml)")
         self.ax.grid(True, linestyle="--", alpha=0.4)
         self.figure.tight_layout()
         self.canvas.draw()

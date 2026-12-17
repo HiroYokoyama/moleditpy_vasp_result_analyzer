@@ -1,6 +1,6 @@
-"""Command line: read a pw.x output file without a window and print what was found.
+"""Command line: read a vasprun.xml without a window and print what was found.
 
-``moleditpy -r quantum_espresso_result_analyzer parse FILE`` prints a summary, and
+``moleditpy -r vasp_result_analyzer parse FILE`` prints a summary, and
 ``--json`` the parsed data that every dialog reads, for scripts and ``jq``;
 ``xyz FILE`` writes the final structure, and ``xyz --all`` every step.
 No QApplication is created.
@@ -14,12 +14,12 @@ from collections import Counter
 
 from . import PLUGIN_VERSION
 from .bandgap import band_gap
-from .loading import read_qe_text
-from .parser import QEParser
+from .loading import read_vasp_text
+from .parser import VASPParser
 from .results import cell_parameters
 
-PROGRAM = "Quantum ESPRESSO"
-_PACKAGE = __package__ or "quantum_espresso_result_analyzer"
+PROGRAM = "VASP"
+_PACKAGE = __package__ or "vasp_result_analyzer"
 _RY_TO_EV = 13.605693122994
 
 
@@ -49,8 +49,8 @@ def _found_anything(data):
 
 def parse_file(path):
     """Read and parse *path*, returning the parser's data dict."""
-    parser = QEParser()
-    parser.load_from_memory(read_qe_text(path), filename=path)
+    parser = VASPParser()
+    parser.load_from_memory(read_vasp_text(path), filename=path)
     return parser.data
 
 
@@ -212,17 +212,17 @@ def _build_parser():
     parser = argparse.ArgumentParser(
         prog=_prog(),
         description=f"{PROGRAM} Result Analyzer {PLUGIN_VERSION}: analyse {PROGRAM} "
-        "pw.x output without opening a window.",
+        "results (vasprun.xml) without opening a window.",
     )
     commands = parser.add_subparsers(dest="command", metavar="COMMAND")
 
     parse = commands.add_parser(
         "parse",
-        help="read a pw.x output file and print a summary or its data",
-        description=f"Read a pw.x output file from {PROGRAM} and print a summary, or with "
+        help="read a vasprun.xml and print a summary or its data",
+        description=f"Read a vasprun.xml from {PROGRAM} and print a summary, or with "
         "--json the parsed data the analysis windows use.",
     )
-    parse.add_argument("file", help=f"{PROGRAM} pw.x output (.out, .log, .pwo)")
+    parse.add_argument("file", help=f"{PROGRAM} vasprun.xml")
     parse.add_argument(
         "--json",
         action="store_true",
@@ -252,7 +252,7 @@ def _build_parser():
         description="Write the final structure as XYZ in Angstrom, or with --all "
         "every ionic step as a multi-frame XYZ.",
     )
-    xyz.add_argument("file", help=f"{PROGRAM} pw.x output (.out, .log, .pwo)")
+    xyz.add_argument("file", help=f"{PROGRAM} vasprun.xml")
     xyz.add_argument(
         "--all",
         action="store_true",

@@ -28,7 +28,7 @@ SAMPLES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sample_outpu
 
 
 def parsed(name):
-    parser = P.QEParser()
+    parser = P.VASPParser()
     with open(os.path.join(SAMPLES, name), encoding="utf-8") as f:
         parser.load_from_memory(f.read(), name)
     return parser
@@ -189,7 +189,7 @@ class TestHubButtons(unittest.TestCase):
         self.addCleanup(setattr, G, "__file__", saved)
 
     def dialog(self, name):
-        return G.QEResultAnalyzerDialog(
+        return G.VASPResultAnalyzerDialog(
             MagicMock(), parsed(name), os.path.join(SAMPLES, name), MagicMock()
         )
 

@@ -27,8 +27,7 @@ from PySide6.QtWidgets import (
 
 from . import PLUGIN_VERSION, structure_export
 from .fixed_theme import FixedTheme
-from .loading import load_qe_parser
-from .postproc import detect_kind
+from .loading import load_vasp_parser
 from .results import dos_available
 from .settings import load_section, save_section
 from .utils import (
@@ -36,7 +35,7 @@ from .utils import (
     cell_property_json,
     determine_bonds_without_dummies,
     draw_cell_box,
-    list_qe_output_files,
+    list_vasp_output_files,
     normalize_atom_symbol,
     notify,
     supercell,
@@ -51,12 +50,12 @@ except ImportError:
     Point3D = None
 
 #: Every file the window opens directly.
-OUTPUT_EXTENSIONS = (".out", ".log", ".pwo")
+OUTPUT_EXTENSIONS = (".xml",)
 
-# Tells the Quantum ESPRESSO window apart from the other analyzers at a glance.
-THEME_WINDOW = "#f4fbf3"
-THEME_PANEL = "#e5f5e2"
-THEME_MENU = "#d5edd0"
+# Tells the VASP window apart from the other analyzers at a glance.
+THEME_WINDOW = "#f3f6fb"
+THEME_PANEL = "#e2eaf5"
+THEME_MENU = "#d0dcee"
 THEME_ACCENT = "#0066cc"
 
 _LABEL_CSS = "font-size: 9pt; background: transparent; border: none; padding: 0;"
@@ -83,14 +82,30 @@ def accept_drop_as_copy(event) -> bool:
     return True
 
 
-def is_pw_output(path):
-    """Whether *path* is pw.x output, by the check the plugin's openers use.
+def is_vasprun(path):
+    """Whether *path* is a vasprun.xml, by the check the plugin's openers use.
 
     Imported when called: the package's __init__ pulls in the whole plugin.
     """
-    from . import is_qe_output  # pylint: disable=import-outside-toplevel
+    from . import is_vasp_output  # pylint: disable=import-outside-toplevel
 
-    return is_qe_output(path)
+    return is_vasp_output(path)
+
+
+def vasprun_for(path):
+    """The vasprun.xml a dropped *path* stands for, or None.
+
+    An ``.xml`` file is itself; OUTCAR, OSZICAR and VASP's other
+    extensionless outputs stand for the vasprun.xml beside them.
+    """
+    from . import vasprun_for as _beside  # pylint: disable=import-outside-toplevel
+
+    if not os.path.isfile(path):
+        return None
+    target = _beside(path)
+    if target and target.lower().endswith(OUTPUT_EXTENSIONS):
+        return target
+    return None
 
 
 def status_kind(status):
@@ -146,7 +161,7 @@ class _DirectoryFilePicker(QDialog):
         self.selected_path = None
 
         self.setWindowTitle(
-            f"Select Quantum ESPRESSO Output: {os.path.basename(directory)} "
+            f"Select vasprun.xml: {os.path.basename(directory)} "
             f"({len(filenames)} files)"
         )
         self.resize(500, 380)
@@ -192,8 +207,8 @@ class _DirectoryFilePicker(QDialog):
             self.accept()
 
 
-class QEResultAnalyzerDialog(QDialog):
-    """Main plugin window: loads pw.x output, draws the structure, opens analyses."""
+class VASPResultAnalyzerDialog(QDialog):
+    """Main plugin window: loads vasprun.xml, draws the structure, opens analyses."""
 
     # pylint: disable=attribute-defined-outside-init
     # Qt pattern: widget attributes are set in init_ui(), called from __init__.
@@ -205,7 +220,6 @@ class QEResultAnalyzerDialog(QDialog):
         "bands_dlg",
         "dos_dlg",
         "props_dlg",
-        "postproc_dlg",
     )
 
     def __init__(self, parent, parser, file_path, context=None):
@@ -220,14 +234,13 @@ class QEResultAnalyzerDialog(QDialog):
         self.bands_dlg = None
         self.dos_dlg = None
         self.props_dlg = None
-        self.postproc_dlg = None
         self.settings_file = os.path.join(os.path.dirname(__file__), "settings.json")
         structure_settings = load_section(self.settings_file, "structure_settings")
         self.attach_cell = bool(structure_settings.get("attach_cell", True))
         # False: a supercell is drawn inside the original cell's box.
         self.supercell_box = bool(structure_settings.get("supercell_box", False))
 
-        self.setWindowTitle(f"Quantum ESPRESSO Result Analyzer (v{PLUGIN_VERSION})")
+        self.setWindowTitle(f"VASP Result Analyzer (v{PLUGIN_VERSION})")
         self.resize(450, 615)
         self.setAcceptDrops(True)
         self._positioned = False
@@ -267,10 +280,7 @@ class QEResultAnalyzerDialog(QDialog):
         if mime.hasUrls():
             for url in mime.urls():
                 local = url.toLocalFile()
-                if os.path.isdir(local) or local.lower().endswith(OUTPUT_EXTENSIONS):
-                    accept_drop_as_copy(event)
-                    return
-                if os.path.isfile(local) and detect_kind(local):
+                if os.path.isdir(local) or vasprun_for(local):
                     accept_drop_as_copy(event)
                     return
         event.ignore()
@@ -284,9 +294,8 @@ class QEResultAnalyzerDialog(QDialog):
             local = url.toLocalFile()
             if os.path.isdir(local):
                 open_it = self._open_directory_path
-            elif os.path.isfile(local) and detect_kind(local):
-                open_it = self._open_postproc_path
-            elif local.lower().endswith(OUTPUT_EXTENSIONS) and os.path.isfile(local):
+            elif vasprun_for(local):
+                local = vasprun_for(local)
                 open_it = self.load_file
             else:
                 continue
@@ -297,20 +306,14 @@ class QEResultAnalyzerDialog(QDialog):
             return
         event.ignore()
 
-    def _open_postproc_path(self, path):
-        """Open a dropped post-processing file in its own window."""
-        from .postproc_windows import open_postproc_file
-
-        open_postproc_file(self, path)
-
     def _open_directory_path(self, directory: str):
         """Run the Select-from-Directory picker for *directory*."""
-        found = list_qe_output_files(directory)
+        found = list_vasp_output_files(directory)
         if not found:
             QMessageBox.information(
                 self,
                 "No Files Found",
-                "No Quantum ESPRESSO output files (*.out, *.log, *.pwo) found in:\n"
+                "No vasprun.xml files (*.xml) found in:\n"
                 f"{directory}",
             )
             return
@@ -324,7 +327,7 @@ class QEResultAnalyzerDialog(QDialog):
     def init_ui(self):
         """Build the menu bar, the file panel and the analysis buttons."""
         self.setStyleSheet(
-            f"QEResultAnalyzerDialog {{ background-color: {THEME_WINDOW}; }}"
+            f"VASPResultAnalyzerDialog {{ background-color: {THEME_WINDOW}; }}"
         )
         layout = QVBoxLayout(self)
 
@@ -373,7 +376,7 @@ class QEResultAnalyzerDialog(QDialog):
 
         analysis_menu = menu_bar.addMenu("&Analysis")
         for label, slot in (
-            # The order pw.x prints them: SCF, eigenvalues, forces, the step.
+            # The order VASP computes them: SCF, eigenvalues, forces, the step.
             ("SCF Trace", self.show_scf_trace),
             ("Bands", self.show_bands),
             ("DOS", self.show_dos),
@@ -381,7 +384,6 @@ class QEResultAnalyzerDialog(QDialog):
             ("Optimization / MD", self.show_trajectory),
             (None, None),
             ("Properties", self.show_properties),
-            ("Post-processing...", self.show_postproc),
         ):
             if label is None:
                 analysis_menu.addSeparator()
@@ -391,7 +393,7 @@ class QEResultAnalyzerDialog(QDialog):
             analysis_menu.addAction(action)
 
         help_menu = menu_bar.addMenu("&Help")
-        about_action = QAction("&About Quantum ESPRESSO Result Analyzer", self)
+        about_action = QAction("&About VASP Result Analyzer", self)
         about_action.triggered.connect(self.show_about)
         help_menu.addAction(about_action)
 
@@ -434,7 +436,7 @@ class QEResultAnalyzerDialog(QDialog):
         self.lbl_updated.setStyleSheet("color: #555; " + _LABEL_CSS)
         info.addWidget(self.lbl_updated)
 
-        self.lbl_version = QLabel("Quantum ESPRESSO Version: ---")
+        self.lbl_version = QLabel("VASP Version: ---")
         self.lbl_version.setStyleSheet("color: #555; " + _LABEL_CSS)
         info.addWidget(self.lbl_version)
 
@@ -447,7 +449,7 @@ class QEResultAnalyzerDialog(QDialog):
                 "menu_open.svg",
                 ("#0066cc", "#0052a3", "#003d7a"),
                 self.open_file,
-                "Select Quantum ESPRESSO Output File\nShift+Click: Select from Directory",
+                "Select vasprun.xml\nShift+Click: Select from Directory",
             ),
             (
                 "Reload",
@@ -510,7 +512,7 @@ class QEResultAnalyzerDialog(QDialog):
         """
         for n, (attr, label, icon, slot) in enumerate(
             (
-                # The order pw.x prints them, as in the Gaussian analyzer:
+                # The order VASP computes them, as in the Gaussian analyzer:
                 # SCF, eigenvalues, forces, then the optimization or MD step.
                 ("btn_scf", "SCF Trace", "icon_scf.svg", self.show_scf_trace),
                 ("btn_bands", "Bands", "icon_bands.svg", self.show_bands),
@@ -523,12 +525,6 @@ class QEResultAnalyzerDialog(QDialog):
                     self.show_trajectory,
                 ),
                 ("btn_props", "Properties", "menu_output.svg", self.show_properties),
-                (
-                    "btn_postproc",
-                    "Post-processing",
-                    "icon_postproc.svg",
-                    self.show_postproc,
-                ),
             )
         ):
             button = QPushButton(label)
@@ -608,15 +604,7 @@ class QEResultAnalyzerDialog(QDialog):
                 except (RuntimeError, AttributeError) as e:
                     logging.warning("Could not close the %s window: %s", attr, e)
                 setattr(self, attr, None)
-        remaining = []
-        for dlg in list(getattr(self, "postproc_windows", ())):
-            try:
-                if dlg.close() is False:
-                    remaining.append(dlg)
-            except (RuntimeError, AttributeError) as e:
-                logging.warning("Could not close a post-processing window: %s", e)
-        self.postproc_windows = remaining
-        return not remaining
+        return True
 
     def reject(self):
         """Route Esc through close() so closeEvent cleanup always runs."""
@@ -642,14 +630,14 @@ class QEResultAnalyzerDialog(QDialog):
         """Show the About box."""
         QMessageBox.about(
             self,
-            "About Quantum ESPRESSO Result Analyzer",
-            f"<b>Quantum ESPRESSO Result Analyzer v{PLUGIN_VERSION}</b><br><br>"
-            "Analyzer for Quantum ESPRESSO output files.<br><br>"
+            "About VASP Result Analyzer",
+            f"<b>VASP Result Analyzer v{PLUGIN_VERSION}</b><br><br>"
+            "Analyzer for VASP results (vasprun.xml).<br><br>"
             "<b>Author:</b> Hiromichi Yokoyama<br>"
             "<b>License:</b> LGPL-3.0-or-later<br>"
             '<b>GitHub:</b> <a href="https://github.com/HiroYokoyama/'
-            'moleditpy_quantum_espresso_result_analyzer">'
-            "https://github.com/HiroYokoyama/moleditpy_quantum_espresso_result_analyzer</a>",
+            'moleditpy_vasp_result_analyzer">'
+            "https://github.com/HiroYokoyama/moleditpy_vasp_result_analyzer</a>",
         )
 
     def open_file(self):
@@ -660,9 +648,9 @@ class QEResultAnalyzerDialog(QDialog):
         start_dir = os.path.dirname(self.file_path) if self.file_path else ""
         path, _ = QFileDialog.getOpenFileName(
             self,
-            "Open Quantum ESPRESSO Output",
+            "Open vasprun.xml",
             start_dir,
-            "Quantum ESPRESSO Output (*.out *.log *.pwo);;All Files (*)",
+            "VASP XML Output (vasprun*.xml *.xml);;All Files (*)",
         )
         if path:
             self.load_file(path)
@@ -670,26 +658,25 @@ class QEResultAnalyzerDialog(QDialog):
     def load_file(self, path):
         """Load *path* and refresh the window and the 3D view.
 
-        Anything but pw.x output is refused: a Gaussian .log or a projwfc.x .out
-        would otherwise load as an empty "Running" pw.x run.
+        Anything but a vasprun.xml is refused: another .xml would otherwise
+        load as an empty run.
         """
         try:
-            pw_output = is_pw_output(path)
+            is_xml = is_vasprun(path)
         except OSError as e:
             QMessageBox.critical(self, "Error", f"Failed to load file:\n{e}")
             return
-        if not pw_output:
+        if not is_xml:
             QMessageBox.warning(
                 self,
-                "Not pw.x Output",
-                f"{os.path.basename(path)} is not Quantum ESPRESSO pw.x output.\n"
-                "Post-processing outputs open from Analysis > Post-processing.",
+                "Not vasprun.xml",
+                f"{os.path.basename(path)} is not a vasprun.xml written by VASP.",
             )
             return
         if not self.close_all_sub_dialogs():
             return
         try:
-            new_parser = load_qe_parser(path, self)
+            new_parser = load_vasp_parser(path, self)
             if new_parser is None:  # cancelled by the user
                 notify(self, "Loading cancelled", 3000)
                 return
@@ -728,7 +715,7 @@ class QEResultAnalyzerDialog(QDialog):
                 )
         self.lbl_updated.setText(f"Updated: {mtime_str}")
         self.lbl_version.setText(
-            f"Quantum ESPRESSO Version: {data.get('version') or 'Unknown'}"
+            f"VASP Version: {data.get('version') or 'Unknown'}"
         )
 
         if not self.file_path:
@@ -783,7 +770,7 @@ class QEResultAnalyzerDialog(QDialog):
             (
                 self.btn_forces,
                 any(s.get("gradients") for s in steps),
-                "No forces printed (tprnfor)",
+                "No forces in vasprun.xml",
             ),
             (self.btn_scf, bool(data.get("scf_traces")), "No SCF iteration data found"),
             (self.btn_bands, bool(data.get("bands")), "No eigenvalues printed"),
@@ -792,8 +779,7 @@ class QEResultAnalyzerDialog(QDialog):
                 dos_available(data),
                 "No eigenvalues with k-point weights (a bands run has none)",
             ),
-            (self.btn_props, bool(data.get("version")), "No pw.x output loaded"),
-            (self.btn_postproc, bool(self.file_path), "No output loaded"),
+            (self.btn_props, bool(data.get("version")), "No vasprun.xml loaded"),
         )
         for button, enabled, reason in checks:
             button.setEnabled(enabled)
@@ -1062,7 +1048,7 @@ class QEResultAnalyzerDialog(QDialog):
         self._show("forces_dlg", factory, "Forces")
 
     def show_bands(self):
-        """Open the Bands window on the eigenvalues pw.x printed."""
+        """Open the Bands window on the eigenvalues in vasprun.xml."""
         if not self.parser.data.get("bands"):
             QMessageBox.information(
                 self, "Bands", "No eigenvalues found in this output."
@@ -1085,16 +1071,6 @@ class QEResultAnalyzerDialog(QDialog):
             return PropertiesDialog(self, self.parser.data)
 
         self._show("props_dlg", factory, "Properties")
-
-    def show_postproc(self):
-        """List the post-processing files beside the output (projwfc.x, matdyn.x, ...)."""
-
-        def factory():
-            from .postproc_windows import PostProcessingDialog
-
-            return PostProcessingDialog(self, os.path.dirname(self.file_path))
-
-        self._show("postproc_dlg", factory, "Post-processing")
 
     def show_dos(self):
         """Open the DOS window, built from the eigenvalues and k-point weights."""

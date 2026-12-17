@@ -1,8 +1,8 @@
-# Quantum ESPRESSO Result Analyzer for MoleditPy
+# VASP Result Analyzer for MoleditPy
 
 [![MoleditPy](https://img.shields.io/badge/MoleditPy->=5.0.0-3577F7)](https://github.com/HiroYokoyama/python_molecular_editor)
-[![GitHub tag](https://img.shields.io/github/v/tag/HiroYokoyama/moleditpy_quantum_espresso_result_analyzer?label=version)](https://github.com/HiroYokoyama/moleditpy_quantum_espresso_result_analyzer/tags)
-[![GitHub Downloads](https://img.shields.io/github/downloads/HiroYokoyama/moleditpy_quantum_espresso_result_analyzer/total)](https://github.com/HiroYokoyama/moleditpy_quantum_espresso_result_analyzer/releases)
+[![GitHub tag](https://img.shields.io/github/v/tag/HiroYokoyama/moleditpy_vasp_result_analyzer?label=version)](https://github.com/HiroYokoyama/moleditpy_vasp_result_analyzer/tags)
+[![GitHub Downloads](https://img.shields.io/github/downloads/HiroYokoyama/moleditpy_vasp_result_analyzer/total)](https://github.com/HiroYokoyama/moleditpy_vasp_result_analyzer/releases)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25158909.svg)](https://doi.org/10.5281/zenodo.25158909)
 
 A [MoleditPy](https://github.com/HiroYokoyama/python_molecular_editor)
@@ -19,54 +19,54 @@ Post-processing for the files of the programs run after pw.x, and a
 supercell control. Here a
 silicon vc-relax result is shown as a 3 x 3 x 3 supercell.
 
-![MoleditPy with the analyzer open on a silicon vc-relax run, shown as a 3 x 3 x 3 supercell](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_quantum_espresso_result_analyzer/main/img/main.png)
+![MoleditPy with the analyzer open on a silicon vc-relax run, shown as a 3 x 3 x 3 supercell](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_vasp_result_analyzer/main/img/main.png)
 
 | SCF trace | Bands |
 |---|---|
-| ![Total energy per SCF iteration for bcc iron](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_quantum_espresso_result_analyzer/main/img/scf.png) | ![Silicon band structure along L-Γ-X-W, one dot per computed k point, with the valence band maximum and conduction band minimum marked](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_quantum_espresso_result_analyzer/main/img/bands.png) |
+| ![Total energy per SCF iteration for bcc iron](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_vasp_result_analyzer/main/img/scf.png) | ![Silicon band structure along L-Γ-X-W, one dot per computed k point, with the valence band maximum and conduction band minimum marked](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_vasp_result_analyzer/main/img/bands.png) |
 
 | DOS | Forces |
 |---|---|
-| ![Spin-polarized DOS of bcc iron](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_quantum_espresso_result_analyzer/main/img/dos.png) | ![Forces on each atom of a water relax, in Ry/Bohr](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_quantum_espresso_result_analyzer/main/img/forces.png) |
+| ![Spin-polarized DOS of bcc iron](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_vasp_result_analyzer/main/img/dos.png) | ![Forces on each atom of a water relax, in Ry/Bohr](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_vasp_result_analyzer/main/img/forces.png) |
 
 | Optimization / MD | Cell changes |
 |---|---|
-| ![Energy against step for a silicon vc-relax](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_quantum_espresso_result_analyzer/main/img/optimization.png) | ![Cell lengths, angles and volume against step](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_quantum_espresso_result_analyzer/main/img/cell.png) |
+| ![Energy against step for a silicon vc-relax](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_vasp_result_analyzer/main/img/optimization.png) | ![Cell lengths, angles and volume against step](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_vasp_result_analyzer/main/img/cell.png) |
 
 **Properties**: summary, energy terms, k points and timing.
 
-![Energy terms of a silicon vc-relax](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_quantum_espresso_result_analyzer/main/img/properties.png)
+![Energy terms of a silicon vc-relax](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_vasp_result_analyzer/main/img/properties.png)
 
 **Post-processing**: the files projwfc.x, dos.x, bands.x, matdyn.x, ph.x /
 dynmat.x and epsilon.x write.
 
 | Projected DOS (projwfc.x) | Fat bands (projwfc.x) |
 |---|---|
-| ![Spin-resolved PDOS of bcc iron by element and orbital](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_quantum_espresso_result_analyzer/main/img/pdos.png) | ![Silicon bands with markers sized by the s, p and d projections](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_quantum_espresso_result_analyzer/main/img/fatbands.png) |
+| ![Spin-resolved PDOS of bcc iron by element and orbital](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_vasp_result_analyzer/main/img/pdos.png) | ![Silicon bands with markers sized by the s, p and d projections](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_vasp_result_analyzer/main/img/fatbands.png) |
 
 | Phonons (matdyn.x) | Gamma-point modes, IR and Raman (ph.x, dynmat.x) |
 |---|---|
-| ![Silicon phonon dispersion along Γ-X-W-L-Γ with the phonon DOS](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_quantum_espresso_result_analyzer/main/img/phonons.png) | ![3C-SiC modes with IR and Raman activities, the optical mode drawn with arrows](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_quantum_espresso_result_analyzer/main/img/modes.png) |
+| ![Silicon phonon dispersion along Γ-X-W-L-Γ with the phonon DOS](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_vasp_result_analyzer/main/img/phonons.png) | ![3C-SiC modes with IR and Raman activities, the optical mode drawn with arrows](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_vasp_result_analyzer/main/img/modes.png) |
 
 **Modes along the q path (matdyn.x `flvec`)**: click a branch to pick a mode;
 the 3D view shows it across a supercell with arrows, or moving.
 
-![Silicon's optical mode at X on a 2 x 2 x 1 supercell, neighbouring cells in opposite phase](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_quantum_espresso_result_analyzer/main/img/modes_path.png)
+![Silicon's optical mode at X on a 2 x 2 x 1 supercell, neighbouring cells in opposite phase](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_vasp_result_analyzer/main/img/modes_path.png)
 
 | Band symmetry (bands.x) | Dielectric function (epsilon.x) |
 |---|---|
-| ![Silicon bands with the representation of each level at Γ](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_quantum_espresso_result_analyzer/main/img/bandsx.png) | ![Real and imaginary dielectric function of silicon](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_quantum_espresso_result_analyzer/main/img/epsilon.png) |
+| ![Silicon bands with the representation of each level at Γ](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_vasp_result_analyzer/main/img/bandsx.png) | ![Real and imaginary dielectric function of silicon](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_vasp_result_analyzer/main/img/epsilon.png) |
 
 | DOS (dos.x) |
 |---|
-| ![Silicon DOS and integrated DOS from dos.x](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_quantum_espresso_result_analyzer/main/img/dosx.png) |
+| ![Silicon DOS and integrated DOS from dos.x](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_vasp_result_analyzer/main/img/dosx.png) |
 
 All taken in MoleditPy 5.4 from the runs in `tests/sample_outputs`.
 
 ## Features
 
 - **Opening files**: File > Open, dropping a file on MoleditPy or on the
-  analyzer window, or Extensions > Quantum ESPRESSO Result Analyzer. Other
+  analyzer window, or Extensions > VASP Result Analyzer. Other
   programs' `.out` and `.log` files are passed on to their own analyzers.
 - **Status**: finished, SCF not converged, or the error pw.x stopped with,
   the file's modification time and the Quantum ESPRESSO version. The
@@ -141,17 +141,17 @@ The plugin can also be run headlessly (without opening a window) via MoleditPy
 or Python:
 
 ```bash
-moleditpy -r quantum_espresso_result_analyzer parse si_scf.out
-moleditpy -r quantum_espresso_result_analyzer parse si_scf.out --json -s final_energy_ry -s lattice
-moleditpy -r quantum_espresso_result_analyzer xyz si_vcrelax.out --all -o trajectory.xyz
+moleditpy -r vasp_result_analyzer parse si_scf.out
+moleditpy -r vasp_result_analyzer parse si_scf.out --json -s final_energy_ry -s lattice
+moleditpy -r vasp_result_analyzer xyz si_vcrelax.out --all -o trajectory.xyz
 ```
 
 ## Installation
 
 Install it from MoleditPy's plugin installer, or download
-`quantum_espresso_result_analyzer_<version>.zip` from the
-[releases](https://github.com/HiroYokoyama/moleditpy_quantum_espresso_result_analyzer/releases)
-and run `moleditpy --install-plugin quantum_espresso_result_analyzer_<version>.zip`.
+`vasp_result_analyzer_<version>.zip` from the
+[releases](https://github.com/HiroYokoyama/moleditpy_vasp_result_analyzer/releases)
+and run `moleditpy --install-plugin vasp_result_analyzer_<version>.zip`.
 
 Requires MoleditPy 5. No other plugin is needed.
 

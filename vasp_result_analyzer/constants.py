@@ -1,4 +1,8 @@
-"""Physical constants, with the values Quantum ESPRESSO itself uses (Modules/constants.f90)."""
+"""Physical constants, with the values Quantum ESPRESSO uses (Modules/constants.f90).
+
+The windows came from the Quantum ESPRESSO Result Analyzer and work in Ry and
+Bohr; the parser converts VASP's eV and Angstrom with these.
+"""
 
 #: Bohr radius in Angstrom: BOHR_RADIUS_ANGS of QE 7 (CODATA 2018).
 BOHR_TO_ANGSTROM = 0.529177210903

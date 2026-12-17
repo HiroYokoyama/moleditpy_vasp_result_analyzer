@@ -1,4 +1,4 @@
-"""Bands window: the eigenvalues pw.x printed at each k point.
+"""Bands window: the eigenvalues in vasprun.xml at each k point.
 
 For a ``bands`` run the k points follow the path given in the input, and the
 plot is a band structure along the path length. For an SCF run they are the

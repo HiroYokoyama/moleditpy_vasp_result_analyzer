@@ -35,10 +35,10 @@ def _install_qt_stubs():
 def _load_init_module():
     """Load the package's __init__.py without its Qt windows."""
     _install_qt_stubs()
-    src = os.path.join(_SRC_DIR, "quantum_espresso_result_analyzer", "__init__.py")
+    src = os.path.join(_SRC_DIR, "vasp_result_analyzer", "__init__.py")
     spec = importlib.util.spec_from_file_location("qe_result_analyzer_init", src)
     mod = importlib.util.module_from_spec(spec)
-    mod.__package__ = "quantum_espresso_result_analyzer"
+    mod.__package__ = "vasp_result_analyzer"
     sys.modules["qe_result_analyzer_init"] = mod
     spec.loader.exec_module(mod)
     return mod
@@ -81,7 +81,7 @@ def _write(text, suffix=".out"):
 
 class TestMetadata(unittest.TestCase):
     def test_metadata(self):
-        self.assertEqual(M.PLUGIN_NAME, "Quantum ESPRESSO Result Analyzer")
+        self.assertEqual(M.PLUGIN_NAME, "VASP Result Analyzer")
         self.assertRegex(M.PLUGIN_VERSION, r"^\d+\.\d+\.\d+$")
         self.assertEqual(M.PLUGIN_AUTHOR, "HiroYokoyama")
         self.assertEqual(M.PLUGIN_LICENSE, "LGPL-3.0-or-later")
@@ -94,14 +94,14 @@ class TestDetection(unittest.TestCase):
     def test_every_sample_is_recognised(self):
         for name in os.listdir(_SAMPLES):
             if name.endswith(".out"):
-                self.assertTrue(M.is_qe_output(os.path.join(_SAMPLES, name)), name)
+                self.assertTrue(M.is_vasp_output(os.path.join(_SAMPLES, name)), name)
 
     def test_banner_after_mpi_warnings_beyond_4_kb(self):
         path = os.path.join(_SAMPLES, "si_scf.out")
         with open(path, encoding="utf-8") as f:
             start = f.read().index("Program PWSCF")
         self.assertGreater(start, 4096)
-        self.assertTrue(M.is_qe_output(path))
+        self.assertTrue(M.is_vasp_output(path))
 
     def test_other_programs_are_not_ours(self):
         for text in (
@@ -113,7 +113,7 @@ class TestDetection(unittest.TestCase):
         ):
             path = _write(text)
             self.addCleanup(os.remove, path)
-            self.assertFalse(M.is_qe_output(path))
+            self.assertFalse(M.is_vasp_output(path))
 
 
 class TestInitialize(unittest.TestCase):
@@ -129,14 +129,14 @@ class TestInitialize(unittest.TestCase):
         self.assertEqual(len(self.ctx.drop_handlers), 1)
         self.assertEqual(len(self.ctx.reset_handlers), 1)
         self.assertIn(
-            "Extensions/Quantum ESPRESSO Result Analyzer", self.ctx.menu_actions
+            "Extensions/VASP Result Analyzer", self.ctx.menu_actions
         )
 
     def test_opener_declines_someone_elses_file(self):
         path = _write(" Entering Gaussian System, Link 0=g16\n", ".log")
         self.addCleanup(os.remove, path)
         callback = self.ctx.openers[".log"][0]
-        with patch.object(M, "_open_qe_file") as opened:
+        with patch.object(M, "_open_vasp_file") as opened:
             self.assertIs(callback(path), False)
         opened.assert_not_called()
 
@@ -150,7 +150,7 @@ class TestInitialize(unittest.TestCase):
 
     def test_opener_opens_qe_output(self):
         path = os.path.join(_SAMPLES, "au_scf.out")
-        with patch.object(M, "_open_qe_file") as opened:
+        with patch.object(M, "_open_vasp_file") as opened:
             self.assertIsNot(self.ctx.openers[".out"][0](path), False)
         opened.assert_called_once_with(path, self.ctx)
 
@@ -158,7 +158,7 @@ class TestInitialize(unittest.TestCase):
         handler = self.ctx.drop_handlers[0][0]
         other = _write(" Entering Gaussian System\n")
         self.addCleanup(os.remove, other)
-        with patch.object(M, "_open_qe_file") as opened:
+        with patch.object(M, "_open_vasp_file") as opened:
             self.assertFalse(handler(other))
             self.assertFalse(handler(os.path.join(_SAMPLES, "si_scf.in")))
             self.assertTrue(handler(os.path.join(_SAMPLES, "si_scf.out")))

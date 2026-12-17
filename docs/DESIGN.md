@@ -1,4 +1,4 @@
-# Quantum ESPRESSO Result Analyzer: design
+# VASP Result Analyzer: design
 
 A MoleditPy plugin that reads Quantum ESPRESSO output and shows it the way the
 Gaussian, GAMESS and ORCA result analyzers show theirs: one hub window that
@@ -10,7 +10,7 @@ structure and cell, optimization and MD steps, forces, stress, cell changes,
 SCF trace (with magnetization), eigenvalues and DOS, energy terms, run
 settings, k points, symmetry and timing, plus post-processing outputs
 (projwfc.x, dos.x, bands.x, matdyn.x, ph.x / dynmat.x, epsilon.x) and a
-headless CLI (`moleditpy -r quantum_espresso_result_analyzer`).
+headless CLI (`moleditpy -r vasp_result_analyzer`).
 
 ## Principles
 
@@ -54,7 +54,7 @@ ORCA analyzer registers `.out` at priority 100 without a check; registering at
 
 ## Parser
 
-`QEParser` mirrors `GaussianParser`: `load_from_memory(text, filename,
+`VASPParser` mirrors `GaussianParser`: `load_from_memory(text, filename,
 progress)`, `parse_all(progress)` over a list of named steps, and
 `ParseCancelled` raised from the progress callback. Steps live in mixins by
 topic and fill one `data` dict that every window reads.

@@ -62,7 +62,7 @@ jobs:
           CI_MAIN_APP_SRC: ${{ github.workspace }}/../python_molecular_editor/moleditpy/src
         run: >-
           python -m pytest tests/ -v --tb=short
-          --cov=quantum_espresso_result_analyzer --cov-report=term-missing
+          --cov=vasp_result_analyzer --cov-report=term-missing
           --cov-report=xml
 
       # One upload per commit: the matrix legs all cover the same source.
@@ -149,6 +149,6 @@ jobs:
       # local run: the same pylint scores 9.31 locally and 9.01 here.
       - name: Run pylint
         run: >-
-          python -m pylint quantum_espresso_result_analyzer/
+          python -m pylint vasp_result_analyzer/
           --rcfile=.pylintrc
           --fail-under=9.0

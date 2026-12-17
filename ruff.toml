@@ -7,7 +7,7 @@ extend-exclude = [
     "tests/plugin_api_checker.py",
     # Materialized from the _periodic_shared submodule
     "_periodic_shared",
-    "quantum_espresso_result_analyzer/cell_model.py",
-    "quantum_espresso_result_analyzer/cell_preview.py",
-    "quantum_espresso_result_analyzer/elements.py",
+    "vasp_result_analyzer/cell_model.py",
+    "vasp_result_analyzer/cell_preview.py",
+    "vasp_result_analyzer/elements.py",
 ]

@@ -1,7 +1,7 @@
 """Properties panel: run settings, final values, stress, magnetization, k points, timing.
 
 Copied from the Gaussian Result Analyzer's Properties panel; the rows are the
-ones a pw.x output has.
+ones a vasprun.xml has.
 """
 
 from PySide6.QtWidgets import (
@@ -15,7 +15,7 @@ from PySide6.QtWidgets import (
 
 from .bandgap import gap_rows
 from .energy_analysis import energy_rows
-from .parser_electronic import RY_TO_EV
+from .constants import RY_TO_EV
 from .tables import _make_table
 
 
@@ -23,7 +23,7 @@ def property_rows(data):
     """[label, value] rows for the Properties table."""
     rows = []
     if data.get("version"):
-        rows.append(["Quantum ESPRESSO version", str(data["version"])])
+        rows.append(["VASP version", str(data["version"])])
     if data.get("calculation"):
         rows.append(["Calculation", data["calculation"]])
     rows.append(["Status", data.get("termination_status", "")])
@@ -132,7 +132,7 @@ def timing_rows(data):
 
 
 class PropertiesDialog(QDialog):
-    """Dialog listing the run settings and the scalar results of a pw.x run."""
+    """Dialog listing the run settings and the scalar results of a VASP run."""
 
     def __init__(self, parent, data):
         super().__init__(parent)

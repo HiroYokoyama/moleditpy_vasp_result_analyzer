@@ -1,10 +1,10 @@
 """
 tests/_parser_loader.py
-Shared loader for tests that import quantum_espresso_result_analyzer/parser.py standalone
+Shared loader for tests that import vasp_result_analyzer/parser.py standalone
 (no Qt, no stubs). parser.py now uses package-relative imports for its mixin
 modules (parser_structure.py, parser_electronic.py, ...), so it can no longer
 be exec'd with no parent package. This mounts a throwaway package whose
-``__path__`` points at the real ``quantum_espresso_result_analyzer`` source directory,
+``__path__`` points at the real ``vasp_result_analyzer`` source directory,
 mirroring the technique in ``tests/gui_harness.py``.
 """
 
@@ -14,7 +14,7 @@ import sys
 import types
 
 _PKG_DIR = os.path.normpath(
-    os.path.join(os.path.dirname(__file__), "..", "quantum_espresso_result_analyzer")
+    os.path.join(os.path.dirname(__file__), "..", "vasp_result_analyzer")
 )
 
 _counter = [0]

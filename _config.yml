@@ -1,9 +1,9 @@
-title: "Quantum ESPRESSO Result Analyzer"
+title: "VASP Result Analyzer"
 description: "Analyze Quantum ESPRESSO pw.x results in MoleditPy."
-baseurl: "/moleditpy_quantum_espresso_result_analyzer"
+baseurl: "/moleditpy_vasp_result_analyzer"
 url: "https://hiroyokoyama.github.io"
 main_site_url: "https://hiroyokoyama.github.io/python_molecular_editor"
-repository: "HiroYokoyama/moleditpy_quantum_espresso_result_analyzer"
+repository: "HiroYokoyama/moleditpy_vasp_result_analyzer"
 
 markdown: kramdown
 kramdown:

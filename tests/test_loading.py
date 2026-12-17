@@ -1,6 +1,6 @@
 """
 tests/test_loading.py
-Covers quantum_espresso_result_analyzer/loading.py: the encoding-tolerant reader and the
+Covers vasp_result_analyzer/loading.py: the encoding-tolerant reader and the
 progress-dialog-driven load that keeps a large .out from looking like a hang.
 """
 
@@ -114,67 +114,67 @@ class _LoadingCase(unittest.TestCase):
 class TestReadQEText(_LoadingCase):
     def test_a_utf8_file_is_read(self):
         path = self._write("a.out", OUT_TEXT)
-        self.assertIn("JOB DONE.", M.read_qe_text(path))
+        self.assertIn("JOB DONE.", M.read_vasp_text(path))
 
     def test_a_utf16_file_is_read(self):
         path = self._write("a.out", OUT_TEXT, encoding="utf-16")
-        self.assertIn("JOB DONE.", M.read_qe_text(path))
+        self.assertIn("JOB DONE.", M.read_vasp_text(path))
 
     def test_undecodable_bytes_are_replaced_rather_than_failing(self):
         path = os.path.join(self.tmp, "b.out")
         with open(path, "wb") as fh:
             fh.write(OUT_TEXT.encode("utf-8") + b"\xff\xfe\x00rubbish")
-        self.assertIn("JOB DONE.", M.read_qe_text(path))
+        self.assertIn("JOB DONE.", M.read_vasp_text(path))
 
     def test_a_bomless_8bit_file_is_not_read_as_utf16(self):
         # Even-length cp1252 bytes decode "successfully" as UTF-16 into CJK
         # garbage; that used to win before the 8-bit codecs were tried.
         path = self._write("c.out", "Å TERMINATED\n", encoding="cp1252")
-        self.assertEqual(M.read_qe_text(path), "Å TERMINATED\n")
+        self.assertEqual(M.read_vasp_text(path), "Å TERMINATED\n")
 
     def test_crlf_line_endings_are_normalized(self):
         path = os.path.join(self.tmp, "d.out")
         with open(path, "wb") as fh:
             fh.write(b"line1\r\nline2\r\n")
-        self.assertEqual(M.read_qe_text(path), "line1\nline2\n")
+        self.assertEqual(M.read_vasp_text(path), "line1\nline2\n")
 
     def test_a_missing_file_raises(self):
         with self.assertRaises(OSError):
-            M.read_qe_text(os.path.join(self.tmp, "nope.out"))
+            M.read_vasp_text(os.path.join(self.tmp, "nope.out"))
 
 
-class TestLoadQEParser(_LoadingCase):
+class TestLoadVASPParser(_LoadingCase):
     def test_the_file_is_parsed(self):
-        parser = M.load_qe_parser(self._write("a.out", OUT_TEXT), parent=None)
+        parser = M.load_vasp_parser(self._write("a.out", OUT_TEXT), parent=None)
         self.assertEqual(parser.data.get("version"), "7.4.1")
         self.assertAlmostEqual(parser.data["fermi_energy_ev"], 15.6891)
 
     def test_a_progress_dialog_is_shown(self):
-        M.load_qe_parser(self._write("a.out", OUT_TEXT), parent=None)
+        M.load_vasp_parser(self._write("a.out", OUT_TEXT), parent=None)
         self.assertEqual(len(FakeProgressDialog.instances), 1)
 
     def test_progress_runs_from_zero_to_full(self):
-        M.load_qe_parser(self._write("a.out", OUT_TEXT), parent=None)
+        M.load_vasp_parser(self._write("a.out", OUT_TEXT), parent=None)
         self.assertEqual(self.dialog.values[0], 0)
         self.assertEqual(self.dialog.values[-1], 100)
 
     def test_progress_never_goes_backwards(self):
-        M.load_qe_parser(self._write("a.out", OUT_TEXT), parent=None)
+        M.load_vasp_parser(self._write("a.out", OUT_TEXT), parent=None)
         values = self.dialog.values
         self.assertEqual(values, sorted(values))
 
     def test_each_parse_step_is_named_for_the_user(self):
-        M.load_qe_parser(self._write("a.out", OUT_TEXT), parent=None)
+        M.load_vasp_parser(self._write("a.out", OUT_TEXT), parent=None)
         joined = " ".join(self.dialog.labels)
         self.assertIn("Reading structures", joined)
         self.assertIn("Reading SCF iterations", joined)
 
     def test_the_dialog_is_closed_afterwards(self):
-        M.load_qe_parser(self._write("a.out", OUT_TEXT), parent=None)
+        M.load_vasp_parser(self._write("a.out", OUT_TEXT), parent=None)
         self.assertTrue(self.dialog.closed)
 
     def test_the_dialog_does_not_flash_for_a_fast_load(self):
-        M.load_qe_parser(self._write("a.out", OUT_TEXT), parent=None)
+        M.load_vasp_parser(self._write("a.out", OUT_TEXT), parent=None)
         self.assertGreater(self.dialog.minimum_duration, 0)
 
     def test_cancelling_abandons_the_load(self):
@@ -186,7 +186,7 @@ class TestLoadQEParser(_LoadingCase):
             return dlg
 
         with patch.object(M, "QProgressDialog", arm):
-            self.assertIsNone(M.load_qe_parser(path, parent=None))
+            self.assertIsNone(M.load_vasp_parser(path, parent=None))
 
     def test_cancelling_still_closes_the_dialog(self):
         path = self._write("a.out", OUT_TEXT)
@@ -197,7 +197,7 @@ class TestLoadQEParser(_LoadingCase):
             return dlg
 
         with patch.object(M, "QProgressDialog", arm):
-            M.load_qe_parser(path, parent=None)
+            M.load_vasp_parser(path, parent=None)
         self.assertTrue(self.dialog.closed)
 
     def test_cancelling_stops_the_remaining_parse_steps(self):
@@ -209,16 +209,16 @@ class TestLoadQEParser(_LoadingCase):
             return dlg
 
         with patch.object(M, "QProgressDialog", arm):
-            M.load_qe_parser(path, parent=None)
+            M.load_vasp_parser(path, parent=None)
         self.assertLess(self.dialog.values[-1], 100)
 
     def test_a_read_error_propagates_to_the_caller(self):
         with self.assertRaises(OSError):
-            M.load_qe_parser(os.path.join(self.tmp, "nope.out"), parent=None)
+            M.load_vasp_parser(os.path.join(self.tmp, "nope.out"), parent=None)
 
     def test_a_read_error_still_closes_the_dialog(self):
         with self.assertRaises(OSError):
-            M.load_qe_parser(os.path.join(self.tmp, "nope.out"), parent=None)
+            M.load_vasp_parser(os.path.join(self.tmp, "nope.out"), parent=None)
         self.assertTrue(self.dialog.closed)
 
 
@@ -227,14 +227,14 @@ class TestReadQETextFallbacks(_LoadingCase):
         path = os.path.join(self.tmp, "be.out")
         with open(path, "wb") as fh:
             fh.write(b"\xfe\xff" + "JOB DONE.\r\n".encode("utf-16-be"))
-        self.assertEqual(M.read_qe_text(path), "JOB DONE.\n")
+        self.assertEqual(M.read_vasp_text(path), "JOB DONE.\n")
 
     def test_the_replacement_fallback_is_used_when_every_codec_fails(self):
         path = self._write("e.out", "TERMINATED\n")
         with patch.object(M, "ENCODINGS", ("ascii",)):
             with open(path, "ab") as fh:
                 fh.write(b"\xff")
-            self.assertIn("TERMINATED", M.read_qe_text(path))
+            self.assertIn("TERMINATED", M.read_vasp_text(path))
 
 
 if __name__ == "__main__":

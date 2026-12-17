@@ -68,8 +68,8 @@ for post-processing files, and added a headless command-line interface.
   `-13`, `91`) matching `Modules/latgen.f90` verbatim, so phonon/mode files
   from non-cubic cells (hexagonal, trigonal, tetragonal, orthorhombic,
   monoclinic, triclinic) reconstruct the exact lattice vectors.
-- **Headless CLI** (`moleditpy -r quantum_espresso_result_analyzer` /
-  `python -m quantum_espresso_result_analyzer`): `parse` (human-readable
+- **Headless CLI** (`moleditpy -r vasp_result_analyzer` /
+  `python -m vasp_result_analyzer`): `parse` (human-readable
   summary or `--json`, filterable with `-s/--section`) and `xyz` (final
   structure or `--all` ionic steps as multi-frame XYZ).
 

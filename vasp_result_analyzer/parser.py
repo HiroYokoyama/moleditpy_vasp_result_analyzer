@@ -1,64 +1,126 @@
-"""QEParser: reads pw.x output into one ``data`` dict, step by step.
+"""VASPParser: reads vasprun.xml into one ``data`` dict, step by step.
 
-The parse steps follow GaussianParser: each fills part of ``self.data`` and
-every window reads from that dict. The steps live in topic mixins.
+The dict has the keys the windows copied from the Quantum ESPRESSO Result
+Analyzer read, in its units: energies in Ry, forces in Ry/Bohr, stress in
+kbar, eigenvalues in eV, k points cartesian in 2 pi / alat with alat the
+length of the first cell vector. VASP writes eV and eV/Angstrom; the parser
+converts, so every window works unchanged. Showing VASP's own units is a
+later step (docs/DESIGN.md).
+
+A file that is still being written, or that VASP left when it stopped, ends
+inside an element: everything up to the last complete ionic step is kept.
 """
 
-import re
+import math
+import xml.etree.ElementTree as ET
 
-from .parser_electronic import _ElectronicParsingMixin
-from .parser_steps import _StepsParsingMixin
-from .parser_structure import _StructureParsingMixin
+from .constants import BOHR_TO_ANGSTROM, RY_TO_EV
+from .geometry import cell_volume, frac_to_cart, is_isolated
 
-__all__ = ["ParseCancelled", "QEParser"]
+__all__ = ["ParseCancelled", "VASPParser"]
 
-_VERSION = re.compile(r"^\s*Program PWSCF v\.(\S+)\s+starts", re.MULTILINE)
-#: pw.x names its input but does not echo it; "standard input" means stdin.
-_INPUT_FILE = re.compile(r"^\s*Reading input from (.+?)\s*$", re.MULTILINE)
-_ERROR_BAR = "%%%%%%%%%%"
-#: The banner each pw.x run starts with; a file may hold several runs.
-_BANNER = "Program PWSCF v."
-#: A relax that stopped without converging the geometry.
-_GEOMETRY_FAILED = (
-    "The maximum number of steps has been reached.",
-    "bfgs failed",
-    "Maximum number of iterations reached",  # vcsmd (damped cell dynamics)
-)
-_GEOMETRY_DONE = ("bfgs converged", "Damped Dynamics: convergence achieved")
-_ERROR_ROUTINE = re.compile(r"Error in routine\s+(\S+)\s*\((-?\d+)\):")
-_NUM_TEXT = r"[-+]?\d*\.?\d+(?:[EeDd][-+]?\d+)?"
-#: conv_thr as pw.x prints it at the start, and as a relax tightens it.
-_SCF_THRESHOLD = re.compile(
-    rf"^\s*(?:scf convergence threshold|new conv_thr)\s*=\s*({_NUM_TEXT})"
-)
-_SCF_ACCURACY = re.compile(rf"^\s*estimated scf accuracy\s+<\s+({_NUM_TEXT})\s+Ry")
+#: eV/Angstrom to Ry/Bohr.
+EV_A_TO_RY_BOHR = BOHR_TO_ANGSTROM / RY_TO_EV
+RY_TO_HARTREE = 0.5
+#: Boltzmann constant in eV/K (CODATA 2018).
+KB_EV = 8.617333262e-5
 
-
-def _printed_bounds(text):
-    """(low, high): the range a number printed with *text*'s digits stands for.
-
-    pw.x rounds what it prints ("1.0E-08", "0.00000010"), so a comparison
-    of two printed values only says something when their ranges do not touch.
-    """
-    match = re.match(r"[-+]?\d*\.?(\d*)(?:[EeDd]([-+]?\d+))?$", text)
-    value = float(text.replace("D", "E").replace("d", "e"))
-    if not match:
-        return value, value
-    half = 0.5 * 10.0 ** (int(match.group(2) or 0) - len(match.group(1)))
-    return value - half, value + half
+#: How much text is handed to the XML parser at a time.
+_CHUNK = 1 << 16
 
 
 class ParseCancelled(Exception):
     """Raised by a progress callback to abort ``parse_all`` between steps."""
 
 
-class QEParser(_StructureParsingMixin, _ElectronicParsingMixin, _StepsParsingMixin):
-    """Parser for pw.x output files."""
+def _num(text, kind=float):
+    """A number from vasprun.xml text; VASP writes ``********`` on overflow."""
+    try:
+        return kind(text.strip())
+    except (AttributeError, ValueError):
+        return float("nan") if kind is float else None
+
+
+def _value(element):
+    """The Python value of an ``<i>`` element by its ``type`` attribute."""
+    text = (element.text or "").strip()
+    kind = element.get("type")
+    if kind == "int":
+        return _num(text, int)
+    if kind == "logical":
+        return text.upper().startswith("T")
+    if kind == "string":
+        return text
+    return _num(text)
+
+
+def _vector(element):
+    """The numbers of a ``<v>`` element (logical ones as booleans)."""
+    fields = (element.text or "").split()
+    if element.get("type") == "logical":
+        return [f.upper().startswith("T") for f in fields]
+    if element.get("type") == "int":
+        return [_num(f, int) for f in fields]
+    return [_num(f) for f in fields]
+
+
+def _varray(parent, name):
+    """The rows of ``<varray name=name>`` under *parent*, or []."""
+    if parent is None:
+        return []
+    for varray in parent.findall("varray"):
+        if varray.get("name") == name:
+            return [_vector(v) for v in varray.findall("v")]
+    return []
+
+
+def _named(parent, tag="i"):
+    """{name: value} of the direct ``<i>`` children of *parent*."""
+    if parent is None:
+        return {}
+    return {el.get("name"): _value(el) for el in parent.findall(tag) if el.get("name")}
+
+
+def _all_parameters(parameters):
+    """{name: value} of every ``<i>`` / ``<v>`` inside ``<parameters>``."""
+    found = {}
+    if parameters is None:
+        return found
+    for el in parameters.iter():
+        name = el.get("name")
+        if not name or el.tag not in ("i", "v"):
+            continue
+        found.setdefault(name, _value(el) if el.tag == "i" else _vector(el))
+    return found
+
+
+def _rec_lattice(lattice):
+    """Reciprocal vectors (rows, 1/Angstrom, without 2 pi) of *lattice*."""
+    a, b, c = lattice
+    volume = sum(a[k] * v for k, v in enumerate(_cross(b, c)))
+    if abs(volume) < 1e-12:
+        return None
+    return [[v / volume for v in _cross(*pair)] for pair in ((b, c), (c, a), (a, b))]
+
+
+def _cross(u, v):
+    return [
+        u[1] * v[2] - u[2] * v[1],
+        u[2] * v[0] - u[0] * v[2],
+        u[0] * v[1] - u[1] * v[0],
+    ]
+
+
+class VASPParser:
+    """Parser for vasprun.xml."""
 
     def __init__(self):
         self.filename = ""
         self.raw_content = ""
         self.lines = []
+        self.root = None
+        self.complete = False
+        self._calculations = []
         self._reset_data()
 
     def _reset_data(self):
@@ -66,87 +128,74 @@ class QEParser(_StructureParsingMixin, _ElectronicParsingMixin, _StepsParsingMix
         self.data = {
             "program": None,
             "version": None,
-            "input_file": None,  # as pw.x names it, e.g. "si.in"
+            "input_file": None,
             "termination_status": "Running",
-            "unconverged_scf": [],  # 1-based SCF cycles that ended above conv_thr
-            "error": None,  # {"routine", "code", "message"} when pw.x stopped on one
+            "unconverged_scf": [],  # 1-based ionic steps whose SCF hit NELM
+            "error": None,
             "calculation": None,
             "atoms": [],
             "coords": [],  # Angstrom
             "lattice": [],  # 3x3 cell, Angstrom
-            "alat_bohr": None,
-            "species": {},  # atom label -> element, from the pseudopotential table
+            "alat_bohr": None,  # |a1|, the unit of the k points
+            "species": {},
             "isolated_molecule": False,
-            "structures": [],  # every structure printed, first to last
-            # Per atom, which of x, y, z may move (if_pos); None when all may.
-            "free_axes": None,
+            "structures": [],
+            "free_axes": None,  # per atom [x, y, z] from selective dynamics
             "scf_traces": [],
-            "energies_ry": [],  # every converged ("!") total energy
+            "energies_ry": [],
             "final_energy_ry": None,
             "final_energy_ev": None,
-            "optimized_energy_ry": None,  # "Final energy" / "Final enthalpy"
-            "optimized_quantity": None,  # "energy" or "enthalpy"
-            "bfgs": None,  # {"scf_cycles", "steps"} when BFGS converged
+            "optimized_energy_ry": None,
+            "optimized_quantity": None,
+            "bfgs": None,
             "fermi_energy_ev": None,
-            "fermi_energies_ev": None,  # [up, down] of a spin-polarized metal
+            "fermi_energies_ev": None,
             "homo_ev": None,
             "lumo_ev": None,
-            "scan_steps": [],  # one per converged SCF: structure, energy (Eh), forces
-            "gradients": [],  # last step, minus the force in Ry/Bohr
+            "scan_steps": [],
+            "gradients": [],
             "forces_ry": [],
             "total_force_ry": None,
             "pressure_kbar": None,
             "stress_kbar": None,
             "energy_components": [],
             "settings": [],
-            "noncollinear": False,  # one electron per band, not two
-            "total_magnetization": None,  # noncollinear: the vector's length
-            "total_magnetization_vector": None,  # [mx, my, mz], noncollinear
+            "incar": {},  # the <incar> block as VASP echoed it
+            "parameters": {},  # every value of <parameters>
+            "noncollinear": False,
+            "total_magnetization": None,
+            "total_magnetization_vector": None,
             "absolute_magnetization": None,
-            "site_moments": [],  # noncollinear sites add "vector"; magnetization = |m|
-            "site_moments_warning": None,  # why the moments can be stale
+            "site_moments": [],
+            "site_moments_warning": None,
             "wall_time": None,
             "bands": None,
             "kpoint_list": [],  # [{"k": [kx, ky, kz] (2pi/alat), "weight"}]
-            "converged": False,  # a relax or vc-relax that reached its thresholds
+            "kpoints_fractional": [],
+            "kpoints_mode": None,  # VASP's generation param, e.g. "Gamma", "listgenerated"
+            "converged": False,
             "symmetry": None,
-            "timing": [],  # [{"routine", "cpu", "wall", "calls", "group"}]
+            "timing": [],
         }
 
     #: (method name, label) in execution order.
     PARSE_STEPS = (
+        ("parse_xml", "Reading the XML"),
         ("parse_basic", "Reading job information"),
-        ("parse_calculation", "Reading the calculation type"),
         ("parse_structure", "Reading structures"),
+        ("parse_steps", "Reading ionic steps, energies and forces"),
         ("parse_scf_traces", "Reading SCF iterations"),
-        ("parse_energies", "Reading energies"),
-        ("parse_steps", "Reading ionic steps and forces"),
-        ("parse_energy_terms", "Reading energy terms"),
-        ("parse_settings", "Reading run settings"),
         ("parse_bands", "Reading eigenvalues"),
+        ("parse_status", "Reading how the run ended"),
     )
 
     def load_from_memory(self, content, filename="", progress=None):
-        """Store the output text and run parse_all on it."""
+        """Store the file's text and run parse_all on it."""
         self._reset_data()
         self.filename = filename
         self.raw_content = content
         self.lines = content.splitlines()
-        self._keep_last_run()
         self.parse_all(progress=progress)
-
-    def _keep_last_run(self):
-        """Keep only the last pw.x run of a file that holds several.
-
-        A job script may append runs to one output file; every step reads
-        the current (last) run only, even when it is still at its start.
-        ``raw_content`` and ``lines`` both start at that run's banner.
-        """
-        starts = [i for i, line in enumerate(self.lines) if _BANNER in line]
-        if len(starts) < 2:
-            return
-        self.lines = self.lines[starts[-1] :]
-        self.raw_content = "\n".join(self.lines) + "\n"
 
     def parse_all(self, progress=None):
         """Run every parse step.
@@ -162,120 +211,472 @@ class QEParser(_StructureParsingMixin, _ElectronicParsingMixin, _StepsParsingMix
         if progress is not None:
             progress(total, total, "Finished")
 
+    # -- XML ---------------------------------------------------------------
+
+    def parse_xml(self):
+        """Build the element tree, keeping what precedes a truncation.
+
+        ``self._calculations`` lists only the ``<calculation>`` elements whose
+        end tag was read: a step VASP was still writing is left out.
+        """
+        self.root = None
+        self.complete = False
+        self._calculations = []
+        text = self.raw_content
+        if text.startswith("<?xml"):
+            # The declaration names an encoding the text is already decoded from.
+            end = text.find("?>")
+            text = text[end + 2 :] if end >= 0 else text
+        parser = ET.XMLPullParser(events=("start", "end"))
+        try:
+            for start in range(0, len(text), _CHUNK):
+                parser.feed(text[start : start + _CHUNK])
+                self._collect(parser)
+            parser.close()
+            self._collect(parser)
+        except ET.ParseError:
+            self._collect(parser)
+
+    def _collect(self, parser):
+        for event, element in parser.read_events():
+            if event == "start":
+                if self.root is None:
+                    self.root = element
+            elif element.tag == "calculation":
+                self._calculations.append(element)
+            elif element is self.root:
+                self.complete = True
+
+    # -- steps ---------------------------------------------------------------
+
     def parse_basic(self):
-        """Program, version and how the run ended."""
-        match = _VERSION.search(self.raw_content)
-        if match:
-            self.data["program"] = "PWSCF"
-            self.data["version"] = match.group(1)
-        match = _INPUT_FILE.search(self.raw_content)
-        if match and match.group(1) != "standard input":
-            self.data["input_file"] = match.group(1)
-        error = self._error_block()
-        if error is not None:
-            self.data["error"] = error
-            text = f"{error['routine']}: {error['message']}".strip(": ")
-            self.data["termination_status"] = f"Error termination ({text})"
-        elif self._last_scf_unconverged():
-            self.data["termination_status"] = "SCF not converged"
-        elif any(line.strip() == "JOB DONE." for line in self.lines[-50:]):
-            missed, count = self._scf_missed_threshold()
-            self.data["unconverged_scf"] = missed
-            if missed and missed[-1] == count:
-                self.data["termination_status"] = "Terminated (SCF not converged)"
-            elif missed:
-                self.data["termination_status"] = (
-                    f"Terminated (SCF not converged in {len(missed)} of {count} steps)"
-                )
-            elif self._geometry_unconverged():
-                self.data["termination_status"] = "Terminated (geometry not converged)"
-            else:
-                self.data["termination_status"] = "Terminated normally"
-        self.data["converged"] = self._geometry_converged()
-        self.data["noncollinear"] = (
-            "Noncollinear calculation" in self.raw_content
-            or "Non magnetic calculation with spin-orbit" in self.raw_content
+        """Program, version, INCAR, parameters, calculation type."""
+        root = self.root
+        if root is None:
+            return
+        generator = _named(root.find("generator"))
+        program = (generator.get("program") or "").strip()
+        if program:
+            self.data["program"] = program.upper()
+        version = (generator.get("version") or "").strip()
+        self.data["version"] = version or None
+        self.data["incar"] = _named(root.find("incar"))
+        params = _all_parameters(root.find("parameters"))
+        self.data["parameters"] = params
+        self.data["noncollinear"] = bool(params.get("LNONCOLLINEAR") or params.get("LSORBIT"))
+        self.data["calculation"] = self._calculation_kind(params)
+        settings = []
+        for label, key in (
+            ("Electrons", "NELECT"),
+            ("Bands", "NBANDS"),
+            ("Spin", "ISPIN"),
+            ("Plane-wave cutoff (eV)", "ENMAX"),
+            ("Exchange-correlation", "GGA"),
+            ("Smearing (ISMEAR)", "ISMEAR"),
+            ("Smearing width (eV)", "SIGMA"),
+            ("IBRION", "IBRION"),
+            ("ISIF", "ISIF"),
+            ("NSW", "NSW"),
+            ("EDIFF", "EDIFF"),
+            ("EDIFFG", "EDIFFG"),
+        ):
+            if key in params and params[key] not in (None, ""):
+                settings.append([label, _format(params[key])])
+        self.data["settings"] = settings
+
+    @staticmethod
+    def _calculation_kind(params):
+        """scf, nscf, bands, relax, vc-relax, md, vc-md or phonon from the parameters."""
+        ibrion = params.get("IBRION")
+        nsw = params.get("NSW") or 0
+        isif = params.get("ISIF") or 0
+        icharg = params.get("ICHARG") or 0
+        if isinstance(ibrion, int) and 5 <= ibrion <= 8:
+            return "phonon"
+        if icharg >= 10:
+            return "nscf"  # parse_bands makes it "bands" for a line-mode path
+        if nsw > 0 and ibrion == 0:
+            return "vc-md" if isif >= 3 else "md"
+        if nsw > 0 and ibrion in (1, 2, 3):
+            return "vc-relax" if isif >= 3 else "relax"
+        return "scf"
+
+    def parse_structure(self):
+        """Atoms, the initial structure and selective dynamics."""
+        root = self.root
+        if root is None:
+            return
+        atoms = []
+        info = root.find("atominfo")
+        if info is not None:
+            for array in info.findall("array"):
+                if array.get("name") != "atoms":
+                    continue
+                for rc in array.iter("rc"):
+                    cells = rc.findall("c")
+                    if cells:
+                        atoms.append(_symbol((cells[0].text or "").strip()))
+        self._atoms = atoms
+        self.data["species"] = {a: a for a in atoms}
+        structures = []
+        initial = None
+        final = None
+        for structure in root.findall("structure"):
+            parsed = self._structure(structure)
+            if parsed is None:
+                continue
+            if structure.get("name") == "initialpos":
+                initial = parsed
+            elif structure.get("name") == "finalpos":
+                final = parsed
+            if structure.get("name") == "initialpos":
+                selective = _varray(structure, "selective")
+                if selective and len(selective) == len(atoms):
+                    self.data["free_axes"] = selective
+        if initial is not None:
+            structures.append(initial)
+        for calc in self._calculations:
+            parsed = self._structure(calc.find("structure"))
+            if parsed is not None:
+                structures.append(parsed)
+        self.data["structures"] = structures
+        shown = final or (structures[-1] if structures else None)
+        if shown is not None:
+            self._show(shown)
+
+    def _structure(self, element):
+        """{"atoms", "coords" (Angstrom), "lattice"} of a ``<structure>``, or None."""
+        if element is None:
+            return None
+        crystal = element.find("crystal")
+        lattice = _varray(crystal, "basis")
+        positions = _varray(element, "positions")
+        atoms = getattr(self, "_atoms", [])
+        if len(lattice) != 3 or not positions or len(positions) != len(atoms):
+            return None
+        return {
+            "atoms": list(atoms),
+            "coords": [frac_to_cart(p, lattice) for p in positions],
+            "fractional": positions,
+            "lattice": lattice,
+        }
+
+    def _show(self, structure):
+        self.data["atoms"] = structure["atoms"]
+        self.data["coords"] = structure["coords"]
+        self.data["lattice"] = structure["lattice"]
+        a1 = structure["lattice"][0]
+        self.data["alat_bohr"] = math.sqrt(sum(v * v for v in a1)) / BOHR_TO_ANGSTROM
+        self.data["isolated_molecule"] = is_isolated(
+            structure["coords"], structure["lattice"]
         )
 
-    def _last_scf_unconverged(self):
-        """Whether the last SCF of the run ended with "convergence NOT achieved".
-
-        An earlier SCF that did not converge (scf_must_converge=.false.) is
-        not the run's outcome when a later one converged.
-        """
-        not_converged = converged = -1
-        for i, line in enumerate(self.lines):
-            if "convergence NOT achieved" in line:
-                not_converged = i
-            elif "convergence has been achieved" in line or line.startswith("!"):
-                converged = i
-        return not_converged > converged
-
-    def _scf_missed_threshold(self):
-        """(missed, count): the 1-based SCF cycles that ended above conv_thr.
-
-        With scf_must_converge = .false. pw.x stops an SCF at electron_maxstep
-        and still prints "convergence has been achieved" (QE 7.x), so the
-        only sign is the final estimated accuracy, which pw.x compares with
-        conv_thr. Hybrid-functional runs tune the inner threshold themselves
-        and report their own outcome, so they are left out.
-        """
-        if "EXX-fraction" in self.raw_content:
-            return [], 0
-        missed = []
-        threshold = None
-        count = 0
-        for i, line in enumerate(self.lines):
-            match = _SCF_THRESHOLD.match(line)
-            if match:
-                threshold = match.group(1)
+    def parse_steps(self):
+        """One record per complete ionic step: energy, forces, stress, MD terms."""
+        params = self.data["parameters"]
+        md = (self.data["calculation"] or "").endswith("md")
+        free_axes = self.data["free_axes"]
+        thresholds = self._thresholds(params)
+        potim_fs = params.get("POTIM") if isinstance(params.get("POTIM"), float) else None
+        n_atoms = len(getattr(self, "_atoms", []))
+        steps = []
+        energies = []
+        for n, calc in enumerate(self._calculations, start=1):
+            structure = self._structure(calc.find("structure"))
+            energy = _named(calc.find("energy"))
+            e_ev = energy.get("e_fr_energy")
+            if structure is None or e_ev is None or not math.isfinite(e_ev):
                 continue
-            if not line.startswith("!") or line.startswith("!!"):
-                continue
-            count += 1
-            if threshold is None:
-                continue
-            for after in self.lines[i + 1 : i + 6]:
-                match = _SCF_ACCURACY.match(after)
-                if match:
-                    low = _printed_bounds(match.group(1))[0]
-                    if low >= _printed_bounds(threshold)[1]:
-                        missed.append(count)
-                    break
-        return missed, count
-
-    def _geometry_converged(self):
-        """Whether a relax or vc-relax reached its thresholds (BFGS or damped)."""
-        if self._ionic_kind() not in ("relax", "vc-relax"):
-            return False
-        return any(done in self.raw_content for done in _GEOMETRY_DONE)
-
-    def _geometry_unconverged(self):
-        """Whether a relax stopped at nstep or on a BFGS failure, unconverged."""
-        text = self.raw_content
-        if any(done in text for done in _GEOMETRY_DONE):
-            return False
-        if self._ionic_kind() not in ("relax", "vc-relax"):
-            return False  # md also stops at "The maximum number of steps"
-        return any(failed in text for failed in _GEOMETRY_FAILED)
-
-    def _error_block(self):
-        """The routine, code and message of the last error pw.x printed, or None."""
-        found = None
-        for i, line in enumerate(self.lines):
-            match = _ERROR_ROUTINE.search(line)
-            if not match or i == 0 or _ERROR_BAR not in self.lines[i - 1]:
-                continue
-            message = []
-            for j in range(i + 1, len(self.lines)):
-                follow = self.lines[j]
-                if _ERROR_BAR in follow:
-                    break
-                if follow.strip():
-                    message.append(follow.strip())
-            found = {
-                "routine": match.group(1),
-                "code": int(match.group(2)),
-                "message": " ".join(message),
+            e_ry = e_ev / RY_TO_EV
+            energies.append(e_ry)
+            forces_ry = [
+                [v * EV_A_TO_RY_BOHR for v in row] for row in _varray(calc, "forces")
+            ]
+            step = {
+                "type": "md_step" if md else "opt_cycle",
+                "scan_step_id": 1,
+                "step": len(steps) + 1,
+                "energy": e_ry * RY_TO_HARTREE,
+                "energy_ry": e_ry,
+                "atoms": structure["atoms"],
+                "coords": structure["coords"],
+                "lattice": structure["lattice"],
+                "volume": cell_volume(structure["lattice"]),
+                "convergence": _convergence(forces_ry, free_axes, thresholds),
+                "gradients": gradient_records(forces_ry, free_axes),
             }
-        return found
+            if forces_ry:
+                step["forces_ry"] = forces_ry
+                step["total_force_ry"] = math.sqrt(
+                    sum(v * v for row in forces_ry for v in row)
+                )
+            stress = _varray(calc, "stress")
+            if len(stress) == 3:
+                step["stress_kbar"] = stress
+                step["pressure_kbar"] = sum(stress[k][k] for k in range(3)) / 3.0
+            if md:
+                step["md_step"] = n
+                if potim_fs:
+                    step["time_ps"] = n * potim_fs * 1e-3
+                kinetic = energy.get("kinetic")
+                if kinetic is not None and math.isfinite(kinetic):
+                    step["ekin_ry"] = kinetic / RY_TO_EV
+                    dof = max(3 * n_atoms - 3, 1)
+                    step["temperature_k"] = 2.0 * kinetic / (dof * KB_EV)
+                total = energy.get("total")
+                if total is not None and math.isfinite(total):
+                    step["constant_ry"] = total / RY_TO_EV
+            steps.append(step)
+        self.data["scan_steps"] = steps
+        self.data["energies_ry"] = energies
+        if energies:
+            self.data["final_energy_ry"] = energies[-1]
+            self.data["final_energy_ev"] = energies[-1] * RY_TO_EV
+        last = steps[-1] if steps else {}
+        self.data["gradients"] = last.get("gradients", [])
+        self.data["forces_ry"] = last.get("forces_ry", [])
+        self.data["total_force_ry"] = last.get("total_force_ry")
+        self.data["pressure_kbar"] = last.get("pressure_kbar")
+        self.data["stress_kbar"] = last.get("stress_kbar")
+        if last and not any(s.get("name") == "finalpos" for s in self.root.findall("structure")):
+            self._show(last)
+        self.data["energy_components"] = self._energy_terms()
+
+    @staticmethod
+    def _thresholds(params):
+        """{convergence key: threshold, Ry/Bohr} of a force-based EDIFFG."""
+        ediffg = params.get("EDIFFG")
+        if isinstance(ediffg, float) and ediffg < 0:
+            return {"max gradient": -ediffg * EV_A_TO_RY_BOHR}
+        return {}
+
+    def _energy_terms(self):
+        """The last SCF step's energy terms, Ry (VASP prints them in eV)."""
+        if not self._calculations:
+            return []
+        scsteps = self._calculations[-1].findall("scstep")
+        if not scsteps:
+            return []
+        energy = scsteps[-1].find("energy")
+        if energy is None:
+            return []
+        terms = []
+        for el in energy.findall("i"):
+            name = el.get("name")
+            value = _value(el)
+            if name and isinstance(value, float) and math.isfinite(value):
+                terms.append({"label": name.strip(), "value": value / RY_TO_EV, "unit": "Ry"})
+        return terms
+
+    def parse_scf_traces(self):
+        """One block per ionic step, every electronic step's energy and change."""
+        traces = []
+        missed = []
+        nelm = self.data["parameters"].get("NELM")
+        for n, calc in enumerate(self._calculations, start=1):
+            iterations = []
+            previous = None
+            scsteps = calc.findall("scstep")
+            for i, scstep in enumerate(scsteps, start=1):
+                energy = _named(scstep.find("energy")).get("e_fr_energy")
+                if energy is None or not math.isfinite(energy):
+                    continue
+                e_ry = energy / RY_TO_EV
+                iterations.append(
+                    {
+                        "iter": i,
+                        "energy": e_ry,
+                        "accuracy": abs(e_ry - previous) if previous is not None else None,
+                    }
+                )
+                previous = e_ry
+            if iterations:
+                traces.append(
+                    {
+                        "step": f"SCF {len(traces) + 1}",
+                        "iterations": iterations,
+                        "converged_energy": iterations[-1]["energy"],
+                    }
+                )
+            if isinstance(nelm, int) and nelm > 0 and len(scsteps) >= nelm:
+                missed.append(n)
+        self.data["scf_traces"] = traces
+        self.data["unconverged_scf"] = missed
+
+    def parse_bands(self):
+        """K points, eigenvalues, Fermi energy and the magnetization they give."""
+        root = self.root
+        if root is None:
+            return
+        lattice = self.data["lattice"]
+        kpoints_el = root.find("kpoints")
+        fractional = _varray(kpoints_el, "kpointlist")
+        weights = [row[0] for row in _varray(kpoints_el, "weights")]
+        generation = kpoints_el.find("generation") if kpoints_el is not None else None
+        mode = generation.get("param") if generation is not None else None
+        self.data["kpoints_mode"] = mode
+        self.data["kpoints_fractional"] = fractional
+        if mode == "listgenerated" and self.data["calculation"] == "nscf":
+            self.data["calculation"] = "bands"
+        cartesian = _cartesian_kpoints(fractional, lattice)
+        spin = self.data["parameters"].get("ISPIN") or 1
+        # pw.x's weights, which the DOS windows expect, hold the spin degeneracy.
+        factor = 2.0 if spin == 1 and not self.data["noncollinear"] else 1.0
+        self.data["kpoint_list"] = [
+            {"k": k, "weight": w * factor} for k, w in zip(cartesian, weights)
+        ]
+        self.data["settings"].append(["k points", str(len(fractional))])
+        if lattice:
+            self.data["settings"].append(
+                ["Unit-cell volume", f"{cell_volume(lattice):.4f} Angstrom^3"]
+            )
+        calc = self._calculations[-1] if self._calculations else None
+        if calc is None:
+            return
+        dos = calc.find("dos")
+        if dos is not None:
+            fermi = _named(dos).get("efermi")
+            if fermi is not None and math.isfinite(fermi):
+                self.data["fermi_energy_ev"] = fermi
+        channels = _eigenvalues(calc.find("eigenvalues"))
+        if not channels:
+            return
+        if len(channels) == 2:
+            eigen = {"up": channels[0][0], "down": channels[1][0]}
+            moment = 0.0
+            for sign, (_values, occ) in zip((1.0, -1.0), channels):
+                for w, row in zip(weights, occ):
+                    moment += sign * w * sum(row)
+            self.data["total_magnetization"] = moment
+        else:
+            eigen = {"none": channels[0][0]}
+        self.data["bands"] = {"kpoints": cartesian, "eigenvalues": eigen}
+
+    def parse_status(self):
+        """How the run ended, from what the file holds."""
+        data = self.data
+        if self.root is None:
+            data["termination_status"] = "Error termination (not a vasprun.xml)"
+            return
+        calc = data["calculation"] or ""
+        nsw = data["parameters"].get("NSW") or 0
+        steps = len(self._calculations)
+        missed = data["unconverged_scf"]
+        if not self.complete:
+            data["termination_status"] = (
+                f"Running or stopped early ({steps} complete ionic steps)"
+            )
+        elif missed and missed[-1] == steps:
+            data["termination_status"] = "Terminated (SCF not converged)"
+        elif missed:
+            data["termination_status"] = (
+                f"Terminated (SCF not converged in {len(missed)} of {steps} steps)"
+            )
+        elif calc.endswith("relax") and nsw and steps >= nsw:
+            data["termination_status"] = "Terminated (geometry not converged)"
+        else:
+            data["termination_status"] = "Terminated normally"
+        # VASP stops a relax before NSW only when it reached EDIFFG.
+        data["converged"] = bool(
+            self.complete
+            and calc.endswith("relax")
+            and 0 < steps < max(nsw, 1)
+            and not missed
+        )
+
+
+def _format(value):
+    if isinstance(value, list):
+        return " ".join(_format(v) for v in value)
+    if isinstance(value, bool):
+        return "T" if value else "F"
+    return str(value).strip()
+
+
+def _symbol(text):
+    """``Si``, ``Fe`` from vasprun's element field (``"Si"``, ``"Fe_pv"``, ``"X "``)."""
+    text = text.split("_")[0].strip()
+    return text[:1].upper() + text[1:].lower() if text else "X"
+
+
+def _cartesian_kpoints(fractional, lattice):
+    """Fractional k points as cartesian ones in 2 pi / alat, alat = |a1|."""
+    if len(lattice) != 3:
+        return [list(k) for k in fractional]
+    rec = _rec_lattice(lattice)
+    if rec is None:
+        return [list(k) for k in fractional]
+    alat = math.sqrt(sum(v * v for v in lattice[0]))
+    return [
+        [sum(k[i] * rec[i][c] for i in range(3)) * alat for c in range(3)]
+        for k in fractional
+    ]
+
+
+def _eigenvalues(element):
+    """[(values per k, occupations per k) per spin] from ``<eigenvalues>``."""
+    if element is None:
+        return []
+    array = element.find("array")
+    top = array.find("set") if array is not None else None
+    if top is None:
+        return []
+    channels = []
+    for spin in top.findall("set"):
+        values, occupations = [], []
+        for kpoint in spin.findall("set"):
+            rows = [_vector(r) for r in kpoint.findall("r")]
+            values.append([r[0] for r in rows if r])
+            occupations.append([r[1] for r in rows if len(r) > 1])
+        channels.append((values, occupations))
+    return channels
+
+
+def _axes_of(free_axes, i):
+    if free_axes and i < len(free_axes):
+        return free_axes[i]
+    return [True, True, True]
+
+
+def gradient_records(forces_ry, free_axes=None):
+    """Gradient records for the Forces window: minus the force, Ry/Bohr.
+
+    VASP zeroes the forces on fixed components itself; fixed atoms are still
+    marked for the window.
+    """
+    records = []
+    for i, force in enumerate(forces_ry):
+        axes = _axes_of(free_axes, i)
+        record = {
+            "atom_idx": i,
+            "vector": [-v if free else 0.0 for v, free in zip(force, axes)],
+        }
+        if not all(axes):
+            record["fixed_axes"] = [k for k, free in zip("xyz", axes) if not free]
+        records.append(record)
+    return records
+
+
+def _convergence(forces_ry, free_axes=None, thresholds=None):
+    """The largest and RMS force on the free components, in the window's keys."""
+    components = [
+        v
+        for i, force in enumerate(forces_ry)
+        for v, free in zip(force, _axes_of(free_axes, i))
+        if free
+    ]
+    conv = {}
+    if components:
+        conv["max gradient"] = {"value": max(abs(v) for v in components)}
+        conv["rms gradient"] = {
+            "value": math.sqrt(sum(v * v for v in components) / len(components))
+        }
+    thresholds = thresholds or {}
+    for key, value in conv.items():
+        limit = thresholds.get(key)
+        if limit is None:
+            value["converged"] = "INFO"
+            continue
+        value["tolerance"] = limit
+        value["converged"] = "YES" if abs(value["value"]) < limit else "NO"
+    return conv

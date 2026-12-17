@@ -1,4 +1,4 @@
-"""Reading and parsing Quantum ESPRESSO output behind a progress dialog.
+"""Reading and parsing vasprun.xml behind a progress dialog.
 
 A large output is read and parsed on the GUI thread, so without feedback the
 application looks hung.
@@ -10,7 +10,7 @@ import os
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QApplication, QProgressDialog
 
-from .parser import ParseCancelled, QEParser
+from .parser import ParseCancelled, VASPParser
 
 #: Tried in order for BOM-less files. UTF-16 is deliberately absent: almost any
 #: even-length byte string decodes as UTF-16, so a cp1252 file would come back
@@ -27,7 +27,7 @@ _READ_FRACTION = 0.25
 _MIN_DURATION_MS = 300
 
 
-def read_qe_text(path: str) -> str:
+def read_vasp_text(path: str) -> str:
     """Return the text of *path*, trying several encodings.
 
     UTF-16 is used only when the file starts with its byte-order mark.
@@ -56,7 +56,7 @@ class LoadProgress:
         self._dlg = QProgressDialog(
             f"Reading {os.path.basename(path)}...", "Cancel", 0, 100, parent
         )
-        self._dlg.setWindowTitle("Loading Quantum ESPRESSO Output")
+        self._dlg.setWindowTitle("Loading vasprun.xml")
         self._dlg.setWindowModality(Qt.WindowModality.WindowModal)
         self._dlg.setMinimumDuration(_MIN_DURATION_MS)
         self._dlg.setAutoClose(False)
@@ -106,20 +106,20 @@ class LoadProgress:
             logging.debug("LoadProgress: hide/close/delete failed: %s", exc)
 
 
-def load_qe_parser(path, parent):
+def load_vasp_parser(path, parent):
     """Read and parse *path* behind a progress dialog.
 
-    Returns a loaded :class:`QEParser`, or ``None`` if the user cancelled.
+    Returns a loaded :class:`VASPParser`, or ``None`` if the user cancelled.
     I/O errors propagate to the caller, which owns the error reporting.
     """
     progress = LoadProgress(parent, path)
     try:
-        content = read_qe_text(path)
+        content = read_vasp_text(path)
         if progress.cancelled:
             return None
         progress.read_done(path)
 
-        parser = QEParser()
+        parser = VASPParser()
         try:
             parser.load_from_memory(content, path, progress=progress.on_parse_step)
         except ParseCancelled:

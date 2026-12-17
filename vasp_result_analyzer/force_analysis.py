@@ -30,7 +30,7 @@ from PySide6.QtWidgets import (
     QVBoxLayout,
 )
 
-from .loading import load_qe_parser
+from .loading import load_vasp_parser
 from .arrow_style import ArrowStyle
 from .settings import load_section, save_section
 from .utils import attach_cell_to, draw_cell_box
@@ -461,7 +461,7 @@ class ForceViewerDialog(QDialog):
         main_layout.addWidget(view_group)
 
         # Force and Gradient Table
-        table_label = QLabel("Forces as pw.x prints them (Ry/Bohr); gradient = -force:")
+        table_label = QLabel("Forces from vasprun.xml, converted to Ry/Bohr; gradient = -force:")
         main_layout.addWidget(table_label)
 
         self.force_table = QTableWidget()
@@ -492,7 +492,7 @@ class ForceViewerDialog(QDialog):
         buttons_layout = QHBoxLayout()
 
         btn_reload = QPushButton("Reload from File")
-        btn_reload.setToolTip("Reload data from the pw.x output file")
+        btn_reload.setToolTip("Reload data from vasprun.xml")
         btn_reload.clicked.connect(self.reload_data)
         buttons_layout.addWidget(btn_reload)
 
@@ -924,7 +924,7 @@ class ForceViewerDialog(QDialog):
             return
 
         try:
-            fresh = load_qe_parser(self.parser.filename, self)
+            fresh = load_vasp_parser(self.parser.filename, self)
             if fresh is None:  # cancelled by the user
                 return
 

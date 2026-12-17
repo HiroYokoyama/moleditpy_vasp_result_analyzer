@@ -1,7 +1,7 @@
 """
 tests/test_parser.py
 
-QEParser on real pw.x 7.4.1 outputs of textbook systems (tests/sample_outputs,
+VASPParser on real pw.x 7.4.1 outputs of textbook systems (tests/sample_outputs,
 inputs beside them). Expected values are worked out independently of the
 parser: lattice vectors and distances from the input geometry, energies and
 levels copied from the output text.
@@ -23,7 +23,7 @@ SAMPLES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sample_outpu
 def parse(name):
     """Data of the sample *name*."""
     with open(os.path.join(SAMPLES, name), encoding="utf-8") as f:
-        parser = P.QEParser()
+        parser = P.VASPParser()
         parser.load_from_memory(f.read(), name)
     return parser.data
 
@@ -228,7 +228,7 @@ class TestFailures(unittest.TestCase):
     def test_unfinished_output_is_running(self):
         with open(os.path.join(SAMPLES, "si_scf.out"), encoding="utf-8") as f:
             text = f.read()
-        parser = P.QEParser()
+        parser = P.VASPParser()
         parser.load_from_memory(text[: text.index("End of self-consistent")], "x")
         self.assertEqual(parser.data["termination_status"], "Running")
 
@@ -243,16 +243,16 @@ class TestHelpers(unittest.TestCase):
 
     def test_progress_reports_every_step_and_can_cancel(self):
         seen = []
-        parser = P.QEParser()
+        parser = P.VASPParser()
         parser.load_from_memory("", "x", progress=lambda d, t, l: seen.append((d, t)))
-        total = len(P.QEParser.PARSE_STEPS)
+        total = len(P.VASPParser.PARSE_STEPS)
         self.assertEqual(seen[-1], (total, total))
 
         def cancel(done, total, label):
             raise P.ParseCancelled(label)
 
         with self.assertRaises(P.ParseCancelled):
-            P.QEParser().load_from_memory("", "x", progress=cancel)
+            P.VASPParser().load_from_memory("", "x", progress=cancel)
 
 
 if __name__ == "__main__":

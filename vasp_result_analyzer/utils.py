@@ -185,8 +185,8 @@ def sync_main_window_file(mw, path: str, context=None) -> None:
             logging.warning("sync_main_window_file: %s", exc)
 
 
-def list_qe_output_files(directory: str) -> list[str]:
-    """Sorted names of the ``.out``, ``.log`` and ``.pwo`` files in *directory*.
+def list_vasp_output_files(directory: str) -> list[str]:
+    """Sorted names of the ``.xml`` files in *directory* (vasprun.xml and its copies).
 
     Only bare filenames are returned; an empty list when the directory cannot
     be listed.
@@ -195,10 +195,10 @@ def list_qe_output_files(directory: str) -> list[str]:
         return sorted(
             f
             for f in os.listdir(directory)
-            if f.lower().endswith((".out", ".log", ".pwo"))
+            if f.lower().endswith(".xml")
         )
     except OSError as exc:
-        logging.debug("list_qe_output_files: cannot list '%s': %s", directory, exc)
+        logging.debug("list_vasp_output_files: cannot list '%s': %s", directory, exc)
         return []
 
 
@@ -326,7 +326,7 @@ def supercell(atoms, coords, lattice, repeats, isolated=False):
         angles=angles,
         lattice=rows,
         atoms=tuple(sites),
-        source="molecule" if isolated else "pw.x",
+        source="molecule" if isolated else "vasp",
     )
     return make_supercell(cell, repeats)
 

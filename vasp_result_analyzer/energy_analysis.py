@@ -1,11 +1,11 @@
-"""Energy terms: the terms pw.x lists after the converged total energy.
+"""Energy terms: the last electronic step's terms in vasprun.xml.
 
 Shown as the Energy Terms tab of the Properties window. pw.x prints them in Ry
 (one-electron, Hartree, xc, Ewald, smearing -TS, and dispersion, Hubbard or
 PAW terms when the run has them); the tab shows Ry and eV.
 """
 
-from .parser_electronic import RY_TO_EV
+from .constants import RY_TO_EV
 
 
 def energy_rows(data):

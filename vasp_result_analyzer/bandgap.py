@@ -1,4 +1,4 @@
-"""Band gap and band edges from the eigenvalues pw.x printed (no Qt).
+"""Band gap and band edges from the eigenvalues in vasprun.xml (no Qt).
 
 Which bands are occupied comes from, in order:
 

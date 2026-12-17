@@ -1,4 +1,4 @@
-"""Entry point for ``moleditpy -r quantum_espresso_result_analyzer`` and ``python -m``."""
+"""Entry point for ``moleditpy -r vasp_result_analyzer`` and ``python -m``."""
 
 import sys
 

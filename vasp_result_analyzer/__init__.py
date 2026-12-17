@@ -1,15 +1,12 @@
-"""Plugin entry points and metadata for the Quantum ESPRESSO Result Analyzer plugin."""
+"""Plugin entry points and metadata for the VASP Result Analyzer plugin."""
 
-PLUGIN_NAME = "Quantum ESPRESSO Result Analyzer"
-PLUGIN_VERSION = "1.1.1"
+PLUGIN_NAME = "VASP Result Analyzer"
+PLUGIN_VERSION = "0.1.0"
 PLUGIN_AUTHOR = "HiroYokoyama"
 PLUGIN_DESCRIPTION = (
-    "Analyzer for Quantum ESPRESSO pw.x output files "
-    "(.out, .log, .pwo): structure and cell, optimization and MD steps, "
-    "forces, stress, cell changes, SCF trace, bands, DOS, energy terms; "
-    "post-processing: PDOS and fat bands (projwfc.x), dos.x, bands.x, "
-    "phonons and modes (matdyn.x), IR / Raman modes (ph.x, dynmat.x), "
-    "epsilon.x."
+    "[Under development] Analyzer for VASP results (vasprun.xml): structure "
+    "and cell, optimization and MD steps, forces, stress, cell changes, SCF "
+    "trace, bands, DOS, energy terms."
 )
 PLUGIN_TAGS = ["Analysis", "DFT", "File"]
 PLUGIN_SUPPORTED_MOLEDITPY_VERSION = ">=5.0.0, <6.0.0"
@@ -19,6 +16,7 @@ PLUGIN_OPTIONAL_DEPENDENCIES = []
 PLUGIN_LICENSE = "LGPL-3.0-or-later"
 
 import logging
+import os
 import re
 
 from PySide6.QtWidgets import QApplication, QMessageBox
@@ -26,26 +24,39 @@ from PySide6.QtWidgets import QApplication, QMessageBox
 _context = None  # Stored from initialize() so run() can use the registry API
 
 #: Every file extension the openers and the drop handler take.
-OUTPUT_EXTENSIONS = (".out", ".log", ".pwo")
+OUTPUT_EXTENSIONS = (".xml",)
 
-_PWSCF_HEADER = re.compile(r"^\s*Program PWSCF v\.", re.MULTILINE)
+#: VASP's other output files: dropping one opens the vasprun.xml beside it.
+SIBLING_NAMES = ("OUTCAR", "OSZICAR", "CONTCAR", "XDATCAR", "EIGENVAL", "DOSCAR", "PROCAR")
 
-#: How far into a file the banner is looked for. MPI can print a hundred lines of
-#: warnings first, which already pushes it past 4 KB.
-HEADER_CHARS = 65536
+_VASPRUN_HEADER = re.compile(
+    r"<modeling>.*?<generator>.*?<i\s+name=\"program\"[^>]*>\s*vasp", re.S | re.I
+)
+
+#: How far into a file the generator block is looked for.
+HEADER_CHARS = 8192
 
 _UTF16_BOMS = (b"\xff\xfe", b"\xfe\xff")
 
 
-def _open_qe_file(path, context):
-    """Parse and display a Quantum ESPRESSO output file in the analyzer window."""
+def vasprun_for(path):
+    """The vasprun.xml to open for *path*: itself, or the one beside an OUTCAR etc."""
+    name = os.path.basename(path)
+    if name.upper().split(".")[0] in SIBLING_NAMES:
+        beside = os.path.join(os.path.dirname(path), "vasprun.xml")
+        return beside if os.path.isfile(beside) else None
+    return path
+
+
+def _open_vasp_file(path, context):
+    """Parse and display a vasprun.xml in the analyzer window."""
     QApplication.processEvents()
     mw = context.get_main_window()
 
-    from .loading import load_qe_parser
+    from .loading import load_vasp_parser
 
     try:
-        parser = load_qe_parser(path, mw)
+        parser = load_vasp_parser(path, mw)
     except (OSError, ValueError) as e:
         QMessageBox.critical(mw, "Error Reading File", f"Could not read file:\n{e}")
         return
@@ -64,9 +75,9 @@ def _open_qe_file(path, context):
 
     sync_main_window_file(mw, path, context)
 
-    from .gui import QEResultAnalyzerDialog
+    from .gui import VASPResultAnalyzerDialog
 
-    win = QEResultAnalyzerDialog(mw, parser, path, context)
+    win = VASPResultAnalyzerDialog(mw, parser, path, context)
     context.register_window("analyzer", win)
 
     win.show()
@@ -78,7 +89,7 @@ def _open_qe_file(path, context):
     QApplication.processEvents()
 
 
-def _open_qe_analyzer_empty(context):
+def _open_vasp_analyzer_empty(context):
     """Open the analyzer window with no file loaded, or raise the open one."""
     QApplication.processEvents()
     mw = context.get_main_window()
@@ -93,10 +104,10 @@ def _open_qe_analyzer_empty(context):
         except (RuntimeError, AttributeError) as e:
             logging.warning("Could not re-raise the existing analyzer window: %s", e)
 
-    from .gui import QEResultAnalyzerDialog
-    from .parser import QEParser
+    from .gui import VASPResultAnalyzerDialog
+    from .parser import VASPParser
 
-    win = QEResultAnalyzerDialog(mw, QEParser(), "", context)
+    win = VASPResultAnalyzerDialog(mw, VASPParser(), "", context)
     context.register_window("analyzer", win)
 
     win.show()
@@ -118,21 +129,18 @@ def _on_document_reset(context):
             )
 
 
-def is_qe_output(path):
-    """Whether the start of *path* identifies it as pw.x output.
+def is_vasp_output(path):
+    """Whether the start of *path* identifies it as a vasprun.xml VASP wrote.
 
-    Decoded by its byte-order mark as loading.read_qe_text does: Windows
-    PowerShell's ``pw.x > out`` writes UTF-16 with a BOM.
+    Decoded by its byte-order mark as loading.read_vasp_text does.
     """
     with open(path, "rb") as f:
-        # Two bytes a character covers HEADER_CHARS of UTF-16 too.
         raw = f.read(2 * HEADER_CHARS)
     if raw.startswith(_UTF16_BOMS):
         header = raw.decode("utf-16", errors="ignore")
     else:
         header = raw.decode("utf-8-sig", errors="ignore")
-    # "^" in MULTILINE mode starts a line only after "\n", not a lone "\r".
-    return _PWSCF_HEADER.search(header.replace("\r", "\n")) is not None
+    return _VASPRUN_HEADER.search(header) is not None
 
 
 def _can_decline(context):
@@ -148,45 +156,47 @@ def _can_decline(context):
 
 
 def initialize(context):
-    """Initialize the Quantum ESPRESSO Result Analyzer plugin.
+    """Initialize the VASP Result Analyzer plugin.
 
-    .out and .log are shared with other programs' results, so the openers look
-    at the file and decline anything else: the host then offers it to the next
-    opener, which is how a Gaussian .log still reaches the Gaussian analyzer.
+    .xml is shared with other files, so the opener looks at the file and
+    declines anything that is not a vasprun.xml: the host then offers it to
+    the next opener. Dropping OUTCAR, OSZICAR and VASP's other extensionless
+    outputs opens the vasprun.xml beside them.
     """
     global _context
     _context = context
 
-    def open_qe_file(path):
-        if not is_qe_output(path):
+    def open_vasp_file(path):
+        if not is_vasp_output(path):
             if _can_decline(context):
                 return False
-            raise ValueError(f"{path} is not Quantum ESPRESSO output")
-        _open_qe_file(path, context)
+            raise ValueError(f"{path} is not a vasprun.xml")
+        _open_vasp_file(path, context)
 
     def handle_drop(path):
-        if path.lower().endswith(OUTPUT_EXTENSIONS):
+        target = vasprun_for(path)
+        if target and target.lower().endswith(OUTPUT_EXTENSIONS):
             try:
-                if is_qe_output(path):
-                    _open_qe_file(path, context)
+                if is_vasp_output(target):
+                    _open_vasp_file(target, context)
                     return True
             except (OSError, ValueError) as e:
                 logging.warning(
                     "Could not read dropped file %s to check for a "
-                    "Quantum ESPRESSO header: %s",
-                    path,
+                    "vasprun.xml header: %s",
+                    target,
                     e,
                 )
         return False
 
     for extension in OUTPUT_EXTENSIONS:
-        context.register_file_opener(extension, open_qe_file, priority=110)
+        context.register_file_opener(extension, open_vasp_file, priority=110)
     context.register_drop_handler(handle_drop, priority=110)
     context.register_document_reset_handler(lambda: _on_document_reset(context))
 
     context.add_menu_action(
-        "Extensions/Quantum ESPRESSO Result Analyzer",
-        lambda: _open_qe_analyzer_empty(context),
+        "Extensions/VASP Result Analyzer",
+        lambda: _open_vasp_analyzer_empty(context),
     )
 
 
@@ -196,4 +206,4 @@ def run(mw):  # pylint: disable=unused-argument  # host calls run(mw); reopens v
     if context is None:
         return
 
-    _open_qe_analyzer_empty(context)
+    _open_vasp_analyzer_empty(context)

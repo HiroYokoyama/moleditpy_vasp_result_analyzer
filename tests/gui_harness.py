@@ -11,7 +11,7 @@ must NOT mutate the shared stubs in a way that outlives our own imports.
   1. temporarily installs a complete set of real, subclassable Qt base classes
      (plus a matplotlib Qt-agg backend and a functional QColor) onto the shared
      stub modules, remembering whatever was there before;
-  2. loads ``quantum_espresso_result_analyzer/<modname>.py`` under a private throwaway
+  2. loads ``vasp_result_analyzer/<modname>.py`` under a private throwaway
      package whose ``__path__`` points at the real source dir, so the module's
      ``from .sibling import x`` relative imports auto-resolve to fresh copies of
      the siblings (also bound to our complete classes) without executing the
@@ -31,7 +31,7 @@ import importlib.util
 from unittest.mock import MagicMock
 
 _PKG_DIR = os.path.normpath(
-    os.path.join(os.path.dirname(__file__), "..", "quantum_espresso_result_analyzer")
+    os.path.join(os.path.dirname(__file__), "..", "vasp_result_analyzer")
 )
 
 

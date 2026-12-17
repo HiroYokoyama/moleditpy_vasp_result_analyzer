@@ -11,7 +11,7 @@ import re
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PACKAGE_DIR = os.path.join(ROOT, "quantum_espresso_result_analyzer")
+PACKAGE_DIR = os.path.join(ROOT, "vasp_result_analyzer")
 SHARED_DIR = os.path.join(ROOT, "_periodic_shared")
 REQUIRED = ("cell_model.py", "elements.py", "cell_preview.py")
 PINNED = "1.4.0"

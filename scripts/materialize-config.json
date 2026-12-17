@@ -1,5 +1,5 @@
 {
-  "package": "quantum_espresso_result_analyzer",
+  "package": "vasp_result_analyzer",
   "files": [
     "cell_model.py",
     "elements.py",

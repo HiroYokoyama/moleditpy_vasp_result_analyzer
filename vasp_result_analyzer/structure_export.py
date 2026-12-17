@@ -8,7 +8,7 @@ the cell, so a molecule that crosses the cell boundary stays whole.
 
 from PySide6.QtWidgets import QFileDialog, QMessageBox
 
-from .parser_structure import _det, _inverse
+from .geometry import _det, _inverse
 from .results import cell_parameters
 from .utils import get_default_export_path, notify
 

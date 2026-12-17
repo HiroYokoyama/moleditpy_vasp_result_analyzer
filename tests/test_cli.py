@@ -1,8 +1,8 @@
 """
 tests/test_cli.py
 
-Covers quantum_espresso_result_analyzer/cli.py:
-``moleditpy -r quantum_espresso_result_analyzer parse`` and ``xyz``.
+Covers vasp_result_analyzer/cli.py:
+``moleditpy -r vasp_result_analyzer parse`` and ``xyz``.
 """
 
 import contextlib

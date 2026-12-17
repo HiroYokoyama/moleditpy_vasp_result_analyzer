@@ -32,8 +32,8 @@ except ImportError:
 
 
 def parsed(name):
-    """A QEParser loaded with the sample *name*."""
-    parser = P.QEParser()
+    """A VASPParser loaded with the sample *name*."""
+    parser = P.VASPParser()
     with open(os.path.join(SAMPLES, name), encoding="utf-8") as f:
         parser.load_from_memory(f.read(), name)
     return parser
@@ -48,10 +48,10 @@ class _Case(unittest.TestCase):
         self.addCleanup(setattr, G, "__file__", saved)
 
     def dialog(self, name=None):
-        parser = parsed(name) if name else P.QEParser()
+        parser = parsed(name) if name else P.VASPParser()
         path = os.path.join(SAMPLES, name) if name else ""
         context = MagicMock()
-        return G.QEResultAnalyzerDialog(MagicMock(), parser, path, context)
+        return G.VASPResultAnalyzerDialog(MagicMock(), parser, path, context)
 
 
 class TestCellRecord(unittest.TestCase):
