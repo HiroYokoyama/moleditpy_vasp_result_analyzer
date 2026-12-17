@@ -8,6 +8,7 @@ No QApplication is created.
 
 import argparse
 import json
+import math
 import os
 import sys
 from collections import Counter
@@ -45,6 +46,17 @@ def _found_anything(data):
         for key, value in data.items()
         if key not in _ALWAYS_SET
     )
+
+
+def jsonable(value):
+    """*value* with every non-finite float (VASP's ****** overflow) turned into None."""
+    if isinstance(value, float) and not math.isfinite(value):
+        return None
+    if isinstance(value, dict):
+        return {key: jsonable(item) for key, item in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [jsonable(item) for item in value]
+    return value
 
 
 def parse_file(path):
@@ -367,7 +379,13 @@ def _parse_command(args):
                 )
                 return 2
             data = {name: data[name] for name in args.section}
-        text = json.dumps(data, indent=args.indent, ensure_ascii=False, default=str)
+        text = json.dumps(
+            jsonable(data),
+            indent=args.indent,
+            ensure_ascii=False,
+            default=str,
+            allow_nan=False,
+        )
     else:
         text = "\n".join(summary_lines(os.path.abspath(args.file), data))
     _write(args, text)
