@@ -160,6 +160,7 @@ class VASPParser:
             "total_force_ev_a": None,
             "pressure_kbar": None,
             "stress_kbar": None,
+            "non_self_consistent": False,  # ICHARG >= 10: no total energy or stress
             "energy_components": [],
             "settings": [],
             "incar": {},  # the <incar> block as VASP echoed it
@@ -485,6 +486,15 @@ class VASPParser:
         self.data["total_force_ev_a"] = last.get("total_force_ev_a")
         self.data["pressure_kbar"] = last.get("pressure_kbar")
         self.data["stress_kbar"] = last.get("stress_kbar")
+        if (params.get("ICHARG") or 0) >= 10:
+            # The charge density was held fixed: VASP's energy and stress of
+            # such a run are no total energy or stress of the structure.
+            self.data["non_self_consistent"] = True
+            self.data["pressure_kbar"] = None
+            self.data["stress_kbar"] = None
+            for step in steps:
+                step.pop("pressure_kbar", None)
+                step.pop("stress_kbar", None)
         if (
             last
             and not self._displacement_run()

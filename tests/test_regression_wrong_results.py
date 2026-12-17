@@ -162,6 +162,21 @@ class TestScfOnTheLastAllowedStep(unittest.TestCase):
         self.assertEqual(data["unconverged_scf"], [1])
 
 
+@unittest.skipUnless(HAVE_SAMPLES, "no sample outputs")
+class TestNonSelfConsistentRuns(unittest.TestCase):
+    def test_no_stress_and_a_flagged_energy(self):
+        # si_bands (ICHARG = 11) reported -9.5246 eV and 63.50 kbar as if they
+        # were the structure's; the SCF run gives -10.8144 eV and 19.48 kbar.
+        for case in ("si_bands", "si_dos", "fe_dos", "au_soc_bands"):
+            data = parsed(case).data
+            with self.subTest(case=case):
+                self.assertTrue(data["non_self_consistent"])
+                self.assertIsNone(data["pressure_kbar"])
+                self.assertIsNone(data["stress_kbar"])
+        self.assertFalse(parsed("si_scf").data["non_self_consistent"])
+        self.assertIsNotNone(parsed("si_scf").data["pressure_kbar"])
+
+
 _ELECTRONIC = re.compile(r"^(?:DAV|RMM|CG|SDA|ALG|EDD|DIA|DMP)\s*:")
 
 
