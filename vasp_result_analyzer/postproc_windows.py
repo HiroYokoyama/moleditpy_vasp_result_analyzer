@@ -1020,7 +1020,7 @@ class EpsilonDialog(PlotDialog):
                 columns.append(ys)
                 # The interesting part: where Im ε has its weight.
                 if key == "epsi":
-                    peak = max(range(len(ys)), key=lambda i: ys[i])
+                    peak = max(range(len(ys)), key=ys.__getitem__)
                     top = max(top, xs[peak])
         if top > 0:
             ax.set_xlim(0, top * 2.5)
