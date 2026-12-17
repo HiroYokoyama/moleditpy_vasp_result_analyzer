@@ -7,8 +7,8 @@ Dates are those of the releases. Bugs that gave wrong results are marked
 
 ### Other
 
-- README: installation from the Plugin Explorer, a disclaimer, and an
-  up-to-date feature list. No code changes.
+- README: the sample outputs are described in general terms, and the
+  spelling of "license" is fixed. No code changes.
 
 ## 0.3.1 — 2026-12-18
 
