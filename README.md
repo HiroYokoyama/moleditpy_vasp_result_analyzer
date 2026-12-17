@@ -2,7 +2,7 @@
 
 [![MoleditPy](https://img.shields.io/badge/MoleditPy->=5.0.0-3577F7)](https://github.com/HiroYokoyama/python_molecular_editor)
 
-> **Under development.** The parser is checked against 22 VASP 6.5.1 runs
+> **Under development.** The parser is checked against 35 VASP 6.5.1 runs
 > (energies, MD temperatures, magnetization and status agree with OSZICAR
 > and OUTCAR), and the post-processing readers against OUTCAR's tables, but
 > the plugin is new and its windows have seen few runs.
@@ -38,13 +38,16 @@ Post-processing, from what VASP wrote into the same vasprun.xml:
   or Extensions > VASP Result Analyzer. Other `.xml` files are passed on to
   whatever else opens them.
 - **Bands**: path names (L, Γ, X, ...) from a line-mode KPOINTS beside the
-  vasprun.xml.
+  vasprun.xml; the zero-weight path points of a hybrid (HSE) run and the
+  KPOINTS_OPT path of VASP 6 are drawn as the band structure.
 - **Status**: finished, SCF not converged (NELM reached), geometry not
   converged, stopped by STOPCAR, the error VASP stopped with, or still
   running: a file VASP is still writing keeps every complete ionic step. The
   OUTCAR and OSZICAR beside the vasprun.xml are read when they are of the
   same run (error message, STOPCAR, "reached required accuracy", the exact
-  magnetization).
+  magnetization). An improved dimer run (IBRION 44) is a transition-state
+  search, converged only when OUTCAR says so; an IRC run (IBRION 40) is
+  shown as a path.
 - **Structure and cell**: the final structure goes into the 3D view with its
   unit cell drawn as a box, and the cell is stored on the molecule for the
   other periodic plugins. A supercell control repeats it a x b x c times.
@@ -64,8 +67,9 @@ Post-processing, from what VASP wrote into the same vasprun.xml:
     IR intensities from the Born charges (LEPSILON or LCALCEPS), ε∞ and the
     ionic part of ε, the displacement arrows in the 3D view, an animation and
     a GIF.
-  - **Dielectric function** (LOPTICS, LEPSILON): ε1, ε2 and the loss
-    function per Cartesian direction.
+  - **Dielectric function** (LOPTICS, LEPSILON, ALGO=CHI): ε1, ε2 and the
+    loss function per Cartesian direction; the ionic ε(ω) of IBRION 7/8
+    against cm⁻¹; the screened Coulomb block of ALGO=CHI as ε⁻¹ - 1.
 - **Command line**: `moleditpy -r vasp_result_analyzer parse vasprun.xml`
   prints a summary (`--json` the parsed data); `xyz` writes the structure.
 
