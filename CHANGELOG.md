@@ -3,6 +3,13 @@
 Dates are those of the releases. Bugs that gave wrong results are marked
 **Wrong results**, with the versions they affected.
 
+## 0.2.3 — 2026-12-17
+
+### Other
+
+- README badges: tests, version, downloads and sponsor. The release is
+  archived on Zenodo.
+
 ## 0.2.2 — 2026-12-17
 
 ### Wrong results
