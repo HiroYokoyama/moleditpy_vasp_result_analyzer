@@ -42,8 +42,11 @@ from .gif_export import (
     GIF_FPS_TOOLTIP,
     HAS_PIL,
     MAX_GIF_FPS,
+    MAX_GIF_FRAMES,
     Image,
     encode_frames_to_gif,
+    gif_frame_indices,
+    gif_stride,
 )
 from .md_analysis import MDPanel
 from .results import cell_changes, md_available
@@ -996,7 +999,7 @@ class TrajectoryResultDialog(QDialog):
 
     # pylint: disable=duplicate-code  # Qt setup mirrors freq_analysis.save_gif; gif_export.py stays PySide6-free
     def save_gif(self):
-        """Prompt for GIF settings and export a playback loop of all steps as an animated GIF."""
+        """Prompt for GIF settings and export a playback loop of the steps as an animated GIF."""
         if not HAS_PIL:
             QMessageBox.warning(self, "Error", "PIL (Pillow) not installed.")
             return
@@ -1022,6 +1025,26 @@ class TrajectoryResultDialog(QDialog):
         chk_hq.setChecked(True)
         form.addRow("High Quality (Adaptive):", chk_hq)
 
+        n_steps = len(self.steps)
+        spin_stride = QSpinBox()
+        spin_stride.setRange(1, max(1, n_steps - 1))
+        spin_stride.setValue(gif_stride(n_steps))
+        spin_stride.setToolTip(
+            "Every frame is held in memory until the GIF is written, so a long "
+            f"run is sampled to at most {MAX_GIF_FRAMES} frames by default. "
+            "The last step is always included."
+        )
+        lbl_frames = QLabel()
+
+        def show_frame_count(stride):
+            count = len(gif_frame_indices(n_steps, stride))
+            lbl_frames.setText(f"{count} frames from {n_steps} steps")
+
+        spin_stride.valueChanged.connect(show_frame_count)
+        show_frame_count(spin_stride.value())
+        form.addRow("Every Nth step:", spin_stride)
+        form.addRow("Frames:", lbl_frames)
+
         btns = QDialogButtonBox(
             QDialogButtonBox.StandardButton.Ok | QDialogButtonBox.StandardButton.Cancel
         )
@@ -1035,6 +1058,7 @@ class TrajectoryResultDialog(QDialog):
         fps = spin_fps.value()
         transparent = chk_trans.isChecked()
         use_hq = chk_hq.isChecked()
+        indices = gif_frame_indices(n_steps, spin_stride.value())
 
         default_path = get_default_export_path(
             self.output_path, suffix="_traj_anim", extension=".gif"
@@ -1065,7 +1089,7 @@ class TrajectoryResultDialog(QDialog):
         self.btn_save_gif.setEnabled(False)
         try:
             self.setCursor(Qt.CursorShape.WaitCursor)
-            for i in range(len(self.steps)):
+            for i in indices:
                 if self._is_closing:
                     break
                 self.slider.setValue(i)

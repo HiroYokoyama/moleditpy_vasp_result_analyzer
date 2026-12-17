@@ -597,6 +597,11 @@ IONIC_NAME = "Ionic ε(ω), lattice only (no ε∞)"
 TOTAL_NAME = "Total ε∞ + ionic ε(ω)"
 
 
+def is_inverse_label(comment):
+    """True for VASP's "INVERSE MACROSCOPIC DIELECTRIC TENSOR ..." (ALGO=CHI, GW)."""
+    return "INVERSE" in (comment or "").upper()
+
+
 def _follows_dielectric_ion(children, pos):
     """True when the element before *children[pos]* is the dielectric_ion tensor.
 
@@ -703,8 +708,10 @@ def read_optics(parser):
     with LEPSILON) is the ionic ε(ω) on an angular-frequency axis (2 pi THz):
     it becomes the variant IONIC_NAME in cm^-1, without EELS, and with the
     ``epsilon`` tensor also the variant TOTAL_NAME, ε∞ + ionic ε(ω), with its
-    EELS. The components are the diagonal (xx, yy, zz); EELS is Im(-1/ε) of
-    each. "energies" holds the x values in the unit of "x_label".
+    EELS. A block VASP labels "INVERSE ..." (ALGO=CHI and the GW algorithms)
+    holds the inverse function by that label: its parts carry "inverse" and
+    get no EELS. The components are the diagonal (xx, yy, zz); EELS is
+    Im(-1/ε) of each. "energies" holds the x values in the unit of "x_label".
     """
     calc = _last_calculation(parser)
     children = list(calc) if calc is not None else []
@@ -741,7 +748,12 @@ def read_optics(parser):
                 name = "Unlabelled block"
             else:
                 name = f"Unlabelled block {unlabelled.index(pos) + 1}"
-            _with_eels(parts, name)
+            if is_inverse_label(comment):
+                # Labelled ε⁻¹ by VASP, so Im(-1/x) of it would not be the loss.
+                for part in parts.values():
+                    part["inverse"] = True
+            else:
+                _with_eels(parts, name)
             variants = {name: parts}
         for name, entry in variants.items():
             key, n = name, 2

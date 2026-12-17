@@ -1038,12 +1038,19 @@ class ModesDialog(PlotDialog):
             self.setCursor(Qt.CursorShape.ArrowCursor)
             self.show_static()
 
+    def reject(self):
+        """Route Esc through close() so closeEvent cleanup always runs."""
+        # Esc must run closeEvent cleanup (QDialog.reject only hides)
+        self.close()
+
     def closeEvent(self, event):  # pylint: disable=invalid-name
         self.timer.stop()
         self.clear_arrows()
         if self.can_3d and self._fitted:
             self.hub.load_structure_3d(fit_camera=True)
-        super().closeEvent(event)
+        # accept() not super().closeEvent(): QDialog.closeEvent calls reject(),
+        # which is routed back through close() and would recurse.
+        event.accept()
 
 
 # --------------------------------------------------------------------------
@@ -1068,6 +1075,14 @@ def optics_note(name, data):
             "function of IBRION 7/8, against frequency in cm⁻¹. EELS = Im(-1/ε) "
             "of each component; an LO peak shows only below the end of VASP's "
             "frequencies." + reach
+        )
+    if any(data.get(k, {}).get("inverse") for k in ("epsr", "epsi")):
+        return (
+            f"vasprun.xml labels this function {name!r}: by VASP's label it is the "
+            "inverse dielectric function ε⁻¹ of a response (ALGO=CHI) or GW run, "
+            "not ε. Its real and imaginary parts are drawn exactly as written, and "
+            "no EELS is derived from them, because Im(-1/ε) is the loss function "
+            "only for ε itself."
         )
     if str(name).startswith("Unlabelled block"):
         return (
@@ -1133,6 +1148,8 @@ class EpsilonDialog(PlotDialog):
             (data[k].get("x_label") for k in ("epsr", "epsi") if k in data),
             postproc.X_ENERGY,
         )
+        inverse = any(data[k].get("inverse") for k in ("epsr", "epsi") if k in data)
+        symbol = "ε⁻¹" if inverse else "ε"
         comp = self.combo_comp.currentData()
         headers, columns = [], []
         colours = {"epsr": "#1f77b4", "epsi": "#d62728", "eels": "#2ca02c"}
@@ -1156,7 +1173,7 @@ class EpsilonDialog(PlotDialog):
             for axis, ys in series.items():
                 if not ys:
                     continue
-                label = f"{title} {axis}".strip()
+                label = f"{title.replace('ε', symbol)} {axis}".strip()
                 ax.plot(
                     xs,
                     ys,
@@ -1169,15 +1186,20 @@ class EpsilonDialog(PlotDialog):
                 columns.append(ys)
                 # The interesting part: where Im ε has its weight.
                 if key == "epsi":
-                    peak = max(range(len(ys)), key=ys.__getitem__)
+                    # Im ε⁻¹ = -Im ε / |ε|² is negative where Im ε is positive.
+                    weights = [-y for y in ys] if inverse else ys
+                    peak = max(range(len(ys)), key=weights.__getitem__)
                     top = max(top, xs[peak])
         if top > 0:
             ends = [x for x in columns[0] if math.isfinite(x)] if columns else []
             ax.set_xlim(0, min(top * 2.5, max(ends)) if ends else top * 2.5)
         ax.axhline(0, color="#444444", linewidth=0.8)
         ax.set_xlabel(x_label)
-        ax.set_ylabel("ε")
-        ax.set_title(f"Dielectric function ({self.combo_variant.currentText()})")
+        ax.set_ylabel(symbol)
+        ax.set_title(
+            f"{'Inverse dielectric' if inverse else 'Dielectric'} function "
+            f"({self.combo_variant.currentText()})"
+        )
         ax.grid(True, linestyle="--", alpha=0.4)
         if headers:
             ax.legend(loc="best", fontsize=8)
@@ -1211,11 +1233,19 @@ def open_postproc_window(hub, kind):
     if windows is None:
         windows = hub.postproc_windows = []
     windows.append(dialog)
-    dialog.finished.connect(
-        lambda *_a, d=dialog: windows.remove(d) if d in windows else None
-    )
+    # Freed once closed, with its figure and data, rather than kept by the hub.
+    dialog.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
+    dialog.finished.connect(lambda *_a, d=dialog: forget_postproc_window(hub, d))
+    dialog.destroyed.connect(lambda *_a, d=dialog: forget_postproc_window(hub, d))
     dialog.show()
     return True
+
+
+def forget_postproc_window(hub, dialog):
+    """Remove *dialog*, closed or deleted, from the hub's open post-processing windows."""
+    windows = getattr(hub, "postproc_windows", None)
+    if windows:
+        windows[:] = [w for w in windows if w is not dialog]
 
 
 class PostProcessingDialog(QDialog):
