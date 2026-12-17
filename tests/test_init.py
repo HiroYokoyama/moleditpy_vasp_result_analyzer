@@ -106,9 +106,9 @@ class TestMetadata(unittest.TestCase):
         self.assertEqual(M.PLUGIN_AUTHOR, "HiroYokoyama")
         self.assertEqual(M.PLUGIN_LICENSE, "LGPL-3.0-or-later")
 
-    def test_description_is_marked_under_development(self):
-        # Until real VASP outputs have checked every window.
-        self.assertTrue(M.PLUGIN_DESCRIPTION.startswith("[Under dev.]"))
+    def test_description_is_not_marked_under_development(self):
+        # Released as 1.0.0 once real VASP outputs had checked every window.
+        self.assertNotIn("Under dev", M.PLUGIN_DESCRIPTION)
 
 
 class TestDetection(unittest.TestCase):

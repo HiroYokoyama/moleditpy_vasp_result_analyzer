@@ -5,11 +5,12 @@
 [![](https://img.shields.io/static/v1?label=Sponsor&message=%E2%9D%A4&logo=GitHub&color=%23fe8e86)](https://github.com/sponsors/HiroYokoyama)
 [![GitHub tag](https://img.shields.io/github/v/tag/HiroYokoyama/moleditpy_vasp_result_analyzer?label=version)](https://github.com/HiroYokoyama/moleditpy_vasp_result_analyzer/tags)
 [![GitHub Downloads](https://img.shields.io/github/downloads/HiroYokoyama/moleditpy_vasp_result_analyzer/total)](https://github.com/HiroYokoyama/moleditpy_vasp_result_analyzer/releases)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25331500.svg)](https://doi.org/10.5281/zenodo.25331500)
 
-> **Under development.** The parser is checked against 35 VASP 6.5.1 runs
-> (energies, MD temperatures, magnetization and status agree with OSZICAR
-> and OUTCAR), and the post-processing readers against OUTCAR's tables, but
-> the plugin is new and its windows have seen few runs.
+The parser is checked against 35 VASP 6.5.1 runs (energies, MD
+temperatures, magnetization and status agree with OSZICAR and OUTCAR), the
+post-processing readers against OUTCAR's tables, and the windows under
+PySide6 on every one of those runs.
 
 A [MoleditPy](https://github.com/HiroYokoyama/python_molecular_editor)
 plugin that reads VASP's `vasprun.xml` and shows it the way the Gaussian,

@@ -3,6 +3,17 @@
 Dates are those of the releases. Bugs that gave wrong results are marked
 **Wrong results**, with the versions they affected.
 
+## 1.0.0 — 2026-12-17
+
+No longer marked as under development: the parser and readers are checked
+against 35 real VASP 6.5.1 runs, and every window has been opened on each of
+them under PySide6.
+
+### Other
+
+- Citation file and DOI badge (Zenodo, 10.5281/zenodo.25331500).
+- The plugin description lists the post-processing windows.
+
 ## 0.2.3 — 2026-12-17
 
 ### Other
