@@ -55,9 +55,13 @@ class TestFiniteDifferencePhonons(unittest.TestCase):
         self.data = self.parser.data
 
     def test_energy_is_the_undisplaced_structure(self):
-        first = re.findall(r"free  energy   TOTEN  =\s*(\S+)", outcar("si_phonon_fd"))[0]
+        first = re.findall(r"free  energy   TOTEN  =\s*(\S+)", outcar("si_phonon_fd"))[
+            0
+        ]
         self.assertAlmostEqual(self.data["final_energy_ev"], float(first), places=6)
-        self.assertAlmostEqual(terms_ev(self.parser)["e_fr_energy"], float(first), places=5)
+        self.assertAlmostEqual(
+            terms_ev(self.parser)["e_fr_energy"], float(first), places=5
+        )
 
     def test_structure_is_not_displaced(self):
         # Diamond Si: the second atom at a quarter of the cell diagonal.
@@ -112,9 +116,14 @@ class TestForceConvergence(unittest.TestCase):
         # F = (-0.005, 0, 0) = c1 a1 + c2 a2 + c3 a3 with a_i of length
         # 2.715 * sqrt(2): c1 = 0.005 / 5.43, c2 = c3 = -c1; without c1 it is
         # (-0.005, -0.0025, -0.0025), of norm 0.005 * sqrt(1.5).
-        text = synthetic.si_relax().replace(
-            "<v type=\"logical\">F F F </v>", "<v type=\"logical\">T T T </v>", 1
-        ).replace("<v type=\"logical\">T T T </v>\n  </varray>", "<v type=\"logical\">F T T </v>\n  </varray>")
+        text = (
+            synthetic.si_relax()
+            .replace('<v type="logical">F F F </v>', '<v type="logical">T T T </v>', 1)
+            .replace(
+                '<v type="logical">T T T </v>\n  </varray>',
+                '<v type="logical">F T T </v>\n  </varray>',
+            )
+        )
         with tempfile.TemporaryDirectory() as tmp:
             data = parse_text(text, os.path.join(tmp, "vasprun.xml")).data
         self.assertEqual(data["free_axes"][1], [False, True, True])
@@ -141,14 +150,20 @@ class TestRelaxStatus(unittest.TestCase):
         self.assertEqual(data["termination_status"], "Terminated normally")
 
     def test_not_converged_on_the_last_allowed_step(self):
-        text = synthetic.si_relax().replace(
-            '<i type="int" name="NSW">20</i>', '<i type="int" name="NSW">2</i>'
-        ).replace("[-0.005, 0.0, 0.0]", "[-0.05, 0.0, 0.0]")
+        text = (
+            synthetic.si_relax()
+            .replace(
+                '<i type="int" name="NSW">20</i>', '<i type="int" name="NSW">2</i>'
+            )
+            .replace("[-0.005, 0.0, 0.0]", "[-0.05, 0.0, 0.0]")
+        )
         text = text.replace("-0.005 0.0 0.0", "-0.05 0.0 0.0")
         with tempfile.TemporaryDirectory() as tmp:
             data = parse_text(text, os.path.join(tmp, "vasprun.xml")).data
         self.assertFalse(data["converged"])
-        self.assertEqual(data["termination_status"], "Terminated (geometry not converged)")
+        self.assertEqual(
+            data["termination_status"], "Terminated (geometry not converged)"
+        )
 
 
 @unittest.skipUnless(HAVE_SAMPLES, "no sample outputs")

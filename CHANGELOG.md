@@ -42,14 +42,27 @@ Each affected 0.0.1 to 0.2.1; recheck these runs.
   They are now a saddle-point search and an IRC path. A dimer run is never
   called an optimized structure, and its convergence is unknown unless
   OUTCAR says the required accuracy was reached.
-- **A GW/RPA dielectric block that VASP labels INVERSE** was drawn as ε with
-  an EELS. It is now drawn as written and labelled ε⁻¹, without EELS.
+- **ALGO=CHI / GW dielectric blocks:** "screened Coulomb potential" is
+  ε⁻¹ - 1 (in si_chi_inverse, 1/ε - 1 of the macroscopic block at every
+  frequency) and was drawn as ε with an EELS; it is now labelled ε⁻¹ - 1,
+  without EELS. The block VASP labels "INVERSE MACROSCOPIC DIELECTRIC
+  TENSOR" is, despite the name, ε itself (15.35 at 0 eV for Si) and is
+  shown as ε, with its EELS.
+- **Selective dynamics on a skew cell:** VASP's flags fix fractional
+  coordinates, in Direct and Cartesian POSCARs alike, and VASP tests EDIFFG
+  on the force left once the fixed cell-vector parts are removed. Partly
+  fixed atoms of a non-orthogonal cell were taken as free, so the largest
+  force and the verdict without OUTCAR were wrong (si_seldyn_direct: 0.82
+  eV/Å shown where VASP saw 0.009 and stopped). Each step now matches VASP.
 - **A k-point row with fewer than three numbers** crashed the band reader,
   and an unreadable eigenvalue row moved every band above it down by one.
   Such rows keep their place as NaN, and band data whose counts do not
   match is left out with a note in Properties.
 
 ### Errors
+
+- An ALGO=CHI run read as "ionic step 1 has no readable structure": its
+  calculation holds no structure, energy or SCF steps, and is no ionic step.
 
 - A vasprun.xml cut inside an element no longer crashes the parser; a
   malformed one is reported with its line and column instead of
@@ -90,6 +103,13 @@ Each affected 0.0.1 to 0.2.1; recheck these runs.
 - CI installs RDKit, and the molecule handed to MoleditPy, the MD and Cell
   tabs and the copyable tables have tests. The release workflow names the
   asset it builds.
+- Thirteen VASP 6.5.1 runs were added to tests/sample_outputs, and the
+  audit items checked before only on synthetic data are tested on them:
+  the improved dimer method and IRC, KPOINTS_OPT, the ALGO=CHI blocks, the
+  spin-flip gap (triplet O2), the fat-band path jump, the GIF frames of a
+  510-step MD, the HSE band path, selective dynamics, the MD temperature
+  with fixed atoms, and the Born-charge orientation (alpha-quartz, against
+  VASP's ionic dielectric tensor).
 
 ## 0.2.1 — 2026-12-17
 

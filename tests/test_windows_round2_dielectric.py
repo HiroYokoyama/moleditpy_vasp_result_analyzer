@@ -80,15 +80,21 @@ class TestChiDielectricBlocks(unittest.TestCase):
         n = len(eps["epsr"]["energies"])
         self.assertEqual(len(w["epsr"]["energies"]), n)
         for i in range(n):
-            z = complex(eps["epsr"]["components"]["x"][i], eps["epsi"]["components"]["x"][i])
+            z = complex(
+                eps["epsr"]["components"]["x"][i], eps["epsi"]["components"]["x"][i]
+            )
             if abs(z) < 1e-3:
                 continue
             expected = 1 / z - 1
             # Both are printed with 4 decimals; the rounding of ε reaches 1/ε
             # multiplied by 1/|ε|^2.
             tol = 1e-4 * (1 + 2 / abs(z) ** 2)
-            self.assertAlmostEqual(w["epsr"]["components"]["x"][i], expected.real, delta=tol)
-            self.assertAlmostEqual(w["epsi"]["components"]["x"][i], expected.imag, delta=tol)
+            self.assertAlmostEqual(
+                w["epsr"]["components"]["x"][i], expected.real, delta=tol
+            )
+            self.assertAlmostEqual(
+                w["epsi"]["components"]["x"][i], expected.imag, delta=tol
+            )
 
     def test_window_labels(self):
         hub = types.SimpleNamespace(
