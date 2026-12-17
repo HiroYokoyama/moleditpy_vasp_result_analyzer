@@ -14,9 +14,24 @@ from PySide6.QtWidgets import (
 )
 
 from .bandgap import gap_rows
-from .energy_analysis import energy_rows
+from .energy_analysis import energy_rows, sigma0_energy_ry
 from .constants import RY_TO_EV
 from .tables import _make_table
+
+
+def unconverged_text(data, missed):
+    """Which ionic steps used NELM electronic steps without the energy change reaching EDIFF."""
+    params = data.get("parameters") or {}
+    word = "steps" if len(missed) > 1 else "step"
+    steps = ", ".join(str(n) for n in missed)
+    nelm = params.get("NELM")
+    ediff = params.get("EDIFF")
+    nelm_text = f"NELM = {nelm}" if nelm is not None else "NELM"
+    ediff_text = f"EDIFF = {ediff:g} eV" if isinstance(ediff, float) else "EDIFF"
+    return (
+        f"ionic {word} {steps}: {nelm_text} electronic steps used "
+        f"without the energy change reaching {ediff_text}"
+    )
 
 
 def property_rows(data):
@@ -30,12 +45,16 @@ def property_rows(data):
     rows.extend([label, value] for label, value in data.get("settings") or [])
     if data.get("symmetry"):
         rows.append(["Symmetry", data["symmetry"]])
-    energy = data.get("final_energy_ry")
-    if energy is not None:
+    for label, energy in (
+        ("Free energy F (TOTEN)", data.get("final_energy_ry")),
+        ("Energy (σ→0)", sigma0_energy_ry(data)),
+    ):
+        if energy is None:
+            continue
         text = f"{energy * RY_TO_EV:.6f} eV ({energy:.8f} Ry)"
         if data.get("non_self_consistent"):
             text += "; non-self-consistent (ICHARG >= 10), not a total energy"
-        rows.append(["Total energy", text])
+        rows.append([label, text])
     if data.get("optimized_energy_ry") is not None:
         label = f"Final {data.get('optimized_quantity') or 'energy'}"
         rows.append([label, f"{data['optimized_energy_ry']:.10f} Ry"])
@@ -61,7 +80,9 @@ def property_rows(data):
         rows.append(["Lowest unoccupied level", f"{data['lumo_ev']:.4f} eV"])
     rows.extend(gap_rows(data))
     if data.get("total_force_ev_a") is not None:
-        rows.append(["Total force", f"{data['total_force_ev_a']:.6f} eV/Å"])
+        rows.append(
+            ["Force norm √ΣF² (all atoms)", f"{data['total_force_ev_a']:.6f} eV/Å"]
+        )
     if data.get("pressure_kbar") is not None:
         rows.append(["Pressure", f"{data['pressure_kbar']:.2f} kbar"])
     for axis, row in zip("xyz", data.get("stress_kbar") or []):
@@ -104,15 +125,7 @@ def property_rows(data):
         rows.append(["Moments note", data["site_moments_warning"]])
     missed = data.get("unconverged_scf") or []
     if missed:
-        word = "cycles" if len(missed) > 1 else "cycle"
-        cycles = ", ".join(str(n) for n in missed)
-        rows.append(
-            [
-                "SCF above conv_thr",
-                f"{word} {cycles}: stopped at electron_maxstep "
-                "(scf_must_converge = .false.)",
-            ]
-        )
+        rows.append(["SCF not converged", unconverged_text(data, missed)])
     if data.get("wall_time"):
         rows.append(["Wall time", data["wall_time"]])
     return rows

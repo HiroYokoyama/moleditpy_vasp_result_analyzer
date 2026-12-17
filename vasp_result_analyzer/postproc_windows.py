@@ -48,7 +48,13 @@ from PySide6.QtWidgets import (
 from . import klabels, postproc
 from .arrow_style import ArrowStyle
 from .bands_analysis import path_distances, reference_level, split_at_jumps
-from .gif_export import HAS_PIL, Image, encode_frames_to_gif
+from .gif_export import (
+    GIF_FPS_TOOLTIP,
+    HAS_PIL,
+    MAX_GIF_FPS,
+    Image,
+    encode_frames_to_gif,
+)
 from .utils import get_default_export_path, notify
 
 COLOURS = (
@@ -966,7 +972,8 @@ class ModesDialog(PlotDialog):
         dialog.setWindowTitle("GIF Settings")
         form = QFormLayout(dialog)
         spin_fps = QSpinBox()
-        spin_fps.setRange(1, 60)
+        spin_fps.setRange(1, MAX_GIF_FPS)
+        spin_fps.setToolTip(GIF_FPS_TOOLTIP)
         spin_fps.setValue(15)
         form.addRow("FPS:", spin_fps)
         spin_frames = QSpinBox()

@@ -34,7 +34,7 @@ from .constants import RY_TO_EV
 from .loading import load_vasp_parser
 from .arrow_style import ArrowStyle
 from .settings import load_section, save_section
-from .utils import attach_cell_to, draw_cell_box
+from .utils import attach_cell_to, draw_cell_box, notify
 
 try:
     from matplotlib.backends.backend_qtagg import (
@@ -165,6 +165,11 @@ class ConvergenceGraphDialog(QDialog):
                 writer.writerows(rows)
             QMessageBox.information(self, "Exported", f"Saved to:\n{path}")
         except (ImportError, OSError, IndexError, ValueError) as e:
+            logging.warning(
+                "Force analysis: exporting the convergence data to %s failed: %s",
+                path,
+                e,
+            )
             QMessageBox.critical(self, "Export Error", str(e))
 
     def plot_data(self, traj_steps, current_idx, selection="All"):  # pylint: disable=unused-argument
@@ -390,6 +395,17 @@ class ConvergenceGraphDialog(QDialog):
         )
 
 
+def adopt_parser_state(shared, fresh):
+    """Give *shared* every attribute of the newly parsed *fresh*; its data dict stays the same."""
+    data = shared.data
+    data.clear()
+    data.update(fresh.data)
+    state = vars(shared)
+    state.clear()
+    state.update(vars(fresh))
+    state["data"] = data
+
+
 class ForceViewerDialog(QDialog):
     """Dialog showing gradients/forces per atom with an optional 3D vector overlay."""
 
@@ -513,12 +529,17 @@ class ForceViewerDialog(QDialog):
 
     def toggle_visualization(self):
         """Toggle force vector visualization"""
-        if self.btn_visualize.isChecked():
-            self.btn_visualize.setText("Clear Forces")
-            self.update_vectors()
-        else:
-            self.btn_visualize.setText("Visualize Forces")
-            self.clear_vectors()
+        try:
+            if self.btn_visualize.isChecked():
+                self.btn_visualize.setText("Clear Forces")
+                self.update_vectors()
+            else:
+                self.btn_visualize.setText("Visualize Forces")
+                self.clear_vectors()
+        # Qt slot: a slot must never crash the app (CONTRIBUTING.md 4B)
+        except Exception as e:  # pylint: disable=broad-exception-caught
+            logging.exception("Force analysis: toggling the force vectors failed")
+            notify(self, f"Forces: could not change the force vectors: {e}", 5000)
 
     def auto_scale(self):
         """Calculate and set an appropriate scale factor"""
@@ -558,6 +579,7 @@ class ForceViewerDialog(QDialog):
                 "Force analysis: could not auto-scale the gradient vector display: %s",
                 e,
             )
+            notify(self, f"Forces: auto scale failed: {e}", 5000)
 
     def _setup_trajectory_controls(self, layout):
         """Setup trajectory navigation controls"""
@@ -633,7 +655,9 @@ class ForceViewerDialog(QDialog):
             if "Running" in status:
                 is_running = True
 
-        if is_running:
+        if self._displacement_run():
+            initial_val = 0  # the undisplaced structure, which describes the run
+        elif is_running:
             initial_val = self.get_last_force_containing_step_idx()
         else:
             initial_val = len(self.traj_steps)
@@ -698,10 +722,11 @@ class ForceViewerDialog(QDialog):
         """The last computed step: its structure is the one its forces belong to.
 
         Not data["coords"]: for MD, or a relax that stopped unconverged, that can
-        be the next geometry, whose forces VASP never computed.
+        be the next geometry, whose forces VASP never computed. For a
+        finite-difference run (IBRION 5, 6) it is the undisplaced first step.
         """
         if self.traj_steps:
-            return self.traj_steps[-1]
+            return self.traj_steps[0 if self._displacement_run() else -1]
         data = self.parser.data if self.parser else {}
         return {
             "atoms": data.get("atoms") or [],
@@ -709,6 +734,16 @@ class ForceViewerDialog(QDialog):
             "lattice": data.get("lattice"),
             "gradients": data.get("gradients") or [],
         }
+
+    def _displacement_run(self):
+        """Whether VASP displaced the atoms itself (IBRION 5, 6); step 1 is undisplaced."""
+        data = self.parser.data if self.parser else {}
+        return (data.get("parameters") or {}).get("IBRION") in (5, 6)
+
+    def _cell_relax(self):
+        """Whether the cell is relaxed too (ISIF >= 3): forces alone then do not decide."""
+        data = self.parser.data if self.parser else {}
+        return (data.get("calculation") or "") == "vc-relax"
 
     def _run_kind(self):
         """"md", "relax" or "" (an SCF or other single-structure run)."""
@@ -729,6 +764,8 @@ class ForceViewerDialog(QDialog):
             return f"MD Trajectory ({count})"
         if kind == "relax":
             return f"Optimization Trajectory ({count})"
+        if self._displacement_run():
+            return f"Finite-Difference Structures ({count}: undisplaced, then displaced)"
         return f"Computed Structures ({count})"
 
     def _step_name(self):
@@ -743,6 +780,22 @@ class ForceViewerDialog(QDialog):
         calculation = data.get("calculation") or ""
         if calculation.endswith("md"):
             return "Last MD step", "Showing the last MD step and its forces"
+        if self._displacement_run():
+            return (
+                "Undisplaced (reference)",
+                (
+                    "Showing the undisplaced structure, whose results describe the run; "
+                    "the other steps are VASP's displaced copies"
+                ),
+            )
+        if "relax" in calculation and data.get("converged") is None:
+            return (
+                "Last step (convergence unknown)",
+                (
+                    "Showing the last computed structure: whether the optimization "
+                    "converged cannot be told from this file"
+                ),
+            )
         if "relax" in calculation and not data.get("converged"):
             return (
                 "Last step (not converged)",
@@ -766,7 +819,24 @@ class ForceViewerDialog(QDialog):
         return len(self.traj_steps)
 
     def on_trajectory_change(self, val):
-        """Handle trajectory step change"""
+        """Show the step the slider selects."""
+        try:
+            self._show_step(val)
+        # Qt slot: a slot must never crash the app (CONTRIBUTING.md 4B)
+        except Exception as e:  # pylint: disable=broad-exception-caught
+            logging.exception("Force analysis: showing step %s failed", val)
+            notify(self, f"Forces: could not show step {val + 1}: {e}", 5000)
+
+    def _step_label(self, val):
+        """The slider label of step *val*, naming the undisplaced and displaced copies."""
+        num_steps = len(self.traj_steps)
+        label = f"Step {val + 1}/{num_steps}"
+        if self._displacement_run():
+            label += " (undisplaced)" if val == 0 else " (displaced copy)"
+        return label
+
+    def _show_step(self, val):
+        """Fill the table, labels and 3D view for step *val* (len(traj_steps): final)."""
         self.current_step_idx = val
         num_steps = len(self.traj_steps)
 
@@ -777,11 +847,7 @@ class ForceViewerDialog(QDialog):
             self.traj_info.setText(final_info)
             final = self._final_step()
 
-            # Show convergence from the LAST trajectory step if it represents the same state
-            # (which it usually does in a completed optimization)
-            last_conv = {}
-            if self.traj_steps:
-                last_conv = self.traj_steps[-1].get("convergence", {})
+            last_conv = final.get("convergence") or {}
 
             if last_conv:
                 self._update_conv_label(last_conv)
@@ -813,7 +879,7 @@ class ForceViewerDialog(QDialog):
             # Historical step
             step = self.traj_steps[val]
             energy = step.get("energy_ry")
-            self.traj_label.setText(f"Step {val + 1}/{num_steps}")
+            self.traj_label.setText(self._step_label(val))
             self.traj_info.setText(
                 f"Energy: {energy * RY_TO_EV:.6f} eV"
                 if energy is not None
@@ -863,12 +929,21 @@ class ForceViewerDialog(QDialog):
         }
 
         items = []
+        cell_relax = self._cell_relax()
         for k, v in conv.items():
             if isinstance(v, dict):
                 dn = display_keys.get(k.lower(), k.title())
                 status = v.get("converged", "??").upper()
                 # Status determines color of the whole line
-                if status == "YES":
+                if (
+                    status == "YES"
+                    and cell_relax
+                    and k.lower() in ("max gradient", "rms gradient")
+                ):
+                    # ISIF >= 3: VASP also waits for the stress.
+                    color = "#28a745"
+                    status_text = " (YES, forces only)"
+                elif status == "YES":
                     color = "#28a745"  # Green
                     status_text = f" ({status})"
                 elif status == "NO":
@@ -929,11 +1004,8 @@ class ForceViewerDialog(QDialog):
             if fresh is None:  # cancelled by the user
                 return
 
-            # Refresh in place — the other dialogs hold this parser object.
-            self.parser.data.clear()
-            self.parser.data.update(fresh.data)
-            self.parser.lines = fresh.lines
-            self.parser.raw_content = fresh.raw_content
+            adopt_parser_state(self.parser, fresh)
+            self._refresh_main_window()
 
             # Update local state
             self.gradients = self.parser.data.get("gradients", [])
@@ -972,11 +1044,22 @@ class ForceViewerDialog(QDialog):
             if self.btn_visualize.isChecked():
                 self.update_vectors()
 
+            if getattr(self, "graph_dlg", None) is not None:
+                self.show_convergence_graph()
+
         # Qt slot: a slot must never crash the app (CONTRIBUTING.md 4B)
         except Exception as e:  # pylint: disable=broad-exception-caught
+            logging.exception("Force analysis: reloading %s failed", self.parser.filename)
             QMessageBox.critical(self, "Error", f"Failed to reload data: {e}")
         finally:
             self._reloading = False
+
+    def _refresh_main_window(self):
+        """Let the analyzer window show the reloaded run's status and buttons."""
+        for name in ("update_file_info_labels", "update_button_states"):
+            method = getattr(self.parent_dlg, name, None)
+            if callable(method):
+                method()
 
     def update_structure(self, atoms, coords, lattice=None):
         """Update the 3D structure visualization using RDKit"""
@@ -985,7 +1068,12 @@ class ForceViewerDialog(QDialog):
             from rdkit.Geometry import Point3D
 
             from .utils import determine_bonds_without_dummies, normalize_atom_symbol
-        except ImportError:
+        except ImportError as e:
+            logging.warning(
+                "Force analysis: RDKit is unavailable, the 3D view is not redrawn: %s",
+                e,
+            )
+            notify(self, "Forces: RDKit is unavailable; the 3D view is not redrawn", 5000)
             return
 
         if not hasattr(self, "_pt"):
@@ -995,6 +1083,7 @@ class ForceViewerDialog(QDialog):
         conf = Chem.Conformer()  # pylint: disable=no-member
         pt = self._pt
 
+        sym = None
         try:
             for i, sym in enumerate(atoms):
                 sym = normalize_atom_symbol(sym)
@@ -1003,7 +1092,15 @@ class ForceViewerDialog(QDialog):
                 conf.SetAtomPosition(
                     i, Point3D(coords[i][0], coords[i][1], coords[i][2])
                 )
-        except (RuntimeError, AttributeError, IndexError, ValueError):
+        except (RuntimeError, AttributeError, IndexError, ValueError) as e:
+            logging.warning(
+                "Force analysis: building the 3D structure failed at atom %r: %s",
+                sym,
+                e,
+            )
+            notify(
+                self, f"Forces: the 3D view was not redrawn (atom {sym!r}: {e})", 5000
+            )
             return
 
         mol.AddConformer(conf)
@@ -1173,7 +1270,12 @@ class ForceViewerDialog(QDialog):
 
         # C++ library boundary: RDKit/VTK/pyvista exceptions do not map to Python types
         except Exception as e:  # pylint: disable=broad-exception-caught
-            logging.warning("Error drawing force vectors: %s", e)
+            logging.warning(
+                "Force analysis: drawing the force vectors of step %s failed: %s",
+                self.current_step_idx,
+                e,
+            )
+            notify(self, f"Forces: could not draw the force vectors: {e}", 5000)
 
     def clear_vectors(self):
         """Clear all force vector actors"""
@@ -1205,7 +1307,13 @@ class ForceViewerDialog(QDialog):
     def closeEvent(self, event):
         """Clean up when dialog closes"""
         self._is_closing = True
-        self.clear_vectors()
+        try:
+            self.clear_vectors()
+        # Event handler: at host shutdown VTK may raise untyped errors
+        except Exception as e:  # pylint: disable=broad-exception-caught
+            logging.warning(
+                "Force analysis: removing the force vectors on close failed: %s", e
+            )
         self.save_settings()
         if getattr(self, "graph_dlg", None) is not None:
             try:
