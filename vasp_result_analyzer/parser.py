@@ -184,6 +184,7 @@ class VASPParser:
             "kpoint_list": [],  # [{"k": [kx, ky, kz] (2pi/alat), "weight"}]
             "kpoints_fractional": [],
             "kpoints_mode": None,  # VASP's generation param, e.g. "Gamma", "listgenerated"
+            "band_warnings": [],  # why k points or eigenvalues were left out
             "converged": False,  # None: unknown (a cell relaxation without OUTCAR)
             "stopped_by_stopcar": False,
             "outcar_read": False,  # the OUTCAR beside the file is of this run
@@ -686,10 +687,7 @@ class VASPParser:
             return
         lattice = self.data["lattice"]
         kpoints_el = root.find("kpoints")
-        fractional = _varray(kpoints_el, "kpointlist")
-        weights = [row[0] for row in _varray(kpoints_el, "weights")]
-        generation = kpoints_el.find("generation") if kpoints_el is not None else None
-        mode = generation.get("param") if generation is not None else None
+        fractional, weights, mode = self._kpoint_table(kpoints_el, "k-point list")
         self.data["kpoints_mode"] = mode
         self.data["kpoints_fractional"] = fractional
         if mode == "listgenerated" and self.data["calculation"] == "nscf":
@@ -728,13 +726,51 @@ class VASPParser:
         channels = _eigenvalues(calc.find("eigenvalues"))
         if not channels:
             return
+        counts = sorted({len(values) for values, _occupations in channels})
+        if counts != [len(fractional)]:
+            # A row lost or repeated somewhere: no eigenvalue set can be put at its k point.
+            self._band_warning(
+                f"Eigenvalues left out: {', '.join(map(str, counts))} k points"
+                f" have eigenvalues, the k-point list has {len(fractional)}"
+            )
+            return
         # vasprun.xml prints occupations to four decimals: summing them gives
         # the magnetization only roughly, so it comes from OSZICAR instead.
-        if len(channels) == 2:
-            eigen = {"up": channels[0][0], "down": channels[1][0]}
-        else:
-            eigen = {"none": channels[0][0]}
-        self.data["bands"] = {"kpoints": cartesian, "eigenvalues": eigen}
+        self.data["bands"] = {"kpoints": cartesian, "eigenvalues": _channel_names(channels)}
+
+    def _kpoint_table(self, element, what):
+        """(fractional rows, weights, generation param) of a ``<kpoints>`` element.
+
+        A row without three numbers keeps its place with non-finite
+        coordinates; weights that are not one number per k point are dropped.
+        """
+        rows = _varray(element, "kpointlist")
+        fractional = [row if len(row) == 3 else [float("nan")] * 3 for row in rows]
+        unreadable = [n for n, row in enumerate(rows, start=1) if len(row) != 3]
+        if unreadable:
+            self._band_warning(
+                f"{what}: k point(s) {_format_indices(unreadable)} without three"
+                " coordinates, kept with unknown coordinates"
+            )
+        weight_rows = _varray(element, "weights")
+        weights = [row[0] if len(row) == 1 else float("nan") for row in weight_rows]
+        if weight_rows and (
+            len(weights) != len(fractional) or not all(map(math.isfinite, weights))
+        ):
+            self._band_warning(
+                f"{what}: the weights are unreadable or not one per k point;"
+                " the DOS and a weight-0 band path are left out"
+            )
+            weights = []
+        generation = element.find("generation") if element is not None else None
+        mode = generation.get("param") if generation is not None else None
+        return fractional, weights, mode
+
+    def _band_warning(self, text):
+        logging.warning(
+            "VASP: reading the eigenvalues of %s: %s", self.filename or "vasprun.xml", text
+        )
+        self.data["band_warnings"].append(text)
 
     def parse_status(self):
         """How the run ended, from what the file holds."""
@@ -1125,6 +1161,18 @@ def _cartesian_kpoints(fractional, lattice):
     ]
 
 
+def _format_indices(indices, shown=5):
+    text = ", ".join(map(str, indices[:shown]))
+    return text + (f" and {len(indices) - shown} more" if len(indices) > shown else "")
+
+
+def _channel_names(channels):
+    """{"none"} or {"up", "down"}: eigenvalues per k point of each spin set."""
+    if len(channels) == 2:
+        return {"up": channels[0][0], "down": channels[1][0]}
+    return {"none": channels[0][0]}
+
+
 def _eigenvalues(element):
     """[(values per k, occupations per k) per spin] from ``<eigenvalues>``."""
     if element is None:
@@ -1138,8 +1186,9 @@ def _eigenvalues(element):
         values, occupations = [], []
         for kpoint in spin.findall("set"):
             rows = [_vector(r) for r in kpoint.findall("r")]
-            values.append([r[0] for r in rows if r])
-            occupations.append([r[1] for r in rows if len(r) > 1])
+            # An unreadable row keeps its band's place.
+            values.append([r[0] if r else float("nan") for r in rows])
+            occupations.append([r[1] if len(r) > 1 else float("nan") for r in rows])
         channels.append((values, occupations))
     return channels
 

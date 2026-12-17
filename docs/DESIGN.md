@@ -82,6 +82,11 @@ behind the progress dialog:
   VASP's own EDIFFG test on the last step. An OSZICAR with the same ionic
   steps and final energy gives the total magnetization (a vector for a
   noncollinear run); without one, none is shown.
+- **Damaged k points.** A k-point row without three numbers keeps its place
+  with unknown coordinates; weights that are not one number per k point are
+  dropped (no DOS); eigenvalue sets whose count differs from the k-point
+  list's are left out, since none can be put at its k point. Each case is
+  logged and listed under `band_warnings` (Properties: "Bands note").
 - **Linear response.** IBRION 7 and 8 append their perturbation iterations
   to the ionic step's `<scstep>` list; the SCF trace ends at the first step
   with the step's final energy.

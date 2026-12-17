@@ -8,7 +8,10 @@ k-point rows in Properties. Expected values are worked out by hand in the
 comments of tests/test_parser_round2.py.
 """
 
+import io
+import contextlib
 import os
+import re
 import sys
 import tempfile
 import unittest
@@ -19,12 +22,15 @@ from _parser_loader import load_standalone_parser
 from test_parser_round2 import (
     HAVE_SAMPLES,
     SAMPLES,
+    replace_row,
+    rows_of,
     sample,
     with_ibrion,
 )
 
 P = load_standalone_parser("vasp_parser_round2_windows")
 FORCES = gui_harness.load_isolated("force_analysis")
+PROPS = gui_harness.load_isolated("property_analysis")
 CLI = gui_harness.load_isolated("cli")
 
 
@@ -83,6 +89,18 @@ class TestSaddlePointWindows(unittest.TestCase):
                 lines = CLI.summary_lines(path, data)
                 self.assertIn(f"Calculation: {kind}", lines)
                 self.assertIn(f"Steps:       {n}{suffix}", lines)
+
+
+@unittest.skipUnless(HAVE_SAMPLES, "no sample outputs")
+class TestBandNotesInProperties(unittest.TestCase):
+    def test_short_row_noted(self):
+        text = sample("si_scf")
+        first = rows_of(text, "kpointlist")[0].split()
+        with contextlib.redirect_stderr(io.StringIO()), self.assertLogs(level="WARNING"):
+            data = parse(replace_row(text, "kpointlist", 0, " ".join(first[:2]))).data
+        notes = [v for k, v in PROPS.property_rows(data) if k == "Bands note"]
+        self.assertEqual(len(notes), 1)
+        self.assertTrue(re.match(r"k-point list: k point\(s\) 1 without", notes[0]))
 
 
 if __name__ == "__main__":

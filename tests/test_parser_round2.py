@@ -13,6 +13,7 @@ reading of pymatgen's Vasprun (``<eigenvalues_kpoints_opt>`` inside
 blocks' layout, and a ``<dos comment="kpoints_opt">`` beside the main DOS).
 """
 
+import math
 import os
 import re
 import shutil
@@ -38,6 +39,95 @@ def parse(text, path=""):
     parser = P.VASPParser()
     parser.load_from_memory(text, path)
     return parser
+
+
+def varray_span(text, name):
+    """(start, end) of the rows of ``<varray name=name>``."""
+    start = text.index(f'name="{name}"')
+    return start, text.index("</varray>", start)
+
+
+def rows_of(text, name):
+    start, end = varray_span(text, name)
+    return re.findall(r"<v>([^<]*)</v>", text[start:end])
+
+
+def replace_row(text, name, n, new):
+    """*text* with the text of row *n* (from 0) of a varray replaced by *new*."""
+    start, end = varray_span(text, name)
+    matches = list(re.finditer(r"<v>([^<]*)</v>", text[start:end]))
+    m = matches[n]
+    return text[: start + m.start(1)] + new + text[start + m.end(1) :]
+
+
+def drop_row(text, name, n):
+    start, end = varray_span(text, name)
+    m = list(re.finditer(r"\s*<v>[^<]*</v>", text[start:end]))[n]
+    return text[: start + m.start()] + text[start + m.end() :]
+
+
+@unittest.skipUnless(HAVE_SAMPLES, "no sample outputs")
+class TestDamagedKpointRows(unittest.TestCase):
+    """V58: a k-point row without three numbers no longer aborts the load."""
+
+    def setUp(self):
+        self.text = sample("si_scf")
+        self.n_k = len(rows_of(self.text, "kpointlist"))
+        self.good = parse(self.text).data
+
+    def test_short_row_keeps_its_place(self):
+        first = rows_of(self.text, "kpointlist")[0].split()
+        damaged = replace_row(self.text, "kpointlist", 0, " ".join(first[:2]))
+        with self.assertLogs(level="WARNING") as logs:
+            data = parse(damaged).data
+        self.assertEqual(data["termination_status"], "Terminated normally")
+        self.assertEqual(len(data["bands"]["kpoints"]), self.n_k)
+        self.assertTrue(all(math.isnan(v) for v in data["bands"]["kpoints"][0]))
+        # Every other k point, and every eigenvalue, is where it was.
+        self.assertEqual(data["bands"]["kpoints"][1:], self.good["bands"]["kpoints"][1:])
+        self.assertEqual(data["bands"]["eigenvalues"], self.good["bands"]["eigenvalues"])
+        self.assertIn("k point(s) 1 without three coordinates", logs.output[0])
+        self.assertEqual(len(data["band_warnings"]), 1)
+
+    def test_any_number_dropped_from_any_row_loads(self):
+        for name in ("kpointlist", "weights"):
+            for n, row in enumerate(rows_of(self.text, name)):
+                shorter = " ".join(row.split()[:-1])
+                with self.subTest(varray=name, row=n), self.assertLogs(level="WARNING"):
+                    data = parse(replace_row(self.text, name, n, shorter)).data
+                    self.assertEqual(data["termination_status"], "Terminated normally")
+
+    def test_unreadable_weight_drops_the_weights_not_the_bands(self):
+        with self.assertLogs(level="WARNING") as logs:
+            data = parse(replace_row(self.text, "weights", 3, " ")).data
+        self.assertEqual(data["kpoint_list"], [])
+        self.assertEqual(data["band_path_indices"], [])
+        self.assertEqual(len(data["bands"]["kpoints"]), self.n_k)
+        self.assertIn("weights are unreadable", logs.output[0])
+
+    def test_lost_row_leaves_the_eigenvalues_out(self):
+        # 15 coordinates for 16 eigenvalue sets: which set lost its k point is unknown.
+        with self.assertLogs(level="WARNING") as logs:
+            data = parse(drop_row(self.text, "kpointlist", 5)).data
+        self.assertIsNone(data["bands"])
+        self.assertEqual(data["termination_status"], "Terminated normally")
+        self.assertIn(f"the k-point list has {self.n_k - 1}", logs.output[-1])
+        # The energy and structure do not depend on it.
+        self.assertEqual(data["final_energy_ev"], self.good["final_energy_ev"])
+
+    def test_empty_eigenvalue_row_keeps_the_band_index(self):
+        text = synthetic.si_scf()
+        nbands = int(re.search(r'name="NBANDS">(\d+)', text).group(1))
+        first = text.index("<r>", text.index("<eigenvalues>"))
+        third = first
+        for _ in range(2):
+            third = text.index("<r>", third + 1)
+        damaged = text[: third + 3] + " " + text[text.index("</r>", third) :]
+        data = parse(damaged).data
+        levels = data["bands"]["eigenvalues"]["none"][0]
+        self.assertEqual(len(levels), nbands)
+        self.assertTrue(math.isnan(levels[2]))
+        self.assertEqual(levels[3], parse(text).data["bands"]["eigenvalues"]["none"][0][3])
 
 
 def with_ibrion(text, ibrion, nsw=None):
