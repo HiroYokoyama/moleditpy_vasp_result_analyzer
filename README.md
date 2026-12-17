@@ -139,6 +139,12 @@ removed (only the potential's name is left). See [tests/sample_outputs/NOTICE](t
 If you need to regenerate these files, you will need your own VASP
 installation, licence and POTCAR files.
 
-## License
+## License & Disclaimer
 
 LGPL-3.0-or-later. See [LICENSING.md](LICENSING.md).
+
+Provided *as is* without warranty of any kind, and the author assumes no
+responsibility or liability for the results. Users are responsible for
+checking and validating the results before using them, especially in
+publications. If you find a bug, please
+[open an issue](https://github.com/HiroYokoyama/moleditpy_vasp_result_analyzer/issues).
