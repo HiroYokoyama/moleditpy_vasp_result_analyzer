@@ -116,6 +116,15 @@ invented numbers) cover the parser's edge cases. POTCAR
 files are licensed VASP data and are never committed. The design is in
 [docs/DESIGN.md](docs/DESIGN.md).
 
+`tests/` runs with PySide6 stubbed out, as CI does. `tests_qt/` drives the
+real windows under PySide6 (offscreen) on every sample run: each window
+opens and is freed when closed, the worker-thread load is cancelled by its
+button and by Esc, Save GIF, File > New. It runs locally only, not in CI:
+
+```bash
+python run_tests.py tests_qt
+```
+
 ## License Note on Sample Output Files
 
 The test fixtures in `tests/sample_outputs/` are input and output files of
