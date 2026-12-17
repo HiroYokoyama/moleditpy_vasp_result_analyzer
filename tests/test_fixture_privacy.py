@@ -52,6 +52,15 @@ class TestSanitizer(unittest.TestCase):
         self.assertEqual(out.count("<path>"), 2)
         self.assertEqual(S.problems(out, ["lab-machine", "someone"]), [])
 
+    def test_cluster_paths_and_host_names_are_refused(self):
+        for text in (
+            " running in /lustre/projects/someone/si_scf\n",
+            " WAVECAR read from /gpfs/fs1/u/someone/run\n",
+            " srun: job 4242 on node042.hpc.example-univ.ac.jp\n",
+        ):
+            with self.subTest(text=text):
+                self.assertTrue(S.problems(text))
+
     def test_preamble_is_dropped_on_request(self):
         text = "MPI warning\nHost: x\n running    4 mpi-ranks, on    1 nodes\n"
         out = S.sanitize(text, strip_preamble=True)
