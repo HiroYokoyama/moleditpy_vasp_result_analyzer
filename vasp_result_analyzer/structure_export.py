@@ -93,20 +93,37 @@ def to_cif(atoms, coords, lattice, title="structure"):
     return "\n".join(lines) + "\n"
 
 
-# pylint: disable-next=too-many-arguments,too-many-positional-arguments
-def to_poscar(atoms, coords, lattice, title="structure", free_axes=None):
-    """VASP 5 POSCAR text: the cell as given, atoms grouped by element, Direct.
+def _species_groups(atoms, atom_types):
+    """[(element, [atom indices])] in POSCAR order: by atom type, else by element."""
+    if atom_types and len(atom_types) == len(atoms):
+        keys = atom_types
+    else:
+        keys = atoms
+    order = []
+    for key in keys:
+        if key not in order:
+            order.append(key)
+    groups = []
+    for key in order:
+        indices = [i for i, k in enumerate(keys) if k == key]
+        groups.append((atoms[indices[0]], indices))
+    return groups
 
-    POSCAR needs each element's atoms together, so the atoms are reordered,
-    keeping their order within each element. With *free_axes* (per atom,
-    which of x, y, z may move) the file has Selective dynamics flags.
+
+# pylint: disable-next=too-many-arguments,too-many-positional-arguments
+def to_poscar(atoms, coords, lattice, title="structure", free_axes=None, atom_types=None):
+    """VASP 5 POSCAR text: the cell as given, atoms grouped by type, Direct.
+
+    POSCAR needs each type's atoms together. With *atom_types* (the run's
+    POTCAR entry per atom) the run's own groups are kept, so two entries of
+    one element (Fe1, Fe2 with different U) stay apart; without them atoms
+    are grouped by element, keeping their order within each. With
+    *free_axes* (per atom, which of x, y, z may move) the file has
+    Selective dynamics flags.
     """
     frac, lattice = _check(atoms, coords, lattice)
-    order = []
-    for element in atoms:
-        if element not in order:
-            order.append(element)
-    indices = [i for element in order for i, a in enumerate(atoms) if a == element]
+    groups = _species_groups(atoms, atom_types)
+    indices = [i for _, members in groups for i in members]
     fixed = free_axes and any(not all(axes) for axes in free_axes)
     partial_fixed = fixed and any(
         any(axes) and not all(axes) for axes in free_axes
@@ -115,8 +132,8 @@ def to_poscar(atoms, coords, lattice, title="structure", free_axes=None):
     lines = [title.replace("\n", " ") or "structure", "1.0"]
     for vector in lattice:
         lines.append("  " + " ".join(f"{v:16.10f}" for v in vector))
-    lines.append("  " + " ".join(f"{e:>4}" for e in order))
-    lines.append("  " + " ".join(f"{atoms.count(e):>4}" for e in order))
+    lines.append("  " + " ".join(f"{e:>4}" for e, _ in groups))
+    lines.append("  " + " ".join(f"{len(members):>4}" for _, members in groups))
     if fixed:
         lines.append("Selective dynamics")
     lines.append("Cartesian" if use_cartesian else "Direct")
@@ -131,12 +148,14 @@ def to_poscar(atoms, coords, lattice, title="structure", free_axes=None):
 
 
 # pylint: disable-next=too-many-arguments,too-many-positional-arguments
-def structure_text(fmt, atoms, coords, lattice, title="structure", free_axes=None):
+def structure_text(
+    fmt, atoms, coords, lattice, title="structure", free_axes=None, atom_types=None
+):
     """The text of *fmt* ("cif" or "poscar")."""
     if fmt == "cif":
         return to_cif(atoms, coords, lattice, title)
     if fmt == "poscar":
-        return to_poscar(atoms, coords, lattice, title, free_axes)
+        return to_poscar(atoms, coords, lattice, title, free_axes, atom_types)
     raise ValueError(f"Unknown format: {fmt}")
 
 
@@ -161,10 +180,12 @@ def format_of(path, chosen_filter=""):
 
 
 # pylint: disable-next=too-many-arguments,too-many-positional-arguments
-def save_structure(path, chosen_filter, atoms, coords, lattice, title, free_axes=None):
+def save_structure(
+    path, chosen_filter, atoms, coords, lattice, title, free_axes=None, atom_types=None
+):
     """Write the structure to *path* in the format its name or filter picks."""
     fmt = format_of(path, chosen_filter)
-    text = structure_text(fmt, atoms, coords, lattice, title, free_axes)
+    text = structure_text(fmt, atoms, coords, lattice, title, free_axes, atom_types)
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write(text)
     return fmt
@@ -172,7 +193,7 @@ def save_structure(path, chosen_filter, atoms, coords, lattice, title, free_axes
 
 # pylint: disable-next=too-many-arguments,too-many-positional-arguments
 def ask_and_save(parent, base_path, structure, title, free_axes=None, suffix="_final"):
-    """Ask for a file and save *structure* ({atoms, coords, lattice}) there.
+    """Ask for a file and save *structure* ({atoms, coords, lattice[, atom_types]}) there.
 
     Returns the path written, or None when cancelled or on an error (shown).
     """
@@ -191,6 +212,7 @@ def ask_and_save(parent, base_path, structure, title, free_axes=None, suffix="_f
             structure.get("lattice") or [],
             title,
             free_axes,
+            structure.get("atom_types"),
         )
     except (OSError, ValueError) as e:
         QMessageBox.critical(parent, "Export Error", str(e))

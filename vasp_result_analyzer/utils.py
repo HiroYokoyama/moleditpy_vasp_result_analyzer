@@ -6,6 +6,7 @@ import math
 import os
 import stat
 import time
+import uuid
 
 # Known dummy / pseudo-atom labels used in quantum-chemistry output files.
 _DUMMY_SYMBOLS: frozenset[str] = frozenset(
@@ -65,9 +66,10 @@ def save_json_atomic(path, data, indent=2):
     The temp file is removed if the write or the replace fails, so a failing
     save cannot leave a growing pile of ``*.json.tmp`` beside the real file.
     """
-    tmp_path = f"{path}.tmp"
+    # Unique per writer, so two running instances never share a temp file.
+    tmp_path = f"{path}.{os.getpid()}.{uuid.uuid4().hex}.tmp"
     try:
-        with open(tmp_path, "w", encoding="utf-8") as f:
+        with open(tmp_path, "x", encoding="utf-8") as f:
             json.dump(data, f, indent=indent)
         _replace_with_retry(tmp_path, path)
     except (OSError, TypeError, ValueError):
@@ -331,6 +333,15 @@ def supercell(atoms, coords, lattice, repeats, isolated=False):
     return make_supercell(cell, repeats)
 
 
+def host_plotter(context, main_window=None):
+    """The host's PyVista plotter: the context's, the main window's, or its 3D manager's."""
+    for owner in (context, main_window):
+        plotter = getattr(owner, "plotter", None)
+        if plotter is not None:
+            return plotter
+    return getattr(getattr(main_window, "view_3d_manager", None), "plotter", None)
+
+
 def draw_cell_box(context, lattice, main_window=None):
     """Draw *lattice* as a box in the host's 3D view, or remove the box.
 
@@ -355,10 +366,7 @@ def draw_cell_box(context, lattice, main_window=None):
     drawn = bool(cell_preview.draw_cell_box(context, cell, names, main_window))
     # The camera's clipping range was set for the atoms alone; without this the
     # parts of the box outside them are cut off.
-    plotter = getattr(context, "plotter", None) or getattr(main_window, "plotter", None)
-    if plotter is None:
-        manager = getattr(main_window, "view_3d_manager", None)
-        plotter = getattr(manager, "plotter", None)
+    plotter = host_plotter(context, main_window)
     if drawn and plotter is not None:
         try:
             plotter.reset_camera_clipping_range()

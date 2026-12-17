@@ -52,6 +52,7 @@ from .utils import (
     determine_bonds_without_dummies,
     draw_cell_box,
     get_default_export_path,
+    host_plotter,
     normalize_atom_symbol,
     notify,
 )
@@ -94,6 +95,8 @@ class TrajectoryResultDialog(QDialog):
         attach_cell=True,
         restore_structure=None,
         free_axes=None,
+        parent_dlg=None,
+        atom_types=None,
     ):
         super().__init__()
         self.setWindowTitle(title)
@@ -112,8 +115,12 @@ class TrajectoryResultDialog(QDialog):
         self.output_path = output_path
         # Called on close to put the hub's final structure back in the main window.
         self.restore_structure = restore_structure
+        # The hub: parentless here, so its File > New flag is read through this.
+        self.parent_dlg = parent_dlg
         # Per atom, which of x, y, z may move: Selective dynamics in a POSCAR.
         self.free_axes = free_axes
+        # Per atom, its POTCAR entry, so a POSCAR export keeps the run's groups.
+        self.atom_types = atom_types
 
         # Filtering setup
         self.all_steps = steps
@@ -133,6 +140,8 @@ class TrajectoryResultDialog(QDialog):
         self.show_coord_x = has_coord_values
         self.use_log_scale = False
         self.is_playing = False
+        self._is_closing = False
+        self._gif_saving = False
         self.timer = QTimer()
         self.timer.timeout.connect(self.next_frame)
         # pylint: disable-next=no-member
@@ -710,7 +719,16 @@ class TrajectoryResultDialog(QDialog):
                 conf.SetAtomPosition(
                     i, Point3D(coords[i][0], coords[i][1], coords[i][2])
                 )
-        except (RuntimeError, AttributeError, IndexError, TypeError, ValueError):
+        except (RuntimeError, AttributeError, IndexError, TypeError, ValueError) as e:
+            logging.warning(
+                "Trajectory: building the molecule of a %d-atom step failed: %s",
+                len(atoms),
+                e,
+            )
+            # Not a message box: this runs for every frame during playback.
+            self.lbl_info.setText(
+                f"{self.lbl_info.text()} | structure could not be drawn: {e}"
+            )
             return
 
         mol.AddConformer(conf)
@@ -929,7 +947,7 @@ class TrajectoryResultDialog(QDialog):
         structure_export.ask_and_save(
             self,
             self.output_path,
-            step,
+            dict(step, atom_types=self.atom_types),
             f"{base or 'structure'}_step{number}",
             self.free_axes,
             suffix=f"_step{number}",
@@ -973,6 +991,7 @@ class TrajectoryResultDialog(QDialog):
                 notify(self, f"Data saved to: {os.path.basename(path)}", 5000)
             # Qt slot: a slot must never crash the app (CONTRIBUTING.md 4B)
             except Exception as e:  # pylint: disable=broad-exception-caught
+                logging.error("Trajectory: saving CSV to %s failed: %s", path, e)
                 QMessageBox.critical(self, "Error", str(e))
 
     # pylint: disable=duplicate-code  # Qt setup mirrors freq_analysis.save_gif; gif_export.py stays PySide6-free
@@ -1028,6 +1047,11 @@ class TrajectoryResultDialog(QDialog):
         if not path.lower().endswith(".gif"):
             path += ".gif"
 
+        plotter = host_plotter(self.context, self.gl_widget)
+        if plotter is None:
+            QMessageBox.warning(self, "Error", "Cannot access 3D plotter for capture.")
+            return
+
         # Stop playback if running
         was_playing = self.is_playing
         if self.is_playing:
@@ -1036,15 +1060,6 @@ class TrajectoryResultDialog(QDialog):
         # Capture logic
         images = []
         original_idx = self.slider.value()
-
-        # Access Plotter from gl_widget?
-        # Ideally gl_widget IS the main window or has controller.
-        # The constructor passed 'gl_widget' which in show_scan is 'self.mw'.
-        mw = self.gl_widget
-
-        if not hasattr(mw, "plotter"):
-            QMessageBox.warning(self, "Error", "Cannot access 3D plotter for capture.")
-            return
 
         self._gif_saving = True
         self.btn_save_gif.setEnabled(False)
@@ -1058,9 +1073,9 @@ class TrajectoryResultDialog(QDialog):
                 QApplication.processEvents()
                 if self._is_closing:
                     break
-                mw.plotter.render()
+                plotter.render()
 
-                img_array = mw.plotter.screenshot(
+                img_array = plotter.screenshot(
                     transparent_background=transparent, return_img=True
                 )
                 if img_array is not None:
@@ -1074,6 +1089,7 @@ class TrajectoryResultDialog(QDialog):
 
         # Qt slot: a slot must never crash the app (CONTRIBUTING.md 4B)
         except Exception as e:  # pylint: disable=broad-exception-caught
+            logging.error("Trajectory: saving GIF to %s failed: %s", path, e)
             if not self._is_closing:
                 QMessageBox.critical(self, "Error", f"Failed to save GIF:\n{e}")
         finally:
@@ -1102,7 +1118,8 @@ class TrajectoryResultDialog(QDialog):
         if getattr(self, "timer", None) is not None and self.timer.isActive():
             self.timer.stop()
         self.is_playing = False  # ensure bond orders run in update_structure below
-        suppress = getattr(self.parent(), "_suppress_restore", False) is True
+        hub = self.parent_dlg if self.parent_dlg is not None else self.parent()
+        suppress = getattr(hub, "_suppress_restore", False) is True
         if not suppress and self.restore_structure is not None:
             try:
                 self.restore_structure()
