@@ -1,7 +1,7 @@
 """Plugin entry points and metadata for the VASP Result Analyzer plugin."""
 
 PLUGIN_NAME = "VASP Result Analyzer"
-PLUGIN_VERSION = "0.3.1"
+PLUGIN_VERSION = "0.3.2"
 PLUGIN_AUTHOR = "HiroYokoyama"
 PLUGIN_DESCRIPTION = (
     "Analyzer for VASP results (vasprun.xml): structure and cell, "

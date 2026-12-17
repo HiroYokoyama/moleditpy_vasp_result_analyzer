@@ -3,6 +3,13 @@
 Dates are those of the releases. Bugs that gave wrong results are marked
 **Wrong results**, with the versions they affected.
 
+## 0.3.2 — 2026-12-18
+
+### Other
+
+- README: installation from the Plugin Explorer, a disclaimer, and an
+  up-to-date feature list. No code changes.
+
 ## 0.3.1 — 2026-12-18
 
 ### Other
