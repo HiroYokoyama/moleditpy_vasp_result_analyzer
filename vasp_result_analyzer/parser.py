@@ -649,7 +649,10 @@ class VASPParser:
             if iterations:
                 traces.append(
                     {
-                        "step": f"SCF {len(traces) + 1}",
+                        # Labelled by ionic step: steps without electronic
+                        # steps (ML force-field steps) leave gaps.
+                        "step": f"SCF {n}",
+                        "ionic_step": n,
                         "iterations": iterations,
                         "converged_energy": iterations[-1]["energy"],
                     }
