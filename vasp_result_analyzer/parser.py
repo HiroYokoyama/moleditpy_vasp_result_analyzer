@@ -194,6 +194,9 @@ class VASPParser:
             "timing": [],
         }
 
+    #: (progress, done, total, label) of the step parse_all is running, or None.
+    _running_step = None
+
     #: (method name, label) in execution order.
     PARSE_STEPS = (
         ("parse_xml", "Reading the XML"),
@@ -220,12 +223,22 @@ class VASPParser:
         step and once when finished; it may raise ``ParseCancelled`` to abort.
         """
         total = len(self.PARSE_STEPS)
-        for done, (method, label) in enumerate(self.PARSE_STEPS):
-            if progress is not None:
-                progress(done, total, label)
-            getattr(self, method)()
+        try:
+            for done, (method, label) in enumerate(self.PARSE_STEPS):
+                if progress is not None:
+                    progress(done, total, label)
+                    self._running_step = (progress, done, total, label)
+                getattr(self, method)()
+        finally:
+            self._running_step = None
         if progress is not None:
             progress(total, total, "Finished")
+
+    def _step_fraction(self, fraction):
+        """Report how much of a long step is done; the callback may cancel it."""
+        if self._running_step is not None:
+            progress, done, total, label = self._running_step
+            progress(done + fraction, total, label)
 
     # -- XML ---------------------------------------------------------------
 
@@ -253,6 +266,8 @@ class VASPParser:
             for start in range(0, len(text), _CHUNK):
                 parser.feed(text[start : start + _CHUNK])
                 self._collect(parser)
+                if start and start % (16 * _CHUNK) == 0:
+                    self._step_fraction(start / len(text))
             parser.close()
             self._collect(parser)
         except ET.ParseError as error:
@@ -480,6 +495,8 @@ class VASPParser:
         energies = []
         skipped = []
         for n, calc in enumerate(self._calculations, start=1):
+            if n % 64 == 0:
+                self._step_fraction(n / len(self._calculations))
             structure = self._structure(calc.find("structure"))
             energy = _named(calc.find("energy"))
             e_ev = energy.get("e_fr_energy")
