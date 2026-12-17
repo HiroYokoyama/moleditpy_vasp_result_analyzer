@@ -107,6 +107,24 @@ invented numbers) cover the parser's edge cases. POTCAR
 files are licensed VASP data and are never committed. The design is in
 [docs/DESIGN.md](docs/DESIGN.md).
 
+## License Note on Sample Output Files
+
+The test fixtures in `tests/sample_outputs/` are input and output files of
+[VASP](https://www.vasp.at/), run on textbook systems (Si, 3C-SiC, bcc Fe,
+fcc Au, a water molecule) and kindly provided by
+[kuwahatakazuaki](https://github.com/kuwahatakazuaki).
+
+VASP is proprietary software distributed under its own license. These files
+are included solely as test fixtures for the parser. They are **excluded from
+this project's LGPL-3.0-or-later license**: they are not source code of this
+project and carry no additional redistribution grant beyond what the general
+scientific community norm considers acceptable for test data. No POTCAR file
+is included; each OUTCAR repeats only the header of the POTCAR it used, as
+VASP writes it. See [tests/sample_outputs/NOTICE](tests/sample_outputs/NOTICE).
+
+If you need to regenerate these files, you will need your own VASP
+installation, licence and POTCAR files.
+
 ## License
 
 LGPL-3.0-or-later. See [LICENSING.md](LICENSING.md).

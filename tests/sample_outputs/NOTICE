@@ -1,0 +1,18 @@
+The files in this directory are input and output files of VASP
+(https://www.vasp.at/), the Vienna Ab initio Simulation Package, run on
+textbook systems (Si, 3C-SiC, bcc Fe, fcc Au, a water molecule in a box).
+They were kindly provided by kuwahatakazuaki
+(https://github.com/kuwahatakazuaki).
+
+VASP is proprietary software distributed under its own license terms. These
+files are included here solely as test fixtures for the parser test suite and
+are NOT covered by the LGPL-3.0-or-later license that governs the source code
+of this project.
+
+No POTCAR file is included: POTCAR files are licensed VASP data and are never
+committed. Each OUTCAR repeats, as VASP writes it, the header of the POTCAR
+it was run with (its name, SHA256, copyright line and parameters), not the
+potential itself.
+
+To regenerate these files you need your own VASP installation, licence and
+POTCAR files.
