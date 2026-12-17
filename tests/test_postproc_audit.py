@@ -156,5 +156,32 @@ class TestFatWeightsOnePass(unittest.TestCase):
             PP.fat_weights(proj, "atom_l"), old_fat_weights(proj, "atom_l")
         )
 
+
+@unittest.skipUnless(HAVE_SAMPLES, "no sample outputs")
+class TestModesMismatch(unittest.TestCase):
+    def test_full_matrix_with_selective_dynamics(self):
+        reference = PP.read_modes(parsed("sic_phonon_gamma"))
+        parser = parsed("sic_phonon_gamma")
+        parser.data["free_axes"] = [[True, True, True], [False, False, False]]
+        data = PP.read_modes(parser)
+        self.assertEqual(data["warning"], "")
+        self.assertEqual(
+            [m["vector"] for m in data["modes"]],
+            [m["vector"] for m in reference["modes"]],
+        )
+
+    def test_mismatch_warns_and_attaches_nothing(self):
+        parser = parsed("sic_phonon_gamma")
+        parser.data["atoms"] = list(parser.data["atoms"]) + ["C"]
+        parser.data["coords"] = list(parser.data["coords"]) + [[1.0, 1.0, 1.0]]
+        with self.assertLogs(level="WARNING"):
+            data = PP.read_modes(parser)
+        self.assertIn("6 rows", data["warning"])
+        self.assertIn("9 free coordinates", data["warning"])
+        top = data["modes"][-1]
+        self.assertAlmostEqual(top["cm1"], TO_CM1, places=2)  # frequencies stay
+        self.assertNotIn("ir", top)
+        self.assertTrue(all(c == 0 for atom in top["vector"] for c in atom))
+
 if __name__ == "__main__":
     unittest.main()

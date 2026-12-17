@@ -561,6 +561,8 @@ class ModesDialog(PlotDialog):
             info.append("ε ion = " + ", ".join(f"{eps[i][i]:.3f}" for i in range(3)))
         if any(m["thz"] < 0 for m in self.modes):
             info.append("negative values are imaginary modes")
+        if data.get("warning"):
+            info.append(data["warning"])
         self.lbl_info.setText("; ".join(info))
 
         has_ir = any("ir" in m for m in self.modes)

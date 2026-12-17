@@ -432,7 +432,8 @@ def read_modes(parser):
     frequency up; an imaginary one has a negative frequency. The vector of
     each mode is its displacement per atom (eigenvector / sqrt(mass)); the
     IR intensity, with Born charges, is sum_a |sum_kb Z*_k,ab u_kb|^2 in
-    e^2/amu.
+    e^2/amu. "warning" says why the displacements are left out when the
+    matrix does not match the structure's free coordinates (else "").
     """
     dynmat = _dynmat(parser)
     if dynmat is None:
@@ -452,11 +453,20 @@ def read_modes(parser):
     coords = list(data.get("coords") or [])
     masses = _masses(parser)
     rows = _free_components(parser, len(atoms))
+    warning = ""
     if len(rows) != len(eigenvalues):
-        rows = [(a, x) for a in range(len(atoms)) for x in range(3)][
-            : len(eigenvalues)
-        ]
-    born = _born_charges(parser)
+        if len(eigenvalues) == 3 * len(atoms):
+            # The matrix covers every atom although selective dynamics fixes some.
+            rows = [(a, x) for a in range(len(atoms)) for x in range(3)]
+        else:
+            warning = (
+                f"The dynamical matrix has {len(eigenvalues)} rows, but the "
+                f"structure has {len(rows)} free coordinates: which atom moves in "
+                "each mode is unknown, so no displacements or IR intensities are shown"
+            )
+            logging.warning("vasprun.xml modes: %s", warning)
+            rows = []
+    born = _born_charges(parser) if rows else []
     factor = 1.0 if "THz" in unit else VASP_TO_THZ
     modes = []
     for value, vector in zip(eigenvalues, vectors):
@@ -499,6 +509,7 @@ def read_modes(parser):
         "epsilon": _tensor(parser, "epsilon"),
         "epsilon_ion": _tensor(parser, "epsilon_ion"),
         "unit": unit or "eV/Angstrom^2/amu",
+        "warning": warning,
     }
 
 
