@@ -31,6 +31,17 @@ _MAGNETIZATION = (
 )
 
 
+# vasprun.xml prints energies to 8 decimals: a change of 0 is below that.
+ZERO_CHANGE_FLOOR = 1e-9
+ZERO_CHANGE_NOTE = "|ΔE| = 0 at vasprun.xml's 1e-8 eV precision (drawn at 1e-9)"
+
+
+def floor_zero_changes(values):
+    """(values with zeros raised to ZERO_CHANGE_FLOOR, indices raised), for a log axis."""
+    raised = [i for i, v in enumerate(values) if v <= 0.0]
+    return [ZERO_CHANGE_FLOOR if v <= 0.0 else v for v in values], raised
+
+
 def has_magnetization(scf_traces):
     """Whether any iteration carries a magnetization (spin-polarized run)."""
     return any(
@@ -131,6 +142,18 @@ class SCFTraceDialog(QDialog):
 
     def update_plot(self):
         """Redraw the SCF energy plot for the selected block (or all blocks)."""
+        try:
+            self._redraw()
+        # Qt slot: a slot must never crash the app (CONTRIBUTING.md 4B)
+        except Exception as e:  # pylint: disable=broad-exception-caught
+            logging.exception(
+                "SCF: drawing the trace for block %s failed",
+                self.combo_steps.currentText(),
+            )
+            notify(self, f"SCF Trace: could not draw the plot: {e}", 5000)
+
+    def _redraw(self):
+        """Draw the selected quantity of the selected block (or all blocks)."""
         idx = self.combo_steps.currentData()
         if idx is None:
             return
@@ -157,14 +180,7 @@ class SCFTraceDialog(QDialog):
                         cumulative_idx += 1
 
             if all_energies:
-                self.ax.plot(
-                    all_iters,
-                    all_energies,
-                    "o-",
-                    color="blue",
-                    linewidth=1.0,
-                    markersize=2,
-                )
+                self._plot_series(key, all_iters, all_energies, 1.0, 2)
 
                 # Add vertical separators and labels
                 for i, sep in enumerate(separators):
@@ -206,9 +222,7 @@ class SCFTraceDialog(QDialog):
             energies = [d[key] for d in points]
 
             if energies:
-                self.ax.plot(
-                    iters, energies, "o-", color="blue", linewidth=1.5, markersize=4
-                )
+                self._plot_series(key, iters, energies, 1.5, 4)
                 self.ax.set_title(f"SCF Trace: {trace.get('step', 'Step')}", pad=15)
                 self.ax.set_xlabel("Iteration")
                 self._format_axis(key, ylabel)
@@ -219,6 +233,26 @@ class SCFTraceDialog(QDialog):
 
         self.figure.tight_layout()
         self.canvas.draw_idle()
+
+    def _plot_series(self, key, xs, ys, linewidth, markersize):
+        """Plot one series; on the log axis of |ΔE|, zeros are drawn at a floor and marked."""
+        raised = []
+        if key == "accuracy":
+            ys, raised = floor_zero_changes(ys)
+        self.ax.plot(
+            xs, ys, "o-", color="blue", linewidth=linewidth, markersize=markersize
+        )
+        if raised:
+            self.ax.plot(
+                [xs[i] for i in raised],
+                [ys[i] for i in raised],
+                "v",
+                color="red",
+                markersize=markersize + 3,
+                linestyle="none",
+                label=ZERO_CHANGE_NOTE,
+            )
+            self.ax.legend(loc="upper right", fontsize=7)
 
     def _format_axis(self, key, ylabel):
         """Label the y axis; the accuracy spans decades, so it is drawn on a log scale."""

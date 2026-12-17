@@ -120,5 +120,52 @@ class TestGifDelay(unittest.TestCase):
         self.assertEqual(delays, [20, 20, 20])
 
 
+class TestScfZeroChange(unittest.TestCase):
+    def test_zeros_raised_to_the_floor(self):
+        values, raised = SCF.floor_zero_changes([1e-3, 0.0, 2e-8, 0.0])
+        self.assertEqual(raised, [1, 3])
+        self.assertEqual(values, [1e-3, SCF.ZERO_CHANGE_FLOOR, 2e-8, SCF.ZERO_CHANGE_FLOOR])
+
+    def test_real_trace_has_no_zero_on_the_log_axis(self):
+        # si_phonon_fd: vasprun prints e_fr_energy to 8 decimals, and the last
+        # electronic step of a converged SCF often repeats the one before it.
+        traces = parsed("si_phonon_fd").data["scf_traces"]
+        dlg = SCF.SCFTraceDialog.__new__(SCF.SCFTraceDialog)
+        dlg.scf_traces = traces
+        dlg.combo_steps = MagicMock()
+        dlg.combo_steps.currentData.return_value = -1
+        dlg.combo_quantity = MagicMock()
+        dlg.combo_quantity.currentData.return_value = "accuracy"
+        dlg.combo_quantity.currentText.return_value = "Energy change |ΔE| (eV)"
+        dlg.ax, dlg.figure, dlg.canvas = MagicMock(), MagicMock(), MagicMock()
+        dlg.update_plot()
+        series = dlg.ax.plot.call_args_list[0][0][1]
+        self.assertTrue(all(v > 0 for v in series))
+        zeros = sum(
+            1
+            for t in traces
+            for d in t["iterations"]
+            if d["accuracy"] is not None and d["accuracy"] == 0.0
+        )
+        self.assertGreater(zeros, 0)
+        marker = dlg.ax.plot.call_args_list[1]
+        self.assertEqual(len(marker[0][0]), zeros)
+        self.assertEqual(marker[1]["label"], SCF.ZERO_CHANGE_NOTE)
+        dlg.ax.set_yscale.assert_called_with("log")
+
+    def test_drawing_error_is_logged_not_raised(self):
+        dlg = SCF.SCFTraceDialog.__new__(SCF.SCFTraceDialog)
+        dlg.scf_traces = [{"step": "SCF 1", "iterations": [{"iter": 1, "energy": -1.0}]}]
+        dlg.combo_steps = MagicMock()
+        dlg.combo_steps.currentData.return_value = 0
+        dlg.combo_quantity = MagicMock()
+        dlg.combo_quantity.currentData.return_value = "energy"
+        dlg.ax, dlg.figure, dlg.canvas = MagicMock(), MagicMock(), MagicMock()
+        dlg.ax.plot.side_effect = ValueError("bad data")
+        with self.assertLogs(level=logging.ERROR) as logs:
+            dlg.update_plot()
+        self.assertIn("SCF: drawing the trace", logs.output[0])
+
+
 if __name__ == "__main__":
     unittest.main()
