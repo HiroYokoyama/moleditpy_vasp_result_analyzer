@@ -1,0 +1,32 @@
+ running    4 mpi-ranks, on    1 nodes
+ distrk:  each k-point on    4 cores,    1 groups
+ distr:  one band on    1 cores,    4 groups
+ vasp.6.5.1 10Mar25 (build Jul 17 2026 21:06:10) complex                        
+  
+ POSCAR found type information on POSCAR Au
+ POSCAR found :  1 types and       1 ions
+ scaLAPACK will be used
+ LDA part: xc-table for (Slater+PW92), standard interpolation
+ WARNING: stress and forces are not correct
+ POSCAR, INCAR and KPOINTS ok, starting setup
+ FFT: planning ... GRIDC
+ FFT: planning ... GRID_SOFT
+ FFT: planning ... GRID
+ WAVECAR not read
+ reading imaginary part of occupancies ...
+ charge-density read from file: Au                                      
+ reading imaginary part of occupancies ...
+ magnetization density read from file 1
+ reading imaginary part of occupancies ...
+ magnetization density read from file 2
+ reading imaginary part of occupancies ...
+ magnetization density read from file 3
+ entering main loop
+       N       E                     dE             d eps       ncg     rms          rms(c)
+DAV:   1     0.447638964473E+02    0.44764E+02   -0.47202E+03  2848   0.936E+02
+DAV:   2    -0.337138372889E+01   -0.48135E+02   -0.45394E+02  2856   0.224E+02
+DAV:   3    -0.379542936061E+01   -0.42405E+00   -0.42315E+00  3448   0.224E+01
+DAV:   4    -0.379731272884E+01   -0.18834E-02   -0.18833E-02  2984   0.148E+00
+DAV:   5    -0.379733324074E+01   -0.20512E-04   -0.20512E-04  3128   0.157E-01
+DAV:   6    -0.379733350712E+01   -0.26638E-06   -0.26586E-06  2056   0.185E-02
+   1 F= -.37973335E+01 E0= -.37969083E+01  d E =-.850391E-03  mag=    -0.0000     0.0000    -0.0000

@@ -1,0 +1,12 @@
+SYSTEM = Si finite-difference phonon
+PREC = Normal
+LWAVE = .FALSE.
+LCHARG = .FALSE.
+ENCUT = 300
+ISMEAR = 0
+SIGMA = 0.05
+EDIFF = 1E-8
+IBRION = 5
+POTIM = 0.015
+NFREE = 2
+NSW = 1

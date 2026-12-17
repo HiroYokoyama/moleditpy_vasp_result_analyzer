@@ -1,0 +1,9 @@
+SYSTEM = Si scf unconverged
+PREC = Normal
+LWAVE = .FALSE.
+LCHARG = .FALSE.
+ENCUT = 300
+ISMEAR = 0
+SIGMA = 0.05
+NELM = 3
+EDIFF = 1E-8

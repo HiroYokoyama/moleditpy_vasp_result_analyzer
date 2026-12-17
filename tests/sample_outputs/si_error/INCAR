@@ -1,0 +1,8 @@
+SYSTEM = Si error
+PREC = Normal
+LWAVE = .FALSE.
+LCHARG = .FALSE.
+ENCUT = 300
+ISMEAR = 0
+SIGMA = 0.05
+NBANDS = 2

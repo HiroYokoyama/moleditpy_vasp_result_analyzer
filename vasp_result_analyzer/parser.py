@@ -12,6 +12,8 @@ inside an element: everything up to the last complete ionic step is kept.
 """
 
 import math
+import os
+import re
 import xml.etree.ElementTree as ET
 
 from .constants import BOHR_TO_ANGSTROM, RY_TO_EV
@@ -175,6 +177,9 @@ class VASPParser:
             "kpoints_fractional": [],
             "kpoints_mode": None,  # VASP's generation param, e.g. "Gamma", "listgenerated"
             "converged": False,
+            "stopped_by_stopcar": False,
+            "outcar_read": False,  # the OUTCAR beside the file is of this run
+            "oszicar_read": False,  # likewise the OSZICAR
             "symmetry": None,
             "timing": [],
         }
@@ -187,6 +192,7 @@ class VASPParser:
         ("parse_steps", "Reading ionic steps, energies and forces"),
         ("parse_scf_traces", "Reading SCF iterations"),
         ("parse_bands", "Reading eigenvalues"),
+        ("parse_beside", "Reading OUTCAR and OSZICAR beside the file"),
         ("parse_status", "Reading how the run ended"),
     )
 
@@ -483,7 +489,7 @@ class VASPParser:
         for n, calc in enumerate(self._calculations, start=1):
             iterations = []
             previous = None
-            scsteps = calc.findall("scstep")
+            scsteps = _ground_state_steps(calc)
             for i, scstep in enumerate(scsteps, start=1):
                 energy = _named(scstep.find("energy")).get("e_fr_energy")
                 if energy is None or not math.isfinite(energy):
@@ -548,13 +554,10 @@ class VASPParser:
         channels = _eigenvalues(calc.find("eigenvalues"))
         if not channels:
             return
+        # vasprun.xml prints occupations to four decimals: summing them gives
+        # the magnetization only roughly, so it comes from OSZICAR instead.
         if len(channels) == 2:
             eigen = {"up": channels[0][0], "down": channels[1][0]}
-            moment = 0.0
-            for sign, (_values, occ) in zip((1.0, -1.0), channels):
-                for w, row in zip(weights, occ):
-                    moment += sign * w * sum(row)
-            self.data["total_magnetization"] = moment
         else:
             eigen = {"none": channels[0][0]}
         self.data["bands"] = {"kpoints": cartesian, "eigenvalues": eigen}
@@ -569,7 +572,14 @@ class VASPParser:
         nsw = data["parameters"].get("NSW") or 0
         steps = len(self._calculations)
         missed = data["unconverged_scf"]
-        if not self.complete:
+        error = data["error"]
+        if error is not None:
+            data["termination_status"] = f"Error termination ({error['message']})"
+        elif data["stopped_by_stopcar"]:
+            data["termination_status"] = (
+                f"Stopped by STOPCAR ({steps} complete ionic steps)"
+            )
+        elif not self.complete:
             data["termination_status"] = (
                 f"Running or stopped early ({steps} complete ionic steps)"
             )
@@ -583,13 +593,157 @@ class VASPParser:
             data["termination_status"] = "Terminated (geometry not converged)"
         else:
             data["termination_status"] = "Terminated normally"
-        # VASP stops a relax before NSW only when it reached EDIFFG.
-        data["converged"] = bool(
-            self.complete
-            and calc.endswith("relax")
-            and 0 < steps < max(nsw, 1)
-            and not missed
-        )
+        if not calc.endswith("relax"):
+            data["converged"] = False
+        elif data["outcar_read"]:
+            data["converged"] = self._outcar_reached
+        else:
+            data["converged"] = bool(
+                self.complete
+                and not missed
+                and not data["stopped_by_stopcar"]
+                and self._ediffg_reached()
+            )
+
+    def _ediffg_reached(self):
+        """VASP's own test of EDIFFG on the last ionic step.
+
+        Negative: every free force component below |EDIFFG| (eV/Angstrom);
+        positive: the energy change of the last step below EDIFFG (eV).
+        """
+        steps = self.data["scan_steps"]
+        if not steps:
+            return False
+        ediffg = self.data["parameters"].get("EDIFFG")
+        if not isinstance(ediffg, float):
+            ediffg = 10 * (self.data["parameters"].get("EDIFF") or 1e-4)
+        if ediffg < 0:
+            largest = steps[-1]["convergence"].get("max gradient", {}).get("value")
+            return largest is not None and largest / EV_A_TO_RY_BOHR < -ediffg
+        if len(steps) < 2:
+            return False
+        change = abs(steps[-1]["energy_ry"] - steps[-2]["energy_ry"]) * RY_TO_EV
+        return change < ediffg
+
+    # -- OUTCAR and OSZICAR -------------------------------------------------
+
+    def parse_beside(self):
+        """Read the OUTCAR and OSZICAR beside the file, when they are of this run.
+
+        vasprun.xml has no error message, no sign of a STOPCAR, no "reached
+        required accuracy" and only rounded occupations; OUTCAR and OSZICAR
+        have them. An OUTCAR counts as this run's when it started at the
+        same date and time; an OSZICAR when its ionic steps and final
+        energy agree.
+        """
+        self._outcar_reached = False
+        if self.root is None or not self.filename:
+            return
+        folder = os.path.dirname(os.path.abspath(self.filename))
+        outcar = _read_beside(folder, "OUTCAR")
+        if outcar and self._same_run(outcar):
+            self.data["outcar_read"] = True
+            self._outcar_reached = "reached required accuracy" in outcar
+            self.data["stopped_by_stopcar"] = bool(_STOP.search(outcar))
+            message = _error_message(outcar)
+            if message:
+                self.data["error"] = {"routine": "VASP", "code": None, "message": message}
+        oszicar = _read_beside(folder, "OSZICAR")
+        if oszicar:
+            self._read_oszicar(oszicar)
+
+    def _same_run(self, outcar):
+        generator = _named(self.root.find("generator"))
+        date = (generator.get("date") or "").split()
+        time = (generator.get("time") or "").strip()
+        match = _OUTCAR_DATE.search(outcar)
+        return bool(match and date and match.group(1).split(".") == date and match.group(2) == time)
+
+    def _read_oszicar(self, text):
+        finals = _OSZICAR_STEP.findall(text)
+        steps = self.data["scan_steps"]
+        if not finals or len(finals) != len(steps):
+            return
+        last_ev = float(finals[-1][0])
+        if abs(last_ev - (self.data["final_energy_ev"] or math.inf)) > 1e-4:
+            return
+        self.data["oszicar_read"] = True
+        mag = finals[-1][1].split()
+        if len(mag) == 3:
+            vector = [float(v) for v in mag]
+            self.data["total_magnetization_vector"] = vector
+            self.data["total_magnetization"] = math.sqrt(sum(v * v for v in vector))
+        elif len(mag) == 1:
+            self.data["total_magnetization"] = float(mag[0])
+
+
+#: OUTCAR's start line: "executed on  LinuxIFC date 2026.12.17  18:17:33".
+_OUTCAR_DATE = re.compile(r"executed on\s+\S+\s+date\s+(\S+)\s+(\S+)")
+#: A STOPCAR stop, LSTOP (soft) or LABORT (hard).
+_STOP = re.compile(r"(?:hard|soft) stop (?:was set|encountered)")
+#: An OSZICAR ionic step: its free energy and, for a magnetic run, mag=.
+_OSZICAR_STEP = re.compile(
+    r"^\s*\d+\s+(?:T=.*?)?F=\s*(\S+).*?(?:mag=\s*([-\d.E+\s]+?))?\s*$",
+    re.MULTILINE,
+)
+_BOX_EDGE = re.compile(r"^\s*\|(.*)\|\s*$")
+_ART = re.compile(r"^[\sERO#]+$")
+
+
+def _read_beside(folder, name, max_bytes=50_000_000):
+    path = os.path.join(folder, name)
+    try:
+        if os.path.isfile(path) and os.path.getsize(path) <= max_bytes:
+            with open(path, encoding="latin-1") as f:
+                return f.read()
+    except OSError:
+        pass
+    return ""
+
+
+def _error_message(text):
+    """The text of the last ERROR box VASP printed, or None.
+
+    VASP 6 frames an error in "|" lines, under a banner of the letters
+    E R R O R drawn in E, R, O and #, ending with "I REFUSE TO CONTINUE".
+    """
+    lines = text.splitlines()
+    found = None
+    for i, line in enumerate(lines):
+        if "EEEEEEE  RRRRRR" not in line:
+            continue
+        words = []
+        for follow in lines[i + 1 :]:
+            match = _BOX_EDGE.match(follow)
+            if not match:
+                break
+            body = match.group(1).strip()
+            if not body or _ART.match(body):
+                continue
+            if "I REFUSE TO CONTINUE" in body:
+                break
+            words.append(body)
+        if words:
+            found = " ".join(words)
+    return found
+
+
+def _ground_state_steps(calc):
+    """The ``<scstep>`` elements of the ground-state SCF of one ionic step.
+
+    A linear-response run (IBRION 7, 8) appends its perturbation iterations
+    to the same step; the ground-state SCF ends at the first electronic step
+    whose energy is the step's final energy.
+    """
+    scsteps = calc.findall("scstep")
+    final = _named(calc.find("energy")).get("e_fr_energy")
+    if final is None or not math.isfinite(final):
+        return scsteps
+    for i, scstep in enumerate(scsteps):
+        energy = _named(scstep.find("energy")).get("e_fr_energy")
+        if energy is not None and abs(energy - final) < 1e-6:
+            return scsteps[: i + 1]
+    return scsteps
 
 
 def _format(value):

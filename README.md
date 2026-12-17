@@ -2,9 +2,10 @@
 
 [![MoleditPy](https://img.shields.io/badge/MoleditPy->=5.0.0-3577F7)](https://github.com/HiroYokoyama/python_molecular_editor)
 
-> **Under development.** The windows work on `vasprun.xml`, but they have
-> not yet been checked against a set of VASP runs made for this plugin.
-> Until then, compare what they show with VASP's own files.
+> **Under development.** The parser is checked against 22 VASP 6.5.1 runs
+> (energies, MD temperatures, magnetization and status agree with OSZICAR
+> and OUTCAR), but the windows still show Ry and Ry/Bohr and several VASP
+> results (PDOS, phonon modes, optics) have no window yet.
 
 A [MoleditPy](https://github.com/HiroYokoyama/python_molecular_editor)
 plugin that reads VASP's `vasprun.xml` and shows it the way the Gaussian,
@@ -20,8 +21,11 @@ window per kind of result. It started as a copy of the
   or Extensions > VASP Result Analyzer. Other `.xml` files are passed on to
   whatever else opens them.
 - **Status**: finished, SCF not converged (NELM reached), geometry not
-  converged (NSW reached), or still running / stopped early: a file VASP is
-  still writing keeps every complete ionic step.
+  converged, stopped by STOPCAR, the error VASP stopped with, or still
+  running: a file VASP is still writing keeps every complete ionic step. The
+  OUTCAR and OSZICAR beside the vasprun.xml are read when they are of the
+  same run (error message, STOPCAR, "reached required accuracy", the exact
+  magnetization).
 - **Structure and cell**: the final structure goes into the 3D view with its
   unit cell drawn as a box, and the cell is stored on the molecule for the
   other periodic plugins. A supercell control repeats it a x b x c times.
@@ -64,12 +68,12 @@ python scripts/materialize_shared.py
 python run_tests.py
 ```
 
-The tests use small **synthetic** vasprun.xml files written by
-`tests/synthetic.py`; their numbers are invented. Real VASP outputs of
-textbook systems, kindly provided by
-[kuwahatakazuaki](https://github.com/kuwahatakazuaki), go into
-`tests/sample_outputs/` after
-`tools/sanitize_vasp_output.py` has removed hosts, users and paths. POTCAR
+Real VASP 6.5.1 outputs of textbook systems, kindly provided by
+[kuwahatakazuaki](https://github.com/kuwahatakazuaki), are in
+`tests/sample_outputs/`, cleaned with `tools/sanitize_vasp_output.py`;
+`tests/test_real_outputs.py` checks the parser against the OSZICAR and
+OUTCAR beside each one. Small synthetic files (`tests/synthetic.py`,
+invented numbers) cover the parser's edge cases. POTCAR
 files are licensed VASP data and are never committed. The design is in
 [docs/DESIGN.md](docs/DESIGN.md).
 

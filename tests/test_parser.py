@@ -156,7 +156,8 @@ class TestOther(unittest.TestCase):
         data = parsed("fe_spin_scf.xml").data
         self.assertEqual(set(data["bands"]["eigenvalues"]), {"up", "down"})
         self.assertAlmostEqual(sum(p["weight"] for p in data["kpoint_list"]), 1.0)
-        self.assertAlmostEqual(data["total_magnetization"], 1.0)
+        # Rounded occupations give it only roughly: OSZICAR's value or none.
+        self.assertIsNone(data["total_magnetization"])
 
     def test_molecule_in_a_box(self):
         data = parsed("n2_box.xml").data

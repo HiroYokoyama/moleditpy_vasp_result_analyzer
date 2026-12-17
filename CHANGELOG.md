@@ -12,5 +12,9 @@ Dates are those of the releases. Bugs that gave wrong results are marked
   ionic step.
 - Dropping `OUTCAR`, `OSZICAR` and VASP's other output files opens the
   `vasprun.xml` beside them.
+- The OUTCAR and OSZICAR beside a vasprun.xml give the error VASP stopped
+  with, a STOPCAR stop, the relax convergence and the magnetization.
+- Checked against 22 VASP 6.5.1 runs provided by kuwahatakazuaki.
 - `tools/sanitize_vasp_output.py` prepares sample outputs for the repository
   and refuses POTCAR data.
+- Light purple window theme.

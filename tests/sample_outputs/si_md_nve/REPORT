@@ -1,0 +1,492 @@
+                MDALGO =   1
+         ANDERSEN_PROB =  0.00000000
+               SCALING =       0
+                 CNEXP =     9.000   14.000
+           RANDOM_SEED =         506682278                0                0
+
+   original number of atomic DOF:         45
+   number of independent constraints:      0
+   number of active DOF:                  45
+
+========================================
+         MD step No.       1
+========================================
+
+  Atomic velocities initialized by STEP_tb
+
+  >Energies
+                    E_tot             E_pot             E_kin               EPS                ES
+   e_b>   -0.65682368E+02   -0.66264042E+02    0.58167390E+00    0.00000000E+00    0.00000000E+00
+
+  >Temperature
+               T_sim     T_inst
+   tmprt>    300.000    300.000
+
+  >Thermostat, num. of collisions:                0
+
+           RANDOM_SEED =         506682278              192                0
+
+========================================
+         MD step No.       2
+========================================
+
+  >Energies
+                    E_tot             E_pot             E_kin               EPS                ES
+   e_b>   -0.65682338E+02   -0.66253333E+02    0.57099525E+00    0.00000000E+00    0.00000000E+00
+
+  >Temperature
+               T_sim     T_inst
+   tmprt>    300.000    294.493
+
+  >Thermostat, num. of collisions:                0
+
+           RANDOM_SEED =         506682278              288                0
+
+========================================
+         MD step No.       3
+========================================
+
+  >Energies
+                    E_tot             E_pot             E_kin               EPS                ES
+   e_b>   -0.65682174E+02   -0.66222341E+02    0.54016691E+00    0.00000000E+00    0.00000000E+00
+
+  >Temperature
+               T_sim     T_inst
+   tmprt>    300.000    278.593
+
+  >Thermostat, num. of collisions:                0
+
+           RANDOM_SEED =         506682278              384                0
+
+========================================
+         MD step No.       4
+========================================
+
+  >Energies
+                    E_tot             E_pot             E_kin               EPS                ES
+   e_b>   -0.65681852E+02   -0.66174452E+02    0.49259911E+00    0.00000000E+00    0.00000000E+00
+
+  >Temperature
+               T_sim     T_inst
+   tmprt>    300.000    254.060
+
+  >Thermostat, num. of collisions:                0
+
+           RANDOM_SEED =         506682278              480                0
+
+========================================
+         MD step No.       5
+========================================
+
+  >Energies
+                    E_tot             E_pot             E_kin               EPS                ES
+   e_b>   -0.65681426E+02   -0.66114978E+02    0.43355198E+00    0.00000000E+00    0.00000000E+00
+
+  >Temperature
+               T_sim     T_inst
+   tmprt>    300.000    223.606
+
+  >Thermostat, num. of collisions:                0
+
+           RANDOM_SEED =         506682278              576                0
+
+========================================
+         MD step No.       6
+========================================
+
+  >Energies
+                    E_tot             E_pot             E_kin               EPS                ES
+   e_b>   -0.65680971E+02   -0.66050528E+02    0.36955754E+00    0.00000000E+00    0.00000000E+00
+
+  >Temperature
+               T_sim     T_inst
+   tmprt>    300.000    190.600
+
+  >Thermostat, num. of collisions:                0
+
+           RANDOM_SEED =         506682278              672                0
+
+========================================
+         MD step No.       7
+========================================
+
+  >Energies
+                    E_tot             E_pot             E_kin               EPS                ES
+   e_b>   -0.65680545E+02   -0.65988207E+02    0.30766206E+00    0.00000000E+00    0.00000000E+00
+
+  >Temperature
+               T_sim     T_inst
+   tmprt>    300.000    158.678
+
+  >Thermostat, num. of collisions:                0
+
+           RANDOM_SEED =         506682278              768                0
+
+========================================
+         MD step No.       8
+========================================
+
+  >Energies
+                    E_tot             E_pot             E_kin               EPS                ES
+   e_b>   -0.65680193E+02   -0.65934767E+02    0.25457375E+00    0.00000000E+00    0.00000000E+00
+
+  >Temperature
+               T_sim     T_inst
+   tmprt>    300.000    131.297
+
+  >Thermostat, num. of collisions:                0
+
+           RANDOM_SEED =         506682278              864                0
+
+========================================
+         MD step No.       9
+========================================
+
+  >Energies
+                    E_tot             E_pot             E_kin               EPS                ES
+   e_b>   -0.65679949E+02   -0.65895812E+02    0.21586288E+00    0.00000000E+00    0.00000000E+00
+
+  >Temperature
+               T_sim     T_inst
+   tmprt>    300.000    111.332
+
+  >Thermostat, num. of collisions:                0
+
+           RANDOM_SEED =         506682278              960                0
+
+========================================
+         MD step No.      10
+========================================
+
+  >Energies
+                    E_tot             E_pot             E_kin               EPS                ES
+   e_b>   -0.65679829E+02   -0.65875160E+02    0.19533081E+00    0.00000000E+00    0.00000000E+00
+
+  >Temperature
+               T_sim     T_inst
+   tmprt>    300.000    100.742
+
+  >Thermostat, num. of collisions:                0
+
+           RANDOM_SEED =         506682278             1056                0
+
+========================================
+         MD step No.      11
+========================================
+
+  >Energies
+                    E_tot             E_pot             E_kin               EPS                ES
+   e_b>   -0.65679852E+02   -0.65874496E+02    0.19464398E+00    0.00000000E+00    0.00000000E+00
+
+  >Temperature
+               T_sim     T_inst
+   tmprt>    300.000    100.388
+
+  >Thermostat, num. of collisions:                0
+
+           RANDOM_SEED =         506682278             1152                0
+
+========================================
+         MD step No.      12
+========================================
+
+  >Energies
+                    E_tot             E_pot             E_kin               EPS                ES
+   e_b>   -0.65680000E+02   -0.65893281E+02    0.21328119E+00    0.00000000E+00    0.00000000E+00
+
+  >Temperature
+               T_sim     T_inst
+   tmprt>    300.000    110.000
+
+  >Thermostat, num. of collisions:                0
+
+           RANDOM_SEED =         506682278             1248                0
+
+========================================
+         MD step No.      13
+========================================
+
+  >Energies
+                    E_tot             E_pot             E_kin               EPS                ES
+   e_b>   -0.65680244E+02   -0.65929001E+02    0.24875714E+00    0.00000000E+00    0.00000000E+00
+
+  >Temperature
+               T_sim     T_inst
+   tmprt>    300.000    128.297
+
+  >Thermostat, num. of collisions:                0
+
+           RANDOM_SEED =         506682278             1344                0
+
+========================================
+         MD step No.      14
+========================================
+
+  >Energies
+                    E_tot             E_pot             E_kin               EPS                ES
+   e_b>   -0.65680541E+02   -0.65977626E+02    0.29708440E+00    0.00000000E+00    0.00000000E+00
+
+  >Temperature
+               T_sim     T_inst
+   tmprt>    300.000    153.222
+
+  >Thermostat, num. of collisions:                0
+
+           RANDOM_SEED =         506682278             1440                0
+
+========================================
+         MD step No.      15
+========================================
+
+  >Energies
+                    E_tot             E_pot             E_kin               EPS                ES
+   e_b>   -0.65680852E+02   -0.66034233E+02    0.35338178E+00    0.00000000E+00    0.00000000E+00
+
+  >Temperature
+               T_sim     T_inst
+   tmprt>    300.000    182.258
+
+  >Thermostat, num. of collisions:                0
+
+           RANDOM_SEED =         506682278             1536                0
+
+========================================
+         MD step No.      16
+========================================
+
+  >Energies
+                    E_tot             E_pot             E_kin               EPS                ES
+   e_b>   -0.65681135E+02   -0.66093660E+02    0.41252482E+00    0.00000000E+00    0.00000000E+00
+
+  >Temperature
+               T_sim     T_inst
+   tmprt>    300.000    212.761
+
+  >Thermostat, num. of collisions:                0
+
+           RANDOM_SEED =         506682278             1632                0
+
+========================================
+         MD step No.      17
+========================================
+
+  >Energies
+                    E_tot             E_pot             E_kin               EPS                ES
+   e_b>   -0.65681369E+02   -0.66151083E+02    0.46971477E+00    0.00000000E+00    0.00000000E+00
+
+  >Temperature
+               T_sim     T_inst
+   tmprt>    300.000    242.257
+
+  >Thermostat, num. of collisions:                0
+
+           RANDOM_SEED =         506682278             1728                0
+
+========================================
+         MD step No.      18
+========================================
+
+  >Energies
+                    E_tot             E_pot             E_kin               EPS                ES
+   e_b>   -0.65681534E+02   -0.66202449E+02    0.52091429E+00    0.00000000E+00    0.00000000E+00
+
+  >Temperature
+               T_sim     T_inst
+   tmprt>    300.000    268.663
+
+  >Thermostat, num. of collisions:                0
+
+           RANDOM_SEED =         506682278             1824                0
+
+========================================
+         MD step No.      19
+========================================
+
+  >Energies
+                    E_tot             E_pot             E_kin               EPS                ES
+   e_b>   -0.65681638E+02   -0.66244739E+02    0.56310079E+00    0.00000000E+00    0.00000000E+00
+
+  >Temperature
+               T_sim     T_inst
+   tmprt>    300.000    290.421
+
+  >Thermostat, num. of collisions:                0
+
+           RANDOM_SEED =         506682278             1920                0
+
+========================================
+         MD step No.      20
+========================================
+
+  >Energies
+                    E_tot             E_pot             E_kin               EPS                ES
+   e_b>   -0.65681675E+02   -0.66276042E+02    0.59436708E+00    0.00000000E+00    0.00000000E+00
+
+  >Temperature
+               T_sim     T_inst
+   tmprt>    300.000    306.547
+
+  >Thermostat, num. of collisions:                0
+
+           RANDOM_SEED =         506682278             2016                0
+
+========================================
+         MD step No.      21
+========================================
+
+  >Energies
+                    E_tot             E_pot             E_kin               EPS                ES
+   e_b>   -0.65681649E+02   -0.66295514E+02    0.61386509E+00    0.00000000E+00    0.00000000E+00
+
+  >Temperature
+               T_sim     T_inst
+   tmprt>    300.000    316.603
+
+  >Thermostat, num. of collisions:                0
+
+           RANDOM_SEED =         506682278             2112                0
+
+========================================
+         MD step No.      22
+========================================
+
+  >Energies
+                    E_tot             E_pot             E_kin               EPS                ES
+   e_b>   -0.65681582E+02   -0.66303248E+02    0.62166611E+00    0.00000000E+00    0.00000000E+00
+
+  >Temperature
+               T_sim     T_inst
+   tmprt>    300.000    320.626
+
+  >Thermostat, num. of collisions:                0
+
+           RANDOM_SEED =         506682278             2208                0
+
+========================================
+         MD step No.      23
+========================================
+
+  >Energies
+                    E_tot             E_pot             E_kin               EPS                ES
+   e_b>   -0.65681485E+02   -0.66300112E+02    0.61862683E+00    0.00000000E+00    0.00000000E+00
+
+  >Temperature
+               T_sim     T_inst
+   tmprt>    300.000    319.059
+
+  >Thermostat, num. of collisions:                0
+
+           RANDOM_SEED =         506682278             2304                0
+
+========================================
+         MD step No.      24
+========================================
+
+  >Energies
+                    E_tot             E_pot             E_kin               EPS                ES
+   e_b>   -0.65681360E+02   -0.66287584E+02    0.60622471E+00    0.00000000E+00    0.00000000E+00
+
+  >Temperature
+               T_sim     T_inst
+   tmprt>    300.000    312.662
+
+  >Thermostat, num. of collisions:                0
+
+           RANDOM_SEED =         506682278             2400                0
+
+========================================
+         MD step No.      25
+========================================
+
+  >Energies
+                    E_tot             E_pot             E_kin               EPS                ES
+   e_b>   -0.65681207E+02   -0.66267613E+02    0.58640646E+00    0.00000000E+00    0.00000000E+00
+
+  >Temperature
+               T_sim     T_inst
+   tmprt>    300.000    302.441
+
+  >Thermostat, num. of collisions:                0
+
+           RANDOM_SEED =         506682278             2496                0
+
+========================================
+         MD step No.      26
+========================================
+
+  >Energies
+                    E_tot             E_pot             E_kin               EPS                ES
+   e_b>   -0.65681039E+02   -0.66242463E+02    0.56142431E+00    0.00000000E+00    0.00000000E+00
+
+  >Temperature
+               T_sim     T_inst
+   tmprt>    300.000    289.556
+
+  >Thermostat, num. of collisions:                0
+
+           RANDOM_SEED =         506682278             2592                0
+
+========================================
+         MD step No.      27
+========================================
+
+  >Energies
+                    E_tot             E_pot             E_kin               EPS                ES
+   e_b>   -0.65680864E+02   -0.66214578E+02    0.53371430E+00    0.00000000E+00    0.00000000E+00
+
+  >Temperature
+               T_sim     T_inst
+   tmprt>    300.000    275.265
+
+  >Thermostat, num. of collisions:                0
+
+           RANDOM_SEED =         506682278             2688                0
+
+========================================
+         MD step No.      28
+========================================
+
+  >Energies
+                    E_tot             E_pot             E_kin               EPS                ES
+   e_b>   -0.65680696E+02   -0.66186444E+02    0.50574766E+00    0.00000000E+00    0.00000000E+00
+
+  >Temperature
+               T_sim     T_inst
+   tmprt>    300.000    260.841
+
+  >Thermostat, num. of collisions:                0
+
+           RANDOM_SEED =         506682278             2784                0
+
+========================================
+         MD step No.      29
+========================================
+
+  >Energies
+                    E_tot             E_pot             E_kin               EPS                ES
+   e_b>   -0.65680546E+02   -0.66160429E+02    0.47988315E+00    0.00000000E+00    0.00000000E+00
+
+  >Temperature
+               T_sim     T_inst
+   tmprt>    300.000    247.501
+
+  >Thermostat, num. of collisions:                0
+
+           RANDOM_SEED =         506682278             2880                0
+
+========================================
+         MD step No.      30
+========================================
+
+  >Energies
+                    E_tot             E_pot             E_kin               EPS                ES
+   e_b>   -0.65680424E+02   -0.66138616E+02    0.45819263E+00    0.00000000E+00    0.00000000E+00
+
+  >Temperature
+               T_sim     T_inst
+   tmprt>    300.000    236.314
+
+  >Thermostat, num. of collisions:                0
+
+           RANDOM_SEED =         506682278             2976                0
+

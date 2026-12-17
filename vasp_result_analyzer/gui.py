@@ -103,6 +103,7 @@ def status_kind(status):
     if status.startswith(
         (
             "Running",
+            "Stopped by STOPCAR",
             "SCF not converged",
             "Terminated (geometry not converged)",
             "Terminated (SCF not converged",

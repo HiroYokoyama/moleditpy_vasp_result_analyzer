@@ -68,24 +68,31 @@ behind the progress dialog:
   with NELM electronic steps counts as an unconverged SCF; a relax that used
   NSW steps is `geometry not converged`; a truncated file is `Running or
   stopped early`.
+- **OUTCAR and OSZICAR beside the file** (`parse_beside`). vasprun.xml has no
+  error message, no sign of a STOPCAR and only occupations rounded to four
+  decimals. An OUTCAR that started at the same date and time as the
+  vasprun.xml gives VASP's ERROR box, a hard or soft stop, and "reached
+  required accuracy" (the relax convergence); without one, convergence is
+  VASP's own EDIFFG test on the last step. An OSZICAR with the same ionic
+  steps and final energy gives the total magnetization (a vector for a
+  noncollinear run); without one, none is shown.
+- **Linear response.** IBRION 7 and 8 append their perturbation iterations
+  to the ionic step's `<scstep>` list; the SCF trace ends at the first step
+  with the step's final energy.
 - **MD.** Time is step x POTIM. The temperature is 2 Ekin / (k_B (3N - 3)),
-  Ekin being `kinetic` in the step's `<energy>`; the conserved energy is
-  `total`.
-- **Magnetization.** The total moment of an ISPIN = 2 run is the
-  weight-summed difference of the two spins' occupations.
+  Ekin being `kinetic` in the step's `<energy>`, which agrees with
+  OSZICAR's `T=`; the conserved energy is `total`.
 
 ## Not done yet
 
 In the order they are best taken, once real outputs exist:
 
-1. **Check every window against the sample runs** (the list in the sample
-   brief): status strings, the MD temperature against OSZICAR's `T=`, the
-   magnetization against OSZICAR's `mag=`, the relax convergence against
-   OUTCAR's "reached required accuracy".
+1. **Open every window on every sample** in MoleditPy (the parser is
+   checked against OSZICAR and OUTCAR; the windows are not yet).
 2. **VASP's own units**: eV, eV/Angstrom and fractional k points in the
    windows, instead of the copied Ry and Ry/Bohr.
-3. **OUTCAR**: per-site magnetic moments, timing, the magnetization per
-   electronic step (OSZICAR), and the error a run stopped on (stdout).
+3. **OUTCAR**: per-site magnetic moments, timing, and the magnetization per
+   electronic step (OSZICAR).
 4. **Band path labels** from a line-mode KPOINTS beside the vasprun.xml
    (`klabels.py` still reads Quantum ESPRESSO inputs).
 5. **Post-processing**: PDOS and fat bands from `<projected>` / PROCAR /
@@ -97,16 +104,18 @@ In the order they are best taken, once real outputs exist:
 ## Sample outputs and privacy
 
 Tests of physical results use only outputs of textbook systems (Si, 3C-SiC,
-bcc Fe, fcc Au, a water and an N2 molecule in a box) computed for this
-repository. Before an output is committed, `tools/sanitize_vasp_output.py`
+bcc Fe, fcc Au, a water molecule in a box), 22 VASP 6.5.1 runs kindly
+provided by [kuwahatakazuaki](https://github.com/kuwahatakazuaki)
+(`tests/sample_outputs/README.md`). Before an output is committed, `tools/sanitize_vasp_output.py`
 replaces hosts, users and absolute paths, and refuses to write a file that
 still holds a path, an address, an e-mail address or POTCAR data.
 `tests/test_fixture_privacy.py` checks every sample. **POTCAR files are
 licensed VASP data and are never committed**; OUTCAR's echo of their headers
 is kept, since the parser may need it.
 
-Until then the tests use `tests/synthetic.py`: small vasprun.xml files with
-invented numbers that exercise the parser and the windows, never physics.
+`tests/synthetic.py` adds small vasprun.xml files with invented numbers for
+edge cases (a truncated file, another program's XML); they exercise the
+parser and the windows, never physics.
 
 ## Testing
 
