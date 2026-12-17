@@ -280,6 +280,9 @@ class _ComboBox(_StatefulBase):
     def findText(self, text):
         return self._items.index(text) if text in self._items else -1
 
+    def findData(self, data):
+        return self._data.index(data) if data in self._data else -1
+
 
 class _CheckBox(_StatefulBase):
     def __init__(self, *a, **k):
