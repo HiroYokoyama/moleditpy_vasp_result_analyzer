@@ -107,8 +107,11 @@ class TestWindow(_Case):
         self.assertEqual(dlg.lbl_status.text(), "Status: No file loaded")
         self.assertFalse(dlg.btn_scf.isEnabled())
 
-    def test_blue_theme(self):
-        self.assertEqual(G.THEME_WINDOW, "#f3f6fb")
+    def test_purple_theme(self):
+        self.assertEqual(
+            (G.THEME_WINDOW, G.THEME_PANEL, G.THEME_MENU),
+            ("#f8f3fb", "#ede2f5", "#e1d0ed"),
+        )
 
     def test_no_post_processing(self):
         self.assertNotIn("postproc_dlg", G.VASPResultAnalyzerDialog.SUB_DIALOGS)

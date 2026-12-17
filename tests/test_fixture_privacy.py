@@ -62,9 +62,14 @@ class TestSanitizer(unittest.TestCase):
         self.assertEqual(S.sanitize(text), text)
 
     def test_potcar_header_is_kept_and_its_body_refused(self):
-        header = "   POTCAR:    PAW_PBE Si 05Jan2001\n   TITEL  = PAW_PBE Si 05Jan2001\n"
+        # OUTCAR echoes the header, its Description table included.
+        header = (
+            "   POTCAR:    PAW_PBE Si 05Jan2001\n   TITEL  = PAW_PBE Si 05Jan2001\n"
+            "   Description\n     l       E           TYP  RCUT    TYP  RCUT\n"
+            "     0    -10.8127223     23  1.900\n"
+        )
         self.assertEqual(S.problems(header), [])
-        body = header + " Description\n   l       E        TYP  RCUT\n"
+        body = header + "  Non local Part\n    0    6    1.90000000000000\n"
         self.assertTrue(S.problems(body))
         self.assertTrue(S.problems("   End of Dataset\n"))
 

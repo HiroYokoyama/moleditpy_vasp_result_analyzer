@@ -51,10 +51,11 @@ except ImportError:
     Chem = None
     Point3D = None
 
-# Tells the VASP window apart from the other analyzers at a glance.
-THEME_WINDOW = "#f3f6fb"
-THEME_PANEL = "#e2eaf5"
-THEME_MENU = "#d0dcee"
+# Tells the VASP window apart from the other analyzers at a glance: a light
+# purple, the Quantum ESPRESSO analyzer's green turned to another hue.
+THEME_WINDOW = "#f8f3fb"
+THEME_PANEL = "#ede2f5"
+THEME_MENU = "#e1d0ed"
 THEME_ACCENT = "#0066cc"
 
 _LABEL_CSS = "font-size: 9pt; background: transparent; border: none; padding: 0;"

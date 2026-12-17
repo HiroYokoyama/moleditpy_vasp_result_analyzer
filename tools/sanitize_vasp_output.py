@@ -12,8 +12,9 @@ again, and the script fails without writing if anything that looks like a
 path, a host, an address or POTCAR data is left.
 
 POTCAR files are licensed VASP data and must never be committed. OUTCAR
-echoes each POTCAR's header (``POTCAR:``, ``TITEL``, ``ZVAL``, ...), which is
-kept; lines only the body of a POTCAR holds make the check fail.
+echoes each POTCAR's header (``POTCAR:``, ``TITEL``, ``ZVAL``, ``SHA256``,
+``COPYR`` and the ``Description`` table), which is kept; lines only the body
+of a POTCAR holds make the check fail.
 """
 
 import argparse
@@ -36,7 +37,7 @@ SUSPICIOUS = re.compile(
 
 #: Lines in the body of a POTCAR, never in what VASP writes.
 POTCAR_BODY = re.compile(
-    r"^\s*(?:Description\s*$|Error from kinetic energy argument"
+    r"^\s*(?:Error from kinetic energy argument"
     r"|Non local Part|Reciprocal Space Part|Real Space Part"
     r"|PAW radial sets|End of Dataset)",
     re.MULTILINE,
