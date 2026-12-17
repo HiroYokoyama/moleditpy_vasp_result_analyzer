@@ -25,7 +25,12 @@ def _loading(result=None, error=None):
     """A stand-in loading module whose load_vasp_parser returns or raises."""
     module = types.ModuleType(f"{_PKG}.loading")
     module.load_vasp_parser = MagicMock(return_value=result, side_effect=error)
+    module.LoadBusy = _LoadBusy
     return module
+
+
+class _LoadBusy(RuntimeError):
+    """Stands in for loading.LoadBusy."""
 
 
 def _gui(window):
@@ -78,6 +83,14 @@ class TestOpener(_OpenCase):
         ):
             self.assertIs(self.opener(self.path), False)
         box.critical.assert_called_once()
+
+    def test_open_during_another_load_is_refused_politely(self):
+        busy = _LoadBusy("Another vasprun.xml is still loading")
+        with self.modules(_loading(error=busy)), patch.object(M, "QMessageBox") as box:
+            with self.assertLogs(level="WARNING"):
+                self.assertIs(self.opener(self.path), False)
+        box.critical.assert_not_called()
+        self.assertIn("still loading", box.information.call_args[0][2])
 
     def test_cancelled_load_is_not_opened(self):
         with self.modules(_loading(result=None)), patch.object(M, "QMessageBox") as box:

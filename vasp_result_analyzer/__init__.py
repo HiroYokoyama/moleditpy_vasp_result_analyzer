@@ -37,10 +37,14 @@ def _open_vasp_file(path, context):
     QApplication.processEvents()
     mw = context.get_main_window()
 
-    from .loading import load_vasp_parser
+    from .loading import LoadBusy, load_vasp_parser
 
     try:
         parser = load_vasp_parser(path, mw)
+    except LoadBusy as e:
+        logging.warning("Opening %s refused: %s", path, e)
+        QMessageBox.information(mw, "Still Loading", str(e))
+        return False
     except OSError as e:
         logging.error("Reading %s failed: %s", path, e)
         QMessageBox.critical(mw, "Error Reading File", f"Could not read file:\n{e}")
