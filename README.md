@@ -8,10 +8,9 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25331500.svg)](https://doi.org/10.5281/zenodo.25331500)
 
 A [MoleditPy](https://github.com/HiroYokoyama/python_molecular_editor)
-plugin that reads VASP's `vasprun.xml` and shows it the way the Gaussian,
-GAMESS, ORCA and Quantum ESPRESSO result analyzers do: one window that loads
-the result and puts the structure and its cell in MoleditPy's 3D view, and one
-window per kind of result. It started as a copy of the
+plugin that reads VASP's `vasprun.xml`: one window that loads the result and
+puts the structure and its cell in MoleditPy's 3D view, and one window per
+kind of result. It started as a copy of the
 [Quantum ESPRESSO Result Analyzer](https://github.com/HiroYokoyama/moleditpy_quantum_espresso_result_analyzer).
 
 ![MoleditPy with the analyzer open on a silicon vc-relax run, shown as a 3 x 3 x 3 supercell](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_vasp_result_analyzer/main/img/main.png)
