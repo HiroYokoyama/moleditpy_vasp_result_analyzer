@@ -26,6 +26,8 @@ from PySide6.QtWidgets import (
 )
 
 from . import PLUGIN_VERSION, structure_export
+from .detect import OUTPUT_EXTENSIONS, is_vasp_output
+from .detect import vasprun_for as _beside
 from .fixed_theme import FixedTheme
 from .loading import load_vasp_parser
 from .results import dos_available
@@ -48,9 +50,6 @@ try:
 except ImportError:
     Chem = None
     Point3D = None
-
-#: Every file the window opens directly.
-OUTPUT_EXTENSIONS = (".xml",)
 
 # Tells the VASP window apart from the other analyzers at a glance.
 THEME_WINDOW = "#f3f6fb"
@@ -82,24 +81,12 @@ def accept_drop_as_copy(event) -> bool:
     return True
 
 
-def is_vasprun(path):
-    """Whether *path* is a vasprun.xml, by the check the plugin's openers use.
-
-    Imported when called: the package's __init__ pulls in the whole plugin.
-    """
-    from . import is_vasp_output  # pylint: disable=import-outside-toplevel
-
-    return is_vasp_output(path)
-
-
 def vasprun_for(path):
     """The vasprun.xml a dropped *path* stands for, or None.
 
     An ``.xml`` file is itself; OUTCAR, OSZICAR and VASP's other
     extensionless outputs stand for the vasprun.xml beside them.
     """
-    from . import vasprun_for as _beside  # pylint: disable=import-outside-toplevel
-
     if not os.path.isfile(path):
         return None
     target = _beside(path)
@@ -662,7 +649,7 @@ class VASPResultAnalyzerDialog(QDialog):
         load as an empty run.
         """
         try:
-            is_xml = is_vasprun(path)
+            is_xml = is_vasp_output(path)
         except OSError as e:
             QMessageBox.critical(self, "Error", f"Failed to load file:\n{e}")
             return

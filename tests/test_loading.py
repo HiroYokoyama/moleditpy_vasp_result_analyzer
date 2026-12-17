@@ -1,7 +1,7 @@
 """
 tests/test_loading.py
 Covers vasp_result_analyzer/loading.py: the encoding-tolerant reader and the
-progress-dialog-driven load that keeps a large .out from looking like a hang.
+progress-dialog-driven load that keeps a large vasprun.xml from looking like a hang.
 """
 
 import os
@@ -12,16 +12,11 @@ from unittest.mock import patch
 
 sys.path.insert(0, os.path.dirname(__file__))
 import gui_harness
+import synthetic
 
 M = gui_harness.load_isolated("loading")
 
-with open(
-    os.path.join(
-        os.path.dirname(os.path.abspath(__file__)), "sample_outputs", "au_scf.out"
-    ),
-    encoding="utf-8",
-) as _fh:
-    OUT_TEXT = _fh.read()
+OUT_TEXT = synthetic.text("si_scf.xml")
 
 
 class _Signal:
@@ -111,20 +106,20 @@ class _LoadingCase(unittest.TestCase):
         return FakeProgressDialog.instances[-1]
 
 
-class TestReadQEText(_LoadingCase):
+class TestReadVaspText(_LoadingCase):
     def test_a_utf8_file_is_read(self):
         path = self._write("a.out", OUT_TEXT)
-        self.assertIn("JOB DONE.", M.read_vasp_text(path))
+        self.assertIn("</modeling>", M.read_vasp_text(path))
 
     def test_a_utf16_file_is_read(self):
         path = self._write("a.out", OUT_TEXT, encoding="utf-16")
-        self.assertIn("JOB DONE.", M.read_vasp_text(path))
+        self.assertIn("</modeling>", M.read_vasp_text(path))
 
     def test_undecodable_bytes_are_replaced_rather_than_failing(self):
         path = os.path.join(self.tmp, "b.out")
         with open(path, "wb") as fh:
             fh.write(OUT_TEXT.encode("utf-8") + b"\xff\xfe\x00rubbish")
-        self.assertIn("JOB DONE.", M.read_vasp_text(path))
+        self.assertIn("</modeling>", M.read_vasp_text(path))
 
     def test_a_bomless_8bit_file_is_not_read_as_utf16(self):
         # Even-length cp1252 bytes decode "successfully" as UTF-16 into CJK
@@ -146,8 +141,8 @@ class TestReadQEText(_LoadingCase):
 class TestLoadVASPParser(_LoadingCase):
     def test_the_file_is_parsed(self):
         parser = M.load_vasp_parser(self._write("a.out", OUT_TEXT), parent=None)
-        self.assertEqual(parser.data.get("version"), "7.4.1")
-        self.assertAlmostEqual(parser.data["fermi_energy_ev"], 15.6891)
+        self.assertEqual(parser.data.get("version"), "6.4.2")
+        self.assertAlmostEqual(parser.data["fermi_energy_ev"], 6.2)
 
     def test_a_progress_dialog_is_shown(self):
         M.load_vasp_parser(self._write("a.out", OUT_TEXT), parent=None)
@@ -222,7 +217,7 @@ class TestLoadVASPParser(_LoadingCase):
         self.assertTrue(self.dialog.closed)
 
 
-class TestReadQETextFallbacks(_LoadingCase):
+class TestReadVaspTextFallbacks(_LoadingCase):
     def test_a_utf16_big_endian_bom_is_honoured(self):
         path = os.path.join(self.tmp, "be.out")
         with open(path, "wb") as fh:

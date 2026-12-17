@@ -1,8 +1,9 @@
 """
 tests/test_gui.py
 
-The hub window against the Qt stand-ins of gui_harness: the cell record, the
-status and summary lines, the buttons, and the molecule handed to MoleditPy.
+The hub window against the Qt stand-ins of gui_harness, on the synthetic
+vasprun.xml files: the cell record, the status line, the buttons, the files
+it takes, and the molecule handed to MoleditPy.
 """
 
 import json
@@ -15,13 +16,12 @@ from unittest.mock import MagicMock, patch
 
 sys.path.insert(0, os.path.dirname(__file__))
 import gui_harness
+import synthetic
 from _parser_loader import load_standalone_parser
 
 G = gui_harness.load_isolated("gui")
 U = gui_harness.load_isolated("utils")
-PROPS = gui_harness.load_isolated("property_analysis")
-P = load_standalone_parser("qe_gui_parser")
-SAMPLES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sample_outputs")
+P = load_standalone_parser("vasp_gui_parser")
 
 try:
     from rdkit import Chem  # noqa: F401
@@ -32,10 +32,9 @@ except ImportError:
 
 
 def parsed(name):
-    """A VASPParser loaded with the sample *name*."""
+    """A VASPParser loaded with the synthetic file *name*."""
     parser = P.VASPParser()
-    with open(os.path.join(SAMPLES, name), encoding="utf-8") as f:
-        parser.load_from_memory(f.read(), name)
+    parser.load_from_memory(synthetic.text(name), synthetic.path(name))
     return parser
 
 
@@ -49,9 +48,22 @@ class _Case(unittest.TestCase):
 
     def dialog(self, name=None):
         parser = parsed(name) if name else P.VASPParser()
-        path = os.path.join(SAMPLES, name) if name else ""
-        context = MagicMock()
-        return G.VASPResultAnalyzerDialog(MagicMock(), parser, path, context)
+        path = synthetic.path(name) if name else ""
+        return G.VASPResultAnalyzerDialog(MagicMock(), parser, path, MagicMock())
+
+    def enabled(self, name):
+        dlg = self.dialog(name)
+        return {
+            attr: getattr(dlg, attr).isEnabled()
+            for attr in (
+                "btn_traj",
+                "btn_forces",
+                "btn_scf",
+                "btn_bands",
+                "btn_dos",
+                "btn_props",
+            )
+        }
 
 
 class TestCellRecord(unittest.TestCase):
@@ -68,98 +80,79 @@ class TestCellRecord(unittest.TestCase):
         )
 
 
-class TestStatusAndSummary(unittest.TestCase):
+class TestStatus(unittest.TestCase):
     def test_status_colours(self):
         self.assertEqual(G.status_kind("Terminated normally"), "ok")
-        self.assertEqual(G.status_kind("SCF not converged"), "warn")
-        self.assertEqual(G.status_kind("Running"), "warn")
-        self.assertEqual(
-            G.status_kind("Terminated (geometry not converged)"), "warn"
-        )
+        self.assertEqual(G.status_kind("Terminated (SCF not converged)"), "warn")
+        self.assertEqual(G.status_kind("Running or stopped early (1 complete ionic steps)"), "warn")
+        self.assertEqual(G.status_kind("Terminated (geometry not converged)"), "warn")
         self.assertEqual(G.status_kind("No file loaded"), "idle")
-        self.assertEqual(G.status_kind("Error termination (readpp: x)"), "error")
-
-    def test_metal_values_are_in_properties(self):
-        # The file panel no longer lists energies; Properties has each one.
-        rows = dict(PROPS.property_rows(parsed("au_scf.out").data))
-        self.assertEqual(rows["Calculation"], "scf")
-        self.assertTrue(rows["Total energy"].startswith("-66.84229297 Ry"))
-        self.assertEqual(rows["Fermi energy"], "15.6891 eV")
-
-    def test_relax_values_are_in_properties(self):
-        rows = dict(PROPS.property_rows(parsed("si_vcrelax.out").data))
-        self.assertEqual(rows["Calculation"], "vc-relax")
-        self.assertEqual(rows["Final enthalpy"], "-15.8861415732 Ry")
-        self.assertEqual(rows["BFGS steps"], "5 (6 SCF cycles)")
-        self.assertTrue(rows["Total energy"].startswith("-15.88483295 Ry"))
-        self.assertEqual(rows["Highest occupied level"], "6.1208 eV")
-
-    def test_no_bfgs_row_without_bfgs(self):
-        rows = dict(PROPS.property_rows(parsed("au_scf.out").data))
-        self.assertNotIn("BFGS steps", rows)
+        self.assertEqual(G.status_kind("Error termination (not a vasprun.xml)"), "error")
 
 
 class TestWindow(_Case):
     def test_loaded_file(self):
-        dlg = self.dialog("si_scf.out")
+        dlg = self.dialog("si_scf.xml")
         self.assertEqual(dlg.lbl_status.text(), "Status: Terminated normally")
         self.assertIn("#28a745", dlg.lbl_status.styleSheet())
-        self.assertEqual(dlg.lbl_version.text(), "Quantum ESPRESSO Version: 7.4.1")
-        self.assertTrue(dlg.btn_scf.isEnabled())
+        self.assertEqual(dlg.lbl_version.text(), "VASP Version: 6.4.2")
+        self.assertEqual(dlg.lbl_file_path.text(), "si_scf.xml")
 
-    def test_file_panel_has_the_orca_lines(self):
-        # File, folder, status, modification time and version, as in the
-        # ORCA Result Analyzer: no energy summary.
-        dlg = self.dialog("si_vcrelax.out")
-        self.assertNotIn("lbl_summary", vars(dlg))
-        self.assertFalse(hasattr(G, "summary_lines"))
-        self.assertEqual(dlg.lbl_file_path.text(), "si_vcrelax.out")
-        self.assertEqual(dlg.lbl_status.text(), "Status: Terminated normally")
-        self.assertTrue(dlg.lbl_updated.text().startswith("Updated: "))
-        self.assertEqual(dlg.lbl_version.text(), "Quantum ESPRESSO Version: 7.4.1")
-
-    def test_warnings_stay_on_the_file_panel(self):
-        dlg = self.dialog("si_scf_unconverged.out")
-        self.assertEqual(dlg.lbl_status.text(), "Status: SCF not converged")
+    def test_unconverged_scf_is_orange(self):
+        dlg = self.dialog("si_scf_unconverged.xml")
+        self.assertIn("#fd7e14", dlg.lbl_status.styleSheet())
 
     def test_empty_window(self):
         dlg = self.dialog()
         self.assertEqual(dlg.lbl_status.text(), "Status: No file loaded")
         self.assertFalse(dlg.btn_scf.isEnabled())
 
-    def test_failed_run(self):
-        dlg = self.dialog("si_error.out")
-        self.assertIn("Error termination", dlg.lbl_status.text())
-        self.assertIn("#dc3545", dlg.lbl_status.styleSheet())
-        self.assertFalse(dlg.btn_scf.isEnabled())
+    def test_blue_theme(self):
+        self.assertEqual(G.THEME_WINDOW, "#f3f6fb")
 
-    def test_unconverged_scf_is_orange(self):
-        dlg = self.dialog("si_scf_unconverged.out")
-        self.assertEqual(dlg.lbl_status.text(), "Status: SCF not converged")
-        self.assertIn("#fd7e14", dlg.lbl_status.styleSheet())
-
-    def test_green_theme(self):
-        self.assertEqual(G.THEME_WINDOW, "#f4fbf3")
-        self.assertEqual(G.THEME_PANEL, "#e5f5e2")
-        self.assertEqual(G.THEME_MENU, "#d5edd0")
+    def test_no_post_processing(self):
+        self.assertNotIn("postproc_dlg", G.VASPResultAnalyzerDialog.SUB_DIALOGS)
+        self.assertNotIn("btn_postproc", vars(self.dialog("si_scf.xml")))
 
     def test_attach_cell_choice_is_saved(self):
-        dlg = self.dialog("si_scf.out")
+        dlg = self.dialog("si_scf.xml")
         with patch.object(dlg, "load_structure_3d"):
             dlg._toggle_attach_cell(False)
         with open(dlg.settings_file, encoding="utf-8") as f:
             self.assertEqual(json.load(f)["structure_settings"], {"attach_cell": False})
-        self.assertFalse(self.dialog("si_scf.out").attach_cell)
 
     def test_directory_picker_opens_a_single_file_directly(self):
         dlg = self.dialog()
         with tempfile.TemporaryDirectory() as tmp:
-            path = os.path.join(tmp, "only.out")
+            path = os.path.join(tmp, "vasprun.xml")
             with open(path, "w", encoding="utf-8") as f:
+                f.write("x")
+            with open(os.path.join(tmp, "OUTCAR"), "w", encoding="utf-8") as f:
                 f.write("x")
             with patch.object(dlg, "load_file") as load:
                 dlg._open_directory_path(tmp)
             load.assert_called_once_with(path)
+
+    def test_other_xml_is_refused(self):
+        dlg = self.dialog()
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "other.xml")
+            with open(path, "w", encoding="utf-8") as f:
+                f.write("<project/>\n")
+            with patch.object(G, "QMessageBox") as box:
+                dlg.load_file(path)
+        box.warning.assert_called_once()
+
+    def test_outcar_stands_for_its_vasprun(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            vasprun = os.path.join(tmp, "vasprun.xml")
+            outcar = os.path.join(tmp, "OUTCAR")
+            for path in (vasprun, outcar):
+                with open(path, "w", encoding="utf-8") as f:
+                    f.write("x")
+            self.assertEqual(G.vasprun_for(outcar), vasprun)
+            self.assertEqual(G.vasprun_for(vasprun), vasprun)
+            self.assertIsNone(G.vasprun_for(os.path.join(tmp, "INCAR")))
 
     def test_reload_without_a_file_warns(self):
         dlg = self.dialog()
@@ -167,41 +160,51 @@ class TestWindow(_Case):
             dlg.reload_file()
         box.warning.assert_called_once()
 
-    def test_scf_trace_without_data_says_so(self):
-        dlg = self.dialog("si_error.out")
-        with patch.object(G, "QMessageBox") as box:
-            dlg.show_scf_trace()
-        box.information.assert_called_once()
-
     def test_close_deregisters(self):
-        dlg = self.dialog("si_scf.out")
+        dlg = self.dialog("si_scf.xml")
         event = MagicMock()
         dlg.closeEvent(event)
         event.accept.assert_called_once()
         dlg.context.register_window.assert_called_with("analyzer", None)
 
 
+class TestHubButtons(_Case):
+    def test_relax(self):
+        self.assertTrue(all(self.enabled("si_relax.xml").values()))
+
+    def test_single_point_has_no_trajectory(self):
+        state = self.enabled("si_scf.xml")
+        self.assertFalse(state["btn_traj"])
+        self.assertTrue(state["btn_dos"])
+
+    def test_bands_run_has_no_dos(self):
+        state = self.enabled("si_bands.xml")
+        self.assertTrue(state["btn_bands"])
+        self.assertFalse(state["btn_dos"])
+
+    def test_md(self):
+        self.assertTrue(self.enabled("si_md.xml")["btn_traj"])
+
+
 @unittest.skipUnless(HAS_RDKIT, "RDKit not installed")
 class TestMolecule(_Case):
     def test_bulk_gets_its_cell(self):
-        dlg = self.dialog("si_scf.out")
-        mol = dlg.build_molecule()
+        mol = self.dialog("si_scf.xml").build_molecule()
         self.assertEqual(mol.GetNumAtoms(), 2)
         record = json.loads(mol.GetProp("moleditpy_cell"))
         self.assertEqual(len(record["lattice"]), 3)
 
     def test_cell_can_be_left_off(self):
-        dlg = self.dialog("si_scf.out")
+        dlg = self.dialog("si_scf.xml")
         dlg.attach_cell = False
         self.assertFalse(dlg.build_molecule().HasProp("moleditpy_cell"))
 
-    def test_molecule_in_a_box_gets_its_bond_order(self):
-        mol = self.dialog("n2_relax.out").build_molecule()
+    def test_molecule_in_a_box_gets_its_bond(self):
+        mol = self.dialog("n2_box.xml").build_molecule()
         self.assertEqual(mol.GetNumBonds(), 1)
-        self.assertEqual(mol.GetBondWithIdx(0).GetBondTypeAsDouble(), 3.0)
 
     def test_no_structure_gives_none(self):
-        self.assertIsNone(self.dialog("si_error.out").build_molecule())
+        self.assertIsNone(self.dialog().build_molecule())
 
 
 if __name__ == "__main__":

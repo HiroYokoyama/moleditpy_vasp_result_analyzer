@@ -1,5 +1,5 @@
 title: "VASP Result Analyzer"
-description: "Analyze Quantum ESPRESSO pw.x results in MoleditPy."
+description: "Analyze VASP results (vasprun.xml) in MoleditPy."
 baseurl: "/moleditpy_vasp_result_analyzer"
 url: "https://hiroyokoyama.github.io"
 main_site_url: "https://hiroyokoyama.github.io/python_molecular_editor"

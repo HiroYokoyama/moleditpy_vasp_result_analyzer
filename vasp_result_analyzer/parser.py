@@ -121,6 +121,7 @@ class VASPParser:
         self.root = None
         self.complete = False
         self._calculations = []
+        self._atoms = []
         self._reset_data()
 
     def _reset_data(self):
@@ -222,6 +223,7 @@ class VASPParser:
         self.root = None
         self.complete = False
         self._calculations = []
+        self._atoms = []
         text = self.raw_content
         if text.startswith("<?xml"):
             # The declaration names an encoding the text is already decoded from.
@@ -236,6 +238,11 @@ class VASPParser:
             self._collect(parser)
         except ET.ParseError:
             self._collect(parser)
+        if self.root is not None and self.root.tag != "modeling":
+            # Another program's XML: nothing in it is a VASP result.
+            self.root = None
+            self.complete = False
+            self._calculations = []
 
     def _collect(self, parser):
         for event, element in parser.read_events():
@@ -291,7 +298,7 @@ class VASPParser:
         nsw = params.get("NSW") or 0
         isif = params.get("ISIF") or 0
         icharg = params.get("ICHARG") or 0
-        if isinstance(ibrion, int) and 5 <= ibrion <= 8:
+        if ibrion in (5, 6, 7, 8):
             return "phonon"
         if icharg >= 10:
             return "nscf"  # parse_bands makes it "bands" for a line-mode path
@@ -351,7 +358,7 @@ class VASPParser:
         crystal = element.find("crystal")
         lattice = _varray(crystal, "basis")
         positions = _varray(element, "positions")
-        atoms = getattr(self, "_atoms", [])
+        atoms = self._atoms
         if len(lattice) != 3 or not positions or len(positions) != len(atoms):
             return None
         return {
@@ -378,7 +385,7 @@ class VASPParser:
         free_axes = self.data["free_axes"]
         thresholds = self._thresholds(params)
         potim_fs = params.get("POTIM") if isinstance(params.get("POTIM"), float) else None
-        n_atoms = len(getattr(self, "_atoms", []))
+        n_atoms = len(self._atoms)
         steps = []
         energies = []
         for n, calc in enumerate(self._calculations, start=1):
@@ -498,7 +505,7 @@ class VASPParser:
                         "converged_energy": iterations[-1]["energy"],
                     }
                 )
-            if isinstance(nelm, int) and nelm > 0 and len(scsteps) >= nelm:
+            if isinstance(nelm, int) and 0 < nelm <= len(scsteps):
                 missed.append(n)
         self.data["scf_traces"] = traces
         self.data["unconverged_scf"] = missed

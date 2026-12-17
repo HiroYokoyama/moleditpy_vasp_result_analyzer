@@ -1,9 +1,9 @@
 """
 tests/test_init.py
 
-Plugin metadata, what initialize() registers, and how the openers tell
-Quantum ESPRESSO output from other programs' .out and .log files. PySide6 is
-stubbed: the Qt windows themselves are tested elsewhere.
+Plugin metadata, what initialize() registers, and how the openers tell a
+vasprun.xml from other .xml files. PySide6 is stubbed: the Qt windows
+themselves are tested elsewhere.
 """
 
 import importlib.util
@@ -16,7 +16,8 @@ import warnings
 from unittest.mock import MagicMock, patch
 
 _SRC_DIR = os.path.normpath(os.path.join(os.path.dirname(__file__), ".."))
-_SAMPLES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sample_outputs")
+sys.path.insert(0, os.path.dirname(__file__))
+import synthetic  # noqa: E402
 
 
 def _install_qt_stubs():
@@ -36,10 +37,10 @@ def _load_init_module():
     """Load the package's __init__.py without its Qt windows."""
     _install_qt_stubs()
     src = os.path.join(_SRC_DIR, "vasp_result_analyzer", "__init__.py")
-    spec = importlib.util.spec_from_file_location("qe_result_analyzer_init", src)
+    spec = importlib.util.spec_from_file_location("vasp_result_analyzer_init", src)
     mod = importlib.util.module_from_spec(spec)
     mod.__package__ = "vasp_result_analyzer"
-    sys.modules["qe_result_analyzer_init"] = mod
+    sys.modules["vasp_result_analyzer_init"] = mod
     spec.loader.exec_module(mod)
     return mod
 
@@ -86,34 +87,39 @@ class TestMetadata(unittest.TestCase):
         self.assertEqual(M.PLUGIN_AUTHOR, "HiroYokoyama")
         self.assertEqual(M.PLUGIN_LICENSE, "LGPL-3.0-or-later")
 
-    def test_description_is_not_marked_under_development(self):
-        self.assertNotIn("under development", M.PLUGIN_DESCRIPTION.lower())
+    def test_description_is_marked_under_development(self):
+        # Until real VASP outputs have checked every window.
+        self.assertTrue(M.PLUGIN_DESCRIPTION.startswith("[Under development]"))
 
 
 class TestDetection(unittest.TestCase):
-    def test_every_sample_is_recognised(self):
-        for name in os.listdir(_SAMPLES):
-            if name.endswith(".out"):
-                self.assertTrue(M.is_vasp_output(os.path.join(_SAMPLES, name)), name)
+    def test_every_synthetic_file_is_recognised(self):
+        for name in synthetic.FILES:
+            self.assertTrue(M.is_vasp_output(synthetic.path(name)), name)
 
-    def test_banner_after_mpi_warnings_beyond_4_kb(self):
-        path = os.path.join(_SAMPLES, "si_scf.out")
-        with open(path, encoding="utf-8") as f:
-            start = f.read().index("Program PWSCF")
-        self.assertGreater(start, 4096)
-        self.assertTrue(M.is_vasp_output(path))
-
-    def test_other_programs_are_not_ours(self):
+    def test_other_xml_is_not_ours(self):
         for text in (
+            '<?xml version="1.0"?>\n<project><name>x</name></project>\n',
+            '<?xml version="1.0"?>\n<modeling>\n <generator>\n'
+            '  <i name="program" type="string">other </i>\n',
             " Entering Gaussian System, Link 0=g16\n",
-            "                                 * O   R   C   A *\n",
-            " ******************************************************\n"
-            " *         GAMESS VERSION = 30 SEP 2023 (R1)          *\n",
             "",
         ):
-            path = _write(text)
+            path = _write(text, ".xml")
             self.addCleanup(os.remove, path)
             self.assertFalse(M.is_vasp_output(path))
+
+    def test_sibling_files_stand_for_the_vasprun_beside_them(self):
+        directory = synthetic.directory()
+        outcar = os.path.join(directory, "OUTCAR")
+        self.assertIsNone(M.vasprun_for(outcar))  # no vasprun.xml there
+        with tempfile.TemporaryDirectory() as tmp:
+            vasprun = os.path.join(tmp, "vasprun.xml")
+            with open(vasprun, "w", encoding="utf-8") as f:
+                f.write(synthetic.text("si_scf.xml"))
+            self.assertEqual(M.vasprun_for(os.path.join(tmp, "OUTCAR")), vasprun)
+            self.assertEqual(M.vasprun_for(os.path.join(tmp, "OSZICAR")), vasprun)
+        self.assertEqual(M.vasprun_for("run/vasprun.xml"), "run/vasprun.xml")
 
 
 class TestInitialize(unittest.TestCase):
@@ -122,9 +128,8 @@ class TestInitialize(unittest.TestCase):
         M.initialize(self.ctx)
 
     def test_openers_and_priority(self):
-        self.assertEqual(set(self.ctx.openers), {".out", ".log", ".pwo"})
+        self.assertEqual(set(self.ctx.openers), {".xml"})
         for _callback, priority in self.ctx.openers.values():
-            # Above the ORCA analyzer (100), which opens any .out unchecked.
             self.assertEqual(priority, 110)
         self.assertEqual(len(self.ctx.drop_handlers), 1)
         self.assertEqual(len(self.ctx.reset_handlers), 1)
@@ -133,9 +138,9 @@ class TestInitialize(unittest.TestCase):
         )
 
     def test_opener_declines_someone_elses_file(self):
-        path = _write(" Entering Gaussian System, Link 0=g16\n", ".log")
+        path = _write('<?xml version="1.0"?>\n<project/>\n', ".xml")
         self.addCleanup(os.remove, path)
-        callback = self.ctx.openers[".log"][0]
+        callback = self.ctx.openers[".xml"][0]
         with patch.object(M, "_open_vasp_file") as opened:
             self.assertIs(callback(path), False)
         opened.assert_not_called()
@@ -143,15 +148,15 @@ class TestInitialize(unittest.TestCase):
     def test_opener_raises_on_a_host_that_cannot_decline(self):
         ctx = StubContext(version="5.1.0")
         M.initialize(ctx)
-        path = _write("not ours\n")
+        path = _write("not ours\n", ".xml")
         self.addCleanup(os.remove, path)
         with self.assertRaises(ValueError):
-            ctx.openers[".out"][0](path)
+            ctx.openers[".xml"][0](path)
 
-    def test_opener_opens_qe_output(self):
-        path = os.path.join(_SAMPLES, "au_scf.out")
+    def test_opener_opens_a_vasprun(self):
+        path = synthetic.path("si_scf.xml")
         with patch.object(M, "_open_vasp_file") as opened:
-            self.assertIsNot(self.ctx.openers[".out"][0](path), False)
+            self.assertIsNot(self.ctx.openers[".xml"][0](path), False)
         opened.assert_called_once_with(path, self.ctx)
 
     def test_drop_handler(self):
@@ -160,13 +165,13 @@ class TestInitialize(unittest.TestCase):
         self.addCleanup(os.remove, other)
         with patch.object(M, "_open_vasp_file") as opened:
             self.assertFalse(handler(other))
-            self.assertFalse(handler(os.path.join(_SAMPLES, "si_scf.in")))
-            self.assertTrue(handler(os.path.join(_SAMPLES, "si_scf.out")))
+            self.assertFalse(handler(os.path.join(synthetic.directory(), "INCAR")))
+            self.assertTrue(handler(synthetic.path("si_scf.xml")))
         self.assertEqual(opened.call_count, 1)
 
     def test_drop_handler_survives_an_unreadable_file(self):
         handler = self.ctx.drop_handlers[0][0]
-        self.assertFalse(handler(os.path.join(_SAMPLES, "missing.out")))
+        self.assertFalse(handler(os.path.join(synthetic.directory(), "missing.xml")))
 
     def test_run_without_initialize_does_nothing(self):
         saved = M._context
