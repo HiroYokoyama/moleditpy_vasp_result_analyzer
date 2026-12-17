@@ -51,7 +51,7 @@ jobs:
         run: |
           git init "../python_molecular_editor"
           git -C "../python_molecular_editor" remote add origin https://github.com/HiroYokoyama/python_molecular_editor.git
-          git -C "../python_molecular_editor" fetch --depth 1 origin "$MOLEDITPY_REF"
+          git -C "../python_molecular_editor" fetch --depth 1 origin -- "$MOLEDITPY_REF"
           git -C "../python_molecular_editor" checkout --detach FETCH_HEAD
           git -C "../python_molecular_editor" log -1 --format="%H %s"
 
@@ -100,7 +100,7 @@ jobs:
         run: |
           git init "../python_molecular_editor"
           git -C "../python_molecular_editor" remote add origin https://github.com/HiroYokoyama/python_molecular_editor.git
-          git -C "../python_molecular_editor" fetch --depth 1 origin "$MOLEDITPY_REF"
+          git -C "../python_molecular_editor" fetch --depth 1 origin -- "$MOLEDITPY_REF"
           git -C "../python_molecular_editor" checkout --detach FETCH_HEAD
           git -C "../python_molecular_editor" log -1 --format="%H %s"
 

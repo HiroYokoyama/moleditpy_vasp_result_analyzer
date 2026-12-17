@@ -14,7 +14,7 @@ import sys
 import tempfile
 import types
 import unittest
-from unittest.mock import MagicMock
+from unittest.mock import MagicMock, patch
 
 sys.path.insert(0, os.path.dirname(__file__))
 import gui_harness
@@ -136,16 +136,27 @@ class TestExportCsv(unittest.TestCase):
 
     def test_export_cancelled_writes_nothing(self):
         dlg = _bare_dialog(_traces(), current=0)
-        dlg.parent = MagicMock(
-            return_value=types.SimpleNamespace(file_path="job.out", context=None)
+        with tempfile.TemporaryDirectory() as d:
+            dlg.parent = MagicMock(
+                return_value=types.SimpleNamespace(
+                    file_path=os.path.join(d, "job.out"), context=None
+                )
+            )
+            dialog = MagicMock()
+            dialog.getSaveFileName.return_value = ("", "")
+            box = MagicMock()
+            notified = MagicMock()
+            with patch.multiple(
+                S, QFileDialog=dialog, QMessageBox=box, notify=notified
+            ):
+                dlg.export_csv()
+            self.assertEqual(os.listdir(d), [])
+        dialog.getSaveFileName.assert_called_once()
+        self.assertEqual(
+            dialog.getSaveFileName.call_args[0][2], os.path.join(d, "job_scf_trace.csv")
         )
-        saved = S.QFileDialog
-        S.QFileDialog = MagicMock()
-        S.QFileDialog.getSaveFileName.return_value = ("", "")
-        try:
-            dlg.export_csv()  # must not raise
-        finally:
-            S.QFileDialog = saved
+        box.critical.assert_not_called()
+        notified.assert_not_called()
 
 
 # ---------------------------------------------------------------------------
