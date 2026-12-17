@@ -184,7 +184,7 @@ class VASPParser:
             "kpoint_list": [],  # [{"k": [kx, ky, kz] (2pi/alat), "weight"}]
             "kpoints_fractional": [],
             "kpoints_mode": None,  # VASP's generation param, e.g. "Gamma", "listgenerated"
-            "converged": False,
+            "converged": False,  # None: unknown (a cell relaxation without OUTCAR)
             "stopped_by_stopcar": False,
             "outcar_read": False,  # the OUTCAR beside the file is of this run
             "oszicar_read": False,  # likewise the OSZICAR
@@ -457,6 +457,9 @@ class VASPParser:
         relax = (self.data["calculation"] or "").endswith("relax")
         thresholds = self._thresholds(params) if relax else {}
         energy_limit = _energy_criterion(params) if relax else None
+        # Information on how far a cell relaxation is from zero stress; with a
+        # target pressure (PSTRESS) the reference is left unstated.
+        cell_info = self.data["calculation"] == "vc-relax" and not params.get("PSTRESS")
         potim_fs = params.get("POTIM") if isinstance(params.get("POTIM"), float) else None
         n_atoms = len(self._atoms)
         dof = _degrees_of_freedom(self.data["free_axes"], n_atoms)
@@ -507,6 +510,12 @@ class VASPParser:
             if len(stress) == 3:
                 step["stress_kbar"] = stress
                 step["pressure_kbar"] = sum(stress[k][k] for k in range(3)) / 3.0
+                components = [abs(v) for row in stress for v in row]
+                if cell_info and len(components) == 9 and all(map(math.isfinite, components)):
+                    step["convergence"]["cell gradient"] = {
+                        "value": max(components),
+                        "converged": "INFO",
+                    }
             if md:
                 step["md_step"] = n
                 if potim_fs:
@@ -754,14 +763,15 @@ class VASPParser:
             data["converged"] = False
         elif data["outcar_read"]:
             data["converged"] = self._outcar_reached
+        elif (
+            not self.complete
+            or missed
+            or data["stopped_by_stopcar"]
+            or skipped_last is not None
+        ):
+            data["converged"] = False
         else:
-            data["converged"] = bool(
-                self.complete
-                and not missed
-                and not data["stopped_by_stopcar"]
-                and skipped_last is None
-                and self._ediffg_reached()
-            )
+            data["converged"] = self._ediffg_reached()
         if (
             calc.endswith("relax")
             and data["termination_status"] == "Terminated normally"
@@ -773,10 +783,11 @@ class VASPParser:
             data["termination_status"] = "Terminated (geometry not converged)"
 
     def _ediffg_reached(self):
-        """VASP's own test of EDIFFG on the last ionic step.
+        """VASP's own test of EDIFFG on the last ionic step: True, False or None (unknown).
 
-        Negative: every free force component below |EDIFFG| (eV/Angstrom);
-        positive: the energy change of the last step below EDIFFG (eV).
+        Negative: every free force component below |EDIFFG| (eV/Angstrom),
+        unknown for a cell relaxation whose forces pass; positive: the
+        energy change of the last step below EDIFFG (eV).
         """
         steps = self.data["scan_steps"]
         if not steps:
@@ -785,7 +796,11 @@ class VASPParser:
         if isinstance(ediffg, float) and ediffg < 0:
             # The largest force on any atom (its norm), as VASP tests it.
             largest = steps[-1]["convergence"].get("max gradient", {}).get("value")
-            return largest is not None and largest < -ediffg
+            if largest is None or largest >= -ediffg:
+                return False
+            # With ISIF >= 3 VASP also tests the stress (si_vcrelax went on
+            # with zero forces); its threshold is not known here.
+            return None if self.data["calculation"] == "vc-relax" else True
         # parse_steps compared the change with EDIFFG.
         change = steps[-1]["convergence"].get("energy change", {})
         return change.get("converged") == "YES"

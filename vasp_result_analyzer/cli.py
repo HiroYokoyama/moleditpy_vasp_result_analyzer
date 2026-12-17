@@ -197,7 +197,11 @@ def summary_lines(path, data):
     if len(steps) > 1 or data.get("calculation") in ("relax", "vc-relax", "md", "vc-md"):
         step_line = f"Steps:       {len(steps)}"
         if data.get("calculation") in ("relax", "vc-relax"):
-            step_line += " (converged)" if data.get("converged") else " (not converged)"
+            converged = data.get("converged")
+            if converged is None:
+                step_line += " (convergence unknown)"
+            else:
+                step_line += " (converged)" if converged else " (not converged)"
         lines.append(step_line)
 
     if data.get("wall_time"):
