@@ -15,6 +15,7 @@ import math
 import os
 import re
 import xml.etree.ElementTree as ET
+from xml.parsers import expat
 
 from .constants import BOHR_TO_ANGSTROM, RY_TO_EV
 from .geometry import cell_volume, frac_to_cart, is_isolated
@@ -123,6 +124,7 @@ class VASPParser:
         self._calculations = []
         self._atoms = []
         self._open = []
+        self._nothing_written = False
         self._outcar_reached = False
         self._reset_data()
 
@@ -135,6 +137,7 @@ class VASPParser:
             "termination_status": "Running",
             "unconverged_scf": [],  # 1-based ionic steps whose SCF hit NELM
             "error": None,
+            "xml_error": None,  # {"line", "column", "message"} of malformed XML
             "calculation": None,
             "atoms": [],
             "coords": [],  # Angstrom
@@ -231,11 +234,14 @@ class VASPParser:
         self.complete = False
         self._calculations = []
         self._atoms = []
-        text = self.raw_content
+        self.data["xml_error"] = None
+        text = self.raw_content.lstrip("\ufeff \t\r\n")
         if text.startswith("<?xml"):
             # The declaration names an encoding the text is already decoded from.
             end = text.find("?>")
             text = text[end + 2 :] if end >= 0 else text
+        # A job that has just started has written nothing, or the declaration only.
+        self._nothing_written = not text.strip()
         parser = ET.XMLPullParser(events=("start", "end"))
         self._open = []
         try:
@@ -244,18 +250,21 @@ class VASPParser:
                 self._collect(parser)
             parser.close()
             self._collect(parser)
-        except ET.ParseError:
+        except ET.ParseError as error:
             self._collect(parser)
+            if not self.complete:
+                self.data["xml_error"] = _xml_error(error, self.raw_content, text)
         # The tree holds an element from its start tag on: drop those whose end
         # tag was not read, whose text and children may be cut short.
         for parent, child in reversed(list(zip(self._open, self._open[1:]))):
             parent.remove(child)
         self._open = []
-        if self.root is not None and self.root.tag != "modeling":
-            # Another program's XML: nothing in it is a VASP result.
+        if self.root is None or self.root.tag != "modeling":
+            # Another program's XML, or no XML: nothing in it is a VASP result.
             self.root = None
             self.complete = False
             self._calculations = []
+            self.data["xml_error"] = None
 
     def _collect(self, parser):
         for event, element in parser.read_events():
@@ -660,8 +669,12 @@ class VASPParser:
     def parse_status(self):
         """How the run ended, from what the file holds."""
         data = self.data
+        xml_error = data["xml_error"]
         if self.root is None:
-            data["termination_status"] = "Error termination (not a vasprun.xml)"
+            if self._nothing_written:
+                data["termination_status"] = "Running (nothing written yet)"
+            else:
+                data["termination_status"] = "Error termination (not a vasprun.xml)"
             return
         calc = data["calculation"] or ""
         nsw = data["parameters"].get("NSW") or 0
@@ -670,6 +683,8 @@ class VASPParser:
         error = data["error"]
         if error is not None:
             data["termination_status"] = f"Error termination ({error['message']})"
+        elif xml_error is not None:
+            data["termination_status"] = _xml_error_status(xml_error, steps)
         elif data["stopped_by_stopcar"]:
             data["termination_status"] = (
                 f"Stopped by STOPCAR ({steps} complete ionic steps)"
@@ -825,6 +840,39 @@ _OSZICAR_STEP = re.compile(
 )
 _BOX_EDGE = re.compile(r"^\s*\|(.*)\|\s*$")
 _ART = re.compile(r"^[\sERO#]+$")
+
+
+def _xml_error(error, original, fed):
+    """{"line", "column", "message"} of a ParseError inside the file, or None at its end.
+
+    *fed* is what the XML parser was given: *original* without its leading
+    blanks and declaration. An error on the last line, or followed only by
+    blanks and NUL bytes, is where a file still being written ends.
+    """
+    line, column = error.position
+    offset = 0
+    for _ in range(line - 1):
+        offset = fed.find("\n", offset) + 1
+        if offset == 0:
+            return None
+    end_of_line = fed.find("\n", offset)
+    if end_of_line < 0 or not fed[end_of_line:].strip(" \t\r\n\x00"):
+        return None
+    prefix = original[: len(original) - len(fed)]
+    if line == 1:
+        column += len(prefix) - (prefix.rfind("\n") + 1)
+    return {
+        "line": line + prefix.count("\n"),
+        "column": column + 1,
+        "message": expat.ErrorString(error.code) if error.code else str(error),
+    }
+
+
+def _xml_error_status(xml_error, steps):
+    return (
+        f"Unreadable vasprun.xml ({xml_error['message']} at line {xml_error['line']}, "
+        f"column {xml_error['column']}; {steps} complete ionic steps before it)"
+    )
 
 
 def _last_table(text, title):
