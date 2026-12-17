@@ -3,7 +3,17 @@
 Dates are those of the releases. Bugs that gave wrong results are marked
 **Wrong results**, with the versions they affected.
 
-## 0.0.1 — unreleased
+## Unreleased
+
+- Post-processing button: projected DOS and fat bands (LORBIT), the
+  Gamma-point modes of IBRION 5-8 with IR intensities, an animation and a
+  GIF, and the dielectric function (LOPTICS, LEPSILON), all read from
+  vasprun.xml.
+- Per-site charges and magnetic moments from OUTCAR in the Properties window.
+- Energies in eV and forces in eV/Å, VASP's units, instead of the Ry and
+  Ry/Bohr of the Quantum ESPRESSO analyzer.
+
+## 0.0.1 — 2026-12-17
 
 - First version, started from the Quantum ESPRESSO Result Analyzer 1.1.1:
   its windows (SCF trace, optimization / MD, forces, cell changes, bands, DOS,

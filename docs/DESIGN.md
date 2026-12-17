@@ -54,10 +54,12 @@ behind the progress dialog:
   The pull parser stops at the error and keeps the tree so far; only
   `<calculation>` elements whose end tag was read count as steps. Another
   program's XML (any root but `<modeling>`) is no run at all.
-- **Units.** The windows came from the Quantum ESPRESSO analyzer and read Ry,
-  Ry/Bohr, kbar and k points cartesian in 2 pi / alat. The parser converts
-  VASP's eV and eV/Angstrom with Quantum ESPRESSO's constants and takes alat
-  as |a1|. Eigenvalues stay in eV, as in pw.x.
+- **Units.** Forces (eV/Angstrom) and the SCF trace (eV) keep VASP's units
+  and are shown so. The windows came from the Quantum ESPRESSO analyzer, so
+  the step and final energies are also kept in Ry (``energy_ry``,
+  ``final_energy_ry``), converted with Quantum ESPRESSO's constants, and the
+  windows show them in eV; k points are cartesian in 2 pi / alat with alat
+  taken as |a1|. Eigenvalues are in eV.
 - **K-point weights.** VASP's weights sum to 1; pw.x's hold the spin
   degeneracy. The parser doubles them for a spin-unpolarized collinear run so
   that the DOS windows integrate to the electron count.
@@ -85,21 +87,14 @@ behind the progress dialog:
 
 ## Not done yet
 
-In the order they are best taken, once real outputs exist:
-
-1. **Open every window on every sample** in MoleditPy (the parser is
-   checked against OSZICAR and OUTCAR; the windows are not yet).
-2. **VASP's own units**: eV, eV/Angstrom and fractional k points in the
-   windows, instead of the copied Ry and Ry/Bohr.
-3. **OUTCAR**: per-site magnetic moments, timing, and the magnetization per
-   electronic step (OSZICAR).
-4. **Band path labels** from a line-mode KPOINTS beside the vasprun.xml
-   (`klabels.py` still reads Quantum ESPRESSO inputs).
-5. **Post-processing**: PDOS and fat bands from `<projected>` / PROCAR /
-   DOSCAR, the Gamma-point modes of IBRION 5-8 (OUTCAR eigenvectors, Born
-   charges, IR intensities), the LOPTICS dielectric function.
-6. Noncollinear runs: the magnetization vector and the PROCAR layout.
-7. The docstrings of the copied windows still describe pw.x in places.
+1. **Phonons away from Gamma**: VASP computes only the Gamma point; a phonon
+   band structure needs a supercell code such as phonopy, which this plugin
+   does not read.
+2. **OUTCAR timing** and the magnetization per electronic step (OSZICAR) in
+   the SCF Trace window.
+3. **Noncollinear projections**: only the total (the first of the four sets)
+   is drawn, not the mx, my, mz parts.
+4. **PROCAR and DOSCAR** on their own, for a run whose vasprun.xml is lost.
 
 ## Sample outputs and privacy
 

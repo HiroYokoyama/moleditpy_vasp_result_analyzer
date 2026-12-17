@@ -4,8 +4,8 @@
 
 > **Under development.** The parser is checked against 22 VASP 6.5.1 runs
 > (energies, MD temperatures, magnetization and status agree with OSZICAR
-> and OUTCAR), but the windows still show Ry and Ry/Bohr and several VASP
-> results (PDOS, phonon modes, optics) have no window yet.
+> and OUTCAR), and the post-processing readers against OUTCAR's tables, but
+> the plugin is new and its windows have seen few runs.
 
 A [MoleditPy](https://github.com/HiroYokoyama/python_molecular_editor)
 plugin that reads VASP's `vasprun.xml` and shows it the way the Gaussian,
@@ -19,10 +19,17 @@ window per kind of result. It started as a copy of the
 | | |
 |---|---|
 | ![Total energy per SCF iteration for bcc iron](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_vasp_result_analyzer/main/img/scf.png) | ![Silicon band structure along L-Γ-X-W-K, named from KPOINTS, with the valence band maximum and conduction band minimum marked](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_vasp_result_analyzer/main/img/bands.png) |
-| ![Spin-polarized DOS of bcc iron from the eigenvalues in vasprun.xml](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_vasp_result_analyzer/main/img/dos.png) | ![Forces on each atom of a water relax, in Ry/Bohr](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_vasp_result_analyzer/main/img/forces.png) |
+| ![Spin-polarized DOS of bcc iron from the eigenvalues in vasprun.xml](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_vasp_result_analyzer/main/img/dos.png) | ![Forces on each atom of a water relax, in eV/Å](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_vasp_result_analyzer/main/img/forces.png) |
 | ![Energy against step for a silicon vc-relax](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_vasp_result_analyzer/main/img/optimization.png) | ![Energy against step for a silicon MD run](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_vasp_result_analyzer/main/img/md.png) |
 
 ![Run settings of a silicon vc-relax](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_vasp_result_analyzer/main/img/properties.png)
+
+Post-processing, from what VASP wrote into the same vasprun.xml:
+
+| | |
+|---|---|
+| ![Projected DOS of bcc iron by element and orbital, spin up and down](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_vasp_result_analyzer/main/img/pdos.png) | ![Silicon bands along L-Γ-X-W-K with the s, p and d weight of each state as the marker size](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_vasp_result_analyzer/main/img/fatbands.png) |
+| ![Dielectric function of silicon from LOPTICS](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_vasp_result_analyzer/main/img/epsilon.png) | ![Gamma-point modes of 3C-SiC from DFPT: IR spectrum, mode table and the displacement arrows of the TO mode in a 2 x 2 x 2 supercell](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_vasp_result_analyzer/main/img/modes_3d.png) |
 
 ## Features
 
@@ -46,13 +53,24 @@ window per kind of result. It started as a copy of the
   temperature and the conserved energy of an MD run.
 - **Forces**: per atom, with the fixed components of selective dynamics.
 - **Bands** and **DOS**: from the eigenvalues and k-point weights.
-- **Properties**: run settings, energies, energy terms, k points.
+- **Properties**: run settings, energies, energy terms, k points, and the
+  per-site charge and magnetic moment from OUTCAR.
+- **Post-processing** (the button is enabled when the file has the data):
+  - **Projected DOS** (LORBIT): by atom, element or orbital, per spin.
+  - **Fat bands** (LORBIT): the weight of each orbital as the marker size,
+    along a band path or on a mesh, and the orbital charges (OUTCAR's
+    "total charge" table).
+  - **Gamma-point modes** (IBRION 5-8): frequencies in cm⁻¹, THz and meV,
+    IR intensities from the Born charges (LEPSILON or LCALCEPS), ε∞ and the
+    ionic part of ε, the displacement arrows in the 3D view, an animation and
+    a GIF.
+  - **Dielectric function** (LOPTICS, LEPSILON): ε1, ε2 and the loss
+    function per Cartesian direction.
 - **Command line**: `moleditpy -r vasp_result_analyzer parse vasprun.xml`
   prints a summary (`--json` the parsed data); `xyz` writes the structure.
 
-The windows came from the Quantum ESPRESSO analyzer and still show **Ry** and
-**Ry/Bohr**; the parser converts VASP's eV and eV/Angstrom. Showing VASP's own
-units is planned (see [docs/DESIGN.md](docs/DESIGN.md)).
+Energies are shown in eV and forces in eV/Å, VASP's own units; the
+Optimization / MD window also offers kJ/mol, kcal/mol and Hartree.
 
 ## Installation
 
