@@ -129,5 +129,32 @@ class TestUnreadableNumbers(unittest.TestCase):
         self.assertTrue(all(math.isnan(w) for w in [proj["weights"][0][0][1]]))
         self.assertEqual(proj["weights"][0][1], clean["weights"][0][1])
 
+
+@unittest.skipUnless(HAVE_SAMPLES, "no sample outputs")
+class TestFatWeightsOnePass(unittest.TestCase):
+    def test_identical_to_the_per_label_sums(self):
+        for case in ("si_bands", "fe_dos", "au_soc_bands"):
+            proj = PP.read_projections(parsed(case))
+            for by in ("element", "atom", "element_l", "atom_l"):
+                with self.subTest(case=case, by=by):
+                    self.assertEqual(
+                        PP.fat_weights(proj, by), old_fat_weights(proj, by)
+                    )
+
+    def test_many_labels(self):
+        # 40 atoms x 3 l: the old per-label scan took labels x states per band.
+        states = {}
+        for atom in range(1, 41):
+            for wfc, l_value in enumerate((0, 1, 2), start=1):
+                states[len(states) + 1] = (atom, "Si", wfc, l_value)
+        weights = [
+            [{s: ((s * 7 + b * 3 + k) % 11) / 10 for s in states} for b in range(4)]
+            for k in range(3)
+        ]
+        proj = {"states": states, "weights": weights}
+        self.assertEqual(
+            PP.fat_weights(proj, "atom_l"), old_fat_weights(proj, "atom_l")
+        )
+
 if __name__ == "__main__":
     unittest.main()

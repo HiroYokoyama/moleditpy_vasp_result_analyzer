@@ -314,15 +314,22 @@ def fat_weights(proj, by):
             "element_l": f"{element} {l_name}",
             "atom_l": f"{element}{atom} {l_name}",
         }[by]
-    out = {}
-    for label in dict.fromkeys(labels.values()):
-        out[label] = [
-            [
-                sum(w for s, w in band.items() if labels.get(s) == label)
-                for band in per_k
-            ]
-            for per_k in proj["weights"]
-        ]
+    names = list(dict.fromkeys(labels.values()))
+    out = {label: [] for label in names}
+    # One pass over each band's states; sum() of each group's list adds the
+    # same numbers in the same order (and so rounds) as a per-label scan.
+    for per_k in proj["weights"]:
+        rows = {label: [] for label in names}
+        for band in per_k:
+            groups = {label: [] for label in names}
+            for s, w in band.items():
+                label = labels.get(s)
+                if label is not None:
+                    groups[label].append(w)
+            for label, values in groups.items():
+                rows[label].append(sum(values))
+        for label in names:
+            out[label].append(rows[label])
     return out
 
 
