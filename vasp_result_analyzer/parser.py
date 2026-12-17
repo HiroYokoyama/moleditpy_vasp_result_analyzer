@@ -453,7 +453,10 @@ class VASPParser:
             # The flags fix fractional coordinates; along a skew cell vector
             # they are no Cartesian component, so forces are taken as given.
             free_axes = [axes if not any(axes) else [True] * 3 for axes in free_axes]
-        thresholds = self._thresholds(params)
+        # VASP applies EDIFFG to relaxations only (IBRION 1, 2, 3).
+        relax = (self.data["calculation"] or "").endswith("relax")
+        thresholds = self._thresholds(params) if relax else {}
+        energy_limit = _energy_criterion(params) if relax else None
         potim_fs = params.get("POTIM") if isinstance(params.get("POTIM"), float) else None
         n_atoms = len(self._atoms)
         dof = _degrees_of_freedom(self.data["free_axes"], n_atoms)
@@ -493,6 +496,13 @@ class VASPParser:
                 step["total_force_ev_a"] = math.sqrt(
                     sum(v * v for row in forces for v in row)
                 )
+            if energy_limit is not None and steps:
+                change = (e_ry - steps[-1]["energy_ry"]) * RY_TO_EV
+                step["convergence"]["energy change"] = {
+                    "value": change,
+                    "tolerance": energy_limit,
+                    "converged": "YES" if abs(change) < energy_limit else "NO",
+                }
             stress = _varray(calc, "stress")
             if len(stress) == 3:
                 step["stress_kbar"] = stress
@@ -772,16 +782,13 @@ class VASPParser:
         if not steps:
             return False
         ediffg = self.data["parameters"].get("EDIFFG")
-        if not isinstance(ediffg, float):
-            ediffg = 10 * (self.data["parameters"].get("EDIFF") or 1e-4)
-        if ediffg < 0:
+        if isinstance(ediffg, float) and ediffg < 0:
             # The largest force on any atom (its norm), as VASP tests it.
             largest = steps[-1]["convergence"].get("max gradient", {}).get("value")
             return largest is not None and largest < -ediffg
-        if len(steps) < 2:
-            return False
-        change = abs(steps[-1]["energy_ry"] - steps[-2]["energy_ry"]) * RY_TO_EV
-        return change < ediffg
+        # parse_steps compared the change with EDIFFG.
+        change = steps[-1]["convergence"].get("energy change", {})
+        return change.get("converged") == "YES"
 
     # -- OUTCAR and OSZICAR -------------------------------------------------
 
@@ -1036,6 +1043,14 @@ def _ground_state_steps(calc, linear_response=True):
         if child.tag == "scstep":
             ground.append(child)
     return scsteps
+
+
+def _energy_criterion(params):
+    """A positive EDIFFG (eV; VASP's default 10 EDIFF), or None for a force criterion."""
+    ediffg = params.get("EDIFFG")
+    if not isinstance(ediffg, float):
+        ediffg = 10 * (params.get("EDIFF") or 1e-4)
+    return ediffg if ediffg > 0 else None
 
 
 def _format(value):
