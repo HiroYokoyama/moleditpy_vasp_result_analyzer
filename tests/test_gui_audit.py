@@ -21,6 +21,7 @@ T = gui_harness.load_isolated("traj_analysis")
 G = gui_harness.load_isolated("gui")
 S = gui_harness.load_isolated("settings")
 U = gui_harness.load_isolated("utils")
+X = gui_harness.load_isolated("structure_export")
 P = load_standalone_parser("vasp_gui_audit_parser")
 
 SAMPLES = os.path.join(os.path.dirname(__file__), "sample_outputs")
@@ -326,6 +327,55 @@ class TestTrajectoryTitle(_HubCase):
     def test_relax_and_md_titles(self):
         self.assertEqual(self._title("si_relax"), "Optimization")
         self.assertEqual(self._title("si_md"), "Molecular Dynamics")
+
+
+class TestPoscarSpeciesGroups(unittest.TestCase):
+    CELL = [[5.0, 0.0, 0.0], [0.0, 5.0, 0.0], [0.0, 0.0, 5.0]]
+
+    def _species(self, text):
+        lines = text.splitlines()
+        return lines[5].split(), [int(n) for n in lines[6].split()], lines[8:]
+
+    def test_two_types_of_one_element_stay_apart(self):
+        # DFT+U with Fe1 and Fe2 as two POTCAR entries: POSCAR "Fe O Fe / 2 1 2".
+        atoms = ["Fe", "Fe", "O", "Fe", "Fe"]
+        coords = [[0.5 * i, 0.0, 0.0] for i in range(5)]
+        text = X.to_poscar(atoms, coords, self.CELL, atom_types=[1, 1, 2, 3, 3])
+        species, counts, rows = self._species(text)
+        self.assertEqual(species, ["Fe", "O", "Fe"])
+        self.assertEqual(counts, [2, 1, 2])
+        # Atom order unchanged: x/5 = 0, 0.1, 0.2, 0.3, 0.4.
+        self.assertEqual([round(float(r.split()[0]), 6) for r in rows], [0, 0.1, 0.2, 0.3, 0.4])
+
+    def test_without_types_groups_by_element(self):
+        atoms = ["Fe", "O", "Fe"]
+        coords = [[0.0, 0.0, 0.0], [1.0, 0.0, 0.0], [2.0, 0.0, 0.0]]
+        species, counts, _ = self._species(X.to_poscar(atoms, coords, self.CELL))
+        self.assertEqual((species, counts), (["Fe", "O"], [2, 1]))
+
+    def test_parser_keeps_the_type_column(self):
+        path = os.path.join(SAMPLES, "si_scf", "vasprun.xml")
+        with open(path, encoding="utf-8") as f:
+            text = f.read()
+        rows = "    <rc><c>Si</c><c>   1</c></rc>\n    <rc><c>Si</c><c>   1</c></rc>"
+        self.assertIn(rows, text)
+        parser = P.VASPParser()
+        parser.load_from_memory(
+            text.replace(rows, rows[: rows.rindex("1")] + "2</c></rc>"), path
+        )
+        self.assertEqual(parser.data["atom_types"], [1, 2])
+        self.assertEqual(sample_parser("si_scf").data["atom_types"], [1, 1])
+
+
+class TestTrajectoryExportKeepsTypes(_TrajCase):
+    def test_save_frame_passes_the_types(self):
+        types_ = [1] * len(self.steps[0]["atoms"])
+        dlg = T.TrajectoryResultDialog(
+            MagicMock(), self.steps, context=MagicMock(), atom_types=types_
+        )
+        with patch.object(T.structure_export, "ask_and_save") as save:
+            dlg.save_frame()
+        self.assertEqual(save.call_args[0][2]["atom_types"], types_)
 
 
 if __name__ == "__main__":

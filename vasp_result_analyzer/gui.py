@@ -1095,6 +1095,7 @@ class VASPResultAnalyzerDialog(QDialog):
                 restore_structure=self.redraw_structure,
                 free_axes=self.parser.data.get("free_axes"),
                 parent_dlg=self,
+                atom_types=self.parser.data.get("atom_types"),
             )
 
         self._show("traj_dlg", factory, "Optimization / MD")

@@ -90,6 +90,7 @@ class TrajectoryResultDialog(QDialog):
         restore_structure=None,
         free_axes=None,
         parent_dlg=None,
+        atom_types=None,
     ):
         super().__init__()
         self.setWindowTitle(title)
@@ -112,6 +113,8 @@ class TrajectoryResultDialog(QDialog):
         self.parent_dlg = parent_dlg
         # Per atom, which of x, y, z may move: Selective dynamics in a POSCAR.
         self.free_axes = free_axes
+        # Per atom, its POTCAR entry, so a POSCAR export keeps the run's groups.
+        self.atom_types = atom_types
 
         # Filtering setup
         self.all_steps = steps
@@ -938,7 +941,7 @@ class TrajectoryResultDialog(QDialog):
         structure_export.ask_and_save(
             self,
             self.output_path,
-            step,
+            dict(step, atom_types=self.atom_types),
             f"{base or 'structure'}_step{number}",
             self.free_axes,
             suffix=f"_step{number}",
