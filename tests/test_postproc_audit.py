@@ -304,5 +304,77 @@ class TestModesMismatch(unittest.TestCase):
         self.assertNotIn("ir", top)
         self.assertTrue(all(c == 0 for atom in top["vector"] for c in atom))
 
+
+W = gui_harness.load_isolated("postproc_windows")
+
+
+def hub_for(case, text=None):
+    return types.SimpleNamespace(
+        parser=parsed(case, text), file_path=sample_path(case), postproc_windows=[]
+    )
+
+
+@unittest.skipUnless(HAVE_SAMPLES, "no sample outputs")
+class TestEpsilonWindow(unittest.TestCase):
+    def test_ionic_function_window_axis(self):
+        dialog = W.EpsilonDialog(hub_for("sic_phonon_gamma"))
+        headers, columns = dialog.table
+        self.assertEqual(headers[0], PP.X_FREQUENCY)
+        self.assertAlmostEqual(peak(columns[0], columns[2]), TO_CM1, delta=1.0)
+        note = W.optics_note(PP.IONIC_NAME, dialog.variants[PP.IONIC_NAME])
+        self.assertIn("2π THz", note)
+
+    def test_loptics_window_axis(self):
+        dialog = W.EpsilonDialog(hub_for("si_optics"))
+        self.assertEqual(dialog.table[0][0], PP.X_ENERGY)
+
+
+@unittest.skipUnless(HAVE_SAMPLES, "no sample outputs")
+class TestWindowErrors(unittest.TestCase):
+    def test_open_window_survives_any_reader_error(self):
+        hub = hub_for("si_scf")
+        boom = MagicMock(side_effect=TypeError("bad"))
+        with (
+            patch.dict(W.WINDOWS, {"pdos": boom}),
+            patch.object(W, "QMessageBox") as box,
+        ):
+            with self.assertLogs(level="ERROR"):
+                self.assertFalse(W.open_postproc_window(hub, "pdos"))
+        box.warning.assert_called_once()
+
+    def test_failed_build_discards_the_window(self):
+        deleted = []
+
+        class Broken(W.PlotDialog):
+            def build(self, data):
+                raise ZeroDivisionError("no")
+
+            def deleteLater(self):  # noqa: N802
+                deleted.append(self)
+
+        with self.assertRaises(ZeroDivisionError):
+            Broken(hub_for("si_scf"), "Broken", None)
+        self.assertEqual(len(deleted), 1)
+
+    def test_slot_failure_is_logged_and_reported(self):
+        dialog = W.EpsilonDialog(hub_for("si_optics"))
+        dialog.variants = None  # makes the redraw fail
+        with (
+            patch.object(W, "notify") as notify,
+            self.assertLogs(level="ERROR") as logs,
+        ):
+            dialog.update_plot()
+        notify.assert_called_once()
+        self.assertTrue(
+            re.search("Dielectric function window: redrawing", logs.output[0])
+        )
+
+    def test_export_with_nothing_drawn_says_so(self):
+        dialog = W.EpsilonDialog(hub_for("si_optics"))
+        dialog.table = ([], [])
+        with patch.object(W, "QMessageBox") as box:
+            dialog.export_csv()
+        box.information.assert_called_once()
+
 if __name__ == "__main__":
     unittest.main()
