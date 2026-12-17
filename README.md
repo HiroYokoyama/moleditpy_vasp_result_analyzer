@@ -83,14 +83,14 @@ Optimization / MD window also offers kJ/mol, kcal/mol and Hartree.
 
 ## Installation
 
-Not released yet. From a checkout:
+Install it from MoleditPy's plugin installer, or download
+`vasp_result_analyzer_<version>.zip` from the
+[releases](https://github.com/HiroYokoyama/moleditpy_vasp_result_analyzer/releases)
+and run `moleditpy --install-plugin vasp_result_analyzer_<version>.zip`.
 
-```bash
-git submodule update --init
-python scripts/materialize_shared.py
-```
-
-then install the `vasp_result_analyzer` folder as a plugin.
+From a checkout, run `git submodule update --init` and
+`python scripts/materialize_shared.py`, then install the
+`vasp_result_analyzer` folder as a plugin.
 
 Requires MoleditPy 5. No other plugin is needed.
 
