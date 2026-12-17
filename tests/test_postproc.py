@@ -184,8 +184,10 @@ class TestOptics(unittest.TestCase):
         e2 = dd["epsi"]["components"]["x"][i]
         self.assertAlmostEqual(dd["eels"]["components"]["x"][i], e2 / (e1 * e1 + e2 * e2))
 
-    def test_lepsilon_function(self):
-        self.assertIn("LEPSILON", PP.read_optics(parsed("sic_phonon_gamma")))
+    def test_ionic_function_of_dfpt(self):
+        # IBRION 8 + LEPSILON: the block is the ionic function, not an electronic one.
+        variants = PP.read_optics(parsed("sic_phonon_gamma"))
+        self.assertEqual(list(variants), [PP.IONIC_NAME, PP.TOTAL_NAME])
 
 
 @unittest.skipUnless(HAVE_SAMPLES, "no sample outputs")

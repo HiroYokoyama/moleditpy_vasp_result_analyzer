@@ -93,6 +93,127 @@ def old_fat_weights(proj, by):
 
 
 @unittest.skipUnless(HAVE_SAMPLES, "no sample outputs")
+class TestIonicDielectricFunction(unittest.TestCase):
+    def setUp(self):
+        self.variants = PP.read_optics(parsed("sic_phonon_gamma"))
+
+    def test_named_ionic_and_total(self):
+        self.assertEqual(list(self.variants), [PP.IONIC_NAME, PP.TOTAL_NAME])
+        ionic = self.variants[PP.IONIC_NAME]
+        self.assertEqual(set(ionic), {"epsr", "epsi"})  # no EELS without ε∞
+        for part in ionic.values():
+            self.assertEqual(part["x_label"], PP.X_FREQUENCY)
+
+    def test_static_value_is_the_ionic_tensor(self):
+        # vasprun.xml prints four decimals.
+        ionic = self.variants[PP.IONIC_NAME]
+        self.assertAlmostEqual(ionic["epsr"]["components"]["x"][0], EPS_ION, delta=5e-4)
+        total = self.variants[PP.TOTAL_NAME]
+        self.assertAlmostEqual(
+            total["epsr"]["components"]["x"][0], EPS_INF + EPS_ION, delta=5e-4
+        )
+
+    def test_to_peak_in_cm1_matches_outcar(self):
+        ionic = self.variants[PP.IONIC_NAME]
+        xs = ionic["epsi"]["energies"]
+        step = xs[1] - xs[0]
+        self.assertLess(step, 1.0)
+        for axis in "xyz":
+            found = peak(xs, ionic["epsi"]["components"][axis])
+            self.assertLessEqual(abs(found - TO_CM1), step)
+
+    def test_total_eels_and_lyddane_sachs_teller(self):
+        total = self.variants[PP.TOTAL_NAME]
+        xs = total["epsr"]["energies"]
+        # LST: w_LO = w_TO sqrt(eps_0 / eps_inf) lies past the end of VASP's grid
+        # here, so the last point is between TO and LO, where Re eps < 0; its value
+        # is that of one Lorentz oscillator with OUTCAR's numbers.
+        w_lo = TO_CM1 * math.sqrt((EPS_INF + EPS_ION) / EPS_INF)
+        self.assertLess(xs[-1], w_lo)
+        w = xs[-1]
+        model = EPS_INF + EPS_ION * TO_CM1**2 / (TO_CM1**2 - w * w)
+        self.assertLess(model, 0.0)
+        self.assertAlmostEqual(total["epsr"]["components"]["x"][-1], model, delta=0.01)
+        i = len(xs) - 1
+        e1 = total["epsr"]["components"]["x"][i]
+        e2 = total["epsi"]["components"]["x"][i]
+        self.assertAlmostEqual(
+            total["eels"]["components"]["x"][i], e2 / (e1 * e1 + e2 * e2)
+        )
+
+
+@unittest.skipUnless(HAVE_SAMPLES, "no sample outputs")
+class TestUnlabelledBlocks(unittest.TestCase):
+    def test_vasp5_blocks_keep_both(self):
+        text = (
+            sample_text("si_optics")
+            .replace(
+                '<dielectricfunction comment="density-density">', "<dielectricfunction>"
+            )
+            .replace(
+                '<dielectricfunction comment="current-current">', "<dielectricfunction>"
+            )
+        )
+        variants = PP.read_optics(parsed("si_optics", text))
+        self.assertEqual(list(variants), ["Unlabelled block 1", "Unlabelled block 2"])
+        # OUTCAR, REAL at 0 eV: density-density 16.838705, current-current 16.781514.
+        first = variants["Unlabelled block 1"]["epsr"]["components"]["x"][0]
+        second = variants["Unlabelled block 2"]["epsr"]["components"]["x"][0]
+        self.assertAlmostEqual(first, 16.838705, places=4)
+        self.assertAlmostEqual(second, 16.781514, places=4)
+
+    def test_repeated_comment_is_not_overwritten(self):
+        text = sample_text("si_optics").replace(
+            '<dielectricfunction comment="current-current">',
+            '<dielectricfunction comment="density-density">',
+        )
+        variants = PP.read_optics(parsed("si_optics", text))
+        self.assertEqual(list(variants), ["density-density", "density-density (2)"])
+
+
+@unittest.skipUnless(HAVE_SAMPLES, "no sample outputs")
+class TestUnreadableOptics(unittest.TestCase):
+    def test_optics_row_keeps_re_and_im_aligned(self):
+        clean = PP.read_optics(parsed("si_optics"))["density-density"]
+        text = sample_text("si_optics")
+        i = nth_row(text, "<imag>", 500)
+        end = text.index("</r>", i)
+        tokens = text[i + 3 : end].split()
+        tokens[1] = "**********"
+        text = text[: i + 3] + " " + " ".join(tokens) + " " + text[end:]
+        with self.assertLogs(level="WARNING"):
+            dd = PP.read_optics(parsed("si_optics", text))["density-density"]
+        self.assertEqual(len(dd["epsr"]["energies"]), len(dd["epsi"]["energies"]))
+        self.assertEqual(dd["epsi"]["energies"][500], clean["epsi"]["energies"][500])
+        self.assertTrue(math.isnan(dd["epsi"]["components"]["x"][500]))
+        self.assertEqual(
+            dd["epsi"]["components"]["y"][500], clean["epsi"]["components"]["y"][500]
+        )
+        self.assertTrue(math.isnan(dd["eels"]["components"]["x"][500]))
+        for j in (499, 501):
+            self.assertEqual(
+                dd["eels"]["components"]["x"][j], clean["eels"]["components"]["x"][j]
+            )
+
+    def test_optics_row_with_merged_fields(self):
+        clean = PP.read_optics(parsed("si_optics"))["density-density"]
+        text = sample_text("si_optics")
+        i = nth_row(text, "<imag>", 500)
+        end = text.index("</r>", i)
+        tokens = text[i + 3 : end].split()
+        merged = [tokens[0], tokens[1] + "-100.0", *tokens[3:]]
+        text = text[: i + 3] + " " + " ".join(merged) + " " + text[end:]
+        with self.assertLogs(level="WARNING"):
+            dd = PP.read_optics(parsed("si_optics", text))["density-density"]
+        self.assertEqual(len(dd["epsi"]["energies"]), 2000)
+        self.assertTrue(math.isnan(dd["epsi"]["components"]["y"][500]))
+        self.assertEqual(dd["eels"]["energies"][500], clean["eels"]["energies"][500])
+        self.assertEqual(
+            dd["eels"]["components"]["x"][501], clean["eels"]["components"]["x"][501]
+        )
+
+
+@unittest.skipUnless(HAVE_SAMPLES, "no sample outputs")
 class TestUnreadableNumbers(unittest.TestCase):
     def test_total_dos_row(self):
         clean = PP.read_pdos(parsed("si_dos"))
