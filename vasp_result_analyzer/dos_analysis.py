@@ -1,7 +1,7 @@
 """DOS window: a density of states built from the eigenvalues in vasprun.xml.
 
 Each eigenvalue is broadened with a Gaussian and weighted by its k point's
-weight ``wk``. pw.x's weights sum to 2 for a non-spin-polarized run (both spins
+weight ``wk``. The parser scales VASP's weights to sum to 2 for a non-spin-polarized run (both spins
 in one channel) and to 1 per channel for a spin-polarized one, so integrating
 the curve up to the Fermi level gives the number of electrons in either case.
 
@@ -154,7 +154,7 @@ def count_levels(data, sigma):
 
     The Fermi energy of a metal (each spin's own when there are two); for an
     insulator midgap between the highest occupied and lowest unoccupied
-    levels, or 5 sigma above the highest occupied level when pw.x printed no
+    levels, or 5 sigma above the highest occupied level when the file has no
     lowest unoccupied one. ({}, "") when the run gives no level.
     """
     levels, name = reference_levels(data)

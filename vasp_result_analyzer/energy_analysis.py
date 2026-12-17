@@ -1,8 +1,9 @@
 """Energy terms: the last electronic step's terms in vasprun.xml.
 
-Shown as the Energy Terms tab of the Properties window. pw.x prints them in Ry
-(one-electron, Hartree, xc, Ewald, smearing -TS, and dispersion, Hubbard or
-PAW terms when the run has them); the tab shows Ry and eV.
+Shown as the Energy Terms tab of the Properties window. VASP writes them in
+eV (Ewald, Hartree and xc double counting, PAW double counting, the entropy
+term -TS, the band energy, the atomic reference energy); the parser keeps
+them in Ry and the tab shows Ry and eV.
 """
 
 from .constants import RY_TO_EV

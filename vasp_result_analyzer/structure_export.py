@@ -2,7 +2,7 @@
 
 Both carry the cell, which a plain XYZ file loses, so a relaxed structure can
 go on to VESTA, ASE, VASP-style tools or a paper's supporting information.
-Coordinates are written as pw.x left them, fractional and not wrapped into
+Coordinates are written as VASP left them, fractional and not wrapped into
 the cell, so a molecule that crosses the cell boundary stays whole.
 """
 

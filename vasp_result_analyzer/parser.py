@@ -531,7 +531,7 @@ class VASPParser:
             self.data["calculation"] = "bands"
         cartesian = _cartesian_kpoints(fractional, lattice)
         spin = self.data["parameters"].get("ISPIN") or 1
-        # pw.x's weights, which the DOS windows expect, hold the spin degeneracy.
+        # The DOS windows (from the QE analyzer) expect weights that hold the spin degeneracy.
         factor = 2.0 if spin == 1 and not self.data["noncollinear"] else 1.0
         self.data["kpoint_list"] = [
             {"k": k, "weight": w * factor} for k, w in zip(cartesian, weights)

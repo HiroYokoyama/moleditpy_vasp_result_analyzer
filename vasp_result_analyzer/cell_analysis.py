@@ -1,7 +1,7 @@
 """Cell tab of the Optimization / MD window: how the cell changed over a vc-relax or vc-md run.
 
 One row per ionic step: lattice lengths a, b, c (Angstrom), angles alpha,
-beta, gamma (degrees), volume (Angstrom^3) and the pressure pw.x printed for
+beta, gamma (degrees), volume (Angstrom^3) and the pressure (from the stress in vasprun.xml) for
 that step. The plot shows one of those quantities against the step.
 """
 

@@ -7,7 +7,7 @@ Which bands are occupied comes from, in order:
 2. the number of electrons (fixed occupations, or a ``bands`` run, which
    prints no Fermi energy): the lowest N/2 bands, or N bands in a
    noncollinear run;
-3. the highest occupied level pw.x printed.
+3. the highest occupied level of the eigenvalues.
 
 The gap is only as good as the k points: a ``bands`` path or an SCF grid may
 miss the true band edges, which is why the k point of each edge is given.
@@ -59,7 +59,7 @@ def _occupied_count(data, channels):
     per_band = 1 if data.get("noncollinear") else 2
     count = electrons / per_band
     if abs(count - round(count)) > 1e-6:
-        return None  # half-filled band: a metal pw.x would have smeared
+        return None  # half-filled band: a metal, which needs smearing
     return int(round(count))
 
 

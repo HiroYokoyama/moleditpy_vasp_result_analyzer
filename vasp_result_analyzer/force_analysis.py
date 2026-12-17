@@ -148,7 +148,7 @@ class ConvergenceGraphDialog(QDialog):
         if not rows:
             QMessageBox.warning(self, "No Data", "No convergence data to export.")
             return
-        # pw.x prints no step sizes or thresholds: leave out columns that stay empty.
+        # vasprun.xml has no step sizes and few thresholds: leave out columns that stay empty.
         fields = [k for k in rows[0] if any(r[k] != "" for r in rows)]
         rows = [{k: r[k] for k in fields} for r in rows]
 
@@ -698,7 +698,7 @@ class ForceViewerDialog(QDialog):
         """The last computed step: its structure is the one its forces belong to.
 
         Not data["coords"]: for MD, or a relax that stopped unconverged, that can
-        be the next geometry, whose forces pw.x never computed.
+        be the next geometry, whose forces VASP never computed.
         """
         if self.traj_steps:
             return self.traj_steps[-1]
@@ -1070,7 +1070,7 @@ class ForceViewerDialog(QDialog):
             atom_label = f"{atoms[atom_idx]}{atom_idx + 1}"  # 1-based
             fixed = grad_item.get("fixed_axes")
             if fixed:
-                # pw.x zeroes these components; the row shows the force that acts.
+                # Selective dynamics fixes these components; the row shows the force vasprun.xml gives.
                 atom_label += (
                     " (fixed)" if len(fixed) == 3 else f" ({', '.join(fixed)} fixed)"
                 )

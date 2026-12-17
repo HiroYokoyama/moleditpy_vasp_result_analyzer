@@ -1,9 +1,10 @@
 """MD tab of the Optimization / MD window: temperature and energies against time.
 
-pw.x prints for each MD step the temperature, the kinetic energy of the ions
-and the conserved quantity "Ekin + Etot (const)"; with the SCF total energy
-(the potential energy) these are the usual checks of a run: whether the
-thermostat holds the temperature, and how much the conserved energy drifts.
+vasprun.xml gives for each MD step the kinetic energy of the ions (the
+temperature follows from it) and the "total" energy, conserved by plain
+Verlet dynamics; with the free energy of the electrons (the potential
+energy) these are the usual checks of a run: whether the thermostat holds
+the temperature, and how much the conserved energy drifts. In eV.
 """
 
 import csv
