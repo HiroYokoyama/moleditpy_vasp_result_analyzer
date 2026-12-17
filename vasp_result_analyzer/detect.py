@@ -21,13 +21,33 @@ HEADER_CHARS = 8192  # read twice over: 16 KB of bytes
 _UTF16_BOMS = (b"\xff\xfe", b"\xfe\xff")
 
 
+#: A suffixed copy of one run's files, as custodian writes: vasprun.xml.relax1.
+_VASPRUN_COPY = re.compile(r"vasprun\.xml\.[\w-]+", re.IGNORECASE)
+
+
 def vasprun_for(path):
-    """The vasprun.xml to open for *path*: itself, or the one beside an OUTCAR etc."""
+    """The vasprun.xml to open for *path*: itself, or the one beside an OUTCAR etc.
+
+    OUTCAR.relax1 stands for vasprun.xml.relax1, never for vasprun.xml, which
+    is another run; a suffixed name with no such copy beside it (DOSCAR.lobster,
+    CONTCAR.vasp) stands for nothing.
+    """
     name = os.path.basename(path)
-    if name.upper().split(".")[0] in SIBLING_NAMES:
-        beside = os.path.join(os.path.dirname(path), "vasprun.xml")
+    base, dot, suffix = name.partition(".")
+    if base.upper() in SIBLING_NAMES:
+        if dot and not suffix:
+            return None
+        beside = os.path.join(
+            os.path.dirname(path), f"vasprun.xml.{suffix}" if suffix else "vasprun.xml"
+        )
         return beside if os.path.isfile(beside) else None
     return path
+
+
+def is_vasprun_name(path):
+    """Whether *path* is named like a vasprun.xml: any .xml, or a suffixed copy."""
+    name = os.path.basename(path)
+    return name.lower().endswith(OUTPUT_EXTENSIONS) or bool(_VASPRUN_COPY.fullmatch(name))
 
 
 def is_vasp_output(path):

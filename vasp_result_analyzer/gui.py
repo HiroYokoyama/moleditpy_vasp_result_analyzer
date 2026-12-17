@@ -26,7 +26,7 @@ from PySide6.QtWidgets import (
 )
 
 from . import PLUGIN_VERSION, structure_export
-from .detect import OUTPUT_EXTENSIONS, is_vasp_output
+from .detect import is_vasp_output, is_vasprun_name
 from .detect import vasprun_for as _beside
 from .fixed_theme import FixedTheme
 from .loading import load_vasp_parser
@@ -92,7 +92,7 @@ def vasprun_for(path):
     if not os.path.isfile(path):
         return None
     target = _beside(path)
-    if target and target.lower().endswith(OUTPUT_EXTENSIONS):
+    if target and is_vasprun_name(target):
         return target
     return None
 

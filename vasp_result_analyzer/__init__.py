@@ -19,7 +19,12 @@ import logging
 
 from PySide6.QtWidgets import QApplication, QMessageBox
 
-from .detect import OUTPUT_EXTENSIONS, is_vasp_output, vasprun_for  # noqa: F401
+from .detect import (  # noqa: F401
+    OUTPUT_EXTENSIONS,
+    is_vasp_output,
+    is_vasprun_name,
+    vasprun_for,
+)
 
 _context = None  # Stored from initialize() so run() can use the registry API
 
@@ -168,7 +173,7 @@ def initialize(context):
 
     def handle_drop(path):
         target = vasprun_for(path)
-        if not target or not target.lower().endswith(OUTPUT_EXTENSIONS):
+        if not target or not is_vasprun_name(target):
             return False
         try:
             ours = is_vasp_output(target)

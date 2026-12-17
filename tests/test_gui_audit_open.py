@@ -146,5 +146,45 @@ class TestOpenerOnAnOldHost(_OpenCase):
             self.opener(self.path)
 
 
+class TestSiblingNames(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.dir = tmp.name
+        names = ["vasprun.xml", "vasprun.xml.relax1", "OUTCAR", "OUTCAR.relax1",
+                 "OUTCAR.relax2", "DOSCAR.lobster", "CONTCAR.vasp", "POSCAR"]
+        for name in names:
+            with open(os.path.join(self.dir, name), "w", encoding="utf-8") as f:
+                f.write(synthetic.text("si_scf.xml") if name.startswith("vasprun") else "")
+
+    def target(self, name):
+        found = M.vasprun_for(os.path.join(self.dir, name))
+        return os.path.basename(found) if found else None
+
+    def test_mapping(self):
+        self.assertEqual(self.target("OUTCAR"), "vasprun.xml")
+        # custodian's first relaxation has its own vasprun.xml.relax1
+        self.assertEqual(self.target("OUTCAR.relax1"), "vasprun.xml.relax1")
+        # no vasprun.xml.relax2: not the final run's vasprun.xml either
+        self.assertIsNone(self.target("OUTCAR.relax2"))
+        # other programs' files in a VASP folder are left to their own handlers
+        self.assertIsNone(self.target("DOSCAR.lobster"))
+        self.assertIsNone(self.target("CONTCAR.vasp"))
+        self.assertEqual(self.target("POSCAR"), "POSCAR")
+
+    def test_drop_opens_the_matching_copy(self):
+        ctx = StubContext()
+        M.initialize(ctx)
+        drop = ctx.drop_handlers[0][0]
+        with patch.object(M, "_open_vasp_file", return_value=True) as opened:
+            self.assertTrue(drop(os.path.join(self.dir, "OUTCAR.relax1")))
+            self.assertFalse(drop(os.path.join(self.dir, "DOSCAR.lobster")))
+            self.assertTrue(drop(os.path.join(self.dir, "vasprun.xml.relax1")))
+        self.assertEqual(
+            [os.path.basename(c.args[0]) for c in opened.call_args_list],
+            ["vasprun.xml.relax1", "vasprun.xml.relax1"],
+        )
+
+
 if __name__ == "__main__":
     unittest.main()
