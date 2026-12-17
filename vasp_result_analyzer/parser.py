@@ -348,7 +348,7 @@ class VASPParser:
 
     @staticmethod
     def _calculation_kind(params):
-        """scf, nscf, bands, relax, vc-relax, md, vc-md or phonon; None without parameters."""
+        """scf, nscf, bands, relax, vc-relax, md, vc-md, ts-search, irc or phonon; or None."""
         if not params:
             return None
         ibrion = params.get("IBRION")
@@ -363,6 +363,10 @@ class VASPParser:
             return "vc-md" if isif >= 3 else "md"
         if nsw > 0 and ibrion in (1, 2, 3):
             return "vc-relax" if isif >= 3 else "relax"
+        if nsw > 0 and ibrion == 44:
+            return "ts-search"  # the improved dimer method: a saddle point, not a minimum
+        if nsw > 0 and ibrion == 40:
+            return "irc"  # a path down from a transition state, with no end criterion
         return "scf"
 
     def parse_structure(self):
@@ -458,8 +462,10 @@ class VASPParser:
             # The flags fix fractional coordinates; along a skew cell vector
             # they are no Cartesian component, so forces are taken as given.
             free_axes = [axes if not any(axes) else [True] * 3 for axes in free_axes]
-        # VASP applies EDIFFG to relaxations only (IBRION 1, 2, 3).
-        relax = (self.data["calculation"] or "").endswith("relax")
+        # VASP applies EDIFFG to relaxations (IBRION 1, 2, 3) and the dimer method (44).
+        relax = (self.data["calculation"] or "").endswith("relax") or (
+            self.data["calculation"] == "ts-search"
+        )
         thresholds = self._thresholds(params) if relax else {}
         energy_limit = _energy_criterion(params) if relax else None
         # Information on how far a cell relaxation is from zero stress; with a
@@ -778,7 +784,11 @@ class VASPParser:
             )
         else:
             data["termination_status"] = "Terminated normally"
-        if not calc.endswith("relax"):
+        if calc == "ts-search":
+            # Whether the dimer method writes "reached required accuracy", and
+            # whose forces its ionic steps hold, is not known here: only a yes is told.
+            data["converged"] = True if data["outcar_read"] and self._outcar_reached else None
+        elif not calc.endswith("relax"):
             data["converged"] = False
         elif data["outcar_read"]:
             data["converged"] = self._outcar_reached

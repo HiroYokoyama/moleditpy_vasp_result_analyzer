@@ -66,6 +66,10 @@ behind the progress dialog:
 - **Calculation type.** From the parameters: IBRION 5-8 is `phonon`; ICHARG
   >= 10 is `nscf`, or `bands` with a line-mode (`listgenerated`) path;
   NSW > 0 with IBRION 0 is `md`, with IBRION 1-3 `relax`; ISIF >= 3 adds `vc-`.
+  IBRION 44 (the improved dimer method) is `ts-search`: a saddle point, whose
+  convergence is told only by OUTCAR's "reached required accuracy", else
+  unknown. IBRION 40 is `irc`, a path down from a transition state with no
+  convergence of its own.
 - **Status.** `Terminated normally` once `</modeling>` is read; an ionic step
   with NELM electronic steps counts as an unconverged SCF; a relax that used
   NSW steps is `geometry not converged`; a truncated file is `Running or
