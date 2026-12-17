@@ -246,5 +246,68 @@ class TestSettingsFile(unittest.TestCase):
         self.assertEqual(S.load_all(self.path), {"n": 2})
 
 
+class TestDrawFailureIsReported(_HubCase):
+    def test_load_file_warns_instead_of_success(self):
+        hub = self.hub("si_scf")
+        path = os.path.join(SAMPLES, "si_relax", "vasprun.xml")
+        drawn = []
+
+        def draw(mol):
+            drawn.append(mol)
+            if mol is not None:
+                raise RuntimeError("VTK render window lost")
+
+        hub.context.draw_molecule_3d.side_effect = draw
+        with patch.object(
+            G, "load_vasp_parser", return_value=sample_parser("si_relax")
+        ), patch.object(hub, "build_molecule", return_value=MagicMock()), patch.object(
+            G, "QMessageBox"
+        ) as box, patch.object(G, "notify") as note, patch.object(
+            G, "draw_cell_box"
+        ), self.assertLogs(level="ERROR"):
+            hub.load_file(path)
+        box.warning.assert_called_once()
+        self.assertIn("VTK render window lost", box.warning.call_args[0][2])
+        self.assertFalse(
+            any("Successfully" in str(c) for c in note.call_args_list), note.call_args_list
+        )
+        # The previous molecule is cleared rather than left under the new name.
+        self.assertIsNone(drawn[-1])
+        self.assertEqual(hub.file_path, path)
+
+    def test_successful_draw_returns_true(self):
+        hub = self.hub("si_relax")
+        with patch.object(hub, "build_molecule", return_value=MagicMock()), patch.object(
+            G, "draw_cell_box"
+        ):
+            self.assertTrue(hub.load_structure_3d())
+        self.assertIsNone(hub.draw_error)
+
+
+class TestTrajectorySilentFailures(_TrajCase):
+    def test_bad_frame_is_logged_and_shown(self):
+        dlg = T.TrajectoryResultDialog(MagicMock(), self.steps, context=MagicMock())
+        dlg.lbl_info.setText("Step 3/30")
+        with patch.object(T, "Chem", MagicMock()), patch.object(
+            T, "Point3D", MagicMock()
+        ), self.assertLogs(level="WARNING") as logs:
+            dlg.update_structure(["Si", "Si"], [[0.0, 0.0, 0.0]])
+        self.assertIn("Trajectory", logs.output[0])
+        self.assertIn("could not be drawn", dlg.lbl_info.text())
+
+    def test_csv_failure_is_logged(self):
+        dlg = T.TrajectoryResultDialog(MagicMock(), self.steps, context=MagicMock())
+        blocker = os.path.join(self.tmp, "file")
+        with open(blocker, "w", encoding="utf-8") as f:
+            f.write("x")
+        target = os.path.join(blocker, "out.csv")  # a path under a file
+        with patch.object(
+            T.QFileDialog, "getSaveFileName", return_value=(target, "")
+        ), patch.object(T, "QMessageBox") as box, self.assertLogs(level="ERROR") as logs:
+            dlg.save_csv()
+        box.critical.assert_called_once()
+        self.assertIn(target, logs.output[0])
+
+
 if __name__ == "__main__":
     unittest.main()

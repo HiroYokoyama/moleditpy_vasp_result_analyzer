@@ -61,7 +61,8 @@ def _open_vasp_file(path, context):
     win.activateWindow()
 
     QApplication.processEvents()
-    win.load_structure_3d(fit_camera=True)
+    if not win.load_structure_3d(fit_camera=True):
+        win.warn_not_drawn()
     QApplication.processEvents()
 
 

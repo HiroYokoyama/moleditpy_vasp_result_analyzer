@@ -227,6 +227,7 @@ class VASPResultAnalyzerDialog(QDialog):
         self.props_dlg = None
         self.postproc_dlg = None
         self.postproc_windows = []
+        self.draw_error = None
         self.settings_file = os.path.join(os.path.dirname(__file__), "settings.json")
         structure_settings = load_section(self.settings_file, "structure_settings")
         self.attach_cell = bool(structure_settings.get("attach_cell", True))
@@ -692,9 +693,12 @@ class VASPResultAnalyzerDialog(QDialog):
             self.file_path = path
             sync_main_window_file(self.mw, path, self.context)
             self.update_file_info_labels()
-            self.load_structure_3d(fit_camera=True)
+            drawn = self.load_structure_3d(fit_camera=True)
             self.update_button_states()
-            notify(self, f"Successfully loaded: {os.path.basename(path)}", 5000)
+            if drawn:
+                notify(self, f"Successfully loaded: {os.path.basename(path)}", 5000)
+            else:
+                self.warn_not_drawn()
         # Qt slot: a slot must never crash the app (CONTRIBUTING.md 4B)
         except Exception as e:  # pylint: disable=broad-exception-caught
             logging.error("Loading %s failed: %s", path, e, exc_info=True)
@@ -873,7 +877,8 @@ class VASPResultAnalyzerDialog(QDialog):
         except (ImportError, ValueError) as e:
             QMessageBox.warning(self, "Supercell", str(e))
             return
-        self.load_structure_3d(fit_camera=True, structure=structure)
+        if not self.load_structure_3d(fit_camera=True, structure=structure):
+            self.warn_not_drawn()
 
     def redraw_structure(self):
         """Draw the final structure again as the supercell boxes show it.
@@ -887,10 +892,15 @@ class VASPResultAnalyzerDialog(QDialog):
         if repeats and repeats != (1, 1, 1):
             try:
                 structure = self._supercell_structure(repeats)
-            except (ImportError, ValueError):
+            except (ImportError, ValueError) as e:
+                logging.warning(
+                    "Building the %s supercell of %s failed: %s", repeats, self.file_path, e
+                )
+                QMessageBox.warning(self, "Supercell", f"Showing one cell instead:\n{e}")
                 for spin in self.supercell_spins:
                     spin.setValue(1)
-        self.load_structure_3d(structure=structure)
+        if not self.load_structure_3d(structure=structure):
+            self.warn_not_drawn()
 
     def _toggle_attach_cell(self, checked):
         """Persist the unit-cell option and redraw the structure with it applied."""
@@ -945,7 +955,11 @@ class VASPResultAnalyzerDialog(QDialog):
         return final_mol
 
     def load_structure_3d(self, fit_camera=False, structure=None):
-        """Draw the final structure (or *structure*, see build_molecule) in 3D."""
+        """Draw the final structure (or *structure*, see build_molecule) in 3D; False on failure.
+
+        The reason is kept in draw_error; the caller tells the user.
+        """
+        self.draw_error = None
         try:
             final_mol = self.build_molecule(structure)
             if final_mol is None:
@@ -954,7 +968,7 @@ class VASPResultAnalyzerDialog(QDialog):
                 # Not for the empty window, which must not blank out the host.
                 if self.file_path and Chem is not None:
                     self.clear_structure_3d()
-                return
+                return True
             if hasattr(self.mw, "current_mol"):
                 self.mw.current_mol = final_mol
             self.context.draw_molecule_3d(final_mol)
@@ -977,6 +991,7 @@ class VASPResultAnalyzerDialog(QDialog):
             )
             if plotter is not None:
                 plotter.render()
+            return True
         # C++ library boundary: RDKit/VTK/pyvista exceptions do not map to Python types
         except Exception as e:  # pylint: disable=broad-exception-caught
             logging.error(
@@ -985,6 +1000,26 @@ class VASPResultAnalyzerDialog(QDialog):
                 e,
                 exc_info=True,
             )
+            self.draw_error = str(e) or type(e).__name__
+        # Do not leave the previous file's molecule and cell under the new name.
+        if self.file_path:
+            try:
+                self.clear_structure_3d()
+            # Same C++ boundary as the draw above
+            except Exception as e:  # pylint: disable=broad-exception-caught
+                logging.error(
+                    "Clearing the 3D view after drawing %s failed: %s", self.file_path, e
+                )
+        return False
+
+    def warn_not_drawn(self):
+        """Tell the user the structure could not be drawn, and why."""
+        QMessageBox.warning(
+            self,
+            "Structure",
+            f"{os.path.basename(self.file_path) or 'The structure'} was read, but its "
+            f"structure could not be drawn:\n{self.draw_error}",
+        )
 
     def clear_structure_3d(self):
         """Remove the molecule and the cell box from the main 3D view."""

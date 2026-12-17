@@ -710,7 +710,16 @@ class TrajectoryResultDialog(QDialog):
                 conf.SetAtomPosition(
                     i, Point3D(coords[i][0], coords[i][1], coords[i][2])
                 )
-        except (RuntimeError, AttributeError, IndexError, TypeError, ValueError):
+        except (RuntimeError, AttributeError, IndexError, TypeError, ValueError) as e:
+            logging.warning(
+                "Trajectory: building the molecule of a %d-atom step failed: %s",
+                len(atoms),
+                e,
+            )
+            # Not a message box: this runs for every frame during playback.
+            self.lbl_info.setText(
+                f"{self.lbl_info.text()} | structure could not be drawn: {e}"
+            )
             return
 
         mol.AddConformer(conf)
@@ -973,6 +982,7 @@ class TrajectoryResultDialog(QDialog):
                 notify(self, f"Data saved to: {os.path.basename(path)}", 5000)
             # Qt slot: a slot must never crash the app (CONTRIBUTING.md 4B)
             except Exception as e:  # pylint: disable=broad-exception-caught
+                logging.error("Trajectory: saving CSV to %s failed: %s", path, e)
                 QMessageBox.critical(self, "Error", str(e))
 
     # pylint: disable=duplicate-code  # Qt setup mirrors freq_analysis.save_gif; gif_export.py stays PySide6-free
