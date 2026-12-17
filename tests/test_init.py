@@ -12,36 +12,55 @@ import sys
 import tempfile
 import types
 import unittest
-import warnings
 from unittest.mock import MagicMock, patch
 
 _SRC_DIR = os.path.normpath(os.path.join(os.path.dirname(__file__), ".."))
 sys.path.insert(0, os.path.dirname(__file__))
+import gui_harness  # noqa: E402
 import synthetic  # noqa: E402
 
+_QT_KEYS = ("PySide6", "PySide6.QtWidgets")
+_MISSING = object()
 
-def _install_qt_stubs():
+
+def _qt_stubs():
     """Minimal PySide6 stand-ins for importing __init__.py."""
-    widgets = sys.modules.get("PySide6.QtWidgets")
-    if widgets is None:
-        pyside6 = sys.modules.get("PySide6") or types.ModuleType("PySide6")
-        widgets = types.ModuleType("PySide6.QtWidgets")
-        pyside6.QtWidgets = widgets
-        sys.modules.update({"PySide6": pyside6, "PySide6.QtWidgets": widgets})
-    for name in ("QMessageBox", "QApplication"):
-        if not hasattr(widgets, name):
-            setattr(widgets, name, MagicMock())
+    pyside6 = types.ModuleType("PySide6")
+    pyside6.__path__ = []
+    widgets = types.ModuleType("PySide6.QtWidgets")
+    widgets.QMessageBox = MagicMock()
+    widgets.QApplication = MagicMock()
+    pyside6.QtWidgets = widgets
+    return {"PySide6": pyside6, "PySide6.QtWidgets": widgets}
 
 
 def _load_init_module():
-    """Load the package's __init__.py without its Qt windows."""
-    _install_qt_stubs()
-    src = os.path.join(_SRC_DIR, "vasp_result_analyzer", "__init__.py")
-    spec = importlib.util.spec_from_file_location("vasp_result_analyzer_init", src)
-    mod = importlib.util.module_from_spec(spec)
-    mod.__package__ = "vasp_result_analyzer"
-    sys.modules["vasp_result_analyzer_init"] = mod
-    spec.loader.exec_module(mod)
+    """Load the package's __init__.py without its Qt windows or a leftover stub.
+
+    It runs as the ``__init__`` of a throwaway package whose ``__path__`` is
+    the real source directory, so its relative imports resolve without
+    executing the real package, and the PySide6 stubs are taken out again.
+    """
+    pkg_dir = os.path.join(_SRC_DIR, "vasp_result_analyzer")
+    pkg_name = "_vasp_init_under_test"
+    pkg = types.ModuleType(pkg_name)
+    pkg.__path__ = [pkg_dir]
+    saved = {k: sys.modules.get(k, _MISSING) for k in _QT_KEYS}
+    sys.modules.update(_qt_stubs())
+    sys.modules[pkg_name] = pkg
+    try:
+        spec = importlib.util.spec_from_file_location(
+            f"{pkg_name}.__init__", os.path.join(pkg_dir, "__init__.py")
+        )
+        mod = importlib.util.module_from_spec(spec)
+        sys.modules[spec.name] = mod
+        spec.loader.exec_module(mod)
+    finally:
+        for k, v in saved.items():
+            if v is _MISSING:
+                sys.modules.pop(k, None)
+            else:
+                sys.modules[k] = v
     return mod
 
 
@@ -195,9 +214,6 @@ class TestCanDecline(unittest.TestCase):
         self.assertFalse(M._can_decline(types.SimpleNamespace(moleditpy_version="dev")))
 
 
-if __name__ == "__main__":
-    unittest.main()
-
 
 class TestDocumentReset(unittest.TestCase):
     """File->New closes the analyzer."""
@@ -208,3 +224,26 @@ class TestDocumentReset(unittest.TestCase):
         ctx.get_window.return_value = window
         M._on_document_reset(ctx)
         window.close.assert_called_once()
+
+
+class TestNoQtStubLeft(unittest.TestCase):
+    def test_loading_init_leaves_sys_modules_as_it_was(self):
+        before = {k: sys.modules.get(k) for k in _QT_KEYS}
+        _load_init_module()
+        self.assertEqual({k: sys.modules.get(k) for k in _QT_KEYS}, before)
+
+    def test_gui_harness_restores_pyside6(self):
+        keys = ("PySide6", "PySide6.QtWidgets", "PySide6.QtCore", "PySide6.QtGui")
+        saved = {k: sys.modules.pop(k) for k in keys if k in sys.modules}
+        try:
+            gui_harness.load_isolated("detect")
+            self.assertEqual([k for k in keys if k in sys.modules], [])
+        finally:
+            sys.modules.update(saved)
+
+    def test_init_runs_as_its_own_package(self):
+        self.assertEqual(M.__package__, M.__spec__.parent)
+
+
+if __name__ == "__main__":
+    unittest.main()
