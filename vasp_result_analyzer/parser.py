@@ -347,6 +347,7 @@ class VASPParser:
         if root is None:
             return
         atoms = []
+        atom_types = []
         info = root.find("atominfo")
         if info is not None:
             for array in info.findall("array"):
@@ -356,7 +357,11 @@ class VASPParser:
                     cells = rc.findall("c")
                     if cells:
                         atoms.append(_symbol((cells[0].text or "").strip()))
+                        # The POTCAR entry: two types may share an element.
+                        kind = (cells[1].text or "").strip() if len(cells) > 1 else ""
+                        atom_types.append(int(kind) if kind.isdigit() else None)
         self._atoms = atoms
+        self.data["atom_types"] = atom_types if None not in atom_types else []
         self.data["species"] = {a: a for a in atoms}
         structures = []
         initial = None
