@@ -122,6 +122,7 @@ class VASPParser:
         self.complete = False
         self._calculations = []
         self._atoms = []
+        self._open = []
         self._outcar_reached = False
         self._reset_data()
 
@@ -236,6 +237,7 @@ class VASPParser:
             end = text.find("?>")
             text = text[end + 2 :] if end >= 0 else text
         parser = ET.XMLPullParser(events=("start", "end"))
+        self._open = []
         try:
             for start in range(0, len(text), _CHUNK):
                 parser.feed(text[start : start + _CHUNK])
@@ -244,6 +246,11 @@ class VASPParser:
             self._collect(parser)
         except ET.ParseError:
             self._collect(parser)
+        # The tree holds an element from its start tag on: drop those whose end
+        # tag was not read, whose text and children may be cut short.
+        for parent, child in reversed(list(zip(self._open, self._open[1:]))):
+            parent.remove(child)
+        self._open = []
         if self.root is not None and self.root.tag != "modeling":
             # Another program's XML: nothing in it is a VASP result.
             self.root = None
@@ -255,7 +262,10 @@ class VASPParser:
             if event == "start":
                 if self.root is None:
                     self.root = element
-            elif element.tag == "calculation":
+                self._open.append(element)
+                continue
+            self._open.pop()
+            if element.tag == "calculation":
                 self._calculations.append(element)
             elif element is self.root:
                 self.complete = True
@@ -395,7 +405,12 @@ class VASPParser:
         lattice = _varray(crystal, "basis")
         positions = _varray(element, "positions")
         atoms = self._atoms
-        if len(lattice) != 3 or not positions or len(positions) != len(atoms):
+        if (
+            len(lattice) != 3
+            or not positions
+            or len(positions) != len(atoms)
+            or any(len(row) != 3 for row in lattice + positions)
+        ):
             return None
         return {
             "atoms": list(atoms),
