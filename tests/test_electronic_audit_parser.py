@@ -137,5 +137,40 @@ class TestWeights(unittest.TestCase):
         self.assertAlmostEqual(sum(p["weight"] for p in data["kpoint_list"]), 2.0)
 
 
+class TestSpinFlipGap(unittest.TestCase):
+    """E5: the VBM in one spin channel and the CBM in the other."""
+
+    def setUp(self):
+        self.data = {
+            "fermi_energy_ev": 0.5,
+            "bands": {
+                "kpoints": [[0.0, 0.0, 0.0], [0.5, 0.0, 0.0]],
+                "eigenvalues": {
+                    "up": [[0.0, 2.5], [-0.5, 2.0]],
+                    "down": [[-1.0, 1.0], [-1.2, 1.1]],
+                },
+            },
+        }
+
+    def test_overall_gap_is_spin_flip_not_direct(self):
+        gap = bandgap.band_gap(self.data)
+        # VBM 0.0 (up, k1), CBM 1.0 (down, k1).
+        self.assertAlmostEqual(gap["gap"], 1.0)
+        self.assertFalse(gap["direct"])
+        self.assertTrue(gap["spin_flip"])
+        self.assertEqual(bandgap.gap_kind(gap), "spin-flip")
+
+    def test_smallest_same_spin_direct_gap(self):
+        gap = bandgap.band_gap(self.data)
+        # Per k and spin: up 2.5, 2.5; down 2.0, 2.3. The smallest is down at k1.
+        self.assertAlmostEqual(gap["direct_gap"]["gap"], 2.0)
+        self.assertEqual(gap["direct_gap"]["channel"], "down")
+        self.assertEqual(gap["direct_gap"]["k_index"], 0)
+        rows = dict(bandgap.gap_rows(self.data))
+        self.assertEqual(rows["Band gap"], "1.0000 eV (spin-flip)")
+        self.assertTrue(rows["Smallest direct gap (same spin)"].startswith("2.0000 eV"))
+        self.assertTrue(rows["Smallest direct gap (same spin)"].endswith("spin down"))
+
+
 if __name__ == "__main__":
     unittest.main()

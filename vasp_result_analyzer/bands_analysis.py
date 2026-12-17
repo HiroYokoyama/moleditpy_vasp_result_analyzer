@@ -172,11 +172,11 @@ def gap_text(gap):
         return f"Band gap: {bandgap.metal_text(gap)}"
     if gap.get("gap") is None:
         return "Band gap: no empty band computed"
-    kind = "direct" if gap["direct"] else "indirect"
-    text = f"Band gap: {gap['gap']:.4f} eV ({kind})"
+    text = f"Band gap: {gap['gap']:.4f} eV ({bandgap.gap_kind(gap)})"
     direct = gap.get("direct_gap")
     if direct and not gap["direct"]:
-        text += f", smallest direct gap {direct['gap']:.4f} eV"
+        same = " (same spin)" if direct.get("channel") in ("up", "down") else ""
+        text += f", smallest direct gap{same} {direct['gap']:.4f} eV"
     return text
 
 
