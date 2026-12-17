@@ -14,5 +14,5 @@ committed. The header VASP repeats in each OUTCAR for every POTCAR it read
 (SHA256, copyright lines, parameters) has been replaced by the line
 POTCAR_HEADER_REMOVED; only the potential's name is left.
 
-To regenerate these files you need your own VASP installation, licence and
+To regenerate these files you need your own VASP installation, license and
 POTCAR files.

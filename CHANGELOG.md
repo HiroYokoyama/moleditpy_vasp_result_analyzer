@@ -172,7 +172,7 @@ Each affected 0.0.1 to 0.2.0; recheck these runs.
 
 - The sample OUTCARs no longer hold the POTCAR headers VASP repeats in
   them; a test checks the parser reads the same with a header in place.
-- Licence note on the sample outputs (`tests/sample_outputs/NOTICE`).
+- License note on the sample outputs (`tests/sample_outputs/NOTICE`).
 
 ## 0.2.0 — 2026-12-17
 

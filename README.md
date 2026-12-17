@@ -136,7 +136,7 @@ is included, and the POTCAR header VASP repeats in each OUTCAR has been
 removed (only the potential's name is left). See [tests/sample_outputs/NOTICE](tests/sample_outputs/NOTICE).
 
 If you need to regenerate these files, you will need your own VASP
-installation, licence and POTCAR files.
+installation, license and POTCAR files.
 
 ## License & Disclaimer
 
