@@ -1,12 +1,13 @@
 """Plugin entry points and metadata for the VASP Result Analyzer plugin."""
 
 PLUGIN_NAME = "VASP Result Analyzer"
-PLUGIN_VERSION = "0.2.3"
+PLUGIN_VERSION = "0.3.0"
 PLUGIN_AUTHOR = "HiroYokoyama"
 PLUGIN_DESCRIPTION = (
-    "[Under dev.] Analyzer for VASP results (vasprun.xml): structure "
-    "and cell, optimization and MD steps, forces, stress, cell changes, SCF "
-    "trace, bands, DOS, energy terms."
+    "Analyzer for VASP results (vasprun.xml): structure and cell, "
+    "optimization and MD steps, forces, stress, cell changes, SCF trace, "
+    "bands, DOS, energy terms, and post-processing (PDOS, fat bands, "
+    "phonon modes, dielectric function)."
 )
 PLUGIN_TAGS = ["Analysis", "DFT", "File"]
 PLUGIN_SUPPORTED_MOLEDITPY_VERSION = ">=5.0.0, <6.0.0"
