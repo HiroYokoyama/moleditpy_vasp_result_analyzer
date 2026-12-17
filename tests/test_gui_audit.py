@@ -146,5 +146,52 @@ class TestRestoreOnDocumentReset(_TrajCase):
         self.assertIs(captured["parent_dlg"], hub)
 
 
+class _HubCase(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.tmp = tmp.name
+        saved = G.__file__
+        G.__file__ = os.path.join(tmp.name, "gui.py")
+        self.addCleanup(setattr, G, "__file__", saved)
+
+    def hub(self, name):
+        return G.VASPResultAnalyzerDialog(
+            MagicMock(), sample_parser(name), os.path.join(SAMPLES, name, "vasprun.xml"),
+            MagicMock(),
+        )
+
+
+class TestSupercellCellRecord(_HubCase):
+    def _record_and_box(self, whole_box):
+        hub = self.hub("si_vcrelax")
+        hub.supercell_box = whole_box
+        one_cell = hub.parser.data["lattice"]
+        for spin in hub.supercell_spins:
+            spin.setValue(2)
+        attached, drawn = [], []
+        with patch.object(G, "Chem", MagicMock()), patch.object(
+            G, "Point3D", MagicMock()
+        ), patch.object(G, "determine_bonds_without_dummies"), patch.object(
+            G, "attach_cell_to", side_effect=lambda mol, lat, on: attached.append(lat)
+        ), patch.object(
+            G, "draw_cell_box", side_effect=lambda ctx, lat, mw: drawn.append(lat)
+        ):
+            hub.show_supercell()
+        return one_cell, attached[-1], drawn[-1]
+
+    def test_record_is_the_repeated_cell(self):
+        one_cell, record, box = self._record_and_box(whole_box=False)
+        for row, one in zip(record, one_cell):
+            for value, base in zip(row, one):
+                self.assertAlmostEqual(value, 2 * base, places=9)
+        # "Box: cell" still draws only the original cell.
+        self.assertEqual(box, [[float(v) for v in row] for row in one_cell])
+
+    def test_whole_box_draws_the_repeated_cell(self):
+        _, record, box = self._record_and_box(whole_box=True)
+        self.assertEqual(box, record)
+
+
 if __name__ == "__main__":
     unittest.main()

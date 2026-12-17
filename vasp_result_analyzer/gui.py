@@ -835,7 +835,11 @@ class VASPResultAnalyzerDialog(QDialog):
         return tuple(spin.value() for spin in getattr(self, "supercell_spins", []))
 
     def _supercell_structure(self, repeats):
-        """(atoms, coords, lattice) of the final structure repeated *repeats* times."""
+        """(atoms, coords, lattice, box) of the final structure repeated *repeats* times.
+
+        *lattice* is the repeated cell, the one the atoms are periodic in and so
+        the one recorded on the molecule; *box* is the cell drawn around them.
+        """
         data = self.parser.data
         cell = supercell(
             data.get("atoms") or [],
@@ -844,16 +848,18 @@ class VASPResultAnalyzerDialog(QDialog):
             repeats,
             isolated=bool(data.get("isolated_molecule")),
         )
+        lattice = [[float(v) for v in row] for row in cell.lattice]
+        # By default the box stays the original cell: the repeats show inside it.
+        box = (
+            lattice
+            if self.supercell_box
+            else [[float(v) for v in row] for row in data.get("lattice") or []]
+        )
         return (
             [site.element for site in cell.atoms],
             [[float(v) for v in site.cart] for site in cell.atoms],
-            # By default the box stays the original cell: the repeats show inside it.
-            [
-                [float(v) for v in row]
-                for row in (
-                    cell.lattice if self.supercell_box else data.get("lattice") or []
-                )
-            ],
+            lattice,
+            box,
         )
 
     def show_supercell(self):
@@ -913,12 +919,14 @@ class VASPResultAnalyzerDialog(QDialog):
     def build_molecule(self, structure=None):
         """The final structure as an RDKit molecule, with its cell attached, or None.
 
-        *structure* is (atoms, coords, lattice) to draw instead, e.g. a supercell.
+        *structure* is (atoms, coords, lattice[, box]) to draw instead, e.g. a supercell.
         """
         data = self.parser.data
         if structure is None:
             structure = (data.get("atoms"), data.get("coords"), data.get("lattice"))
-        atoms, coords, lattice = (part if part is not None else [] for part in structure)
+        atoms, coords, lattice = (
+            part if part is not None else [] for part in structure[:3]
+        )
         if not atoms or len(atoms) != len(coords) or Chem is None:
             return None
         mol = Chem.RWMol()  # pylint: disable=no-member
@@ -957,8 +965,11 @@ class VASPResultAnalyzerDialog(QDialog):
                 else:
                     self.context.set_3d_features_enabled(True)
             # Before the camera fit, so the view takes in the whole cell.
-            lattice = structure[2] if structure else self.parser.data.get("lattice")
-            draw_cell_box(self.context, lattice, self.mw)
+            if structure:
+                box = structure[3] if len(structure) > 3 else structure[2]
+            else:
+                box = self.parser.data.get("lattice")
+            draw_cell_box(self.context, box, self.mw)
             if fit_camera:
                 self.context.reset_3d_camera()
             plotter = getattr(
