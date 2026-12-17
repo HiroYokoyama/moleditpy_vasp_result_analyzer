@@ -38,6 +38,16 @@ Each affected 0.0.1 to 0.2.1; recheck these runs.
 - **Hybrid-functional band structures** (zero-weight k points in one run)
   were not drawn as a path.
 - **Fat bands** and short line-mode KPOINTS segments dropped path jumps.
+- **IBRION 44 (improved dimer) and IBRION 40 (IRC)** were called SCF runs.
+  They are now a saddle-point search and an IRC path. A dimer run is never
+  called an optimized structure, and its convergence is unknown unless
+  OUTCAR says the required accuracy was reached.
+- **A GW/RPA dielectric block that VASP labels INVERSE** was drawn as ε with
+  an EELS. It is now drawn as written and labelled ε⁻¹, without EELS.
+- **A k-point row with fewer than three numbers** crashed the band reader,
+  and an unreadable eigenvalue row moved every band above it down by one.
+  Such rows keep their place as NaN, and band data whose counts do not
+  match is left out with a note in Properties.
 
 ### Errors
 
@@ -59,6 +69,13 @@ Each affected 0.0.1 to 0.2.1; recheck these runs.
 - POSCAR export keeps the run's species groups.
 - An unreadable number in DOSCAR / PROCAR / optics blocks reads as NaN
   instead of shifting rows or crashing.
+- vasprun.xml is read on a worker thread, so the window stays responsive
+  and Cancel stops the load within a fraction of a second. A file opened
+  during a load gets a "still loading" message.
+- Esc in the modes window runs its close cleanup, so the animation stops.
+- Closed analysis and post-processing windows are freed with their data.
+- Save GIF samples runs of more than 500 steps (every Nth step, shown in
+  the dialog), so a long MD run no longer holds every frame in memory.
 
 ### Other
 
@@ -68,6 +85,11 @@ Each affected 0.0.1 to 0.2.1; recheck these runs.
   replaces `--host` names as whole words and reports cluster paths; the
   release workflow passes its version input through the environment; the
   test harness no longer leaves a PySide6 stub in `sys.modules`.
+- VASP 6 KPOINTS_OPT band structures are drawn in the Bands window; the
+  gap, DOS and Fermi level still come from the SCF grid.
+- CI installs RDKit, and the molecule handed to MoleditPy, the MD and Cell
+  tabs and the copyable tables have tests. The release workflow names the
+  asset it builds.
 
 ## 0.2.1 — 2026-12-17
 
