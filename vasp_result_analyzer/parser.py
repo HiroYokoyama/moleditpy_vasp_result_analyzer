@@ -547,6 +547,24 @@ class VASPParser:
             value = _value(el)
             if name and isinstance(value, float) and math.isfinite(value):
                 terms.append({"label": name.strip(), "value": value / RY_TO_EV, "unit": "Ry"})
+        # VASP adds a van der Waals correction (IVDW) to the ionic step's
+        # energy only, not to the electronic steps' terms.
+        scf_final = _named(energy).get("e_fr_energy")
+        step_final = _named(calc.find("energy")).get("e_fr_energy")
+        if (
+            scf_final is not None
+            and step_final is not None
+            and math.isfinite(step_final - scf_final)
+            and abs(step_final - scf_final) > 1e-6
+        ):
+            ivdw = self.data["incar"].get("IVDW") or self.data["parameters"].get("IVDW")
+            terms.append(
+                {
+                    "label": "Edisp" if ivdw else "Ionic-step energy not in the SCF terms",
+                    "value": (step_final - scf_final) / RY_TO_EV,
+                    "unit": "Ry",
+                }
+            )
         return terms
 
     def parse_scf_traces(self):
@@ -873,27 +891,19 @@ def _ground_state_steps(calc, linear_response=True):
     """The ``<scstep>`` elements of the ground-state SCF of one ionic step.
 
     A linear-response run (IBRION 7, 8, LEPSILON, LCALCEPS) appends its
-    perturbation iterations to the same step: the ground-state SCF ends with
-    the last of the electronic steps, in a row, whose energy is the step's
-    final energy. Any other run keeps every step.
+    perturbation iterations to the same step, after the step's own
+    ``<energy>``: the ground-state SCF is the electronic steps before it.
+    Any other run keeps every step.
     """
     scsteps = calc.findall("scstep")
     if not linear_response:
         return scsteps
-    final = _named(calc.find("energy")).get("e_fr_energy")
-    if final is None or not math.isfinite(final):
-        return scsteps
-
-    def at_final(scstep):
-        energy = _named(scstep.find("energy")).get("e_fr_energy")
-        return energy is not None and abs(energy - final) < 1e-6
-
-    for i, scstep in enumerate(scsteps):
-        if at_final(scstep):
-            end = i + 1
-            while end < len(scsteps) and at_final(scsteps[end]):
-                end += 1
-            return scsteps[:end]
+    ground = []
+    for child in calc:
+        if child.tag == "energy":
+            return ground or scsteps
+        if child.tag == "scstep":
+            ground.append(child)
     return scsteps
 
 
