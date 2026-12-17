@@ -1,0 +1,1116 @@
+"""Windows for VASP's post-processing results (see postproc.py).
+
+The hub's Post-processing button lists what the loaded vasprun.xml holds:
+the projected DOS, fat bands, the Gamma-point modes and the dielectric
+function. Each opens its own window, ported from the Quantum ESPRESSO
+analyzer's windows for projwfc.x, ph.x / dynmat.x and epsilon.x. Every
+window plots with matplotlib and exports what it draws as CSV.
+"""
+
+import csv
+import logging
+import math
+import os
+
+from matplotlib.backends.backend_qtagg import (
+    FigureCanvasQTAgg as FigureCanvas,
+)
+from matplotlib.backends.backend_qtagg import (
+    NavigationToolbar2QT as NavigationToolbar,
+)
+from matplotlib.figure import Figure
+from PySide6.QtCore import Qt, QTimer
+from PySide6.QtWidgets import (
+    QAbstractItemView,
+    QApplication,
+    QCheckBox,
+    QComboBox,
+    QDialog,
+    QDialogButtonBox,
+    QDoubleSpinBox,
+    QFileDialog,
+    QFormLayout,
+    QHBoxLayout,
+    QHeaderView,
+    QLabel,
+    QListWidget,
+    QListWidgetItem,
+    QMessageBox,
+    QPushButton,
+    QSpinBox,
+    QTableWidget,
+    QTableWidgetItem,
+    QTabWidget,
+    QVBoxLayout,
+    QWidget,
+)
+
+from . import klabels, postproc
+from .arrow_style import ArrowStyle
+from .bands_analysis import path_distances, reference_level
+from .gif_export import HAS_PIL, Image, encode_frames_to_gif
+from .utils import get_default_export_path, notify
+
+COLOURS = (
+    "#1f77b4",
+    "#d62728",
+    "#2ca02c",
+    "#ff7f0e",
+    "#9467bd",
+    "#8c564b",
+    "#e377c2",
+    "#17becf",
+    "#7f7f7f",
+    "#bcbd22",
+)
+GROUPINGS = (
+    ("Element + orbital (s, p, d)", "element_l"),
+    ("Element", "element"),
+    ("Atom + orbital", "atom_l"),
+    ("Atom", "atom"),
+)
+
+
+# --------------------------------------------------------------------------
+# Shared helpers
+
+
+def hub_data(hub):
+    """The parsed data of the hub that opened the window, or {}."""
+    parser = getattr(hub, "parser", None)
+    return getattr(parser, "data", None) or {}
+
+
+def hub_fermi(hub):
+    """(energy eV, source text) of the hub's run, or (None, "")."""
+    level, name = reference_level(hub_data(hub))
+    if level is None:
+        return None, ""
+    return level, f"({name} of vasprun.xml)"
+
+
+def path_ticks(kpoints, xs, mode="names", input_labels=None, ibrav=None, axes=None):
+    """[(x, label)] at the corners of a k path."""
+    n = min(len(kpoints), len(xs))
+    if n < 2:
+        return []
+    vertices = sorted(set(klabels.path_vertices(kpoints[:n])) | set(input_labels or ()))
+    vertices = [i for i in vertices if i < n]
+    if len(vertices) > max(12, n // 2):
+        return []  # a grid, not a path
+    if mode == "none":
+        return [(xs[i], "") for i in vertices]
+    labels = klabels.vertex_labels(kpoints, vertices, mode, input_labels, ibrav, axes)
+    return klabels.merged_ticks(xs, labels)
+
+
+def draw_ticks(ax, ticks, lines=True):
+    """Vertical lines and labels at the path corners."""
+    if not ticks:
+        return
+    if lines:
+        for x, _label in ticks:
+            ax.axvline(x, color="#999999", linewidth=0.8, zorder=0)
+    if any(label for _x, label in ticks):
+        ax.set_xticks([x for x, _label in ticks])
+        ax.set_xticklabels([label for _x, label in ticks])
+    ax.set_xlim(ticks[0][0], ticks[-1][0])
+
+
+class PlotDialog(QDialog):
+    """A window with controls on top, a matplotlib figure and Export CSV / Close."""
+
+    export_suffix = "_postproc"
+
+    def __init__(self, parent, title):
+        super().__init__(parent)
+        self.hub = parent
+        self.path = getattr(parent, "file_path", "") or ""
+        self.setWindowTitle(title)
+        self.resize(900, 620)
+        self.table = ([], [])  # (headers, columns) of what is drawn, for CSV
+        self.layout_main = QVBoxLayout(self)
+        self.controls = QHBoxLayout()
+        self.layout_main.addLayout(self.controls)
+        self.lbl_info = QLabel("")
+        self.lbl_info.setWordWrap(True)
+        self.layout_main.addWidget(self.lbl_info)
+        self.figure = Figure(figsize=(7, 4.5), dpi=100)
+        self.canvas = FigureCanvas(self.figure)
+        self.layout_main.addWidget(NavigationToolbar(self.canvas, self))
+        self.layout_main.addWidget(self.canvas, 1)
+        bottom = QHBoxLayout()
+        bottom.addStretch()
+        btn_csv = QPushButton("Export CSV...")
+        btn_csv.clicked.connect(self.export_csv)
+        bottom.addWidget(btn_csv)
+        btn_close = QPushButton("Close")
+        btn_close.clicked.connect(self.close)
+        bottom.addWidget(btn_close)
+        self.layout_main.addLayout(bottom)
+
+    def add_control(self, label, widget):
+        if label:
+            self.controls.addWidget(QLabel(label))
+        self.controls.addWidget(widget)
+        return widget
+
+    def combo(self, label, items, slot):
+        box = QComboBox()
+        for text, value in items:
+            box.addItem(text, value)
+        box.currentIndexChanged.connect(slot)
+        return self.add_control(label, box)
+
+    def check(self, text, checked, slot, enabled=True):
+        box = QCheckBox(text)
+        box.setChecked(checked and enabled)
+        box.setEnabled(enabled)
+        box.toggled.connect(slot)
+        return self.add_control(None, box)
+
+    def export_csv(self):
+        """Write the drawn curves, one column each."""
+        headers, columns = self.table
+        if not headers:
+            return
+        default_path = get_default_export_path(
+            self.path, suffix=self.export_suffix, extension=".csv"
+        )
+        path, _ = QFileDialog.getSaveFileName(
+            self, "Export CSV", default_path, "CSV Files (*.csv)"
+        )
+        if not path:
+            return
+        try:
+            with open(path, "w", newline="", encoding="utf-8") as f:
+                writer = csv.writer(f)
+                writer.writerow(headers)
+                for i in range(max(len(c) for c in columns)):
+                    writer.writerow([c[i] if i < len(c) else "" for c in columns])
+            notify(self.hub, f"Saved {path}")
+        except OSError as e:
+            logging.error("Writing the CSV failed: %s", e)
+            QMessageBox.critical(self, "Export Error", str(e))
+
+
+def _qcolor(hex_colour):
+    from PySide6.QtGui import QColor  # pylint: disable=import-outside-toplevel
+
+    return QColor(hex_colour)
+
+
+def checklist(labels, slot, checked=True):
+    """A list of checkable entries, coloured like the curves."""
+    widget = QListWidget()
+    widget.setMaximumWidth(220)
+    widget.setSelectionMode(QAbstractItemView.SelectionMode.NoSelection)
+    fill_checklist(widget, labels, checked)
+    widget.itemChanged.connect(slot)
+    return widget
+
+
+def fill_checklist(widget, labels, checked=True):
+    widget.blockSignals(True)
+    widget.clear()
+    for i, label in enumerate(labels):
+        item = QListWidgetItem(label)
+        item.setFlags(item.flags() | Qt.ItemFlag.ItemIsUserCheckable)
+        item.setCheckState(
+            Qt.CheckState.Checked if checked else Qt.CheckState.Unchecked
+        )
+        item.setForeground(_qcolor(COLOURS[i % len(COLOURS)]))
+        widget.addItem(item)
+    widget.blockSignals(False)
+
+
+def checked_labels(widget):
+    return [
+        widget.item(i).text()
+        for i in range(widget.count())
+        if widget.item(i).checkState() == Qt.CheckState.Checked
+    ]
+
+
+def with_side_list(dialog, side):
+    """Put *side* to the left of the figure."""
+    row = QHBoxLayout()
+    dialog.layout_main.removeWidget(dialog.canvas)
+    row.addWidget(side)
+    row.addWidget(dialog.canvas, 1)
+    dialog.layout_main.insertLayout(3, row, 1)
+
+
+# --------------------------------------------------------------------------
+# Projected DOS
+
+
+class PDOSDialog(PlotDialog):
+    """The total DOS and its projections, grouped by element, atom and l."""
+
+    export_suffix = "_pdos"
+
+    def __init__(self, parent):
+        super().__init__(parent, "Projected DOS")
+        self.pdos = postproc.read_pdos(parent.parser)
+        self.fermi, self.fermi_source = hub_fermi(parent)
+        self.combo_group = self.combo("Group by:", GROUPINGS, self.regroup)
+        self.chk_total = self.check("Total DOS", True, self.update_plot)
+        self.chk_fill = self.check("Fill", True, self.update_plot)
+        self.chk_shift = self.check(
+            "Zero at E_F", True, self.update_plot, enabled=self.fermi is not None
+        )
+        self.controls.addStretch()
+        self.groups = {}
+        self.list = checklist([], self.update_plot)
+        with_side_list(self, self.list)
+        self.ax = self.figure.add_subplot(111)
+        self.regroup()
+
+    def regroup(self, *_args):
+        self.groups = postproc.group_pdos(self.pdos, self.combo_group.currentData())
+        fill_checklist(self.list, list(self.groups))
+        self.update_plot()
+
+    def update_plot(self, *_args):
+        shift = (
+            self.fermi if self.fermi is not None and self.chk_shift.isChecked() else 0.0
+        )
+        xs = [e - shift for e in self.pdos["energies"]]
+        ax = self.ax
+        ax.clear()
+        headers, columns = ["Energy (eV)"], [self.pdos["energies"]]
+        sign = {"none": 1, "up": 1, "down": -1}
+        if self.chk_total.isChecked():
+            for channel, ys in self.pdos["total"].items():
+                ax.plot(
+                    xs,
+                    [sign[channel] * v for v in ys],
+                    color="#333333",
+                    linewidth=1.0,
+                    label="Total" if channel != "down" else None,
+                )
+                headers.append("Total" + ("" if channel == "none" else f" {channel}"))
+                columns.append(ys)
+        shown = set(checked_labels(self.list))
+        for i, (label, channels) in enumerate(self.groups.items()):
+            if label not in shown:
+                continue
+            colour = COLOURS[i % len(COLOURS)]
+            for channel, ys in channels.items():
+                signed = [sign[channel] * v for v in ys]
+                ax.plot(
+                    xs,
+                    signed,
+                    color=colour,
+                    linewidth=1.2,
+                    label=label if channel != "down" else None,
+                )
+                if self.chk_fill.isChecked():
+                    ax.fill_between(xs, signed, color=colour, alpha=0.15)
+                headers.append(label + ("" if channel == "none" else f" {channel}"))
+                columns.append(ys)
+        if self.pdos["spin"]:
+            ax.axhline(0, color="#444444", linewidth=0.8)
+        if self.fermi is not None:
+            ax.axvline(self.fermi - shift, color="#888888", linestyle=":")
+            # VASP's DOS grid runs far above E_F; the toolbar pans out to it.
+            low = self.fermi - shift - 15
+            ax.set_xlim(max(xs[0], low) if xs else low, self.fermi - shift + 10)
+        ax.set_xlabel("E - E_F (eV)" if shift else "Energy (eV)")
+        ax.set_ylabel(
+            "PDOS (states/eV)" + (" (spin down below 0)" if self.pdos["spin"] else "")
+        )
+        ax.set_title("Projected density of states (vasprun.xml, LORBIT)")
+        ax.grid(True, linestyle="--", alpha=0.4)
+        ax.legend(loc="best", fontsize=8)
+        self.lbl_info.setText(
+            f"{len(self.pdos['projections'])} projections (atom x l), {len(xs)} energies"
+            + (
+                f"; E_F {self.fermi:.3f} eV {self.fermi_source}"
+                if self.fermi is not None
+                else "; no Fermi level in this vasprun.xml"
+            )
+            + ". The projections miss what lies outside the PAW spheres."
+        )
+        self.table = (headers, columns)
+        self.figure.tight_layout()
+        self.canvas.draw()
+
+
+# --------------------------------------------------------------------------
+# Fat bands
+
+
+class FatBandsDialog(PlotDialog):
+    """Bands drawn with markers sized by each group's projection."""
+
+    export_suffix = "_fatbands"
+
+    def __init__(self, parent):
+        super().__init__(parent, "Fat bands (LORBIT)")
+        self.proj = postproc.read_projections(parent.parser)
+        self.fermi, self.fermi_source = hub_fermi(parent)
+        data = hub_data(parent)
+        self.ibrav = klabels.bravais_index(data)
+        self.axes = klabels.axes_in_alat(data)
+        self.combo_group = self.combo("Group by:", GROUPINGS, self.regroup)
+        channels = (
+            [("Spin up", 0), ("Spin down", 1)] if self.proj["spin"] else [("All", 0)]
+        )
+        self.combo_spin = self.combo(
+            "Channel:" if self.proj["spin"] else "", channels, self.update_plot
+        )
+        self.combo_spin.setVisible(self.proj["spin"])
+        self.spin_scale = QDoubleSpinBox()
+        self.spin_scale.setRange(1, 400)
+        self.spin_scale.setValue(60)
+        self.spin_scale.valueChanged.connect(self.update_plot)
+        self.add_control("Marker size:", self.spin_scale)
+        self.chk_shift = self.check(
+            "Zero at E_F", True, self.update_plot, enabled=self.fermi is not None
+        )
+        self.combo_labels = self.combo(
+            "Labels:",
+            (("Names", "names"), ("Coordinates", "coordinates"), ("None", "none")),
+            self.update_plot,
+        )
+        self.controls.addStretch()
+        self.input_labels = self._kpoints_labels()
+        # A mesh (not a line-mode path) is drawn against the k-point index.
+        self.is_path = hub_data(parent).get("kpoints_mode") == "listgenerated"
+        self.weights = {}
+        self.list = checklist([], self.update_plot)
+        tabs = QTabWidget()
+        plot_tab = QWidget()
+        row = QHBoxLayout(plot_tab)
+        self.layout_main.removeWidget(self.canvas)
+        row.addWidget(self.list)
+        row.addWidget(self.canvas, 1)
+        tabs.addTab(plot_tab, "Fat bands")
+        tabs.addTab(self._charge_table(), "Charges")
+        self.layout_main.insertWidget(3, tabs, 1)
+        self.ax = self.figure.add_subplot(111)
+        self.regroup()
+
+    def _kpoints_labels(self):
+        """{k index: name} from a line-mode KPOINTS beside the vasprun.xml."""
+        n_k = len(self.proj["kpoints"]) // (2 if self.proj["spin"] else 1)
+        for candidate in klabels.input_candidates(self.path):
+            if os.path.isfile(candidate):
+                path = klabels.read_input_path(candidate, n_k)
+                if path and path["labels"]:
+                    return path["labels"]
+        return {}
+
+    def _charge_table(self):
+        rows = self.proj["charges"]
+        orbitals = []
+        for _atom, _el, _total, charges in rows:
+            for key in charges:
+                if key not in orbitals:
+                    orbitals.append(key)
+        table = QTableWidget(len(rows), 3 + len(orbitals))
+        table.setHorizontalHeaderLabels(["Atom", "Element", "Total"] + orbitals)
+        for r, (atom, element, total, charges) in enumerate(rows):
+            values = [str(atom), element, f"{total:.4f}"] + [
+                f"{charges[o]:.4f}" if o in charges else "" for o in orbitals
+            ]
+            for c, text in enumerate(values):
+                item = QTableWidgetItem(text)
+                item.setFlags(item.flags() & ~Qt.ItemFlag.ItemIsEditable)
+                table.setItem(r, c, item)
+        table.horizontalHeader().setSectionResizeMode(
+            QHeaderView.ResizeMode.ResizeToContents
+        )
+        table.setToolTip(
+            "The projections summed over the occupied states with the k-point "
+            "weights: OUTCAR's \"total charge\" table, inside the PAW spheres"
+        )
+        return table
+
+    def regroup(self, *_args):
+        weights = postproc.fat_weights(self.proj, self.combo_group.currentData())
+        # The heaviest group first, so the smaller ones stay visible on top.
+        self.weights = dict(
+            sorted(weights.items(), key=lambda kv: -sum(sum(r) for r in kv[1]))
+        )
+        fill_checklist(self.list, list(self.weights))
+        self.update_plot()
+
+    def _channel_slice(self):
+        n = len(self.proj["kpoints"])
+        if not self.proj["spin"]:
+            return 0, n
+        half = n // 2
+        return (0, half) if self.combo_spin.currentData() == 0 else (half, n)
+
+    def update_plot(self, *_args):
+        lo, hi = self._channel_slice()
+        kpoints = self.proj["kpoints"][lo:hi]
+        energies = self.proj["energies"][lo:hi]
+        if self.is_path:
+            xs = path_distances(kpoints)
+        else:
+            xs = [float(k + 1) for k in range(len(kpoints))]
+        shift = (
+            self.fermi if self.fermi is not None and self.chk_shift.isChecked() else 0.0
+        )
+        ax = self.ax
+        ax.clear()
+        n_bands = min(len(e) for e in energies) if energies else 0
+        headers = ["Path length (2pi/alat)" if self.is_path else "k point"]
+        columns = [xs]
+        for b in range(n_bands):
+            ys = [energies[k][b] - shift for k in range(len(xs))]
+            if self.is_path:
+                ax.plot(xs, ys, color="#bbbbbb", linewidth=0.8, zorder=1)
+            headers.append(f"Band {b + 1} (eV)")
+            columns.append([energies[k][b] for k in range(len(xs))])
+        shown = set(checked_labels(self.list))
+        scale = self.spin_scale.value()
+        for i, (label, per_k) in enumerate(self.weights.items()):
+            per_k = per_k[lo:hi]
+            for b in range(n_bands):
+                headers.append(f"{label} band {b + 1}")
+                columns.append([per_k[k][b] for k in range(len(xs))])
+            if label not in shown:
+                continue
+            px, py, size = [], [], []
+            for k, x in enumerate(xs):
+                for b in range(n_bands):
+                    w = per_k[k][b]
+                    if w > 0.01:
+                        px.append(x)
+                        py.append(energies[k][b] - shift)
+                        size.append(scale * w)
+            ax.scatter(
+                px,
+                py,
+                s=size,
+                color=COLOURS[i % len(COLOURS)],
+                alpha=0.45,
+                edgecolors="none",
+                label=label,
+                zorder=2,
+            )
+        ticks = (
+            path_ticks(
+                kpoints,
+                xs,
+                self.combo_labels.currentData(),
+                self.input_labels,
+                self.ibrav,
+                self.axes,
+            )
+            if self.is_path
+            else []
+        )
+        draw_ticks(ax, ticks)
+        self.combo_labels.setEnabled(self.is_path)
+        if self.fermi is not None:
+            ax.axhline(self.fermi - shift, color="#888888", linestyle=":")
+            ax.set_ylim(self.fermi - shift - 15, self.fermi - shift + 10)
+        ax.set_ylabel("E - E_F (eV)" if shift else "Energy (eV)")
+        if not self.is_path:
+            ax.set_xlabel("k point of the mesh (not a path: no lines between them)")
+        elif not ticks:
+            ax.set_xlabel("Path length (2π/alat)")
+        ax.set_title("Fat bands: projection on atomic orbitals")
+        ax.grid(True, axis="y", linestyle="--", alpha=0.4)
+        if shown:
+            ax.legend(loc="best", fontsize=8, markerscale=0.6)
+        self.lbl_info.setText(
+            f"{len(xs)} k points, {n_bands} bands, {len(self.proj['states'])} "
+            "atom x l projections. Marker area is proportional to the weight."
+        )
+        self.table = (headers, columns)
+        self.figure.tight_layout()
+        self.canvas.draw()
+
+
+# --------------------------------------------------------------------------
+# Gamma-point modes
+
+
+class ModesDialog(PlotDialog):
+    """Gamma-point modes: a table, the IR spectrum, and the mode in 3D.
+
+    VASP's finite differences (IBRION 5, 6) and DFPT (IBRION 7, 8) give the
+    modes at Gamma; with Born charges (LEPSILON) each has an IR intensity.
+    In 3D the selected mode moves, or stands still with an arrow on each atom.
+    """
+
+    export_suffix = "_modes"
+    FRAMES = 16
+
+    def __init__(self, parent):
+        super().__init__(parent, "Gamma-point modes")
+        data = postproc.read_modes(parent.parser)
+        self.structure = data["structure"]
+        self.q = data["q"]
+        self.modes = data["modes"]
+        info = [f"{len(self.modes)} modes at Gamma from the dynamical matrix"]
+        if any("ir" in m for m in self.modes):
+            info.append("IR intensities from the Born charges")
+        if data["epsilon"]:
+            eps = data["epsilon"]
+            info.append("ε∞ = " + ", ".join(f"{eps[i][i]:.3f}" for i in range(3)))
+        if data["epsilon_ion"]:
+            eps = data["epsilon_ion"]
+            info.append("ε ion = " + ", ".join(f"{eps[i][i]:.3f}" for i in range(3)))
+        if any(m["thz"] < 0 for m in self.modes):
+            info.append("negative values are imaginary modes")
+        self.lbl_info.setText("; ".join(info))
+
+        has_ir = any("ir" in m for m in self.modes)
+        self.chk_ir = self.check("IR", True, self.update_plot, enabled=has_ir)
+        self.spin_width = QDoubleSpinBox()
+        self.spin_width.setRange(0.5, 200)
+        self.spin_width.setValue(10)
+        self.spin_width.setSuffix(" cm⁻¹")
+        self.spin_width.valueChanged.connect(self.update_plot)
+        self.controls.addWidget(QLabel("Width:"))
+        self.controls.addWidget(self.spin_width)
+        self.controls.addStretch()
+
+        self.grid = QTableWidget(0, 5)
+        self.grid.setHorizontalHeaderLabels(
+            ["Mode", "cm⁻¹", "THz", "meV", "IR (e²/amu)"]
+        )
+        self.grid.setSelectionBehavior(QAbstractItemView.SelectionBehavior.SelectRows)
+        self.grid.setSelectionMode(QAbstractItemView.SelectionMode.SingleSelection)
+        self.grid.horizontalHeader().setSectionResizeMode(
+            QHeaderView.ResizeMode.ResizeToContents
+        )
+        self.grid.itemSelectionChanged.connect(self.on_mode_changed)
+        self.layout_main.insertWidget(2, self.grid)
+
+        # 3D: supercell, arrows, animation, GIF.
+        row3d = QHBoxLayout()
+        row3d.addWidget(QLabel("3D cells:"))
+        self.cell_spins = []
+        for axis in "abc":
+            spin = QSpinBox()
+            spin.setRange(1, 6)
+            spin.setPrefix(f"{axis} ")
+            spin.setToolTip(f"Copies of the cell along {axis}")
+            spin.valueChanged.connect(self.show_static)
+            row3d.addWidget(spin)
+            self.cell_spins.append(spin)
+        self.chk_arrows = QCheckBox("Arrows")
+        self.chk_arrows.setChecked(True)
+        self.chk_arrows.setToolTip("An arrow on each atom along its displacement")
+        self.chk_arrows.toggled.connect(self.show_static)
+        row_arrows = QHBoxLayout()
+        row_arrows.addWidget(self.chk_arrows)
+        row_arrows.addWidget(QLabel("Length:"))
+        self.spin_arrow = QDoubleSpinBox()
+        self.spin_arrow.setRange(0.2, 5.0)
+        self.spin_arrow.setSingleStep(0.2)
+        self.spin_arrow.setValue(1.0)
+        self.spin_arrow.setToolTip(
+            "Arrow length; the largest displacement gets 2 Å times this"
+        )
+        self.spin_arrow.valueChanged.connect(self.show_static)
+        row_arrows.addWidget(self.spin_arrow)
+        self.arrow_style = ArrowStyle(
+            os.path.join(os.path.dirname(__file__), "settings.json"),
+            "mode_arrows",
+            "#33cc33",
+            self.show_static,
+        )
+        row_arrows.addWidget(self.arrow_style)
+        row_arrows.addStretch()
+        row3d.addWidget(QLabel("Amplitude (Å):"))
+        self.spin_amp = QDoubleSpinBox()
+        self.spin_amp.setRange(0.05, 2.0)
+        self.spin_amp.setSingleStep(0.05)
+        self.spin_amp.setValue(0.4)
+        self.spin_amp.valueChanged.connect(self.show_static)
+        row3d.addWidget(self.spin_amp)
+        self.btn_play = QPushButton("Animate")
+        self.btn_play.setCheckable(True)
+        self.btn_play.toggled.connect(self.toggle_animation)
+        row3d.addWidget(self.btn_play)
+        self.btn_gif = QPushButton("Save GIF...")
+        self.btn_gif.clicked.connect(self.save_gif)
+        row3d.addWidget(self.btn_gif)
+        row3d.addStretch()
+        self.layout_main.insertLayout(3, row3d)
+        self.layout_main.insertLayout(4, row_arrows)
+        self.can_3d = bool(self.structure.get("atoms")) and hasattr(
+            parent, "load_structure_3d"
+        )
+        if not HAS_PIL:
+            self.btn_gif.setEnabled(False)
+            self.btn_gif.setToolTip("Pillow is not installed")
+        if not self.can_3d:
+            for widget in [
+                *self.cell_spins,
+                self.chk_arrows,
+                self.spin_arrow,
+                self.arrow_style,
+                self.spin_amp,
+                self.btn_play,
+                self.btn_gif,
+            ]:
+                widget.setEnabled(False)
+
+        self.arrow_names = []
+        self.timer = QTimer(self)
+        self.timer.timeout.connect(self._frame)
+        self.phase = 0
+        self._fitted = False
+        self.ax = self.figure.add_subplot(111)
+        self.fill_table()
+
+    # -- data
+
+    def fill_table(self):
+        rows = self.modes
+        self.grid.blockSignals(True)
+        self.grid.setRowCount(len(rows))
+        for r, mode in enumerate(rows):
+            values = [
+                str(mode["index"]),
+                f"{mode['cm1']:.2f}",
+                f"{mode['thz']:.4f}",
+                f"{mode['mev']:.3f}",
+                f"{mode['ir']:.4f}" if "ir" in mode else "",
+            ]
+            for c, text in enumerate(values):
+                item = QTableWidgetItem(text)
+                item.setFlags(item.flags() & ~Qt.ItemFlag.ItemIsEditable)
+                self.grid.setItem(r, c, item)
+        self.grid.setColumnHidden(4, not any("ir" in m for m in rows))
+        self.grid.resizeRowsToContents()
+        height = sum(self.grid.rowHeight(r) for r in range(len(rows)))
+        self.grid.setFixedHeight(
+            min(240, self.grid.horizontalHeader().sizeHint().height() + height + 6)
+        )
+        if rows:
+            self.grid.selectRow(len(rows) - 1)
+        self.grid.blockSignals(False)
+        self.update_plot()
+        self.show_static()
+
+    def selected_mode(self):
+        selected = self.grid.selectionModel().selectedRows()
+        if not self.modes:
+            return None
+        return self.modes[selected[0].row() if selected else len(self.modes) - 1]
+
+    def on_mode_changed(self):
+        self.update_plot()
+        self.show_static()
+
+    # -- plot
+
+    def update_plot(self, *_args):
+        ax = self.ax
+        ax.clear()
+        rows = self.modes
+        width = self.spin_width.value()
+        centres = [m["cm1"] for m in rows]
+        lo = min(0.0, min(centres, default=0.0) - max(50.0, width * 5))
+        hi = max(100.0, max(centres, default=100.0) * 1.2 + 50.0)
+        xs = [lo + i * (hi - lo) / 1000 for i in range(1001)]
+        headers, columns = ["Frequency (cm-1)"], [xs]
+        heights = [m.get("ir", 0.0) for m in rows]
+        if self.chk_ir.isChecked() and any(heights):
+            biggest = max(heights)
+            ys = postproc.lorentzian_spectrum(xs, centres, heights, width)
+            top = max(ys) or 1.0
+            ys = [y / top for y in ys]
+            ax.plot(
+                xs,
+                ys,
+                color="#d62728",
+                linewidth=1.3,
+                label=f"IR (strongest mode {biggest:.3g} e²/amu)",
+            )
+            ax.vlines(
+                centres, 0, [h / biggest for h in heights], color="#d62728", alpha=0.5
+            )
+            headers.append("IR (normalized)")
+            columns.append(ys)
+            ax.legend(loc="best", fontsize=8)
+        else:
+            ax.vlines(centres, 0, 1, color="#555555")
+            headers = ["Mode", "Frequency (cm-1)", "Frequency (THz)"]
+            columns = [
+                [m["index"] for m in rows],
+                [m["cm1"] for m in rows],
+                [m["thz"] for m in rows],
+            ]
+        mode = self.selected_mode()
+        if mode is not None:
+            ax.axvline(mode["cm1"], color="#2ca02c", linestyle="--", linewidth=0.9)
+        ax.set_xlabel("Frequency (cm⁻¹)")
+        ax.set_ylabel("Intensity (normalized)")
+        ax.set_title("Gamma-point modes")
+        ax.grid(True, linestyle="--", alpha=0.4)
+        self.table = (headers, columns)
+        self.figure.tight_layout()
+        self.canvas.draw()
+
+    # -- 3D
+
+    def repeats(self):
+        return tuple(spin.value() for spin in self.cell_spins)
+
+    def _plotter(self):
+        context = getattr(self.hub, "context", None)
+        plotter = getattr(context, "plotter", None)
+        if plotter is None:
+            mw = getattr(self.hub, "mw", None)
+            plotter = getattr(getattr(mw, "view_3d_manager", None), "plotter", None)
+        return plotter
+
+    def _draw(self, phase, arrows):
+        mode = self.selected_mode()
+        if not self.can_3d or mode is None:
+            return
+        moving = phase is not None
+        frame = postproc.mode_frame(
+            self.structure,
+            mode,
+            self.q,
+            phase if moving else 0.0,
+            self.spin_amp.value() if moving else 0.0,
+            self.repeats(),
+        )
+        self.hub.load_structure_3d(fit_camera=not self._fitted, structure=frame)
+        self._fitted = True
+        self.clear_arrows()
+        if arrows:
+            self.draw_arrows(mode)
+
+    def draw_arrows(self, mode):
+        plotter = self._plotter()
+        if plotter is None:
+            return
+        try:
+            import pyvista as pv  # pylint: disable=import-outside-toplevel
+
+            rest = postproc.mode_frame(
+                self.structure, mode, self.q, 0.0, 0.0, self.repeats()
+            )[1]
+            moved = postproc.mode_frame(
+                self.structure, mode, self.q, 0.0, 1.0, self.repeats()
+            )[1]
+            for i, (a, b) in enumerate(zip(rest, moved)):
+                vec = [b[c] - a[c] for c in range(3)]
+                length = math.sqrt(sum(v * v for v in vec))
+                if length < 0.02:
+                    continue
+                direction = [v / length for v in vec]
+                # From the centre, so a base length clears the atom's sphere.
+                arrow = pv.Arrow(
+                    start=a,
+                    direction=direction,
+                    scale=0.9 + 2.0 * self.spin_arrow.value() * length,
+                    shaft_radius=0.03,
+                    tip_radius=0.08,
+                    tip_length=0.25,
+                    shaft_resolution=self.arrow_style.resolution(),
+                    tip_resolution=self.arrow_style.resolution(),
+                )
+                name = f"vasp_mode_arrow_{i}"
+                plotter.add_mesh(arrow, color=self.arrow_style.colour(), name=name)
+                self.arrow_names.append(name)
+            plotter.render()
+        # C++ library boundary: VTK/pyvista exceptions do not map to Python types
+        except Exception as e:  # pylint: disable=broad-exception-caught
+            logging.warning("Drawing the mode arrows failed: %s", e)
+
+    def clear_arrows(self):
+        plotter = self._plotter()
+        if plotter is not None:
+            for name in self.arrow_names:
+                try:
+                    plotter.remove_actor(name)
+                except (RuntimeError, AttributeError, KeyError, ValueError) as e:
+                    logging.debug("Removing mode arrow %s failed: %s", name, e)
+        self.arrow_names = []
+
+    def show_static(self, *_args):
+        """The structure at rest, with the arrows when they are on."""
+        if self.timer.isActive() or not self.can_3d:
+            return
+        self._draw(None, self.chk_arrows.isChecked())
+
+    def toggle_animation(self, on):
+        if on:
+            self.phase = 0
+            self.timer.start(70)
+            self.btn_play.setText("Stop")
+        else:
+            self.timer.stop()
+            self.btn_play.setText("Animate")
+            self.show_static()
+
+    def _frame(self):
+        self._draw(2 * math.pi * self.phase / self.FRAMES, False)
+        self.phase = (self.phase + 1) % self.FRAMES
+
+    def save_gif(self):
+        """One period of the selected mode, captured from the 3D view, as a GIF."""
+        if not HAS_PIL or not self.can_3d:
+            return
+        plotter = self._plotter()
+        if plotter is None:
+            QMessageBox.warning(self, "Save GIF", "The 3D view is not available.")
+            return
+        dialog = QDialog(self)
+        dialog.setWindowTitle("GIF Settings")
+        form = QFormLayout(dialog)
+        spin_fps = QSpinBox()
+        spin_fps.setRange(1, 60)
+        spin_fps.setValue(15)
+        form.addRow("FPS:", spin_fps)
+        spin_frames = QSpinBox()
+        spin_frames.setRange(8, 64)
+        spin_frames.setValue(24)
+        form.addRow("Frames per period:", spin_frames)
+        chk_trans = QCheckBox()
+        form.addRow("Transparent:", chk_trans)
+        chk_hq = QCheckBox()
+        chk_hq.setChecked(True)
+        form.addRow("High Quality (Adaptive):", chk_hq)
+        btns = QDialogButtonBox(
+            QDialogButtonBox.StandardButton.Ok | QDialogButtonBox.StandardButton.Cancel
+        )
+        btns.accepted.connect(dialog.accept)
+        btns.rejected.connect(dialog.reject)
+        form.addRow(btns)
+        if dialog.exec() != QDialog.DialogCode.Accepted:
+            return
+        mode = self.selected_mode()
+        default_path = get_default_export_path(
+            self.path, suffix=f"_mode{mode['index'] if mode else ''}", extension=".gif"
+        )
+        path, _ = QFileDialog.getSaveFileName(
+            self, "Save GIF", default_path, "GIF Files (*.gif)"
+        )
+        if not path:
+            return
+        if not path.lower().endswith(".gif"):
+            path += ".gif"
+        if self.btn_play.isChecked():
+            self.btn_play.setChecked(False)
+        frames = spin_frames.value()
+        images = []
+        self.setCursor(Qt.CursorShape.WaitCursor)
+        try:
+            for n in range(frames):
+                self._draw(2 * math.pi * n / frames, False)
+                QApplication.processEvents()
+                plotter.render()
+                img = plotter.screenshot(
+                    transparent_background=chk_trans.isChecked(), return_img=True
+                )
+                if img is not None:
+                    images.append(Image.fromarray(img))
+            if images:
+                encode_frames_to_gif(
+                    images,
+                    path,
+                    spin_fps.value(),
+                    chk_trans.isChecked(),
+                    chk_hq.isChecked(),
+                )
+                notify(self.hub, f"GIF saved to: {os.path.basename(path)}", 5000)
+        # Qt slot: a slot must never crash the app (CONTRIBUTING.md 4B)
+        except Exception as e:  # pylint: disable=broad-exception-caught
+            QMessageBox.critical(self, "Error", f"Failed to save GIF:\n{e}")
+        finally:
+            self.setCursor(Qt.CursorShape.ArrowCursor)
+            self.show_static()
+
+    def closeEvent(self, event):  # pylint: disable=invalid-name
+        self.timer.stop()
+        self.clear_arrows()
+        if self.can_3d and self._fitted:
+            self.hub.load_structure_3d(fit_camera=True)
+        super().closeEvent(event)
+
+
+# --------------------------------------------------------------------------
+# Dielectric function
+
+
+class EpsilonDialog(PlotDialog):
+    """Real and imaginary dielectric function and EELS, per component or averaged."""
+
+    export_suffix = "_epsilon"
+
+    def __init__(self, parent):
+        super().__init__(parent, "Dielectric function")
+        self.variants = postproc.read_optics(parent.parser)
+        self.combo_variant = self.combo(
+            "Function:",
+            [(name, name) for name in self.variants],
+            self.update_plot,
+        )
+        self.combo_variant.setVisible(len(self.variants) > 1)
+        self.checks = {}
+        for key, title in postproc.EPS_QUANTITIES:
+            self.checks[key] = self.check(
+                title, key in ("epsr", "epsi"), self.update_plot
+            )
+        self.combo_comp = self.combo(
+            "Component:",
+            (
+                ("Average", "avg"),
+                ("x", "x"),
+                ("y", "y"),
+                ("z", "z"),
+                ("x, y, z", "all"),
+            ),
+            self.update_plot,
+        )
+        self.controls.addStretch()
+        self.lbl_info.setText(
+            "Independent-particle dielectric function from vasprun.xml "
+            "(LOPTICS: density-density and current-current; LEPSILON: one "
+            "function). EELS = Im(-1/ε) of each component."
+        )
+        self.ax = self.figure.add_subplot(111)
+        self.update_plot()
+
+    def update_plot(self, *_args):
+        ax = self.ax
+        ax.clear()
+        data = self.variants.get(self.combo_variant.currentData()) or {}
+        comp = self.combo_comp.currentData()
+        headers, columns = [], []
+        colours = {"epsr": "#1f77b4", "epsi": "#d62728", "eels": "#2ca02c"}
+        styles = {"x": "-", "y": "--", "z": ":"}
+        top = 0.0
+        for key, title in postproc.EPS_QUANTITIES:
+            if key not in data or not self.checks[key].isChecked():
+                continue
+            entry = data[key]
+            xs = entry["energies"]
+            comps = entry["components"]
+            if not headers:
+                headers.append("Energy (eV)")
+                columns.append(xs)
+            if comp == "avg":
+                series = {"": [sum(v) / len(v) for v in zip(*comps.values())]}
+            elif comp == "all":
+                series = comps
+            else:
+                series = {comp: comps.get(comp, [])}
+            for axis, ys in series.items():
+                if not ys:
+                    continue
+                label = f"{title} {axis}".strip()
+                ax.plot(
+                    xs,
+                    ys,
+                    color=colours[key],
+                    linestyle=styles.get(axis, "-"),
+                    linewidth=1.2,
+                    label=label,
+                )
+                headers.append(label)
+                columns.append(ys)
+                # The interesting part: where Im ε has its weight.
+                if key == "epsi":
+                    peak = max(range(len(ys)), key=lambda i: ys[i])
+                    top = max(top, xs[peak])
+        if top > 0:
+            ax.set_xlim(0, top * 2.5)
+        ax.axhline(0, color="#444444", linewidth=0.8)
+        ax.set_xlabel("Energy (eV)")
+        ax.set_ylabel("ε")
+        ax.set_title(f"Dielectric function ({self.combo_variant.currentText()})")
+        ax.grid(True, linestyle="--", alpha=0.4)
+        if headers:
+            ax.legend(loc="best", fontsize=8)
+        self.table = (headers, columns)
+        self.figure.tight_layout()
+        self.canvas.draw()
+
+
+# --------------------------------------------------------------------------
+# Opening
+
+
+WINDOWS = {
+    "pdos": PDOSDialog,
+    "fatbands": FatBandsDialog,
+    "modes": ModesDialog,
+    "optics": EpsilonDialog,
+}
+
+
+def open_postproc_window(hub, kind):
+    """Open the window for *kind* of the hub's vasprun.xml; True if one opened."""
+    try:
+        dialog = WINDOWS[kind](hub)
+    except (OSError, ValueError, KeyError, IndexError, AttributeError) as e:
+        logging.error("Opening the %s window failed: %s", kind, e, exc_info=True)
+        QMessageBox.warning(hub, "Post-processing", f"Could not read the data:\n{e}")
+        return False
+    windows = getattr(hub, "postproc_windows", None)
+    if windows is None:
+        windows = hub.postproc_windows = []
+    windows.append(dialog)
+    dialog.finished.connect(
+        lambda *_a, d=dialog: windows.remove(d) if d in windows else None
+    )
+    dialog.show()
+    return True
+
+
+class PostProcessingDialog(QDialog):
+    """Lists what the loaded vasprun.xml holds beyond the bands; opens the chosen one."""
+
+    def __init__(self, hub):
+        super().__init__(hub)
+        self.hub = hub
+        self.setWindowTitle("Post-processing")
+        self.resize(520, 300)
+        layout = QVBoxLayout(self)
+        layout.addWidget(QLabel("In this vasprun.xml:"))
+        self.list = QListWidget()
+        self.list.itemDoubleClicked.connect(self.open_selected)
+        layout.addWidget(self.list, 1)
+        self.lbl_empty = QLabel(
+            "Nothing here: run VASP with LORBIT (projections), IBRION 5-8 "
+            "(phonons) or LOPTICS / LEPSILON (dielectric function)."
+        )
+        self.lbl_empty.setWordWrap(True)
+        layout.addWidget(self.lbl_empty)
+        row = QHBoxLayout()
+        row.addStretch()
+        self.btn_open = QPushButton("Open")
+        self.btn_open.clicked.connect(self.open_selected)
+        row.addWidget(self.btn_open)
+        btn_close = QPushButton("Close")
+        btn_close.clicked.connect(self.close)
+        row.addWidget(btn_close)
+        layout.addLayout(row)
+        self.refresh()
+
+    def refresh(self):
+        self.list.clear()
+        parser = getattr(self.hub, "parser", None)
+        for kind, title in postproc.available(parser) if parser else []:
+            item = QListWidgetItem(title)
+            item.setData(Qt.ItemDataRole.UserRole, kind)
+            self.list.addItem(item)
+        has = self.list.count() > 0
+        self.lbl_empty.setVisible(not has)
+        self.btn_open.setEnabled(has)
+        if has:
+            self.list.setCurrentRow(0)
+
+    def open_selected(self, *_args):
+        item = self.list.currentItem()
+        if item is not None:
+            open_postproc_window(self.hub, item.data(Qt.ItemDataRole.UserRole))

@@ -87,7 +87,7 @@ def property_rows(data):
             )
         else:
             moment = f"{site['magnetization']:.4f}"
-        # pw.x integrates both on a sphere around the atom: Bohr magnetons, electrons.
+        # OUTCAR integrates both in a sphere around the atom: Bohr magnetons, electrons.
         rows.append(
             [f"Moment of {name}", f"{moment} Bohr mag (charge {site['charge']:.4f} e)"]
         )

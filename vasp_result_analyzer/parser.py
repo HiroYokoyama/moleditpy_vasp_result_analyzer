@@ -649,9 +649,42 @@ class VASPParser:
             message = _error_message(outcar)
             if message:
                 self.data["error"] = {"routine": "VASP", "code": None, "message": message}
+            self._site_moments(outcar)
         oszicar = _read_beside(folder, "OSZICAR")
         if oszicar:
             self._read_oszicar(oszicar)
+
+    def _site_moments(self, outcar):
+        """Charge and moment of each atom from OUTCAR's last tables.
+
+        VASP integrates them in a sphere of radius RWIGS around each atom
+        ("total charge", "magnetization (x)", and (y), (z) for a
+        noncollinear run); the last tables are the final SCF's.
+        """
+        charges = _last_table(outcar, "total charge")
+        if not charges:
+            return
+        axes = [_last_table(outcar, f"magnetization ({a})") for a in "xyz"]
+        if not axes[0]:
+            return
+        noncollinear = bool(self.data.get("noncollinear")) and all(axes)
+        moments = []
+        for i, charge in enumerate(charges):
+            if i >= len(axes[0]):
+                break
+            site = {"atom_idx": i, "charge": charge}
+            if noncollinear and all(i < len(a) for a in axes):
+                vector = [a[i] for a in axes]
+                site["vector"] = vector
+                site["magnetization"] = math.sqrt(sum(v * v for v in vector))
+            else:
+                site["magnetization"] = axes[0][i]
+            moments.append(site)
+        self.data["site_moments"] = moments
+        self.data["site_moments_warning"] = (
+            "OUTCAR's values in a sphere of radius RWIGS around each atom; "
+            "they do not add up to the cell's totals"
+        )
 
     def _same_run(self, outcar):
         generator = _named(self.root.find("generator"))
@@ -689,6 +722,28 @@ _OSZICAR_STEP = re.compile(
 )
 _BOX_EDGE = re.compile(r"^\s*\|(.*)\|\s*$")
 _ART = re.compile(r"^[\sERO#]+$")
+
+
+def _last_table(text, title):
+    """The "tot" column of OUTCAR's last table under *title*, one per atom."""
+    start = None
+    for match in re.finditer(r"^ *" + re.escape(title) + r" *$", text, re.MULTILINE):
+        start = match.end()
+    if start is None:
+        return []
+    values = []
+    seen_rows = False
+    for line in text[start : start + 200_000].splitlines():
+        fields = line.split()
+        if fields and fields[0].isdigit():
+            try:
+                values.append(float(fields[-1]))
+            except ValueError:
+                break
+            seen_rows = True
+        elif seen_rows and (not fields or line.lstrip().startswith("-")):
+            break
+    return values
 
 
 def _read_beside(folder, name, max_bytes=50_000_000):

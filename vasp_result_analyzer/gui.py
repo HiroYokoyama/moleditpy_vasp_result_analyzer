@@ -30,6 +30,7 @@ from .detect import OUTPUT_EXTENSIONS, is_vasp_output
 from .detect import vasprun_for as _beside
 from .fixed_theme import FixedTheme
 from .loading import load_vasp_parser
+from .postproc import available as postproc_available
 from .results import dos_available
 from .settings import load_section, save_section
 from .utils import (
@@ -209,6 +210,7 @@ class VASPResultAnalyzerDialog(QDialog):
         "bands_dlg",
         "dos_dlg",
         "props_dlg",
+        "postproc_dlg",
     )
 
     def __init__(self, parent, parser, file_path, context=None):
@@ -223,6 +225,8 @@ class VASPResultAnalyzerDialog(QDialog):
         self.bands_dlg = None
         self.dos_dlg = None
         self.props_dlg = None
+        self.postproc_dlg = None
+        self.postproc_windows = []
         self.settings_file = os.path.join(os.path.dirname(__file__), "settings.json")
         structure_settings = load_section(self.settings_file, "structure_settings")
         self.attach_cell = bool(structure_settings.get("attach_cell", True))
@@ -373,6 +377,7 @@ class VASPResultAnalyzerDialog(QDialog):
             ("Optimization / MD", self.show_trajectory),
             (None, None),
             ("Properties", self.show_properties),
+            ("Post-processing...", self.show_postproc),
         ):
             if label is None:
                 analysis_menu.addSeparator()
@@ -514,6 +519,12 @@ class VASPResultAnalyzerDialog(QDialog):
                     self.show_trajectory,
                 ),
                 ("btn_props", "Properties", "menu_output.svg", self.show_properties),
+                (
+                    "btn_postproc",
+                    "Post-processing",
+                    "icon_postproc.svg",
+                    self.show_postproc,
+                ),
             )
         ):
             button = QPushButton(label)
@@ -593,7 +604,15 @@ class VASPResultAnalyzerDialog(QDialog):
                 except (RuntimeError, AttributeError) as e:
                     logging.warning("Could not close the %s window: %s", attr, e)
                 setattr(self, attr, None)
-        return True
+        remaining = []
+        for dlg in list(getattr(self, "postproc_windows", ())):
+            try:
+                if dlg.close() is False:
+                    remaining.append(dlg)
+            except (RuntimeError, AttributeError) as e:
+                logging.warning("Could not close a post-processing window: %s", e)
+        self.postproc_windows = remaining
+        return not remaining
 
     def reject(self):
         """Route Esc through close() so closeEvent cleanup always runs."""
@@ -769,6 +788,12 @@ class VASPResultAnalyzerDialog(QDialog):
                 "No eigenvalues with k-point weights (a bands run has none)",
             ),
             (self.btn_props, bool(data.get("version")), "No vasprun.xml loaded"),
+            (
+                self.btn_postproc,
+                bool(postproc_available(self.parser)),
+                "No projections (LORBIT), phonons (IBRION 5-8) or dielectric "
+                "function (LOPTICS, LEPSILON) in this vasprun.xml",
+            ),
         )
         for button, enabled, reason in checks:
             button.setEnabled(enabled)
@@ -1060,6 +1085,16 @@ class VASPResultAnalyzerDialog(QDialog):
             return PropertiesDialog(self, self.parser.data)
 
         self._show("props_dlg", factory, "Properties")
+
+    def show_postproc(self):
+        """List the post-processing results of the vasprun.xml: PDOS, modes, optics."""
+
+        def factory():
+            from .postproc_windows import PostProcessingDialog
+
+            return PostProcessingDialog(self)
+
+        self._show("postproc_dlg", factory, "Post-processing")
 
     def show_dos(self):
         """Open the DOS window, built from the eigenvalues and k-point weights."""

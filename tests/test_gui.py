@@ -113,9 +113,12 @@ class TestWindow(_Case):
             ("#f8f3fb", "#ede2f5", "#e1d0ed"),
         )
 
-    def test_no_post_processing(self):
-        self.assertNotIn("postproc_dlg", G.VASPResultAnalyzerDialog.SUB_DIALOGS)
-        self.assertNotIn("btn_postproc", vars(self.dialog("si_scf.xml")))
+    def test_post_processing_button_needs_its_data(self):
+        self.assertIn("postproc_dlg", G.VASPResultAnalyzerDialog.SUB_DIALOGS)
+        dlg = self.dialog("si_scf.xml")
+        # The synthetic run has no projections, dynamical matrix or optics.
+        self.assertFalse(dlg.btn_postproc.isEnabled())
+        self.assertIn("LORBIT", dlg.btn_postproc.toolTip())
 
     def test_attach_cell_choice_is_saved(self):
         dlg = self.dialog("si_scf.xml")
