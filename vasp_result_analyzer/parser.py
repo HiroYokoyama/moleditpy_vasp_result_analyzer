@@ -119,6 +119,8 @@ class VASPParser:
     def __init__(self):
         self.filename = ""
         self.raw_content = ""
+        # Never filled: a second copy of the text that nothing reads. Kept
+        # for callers that copy it from a freshly loaded parser.
         self.lines = []
         self.root = None
         self.complete = False
@@ -207,7 +209,6 @@ class VASPParser:
         self._reset_data()
         self.filename = filename
         self.raw_content = content
-        self.lines = content.splitlines()
         self.parse_all(progress=progress)
 
     def parse_all(self, progress=None):
