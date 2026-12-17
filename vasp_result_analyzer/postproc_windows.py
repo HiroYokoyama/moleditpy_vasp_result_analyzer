@@ -1038,12 +1038,19 @@ class ModesDialog(PlotDialog):
             self.setCursor(Qt.CursorShape.ArrowCursor)
             self.show_static()
 
+    def reject(self):
+        """Route Esc through close() so closeEvent cleanup always runs."""
+        # Esc must run closeEvent cleanup (QDialog.reject only hides)
+        self.close()
+
     def closeEvent(self, event):  # pylint: disable=invalid-name
         self.timer.stop()
         self.clear_arrows()
         if self.can_3d and self._fitted:
             self.hub.load_structure_3d(fit_camera=True)
-        super().closeEvent(event)
+        # accept() not super().closeEvent(): QDialog.closeEvent calls reject(),
+        # which is routed back through close() and would recurse.
+        event.accept()
 
 
 # --------------------------------------------------------------------------
