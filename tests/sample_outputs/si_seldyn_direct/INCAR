@@ -1,0 +1,13 @@
+SYSTEM = Si selective dynamics direct
+PREC = Normal
+LWAVE = .FALSE.
+LCHARG = .FALSE.
+ENCUT = 300
+ISMEAR = 0
+SIGMA = 0.05
+ISYM = 0
+IBRION = 2
+ISIF = 2
+EDIFF = 1E-6
+EDIFFG = -0.01
+NSW = 20

@@ -1,0 +1,3420 @@
+ vasp.6.5.1 10Mar25 (build Jul 17 2026 19:19:58) complex                        
+  
+ executed on             LinuxIFC date 2026.12.17  22:45:55
+ running    4 mpi-ranks, on    1 nodes
+ distrk:  each k-point on    4 cores,    1 groups
+ distr:  one band on NCORE=   1 cores,    4 groups
+
+
+--------------------------------------------------------------------------------------------------------
+
+
+ INCAR:
+   SYSTEM = Si RPA dielectric ALGO\=CHI
+   PREC = Normal
+   ISMEAR = 0
+   SIGMA = 0.05
+   NBANDS = 24
+   ALGO = CHI
+   NOMEGA = 50
+   ENCUTGW = 100
+   CSHIFT = 0.1
+   LWAVE = .FALSE.
+   LCHARG = .FALSE.
+
+ POTCAR:    PAW_PBE Si 05Jan2001                  
+ POTCAR:    PAW_PBE Si 05Jan2001                  
+   POTCAR_HEADER_REMOVED
+ 
+   number of l-projection  operators is LMAX  =           4
+   number of lm-projection operators is LMMAX =           8
+ 
+  PAW_PBE Si 05Jan2001                  :
+ energy of atom  1       EATOM= -103.0669
+ kinetic energy error for atom=    0.0056 (will be added to EATOM!!)
+ 
+ 
+ POSCAR: Si diamond primitive
+  positions in direct lattice
+  No initial velocities read in
+ -----------------------------------------------------------------------------
+|                                                                             |
+|           W    W    AA    RRRRR   N    N  II  N    N   GGGG   !!!           |
+|           W    W   A  A   R    R  NN   N  II  NN   N  G    G  !!!           |
+|           W    W  A    A  R    R  N N  N  II  N N  N  G       !!!           |
+|           W WW W  AAAAAA  RRRRR   N  N N  II  N  N N  G  GGG   !            |
+|           WW  WW  A    A  R   R   N   NN  II  N   NN  G    G                |
+|           W    W  A    A  R    R  N    N  II  N    N   GGGG   !!!           |
+|                                                                             |
+|     The default for ENCUTGWSOFT is different in this version of VASP.       |
+|     If you wish to obtain identical results as using pre vasp.6.3           |
+|     please manually set ENCUTGWSOFT =100 in the INCAR file.                 |
+|                                                                             |
+ -----------------------------------------------------------------------------
+
+
+
+ exchange-correlation table for PE
+   RHO(1)=    0.500       N(1)  =     2000
+   RHO(2)=  100.500       N(2)  =     4000
+ 
+
+
+--------------------------------------------------------------------------------------------------------
+
+
+ ion  position               nearest neighbor table
+   1  0.000  0.000  0.000-   2 2.35   2 2.35   2 2.35   2 2.35
+   2  0.250  0.250  0.250-   1 2.35   1 2.35   1 2.35   1 2.35
+ 
+  LATTYP: Found a face centered cubic cell.
+ ALAT       =     5.4300000000
+  
+  Lattice vectors:
+  
+ A1 = (   0.0000000000,   2.7150000000,   2.7150000000)
+ A2 = (   2.7150000000,   0.0000000000,   2.7150000000)
+ A3 = (   2.7150000000,   2.7150000000,   0.0000000000)
+
+
+Analysis of symmetry for initial positions (statically):
+=====================================================================
+ Subroutine PRICEL returns:
+ Original cell was already a primitive cell.
+ 
+
+ Routine SETGRP: Setting up the symmetry group for a 
+ face centered cubic supercell.
+
+
+ Subroutine GETGRP returns: Found 48 space group operations
+ (whereof 24 operations were pure point group operations)
+ out of a pool of 48 trial point group operations.
+
+
+The static configuration has the point symmetry T_d .
+ The point group associated with its full space group is O_h .
+
+
+Analysis of symmetry for dynamics (positions and initial velocities):
+=====================================================================
+ Subroutine PRICEL returns:
+ Original cell was already a primitive cell.
+ 
+
+ Routine SETGRP: Setting up the symmetry group for a 
+ face centered cubic supercell.
+
+
+ Subroutine GETGRP returns: Found 48 space group operations
+ (whereof 24 operations were pure point group operations)
+ out of a pool of 48 trial point group operations.
+
+
+The dynamic configuration has the point symmetry T_d .
+ The point group associated with its full space group is O_h .
+
+
+ Subroutine INISYM returns: Found 48 space group operations
+ (whereof 24 operations are pure point group operations),
+ and found     1 'primitive' translations
+
+
+----------------------------------------------------------------------------------------
+
+                                     Primitive cell                                     
+
+  volume of cell :      40.0258
+
+  direct lattice vectors                    reciprocal lattice vectors
+     0.000000000  2.715000000  2.715000000    -0.184162063  0.184162063  0.184162063
+     2.715000000  0.000000000  2.715000000     0.184162063 -0.184162063  0.184162063
+     2.715000000  2.715000000  0.000000000     0.184162063  0.184162063 -0.184162063
+
+  length of vectors
+     3.839589822  3.839589822  3.839589822     0.318978049  0.318978049  0.318978049
+
+  position of ions in fractional coordinates (direct lattice)
+     0.000000000  0.000000000  0.000000000
+     0.250000000  0.250000000  0.250000000
+
+  ion indices of the primitive-cell ions
+   primitive index   ion index
+                 1           1
+                 2           2
+
+----------------------------------------------------------------------------------------
+
+ 
+ 
+ KPOINTS: Automatic 6x6x6                         
+
+Automatic generation of k-mesh.
+ Grid dimensions read from file:
+ generate k-points for:    6    6    6
+
+ Generating k-lattice:
+
+  Cartesian coordinates                     Fractional coordinates (reciprocal lattice)
+    -0.030693677  0.030693677  0.030693677     0.166666667 -0.000000000 -0.000000000
+     0.030693677 -0.030693677  0.030693677    -0.000000000  0.166666667  0.000000000
+     0.030693677  0.030693677 -0.030693677     0.000000000  0.000000000  0.166666667
+
+  Length of vectors
+     0.053163008  0.053163008  0.053163008
+
+  Shift w.r.t. Gamma in fractional coordinates (k-lattice)
+     0.000000000  0.000000000  0.000000000
+
+ 
+ Subroutine IBZKPT returns following result:
+ ===========================================
+ 
+ Found     16 irreducible k-points:
+ 
+ Following reciprocal coordinates:
+            Coordinates               Weight
+  0.000000  0.000000  0.000000      1.000000
+  0.166667  0.000000  0.000000      8.000000
+  0.333333  0.000000  0.000000      8.000000
+  0.500000  0.000000  0.000000      4.000000
+  0.166667  0.166667  0.000000      6.000000
+  0.333333  0.166667  0.000000     24.000000
+  0.500000  0.166667  0.000000     24.000000
+ -0.333333  0.166667  0.000000     24.000000
+ -0.166667  0.166667  0.000000     12.000000
+  0.333333  0.333333  0.000000      6.000000
+  0.500000  0.333333  0.000000     24.000000
+ -0.333333  0.333333  0.000000     12.000000
+  0.500000  0.500000  0.000000      3.000000
+  0.500000  0.333333  0.166667     24.000000
+ -0.333333  0.333333  0.166667     24.000000
+ -0.333333  0.500000  0.166667     12.000000
+ 
+ Following cartesian coordinates:
+            Coordinates               Weight
+  0.000000  0.000000  0.000000      1.000000
+ -0.166667  0.166667  0.166667      8.000000
+ -0.333333  0.333333  0.333333      8.000000
+ -0.500000  0.500000  0.500000      4.000000
+  0.000000  0.000000  0.333333      6.000000
+ -0.166667  0.166667  0.500000     24.000000
+ -0.333333  0.333333  0.666667     24.000000
+  0.500000 -0.500000 -0.166667     24.000000
+  0.333333 -0.333333  0.000000     12.000000
+  0.000000  0.000000  0.666667      6.000000
+ -0.166667  0.166667  0.833333     24.000000
+  0.666667 -0.666667  0.000000     12.000000
+  0.000000  0.000000  1.000000      3.000000
+  0.000000  0.333333  0.666667     24.000000
+  0.833333 -0.500000 -0.166667     24.000000
+  1.000000 -0.666667  0.000000     12.000000
+ 
+ 
+ Subroutine IBZKPT_HF returns following result:
+ ==============================================
+ 
+ Found    216 k-points in 1st BZ
+ the following    216 k-points will be used (e.g. in the exchange kernel)
+ Following reciprocal coordinates:   # in IRBZ
+  0.000000  0.000000  0.000000    0.00462963   1 t-inv F
+  0.166667  0.000000  0.000000    0.00462963   2 t-inv F
+  0.333333  0.000000  0.000000    0.00462963   3 t-inv F
+  0.500000  0.000000  0.000000    0.00462963   4 t-inv F
+  0.166667  0.166667  0.000000    0.00462963   5 t-inv F
+  0.333333  0.166667  0.000000    0.00462963   6 t-inv F
+  0.500000  0.166667  0.000000    0.00462963   7 t-inv F
+ -0.333333  0.166667  0.000000    0.00462963   8 t-inv F
+ -0.166667  0.166667  0.000000    0.00462963   9 t-inv F
+  0.333333  0.333333  0.000000    0.00462963  10 t-inv F
+  0.500000  0.333333  0.000000    0.00462963  11 t-inv F
+ -0.333333  0.333333  0.000000    0.00462963  12 t-inv F
+  0.500000  0.500000  0.000000    0.00462963  13 t-inv F
+  0.500000  0.333333  0.166667    0.00462963  14 t-inv F
+ -0.333333  0.333333  0.166667    0.00462963  15 t-inv F
+ -0.333333  0.500000  0.166667    0.00462963  16 t-inv F
+  0.000000  0.166667  0.000000    0.00462963   2 t-inv F
+  0.000000  0.000000  0.166667    0.00462963   2 t-inv F
+ -0.166667 -0.166667 -0.166667    0.00462963   2 t-inv F
+ -0.166667 -0.000000 -0.000000    0.00462963   2 t-inv F
+ -0.000000 -0.166667 -0.000000    0.00462963   2 t-inv F
+ -0.000000 -0.000000 -0.166667    0.00462963   2 t-inv F
+  0.166667  0.166667  0.166667    0.00462963   2 t-inv F
+  0.000000  0.333333  0.000000    0.00462963   3 t-inv F
+  0.000000  0.000000  0.333333    0.00462963   3 t-inv F
+ -0.333333 -0.333333 -0.333333    0.00462963   3 t-inv F
+ -0.333333 -0.000000 -0.000000    0.00462963   3 t-inv F
+ -0.000000 -0.333333 -0.000000    0.00462963   3 t-inv F
+ -0.000000 -0.000000 -0.333333    0.00462963   3 t-inv F
+  0.333333  0.333333  0.333333    0.00462963   3 t-inv F
+  0.000000  0.500000  0.000000    0.00462963   4 t-inv F
+  0.000000  0.000000  0.500000    0.00462963   4 t-inv F
+ -0.500000 -0.500000 -0.500000    0.00462963   4 t-inv F
+  0.000000  0.166667  0.166667    0.00462963   5 t-inv F
+  0.166667  0.000000  0.166667    0.00462963   5 t-inv F
+ -0.166667 -0.166667  0.000000    0.00462963   5 t-inv F
+ -0.166667  0.000000 -0.166667    0.00462963   5 t-inv F
+  0.000000 -0.166667 -0.166667    0.00462963   5 t-inv F
+  0.000000  0.333333  0.166667    0.00462963   6 t-inv F
+  0.166667  0.000000  0.333333    0.00462963   6 t-inv F
+ -0.166667 -0.166667  0.166667    0.00462963   6 t-inv F
+ -0.333333 -0.166667 -0.333333    0.00462963   6 t-inv F
+  0.166667  0.333333 -0.000000    0.00462963   6 t-inv F
+  0.166667 -0.166667 -0.166667    0.00462963   6 t-inv F
+ -0.333333 -0.333333 -0.166667    0.00462963   6 t-inv F
+ -0.000000  0.166667  0.333333    0.00462963   6 t-inv F
+ -0.166667  0.166667 -0.166667    0.00462963   6 t-inv F
+ -0.166667 -0.333333 -0.333333    0.00462963   6 t-inv F
+  0.333333 -0.000000  0.166667    0.00462963   6 t-inv F
+ -0.333333 -0.166667 -0.000000    0.00462963   6 t-inv F
+ -0.000000 -0.333333 -0.166667    0.00462963   6 t-inv F
+ -0.166667 -0.000000 -0.333333    0.00462963   6 t-inv F
+  0.166667  0.166667 -0.166667    0.00462963   6 t-inv F
+  0.333333  0.166667  0.333333    0.00462963   6 t-inv F
+ -0.166667 -0.333333  0.000000    0.00462963   6 t-inv F
+ -0.166667  0.166667  0.166667    0.00462963   6 t-inv F
+  0.333333  0.333333  0.166667    0.00462963   6 t-inv F
+  0.000000 -0.166667 -0.333333    0.00462963   6 t-inv F
+  0.166667 -0.166667  0.166667    0.00462963   6 t-inv F
+  0.166667  0.333333  0.333333    0.00462963   6 t-inv F
+ -0.333333  0.000000 -0.166667    0.00462963   6 t-inv F
+  0.000000  0.500000  0.166667    0.00462963   7 t-inv F
+  0.166667  0.000000  0.500000    0.00462963   7 t-inv F
+ -0.166667 -0.166667  0.333333    0.00462963   7 t-inv F
+ -0.500000 -0.333333 -0.500000    0.00462963   7 t-inv F
+  0.166667  0.500000 -0.000000    0.00462963   7 t-inv F
+  0.333333 -0.166667 -0.166667    0.00462963   7 t-inv F
+ -0.500000 -0.500000 -0.333333    0.00462963   7 t-inv F
+ -0.000000  0.166667  0.500000    0.00462963   7 t-inv F
+ -0.166667  0.333333 -0.166667    0.00462963   7 t-inv F
+ -0.333333 -0.500000 -0.500000    0.00462963   7 t-inv F
+  0.500000 -0.000000  0.166667    0.00462963   7 t-inv F
+ -0.500000 -0.166667 -0.000000    0.00462963   7 t-inv F
+ -0.000000 -0.500000 -0.166667    0.00462963   7 t-inv F
+ -0.166667 -0.000000 -0.500000    0.00462963   7 t-inv F
+  0.166667  0.166667 -0.333333    0.00462963   7 t-inv F
+  0.500000  0.333333  0.500000    0.00462963   7 t-inv F
+ -0.166667 -0.500000  0.000000    0.00462963   7 t-inv F
+ -0.333333  0.166667  0.166667    0.00462963   7 t-inv F
+  0.500000  0.500000  0.333333    0.00462963   7 t-inv F
+  0.000000 -0.166667 -0.500000    0.00462963   7 t-inv F
+  0.166667 -0.333333  0.166667    0.00462963   7 t-inv F
+  0.333333  0.500000  0.500000    0.00462963   7 t-inv F
+ -0.500000  0.000000 -0.166667    0.00462963   7 t-inv F
+  0.000000 -0.333333  0.166667    0.00462963   8 t-inv F
+  0.166667  0.000000 -0.333333    0.00462963   8 t-inv F
+ -0.166667 -0.166667 -0.500000    0.00462963   8 t-inv F
+  0.333333  0.500000  0.333333    0.00462963   8 t-inv F
+  0.166667 -0.333333 -0.000000    0.00462963   8 t-inv F
+ -0.500000 -0.166667 -0.166667    0.00462963   8 t-inv F
+  0.333333  0.333333  0.500000    0.00462963   8 t-inv F
+ -0.000000  0.166667 -0.333333    0.00462963   8 t-inv F
+ -0.166667 -0.500000 -0.166667    0.00462963   8 t-inv F
+  0.500000  0.333333  0.333333    0.00462963   8 t-inv F
+ -0.333333 -0.000000  0.166667    0.00462963   8 t-inv F
+  0.333333 -0.166667 -0.000000    0.00462963   8 t-inv F
+ -0.000000  0.333333 -0.166667    0.00462963   8 t-inv F
+ -0.166667 -0.000000  0.333333    0.00462963   8 t-inv F
+  0.166667  0.166667  0.500000    0.00462963   8 t-inv F
+ -0.333333 -0.500000 -0.333333    0.00462963   8 t-inv F
+ -0.166667  0.333333  0.000000    0.00462963   8 t-inv F
+  0.500000  0.166667  0.166667    0.00462963   8 t-inv F
+ -0.333333 -0.333333 -0.500000    0.00462963   8 t-inv F
+  0.000000 -0.166667  0.333333    0.00462963   8 t-inv F
+  0.166667  0.500000  0.166667    0.00462963   8 t-inv F
+ -0.500000 -0.333333 -0.333333    0.00462963   8 t-inv F
+  0.333333  0.000000 -0.166667    0.00462963   8 t-inv F
+  0.000000 -0.166667  0.166667    0.00462963   9 t-inv F
+  0.166667  0.000000 -0.166667    0.00462963   9 t-inv F
+ -0.166667 -0.166667 -0.333333    0.00462963   9 t-inv F
+  0.166667  0.333333  0.166667    0.00462963   9 t-inv F
+  0.166667 -0.166667 -0.000000    0.00462963   9 t-inv F
+ -0.333333 -0.166667 -0.166667    0.00462963   9 t-inv F
+  0.166667  0.166667  0.333333    0.00462963   9 t-inv F
+ -0.000000  0.166667 -0.166667    0.00462963   9 t-inv F
+ -0.166667 -0.333333 -0.166667    0.00462963   9 t-inv F
+  0.333333  0.166667  0.166667    0.00462963   9 t-inv F
+ -0.166667 -0.000000  0.166667    0.00462963   9 t-inv F
+  0.000000  0.333333  0.333333    0.00462963  10 t-inv F
+  0.333333  0.000000  0.333333    0.00462963  10 t-inv F
+ -0.333333 -0.333333  0.000000    0.00462963  10 t-inv F
+ -0.333333 -0.000000 -0.333333    0.00462963  10 t-inv F
+  0.000000 -0.333333 -0.333333    0.00462963  10 t-inv F
+  0.000000  0.500000  0.333333    0.00462963  11 t-inv F
+  0.333333  0.000000  0.500000    0.00462963  11 t-inv F
+ -0.333333 -0.333333  0.166667    0.00462963  11 t-inv F
+ -0.500000 -0.166667 -0.500000    0.00462963  11 t-inv F
+  0.333333  0.500000 -0.000000    0.00462963  11 t-inv F
+  0.166667 -0.333333 -0.333333    0.00462963  11 t-inv F
+ -0.500000 -0.500000 -0.166667    0.00462963  11 t-inv F
+ -0.000000  0.333333  0.500000    0.00462963  11 t-inv F
+ -0.333333  0.166667 -0.333333    0.00462963  11 t-inv F
+ -0.166667 -0.500000 -0.500000    0.00462963  11 t-inv F
+  0.500000 -0.000000  0.333333    0.00462963  11 t-inv F
+ -0.500000 -0.333333 -0.000000    0.00462963  11 t-inv F
+ -0.000000 -0.500000 -0.333333    0.00462963  11 t-inv F
+ -0.333333 -0.000000 -0.500000    0.00462963  11 t-inv F
+  0.333333  0.333333 -0.166667    0.00462963  11 t-inv F
+  0.500000  0.166667  0.500000    0.00462963  11 t-inv F
+ -0.333333 -0.500000  0.000000    0.00462963  11 t-inv F
+ -0.166667  0.333333  0.333333    0.00462963  11 t-inv F
+  0.500000  0.500000  0.166667    0.00462963  11 t-inv F
+  0.000000 -0.333333 -0.500000    0.00462963  11 t-inv F
+  0.333333 -0.166667  0.333333    0.00462963  11 t-inv F
+  0.166667  0.500000  0.500000    0.00462963  11 t-inv F
+ -0.500000  0.000000 -0.333333    0.00462963  11 t-inv F
+  0.000000 -0.333333  0.333333    0.00462963  12 t-inv F
+  0.333333  0.000000 -0.333333    0.00462963  12 t-inv F
+ -0.333333 -0.333333 -0.666667    0.00462963  12 t-inv F
+  0.333333  0.666667  0.333333    0.00462963  12 t-inv F
+  0.333333 -0.333333 -0.000000    0.00462963  12 t-inv F
+ -0.666667 -0.333333 -0.333333    0.00462963  12 t-inv F
+  0.333333  0.333333  0.666667    0.00462963  12 t-inv F
+ -0.000000  0.333333 -0.333333    0.00462963  12 t-inv F
+ -0.333333 -0.666667 -0.333333    0.00462963  12 t-inv F
+  0.666667  0.333333  0.333333    0.00462963  12 t-inv F
+ -0.333333 -0.000000  0.333333    0.00462963  12 t-inv F
+  0.000000  0.500000  0.500000    0.00462963  13 t-inv F
+  0.500000  0.000000  0.500000    0.00462963  13 t-inv F
+  0.166667  0.500000  0.333333    0.00462963  14 t-inv F
+  0.333333  0.166667  0.500000    0.00462963  14 t-inv F
+ -0.333333 -0.166667  0.166667    0.00462963  14 t-inv F
+ -0.500000 -0.166667 -0.333333    0.00462963  14 t-inv F
+ -0.166667  0.333333  0.166667    0.00462963  14 t-inv F
+  0.166667  0.333333 -0.166667    0.00462963  14 t-inv F
+  0.166667 -0.166667 -0.333333    0.00462963  14 t-inv F
+ -0.333333 -0.166667 -0.500000    0.00462963  14 t-inv F
+ -0.333333 -0.500000 -0.166667    0.00462963  14 t-inv F
+  0.166667 -0.166667  0.333333    0.00462963  14 t-inv F
+  0.166667 -0.333333 -0.166667    0.00462963  14 t-inv F
+ -0.166667  0.166667  0.333333    0.00462963  14 t-inv F
+ -0.333333  0.166667 -0.166667    0.00462963  14 t-inv F
+ -0.500000 -0.333333 -0.166667    0.00462963  14 t-inv F
+ -0.166667 -0.333333 -0.500000    0.00462963  14 t-inv F
+  0.333333  0.166667 -0.166667    0.00462963  14 t-inv F
+ -0.166667  0.166667 -0.333333    0.00462963  14 t-inv F
+  0.333333 -0.166667  0.166667    0.00462963  14 t-inv F
+ -0.166667 -0.333333  0.166667    0.00462963  14 t-inv F
+ -0.166667 -0.500000 -0.333333    0.00462963  14 t-inv F
+  0.500000  0.166667  0.333333    0.00462963  14 t-inv F
+  0.333333  0.500000  0.166667    0.00462963  14 t-inv F
+  0.166667  0.333333  0.500000    0.00462963  14 t-inv F
+  0.166667 -0.333333  0.333333    0.00462963  15 t-inv F
+  0.333333  0.166667 -0.333333    0.00462963  15 t-inv F
+ -0.333333 -0.166667 -0.666667    0.00462963  15 t-inv F
+  0.333333  0.666667  0.500000    0.00462963  15 t-inv F
+ -0.166667 -0.500000  0.166667    0.00462963  15 t-inv F
+  0.166667 -0.500000 -0.166667    0.00462963  15 t-inv F
+ -0.666667 -0.166667 -0.333333    0.00462963  15 t-inv F
+  0.500000  0.666667  0.333333    0.00462963  15 t-inv F
+  0.500000  0.333333  0.666667    0.00462963  15 t-inv F
+  0.166667 -0.166667 -0.500000    0.00462963  15 t-inv F
+ -0.666667 -0.333333 -0.166667    0.00462963  15 t-inv F
+ -0.166667  0.166667 -0.500000    0.00462963  15 t-inv F
+ -0.333333 -0.666667 -0.166667    0.00462963  15 t-inv F
+  0.333333  0.500000  0.666667    0.00462963  15 t-inv F
+  0.666667  0.500000  0.333333    0.00462963  15 t-inv F
+ -0.500000  0.166667 -0.166667    0.00462963  15 t-inv F
+ -0.166667 -0.666667 -0.333333    0.00462963  15 t-inv F
+ -0.500000 -0.166667  0.166667    0.00462963  15 t-inv F
+ -0.166667 -0.333333 -0.666667    0.00462963  15 t-inv F
+  0.666667  0.333333  0.500000    0.00462963  15 t-inv F
+ -0.333333  0.166667  0.333333    0.00462963  15 t-inv F
+  0.333333 -0.333333  0.166667    0.00462963  15 t-inv F
+  0.166667  0.333333 -0.333333    0.00462963  15 t-inv F
+  0.166667 -0.333333  0.500000    0.00462963  16 t-inv F
+  0.500000  0.166667 -0.333333    0.00462963  16 t-inv F
+ -0.500000 -0.333333 -0.833333    0.00462963  16 t-inv F
+  0.333333  0.833333  0.500000    0.00462963  16 t-inv F
+ -0.166667 -0.500000  0.333333    0.00462963  16 t-inv F
+  0.333333 -0.500000 -0.166667    0.00462963  16 t-inv F
+  0.500000  0.833333  0.333333    0.00462963  16 t-inv F
+  0.500000  0.333333  0.833333    0.00462963  16 t-inv F
+ -0.833333 -0.500000 -0.333333    0.00462963  16 t-inv F
+ -0.166667  0.333333 -0.500000    0.00462963  16 t-inv F
+ -0.333333 -0.833333 -0.500000    0.00462963  16 t-inv F
+
+
+--------------------------------------------------------------------------------------------------------
+
+
+
+
+ Dimension of arrays:
+   k-points           NKPTS =     16   k-points in BZ     NKDIM =    216   number of bands    NBANDS=     24
+   number of dos      NEDOS =    301   number of ions     NIONS =      2
+   non local maximal  LDIM  =      4   non local SUM 2l+1 LMDIM =      8
+   total plane-waves  NPLWV =   4096
+   max r-space proj   IRMAX =      1   max aug-charges    IRDMAX=   3621
+   dimension x,y,z NGX =    16 NGY =   16 NGZ =   16
+   dimension x,y,z NGXF=    32 NGYF=   32 NGZF=   32
+   support grid    NGXF=    32 NGYF=   32 NGZF=   32
+   ions per type =               2
+   NGX,Y,Z   is equivalent  to a cutoff of   6.93,  6.93,  6.93 a.u.
+   NGXF,Y,Z  is equivalent  to a cutoff of  13.86, 13.86, 13.86 a.u.
+
+ SYSTEM =  Si RPA dielectric ALGO=CHI              
+ POSCAR =  Si diamond primitive                    
+
+ Startparameter for this run:
+   NWRITE =      2    write-flag & timer
+   PREC   = normal    normal or accurate (medium, high low for compatibility)
+   ISTART =      1    job   : 0-new  1-cont  2-samecut
+   ICHARG =      0    charge: 1-file 2-atom 10-const
+   ISPIN  =      1    spin polarized calculation?
+   LNONCOLLINEAR =      F non collinear calculations
+   LSORBIT =      F    spin-orbit coupling
+   INIWAV =      1    electr: 0-lowe 1-rand  2-diag
+   LASPH  =      F    aspherical Exc in radial PAW
+ Electronic Relaxation 1
+   ENCUT  =  245.3 eV  18.03 Ry    4.25 a.u.   4.90  4.90  4.90*2*pi/ulx,y,z
+   ENINI  =  245.3     initial cutoff
+   ENAUG  =  322.1 eV  augmentation charge cutoff
+   NELM   =     60;   NELMIN=  2; NELMDL=  0     # of ELM steps 
+   EDIFF  = 0.1E-03   stopping-criterion for ELM
+   LREAL  =      F    real-space projection
+   NLSPLINE    = F    spline interpolate recip. space projectors
+   LCOMPAT=      F    compatible to vasp.4.4
+   GGA_COMPAT  = T    GGA compatible to vasp.4.4-vasp.4.6
+   LMAXPAW     = -100 max onsite density
+   LMAXMIX     =    2 max onsite mixed and CHGCAR
+   VOSKOWN=      0    Vosko Wilk Nusair interpolation
+   ROPT   =    0.00000
+ Ionic relaxation
+   EDIFFG = 0.1E-02   stopping-criterion for IOM
+   NSW    =      0    number of steps for IOM
+   NBLOCK =      1;   KBLOCK =      1    inner block; outer block 
+   IBRION =     -1    ionic relax: 0-MD 1-quasi-New 2-CG
+   NFREE  =      0    steps in history (QN), initial steepest desc. (CG)
+   ISIF   =      0    stress and relaxation
+   IWAVPR =     10    prediction:  0-non 1-charg 2-wave 3-comb
+   ISYM   =      3    0-nonsym 1-usesym 2-fastsym
+   LCORR  =      T    Harris-Foulkes like correction to forces
+
+   POTIM  = 0.5000    time-step for ionic-motion
+   TEIN   =    0.0    initial temperature
+   TEBEG  =    0.0;   TEEND  =   0.0 temperature during run
+   SMASS  =  -3.00    Nose mass-parameter (am)
+   estimated Nose-frequenzy (Omega)   =  0.10E-29 period in steps = 0.13E+47 mass=  -0.337E-27a.u.
+   SCALEE = 1.0000    scale energy and forces
+   NPACO  =    256;   APACO  = 10.0  distance and # of slots for P.C.
+   PSTRESS=    0.0 pullay stress
+
+  Mass of Ions in am
+   POMASS =  28.09
+  Ionic Valenz
+   ZVAL   =   4.00
+  Atomic Wigner-Seitz radii
+   RWIGS  =  -1.00
+  virtual crystal weights 
+   VCA    =   1.00
+   NELECT =       8.0000    total number of electrons
+   NUPDOWN=      -1.0000    fix difference up-down
+
+ DOS related values:
+   EMIN   =  10.00;   EMAX   =-10.00  energy-range for DOS
+   EFERMI =   0.00;   METHOD = LEGACY      
+   ISMEAR =     0;   SIGMA  =   0.05  broadening in eV -4-tet -1-fermi 0-gaus
+   EFERMI_NEDOS =   21; number of points for ismear=-14 and -15
+
+ Electronic relaxation 2 (details)
+   IALGO  =     58    algorithm
+   LDIAG  =      T    sub-space diagonalisation (order eigenvalues)
+   LSUBROT=      F    optimize rotation matrix (better conditioning)
+   LROBUST=      F    robust break criterion during scf (extrapolated energy error)
+   ISEARCH=      0    line search for conjugate gradient (0, 1=use gradient)
+   TURBO    =      0    0=normal 1=particle mesh
+   IRESTART =      0    0=no restart 2=restart with 2 vectors
+   NREBOOT  =      0    no. of reboots
+   NMIN     =      0    reboot dimension
+   EREF     =   0.00    reference energy to select bands
+   IMIX   =      4    mixing-type and parameters
+     AMIX     =   0.40;   BMIX     =  1.00
+     AMIX_MAG =   1.60;   BMIX_MAG =  1.00
+     AMIN     =   0.10
+     WC   =   100.;   INIMIX=   1;  MIXPRE=   1;  MAXMIX= -45
+
+ Intra band minimization:
+   WEIMIN = 0.0000     energy-eigenvalue tresh-hold
+   EBREAK =  0.10E-05  absolut break condition
+   DEPER  =   0.30     relativ break condition  
+
+   TIME   =   0.40     timestep for ELM
+
+  volume/ion in A,a.u.               =      20.01       135.05
+  Fermi-wavevector in a.u.,A,eV,Ry     =   0.957176  1.808800 12.465458  0.916185
+  Thomas-Fermi vector in A             =   2.086170
+ 
+ Write flags
+   LWAVE        =      F    write WAVECAR
+   LDOWNSAMPLE  =      F    k-point downsampling of WAVECAR
+   LCHARG       =      F    write CHGCAR
+   LVTOT        =      F    write LOCPOT, total local potential
+   LVHAR        =      F    write LOCPOT, Hartree potential only
+   WRT_POTENTIAL= false  ! write potential to hdf5 file
+   LELF         =      F    write electronic localiz. function (ELF)
+   LORBIT       =      0    0 simple, 1 ext, 2 COOP (PROOUT), +10 PAW based schemes
+
+
+ Python interface
+   PLUGINS active      =      F    recompile with -DPLUGINS to activate
+ 
+ Dipole corrections
+   LMONO      =      F    monopole corrections only (constant potential shift)
+   LDIPOL     =      F    correct potential (dipole corrections)
+   IDIPOL     =      0    1-x, 2-y, 3-z, 4-all directions 
+   EPSILON    =  1.0000000 bulk dielectric constant
+   LVACPOTAV  =      F  vacuum potentials using an averaging scheme for the charge density
+   VACPOTFLAT =  0.1000000 required flatness to determine vacuum potential
+ 
+Coulomb truncation method
+  LTRUNCATE          =      F  Coulomb kernel truncation to be used
+
+ 
+ Exchange correlation treatment:
+   GGA     = PE    functional components
+   XC_C    = 1    coefficients multiplying the functional components
+   LIBXC   =     F    Libxc                    
+   VOSKOWN =     0    Vosko Wilk Nusair interpolation
+   EXXOEP  =     0    0=HF, 1=EXX-LHF (local Hartree Fock) 2=EXX OEP
+   LHFCALC =     T    Hartree Fock is set to
+   LSYMGRAD=     F    symmetrize gradient (conserves proper symmetry)
+   PRECFOCK=normal    Normal, Fast or Accurate (Low or Medium for compatibility)
+   LRHFCALC=     F    long range Hartree Fock
+   LRSCOR  =     F    long range correlation only (use DFT for short range part)
+   LTHOMAS =     F    Thomas Fermi screening in HF
+   LMODELHF=     F    short range full HF, long range fraction AEXX
+   FOCKCORR=     2    mode to apply convergence corrections
+   LFOCKACE=     T    use Adeptively-Compressed-Exchange operator
+   ENCUT4O =  -1.0   cutoff for four orbital integrals eV
+   LMAXFOCK=     4    L truncation for augmentation on plane wave grid
+   LMAXFOCKAE=   4    L truncation for all-electron charge restoration on plane wave grid
+   NMAXFOCKAE=   1    number of basis functions for all-electron charge restoration
+   LFOCKAEDFT=     F  apply the AE augmentation even for DFT
+   NKREDX  =     1    reduce k-point grid by
+   NKREDY  =     1    reduce k-point grid by
+   NKREDZ  =     1    reduce k-point grid by
+   SHIFTRED=     F    shift reduced grid of Gamma
+   HFKIDENT=     F    idential grid for each k-point
+   ODDONLY =     F    use only odd q-grid points
+   EVENONLY=     F    use only even q-grid points
+   HFALPHA =   -1.0000 decay constant for conv. correction
+   MCALPHA =    0.0000 extent of test-charge in conv. correction in multipole expansion
+   AEXX    =    1.0000 exact exchange contribution
+   HFSCREEN=    0.0000 screening length (either q_TF or 0.3 A-1)
+   HFSCREENC=   0.0000 screening length for correlation (either q_TF or 0.3 A-1)
+   HFRCUT  =    0.0000 spherical cutoff for potential kernel
+   ALDAX   =    0.0000 LDA exchange part
+   AGGAX   =    0.0000 GGA exchange part
+   AMGGAX  =    0.0000 meta-GGA exchange part
+   ALDAC   =    0.0000 LDA correlation
+   AGGAC   =    0.0000 GGA correlation
+   AMGGAC  =    0.0000 meta-GGA correlation
+   ENCUTFOCK=  -1.0 apply spherical cutoff to Coloumb kernel
+   NBANDSGWLOW=     1    first orbital included in HF term
+   NBLOCK_FOCK=    64    blocking factor in FOCK_ACC
+
+ Parameters of functionals:
+   PE:
+     No parameter
+ 
+ Van der Waals corrections
+   IVDW    =     0    specifies the selected vdW correction
+
+ Linear response parameters
+   LEPSILON=     F    determine dielectric tensor
+   LRPA    =     F    only Hartree local field effects (RPA)
+   LNABLA  =     F    use nabla operator in PAW spheres
+   LVEL    =     F    velocity operator in full k-point grid
+   CSHIFT  =0.1000    complex shift for real part using Kramers Kronig
+   OMEGAMAX=  -1.0    maximum frequency
+   DEG_THRESHOLD= 0.2000000E-02 threshold for treating states as degnerate
+   RTIME   =   -0.100 relaxation time in fs
+  (WPLASMAI=    0.000 imaginary part of plasma frequency in eV, 0.658/RTIME)
+   DFIELD  = 0.0000000 0.0000000 0.0000000 field for delta impulse in time
+ 
+  Optional k-point grid parameters
+   LKPOINTS_OPT  =     F    use optional k-point grid
+   KPOINTS_OPT_MODE=     1    mode for optional k-point grid
+ 
+ Orbital magnetization related:
+   ORBITALMAG=     F  switch on orbital magnetization
+   LCHIMAG   =     F  perturbation theory with respect to B field
+   DQ        =  0.001000  dq finite difference perturbation B field
+   LLRAUG    =     F  two centre corrections for induced B field
+   LBONE     =     F  B-component reconstruction in AE one-centre
+   LVGVCALC  =     T  calculate vGv susceptibility
+   LVGVAPPL  =     F  apply vGv susceptibility instead of pGv for G=0
+
+ Response functions by sum over occupied states:
+   ALGO                =  CHI     selected many-body perturbation algorithm
+   LALL_IN_ONE         =     F    all in one mode selected?
+   IALL_IN_ONE         =    -1    all in one mode id
+   NBANDS_WAVE         =    -1    number of bands written to file
+   LFINITE_TEMPERATURE =     F    use finite temperature formalism
+   LFXC                =     F    include DFT xc kernel in TD-HF and W
+   LADDER              =     F    particle hole ladder diagrams for BSE/TD-HF and W (Nano-quanta)
+   LRPAFORCE           =     F    calculate RPA forces
+   LHARTREE            =     T    include Hartree terms (bubbles-RPA) in BSE/TD-HF
+   IBSE                =     2    BSE modus: 0 exact, 1 time-evolution (store matrix), 10 time-evolution (implicit)
+   KPOINT              =    -1   0   0   0    k-point index at which BSE equation is solved (and G at which response is eval.)
+   LTRIPLET            =     F    triplet instead of singlet excitation (BSE only)
+   LRSRPA              =     F    range separated RPA (total - short) in ACFDT
+   LTCTC               =     F    use test-charge test-charge for self-energy (with ALGO=QPBSE)
+   LTCTE               =     F    use test-charge test-electron dielectric function
+   LTETE               =     F    use test-electron test-electron dielectric function
+   LFXCEPS             =     F    determine f_xc=epsilon-1/Xi Sharma and Gross kernel
+   LFXHEG              =     F    model exchange using f_x(G,k_F) from free electron gas
+   NATURALO            =     2    0 natural orbitals, 1 only virtual, 2 only occupied-virtual rotation
+   LHOLEGF             =     F    use holes in self-consistent GW 
+   L2ORDER             =     F    2nd order terms only
+   LDMP1               =     F    first order term in ACFDT routine is calculated
+   LMP2LT              =     F    use LT MP2
+   LSMP2LT             =     F    use stochastic LT MP2
+   LGWLF               =     F    use W potentials for exchange like diagrams
+   ENCUTGW             = 100.0    cutoff for response function in eV
+   ENCUTGWSOFT         =  80.0    soft cutoff for Coulomb kernel in GW response function in eV
+   ENCUTLF             =  -1.0    cutoff for local field effects
+   ESF_SPLINES         =     F    tricubic spline interpolation of RPA/ACFDT electronic structure factor
+   ESF_CONV            =   0.0    convergence threshhold for tricubic spline interpolation
+   ESF_NINTER          =    15    maximum refinement factor for tricubic spline interpolation
+   LMAXMP2             =    -1    maximum L for one center terms
+   SCISSOR             =   0.0    scissor correction
+   NOMEGA              =    50    number of frequencies
+   NOMEGAR             =    50    number of frequencies along real axis
+   NBANDSGW            =    -1    number of bands for which selfenergy shift is calculated
+   NBANDSGWLOW         =     1    lowest band included in GW (to exclude core correlation)
+   NBANDSO             =    -1    number of bands for electron-hole treatment (occupied)
+   NBANDSV             =    -1    number of bands for electron-hole treatment (virtual)
+   NELMGW              =     1    number of iterations in solving QP/BSE equation
+   NELMHF              =     1    number of iterations in the inner HF iteration
+   DIM                 =     3    dimensionality of system (0=0D molecules, 3=3D)
+   IEPSILON            =     4    cartesion direction for which dielectric function is calculated (4=all)
+   ANTIRES             =     0    antiresonant part (0) no TDA (1) w=0 exact (2) accurate
+   OMEGAMAX            = -30.0    maximum frequency
+   OMEGAMIN            = -30.0    minimum frequency
+   OMEGATL             =-200.0    maximum frequency of tail
+   OMEGAGRID           =     0    grid type (0 default)
+   CSHIFT              =   0.1    complex shift used in evaluation of response functions
+   LSELFENERGY         =     F    calculate selfenergy instead of QP shifts
+   LSPECTRAL           =     T    use spectral functions                   
+   LSPECTRALGW         =     F    use spectral functions to calculate int dz G(w-z) W(z) (more accurate)
+   LSINGLES            =     F    calculate the singles contribution to the correlation energy
+   LFERMIGW            =     F    update Fermi-energy in the Greens function
+
+   ODDONLYGW           =     F    avoid all even points for polarizability 
+   EVENONLYGW          =     F    avoid all odd  points for polarizability 
+   NKREDLFX            =     1    NKREDLFY  =   1   NKREDLFZ  =   1
+
+   TELESCOPE           =     0    use telescope k-point sampling
+   NTAUPAR             =    -1    number of TAU groups used in imaginary time calculation
+   NOMEGAPAR           =    -1    number of OMEGA groups used in imaginary frequency calculation
+   DAMP_NEWTON         =0.8000    damping for Newton step for position update when RPA forces are used
+
+ Random number generation:
+   RANDOM_GENERATOR = DEFAULT
+   PCG_SEED         = not used
+
+
+--------------------------------------------------------------------------------------------------------
+
+
+ Static calculation
+ charge density and potential will be updated during run
+ non-spin polarized calculation
+ Conjugate gradient for all bands (Freysoldt, et al. PRB 79, 241103 (2009))
+ preconditioned conjugated gradient                                        
+ perform sub-space diagonalisation
+    before iterative eigenvector-optimisation
+ modified Broyden-mixing scheme, WC =      100.0
+ initial mixing is a Kerker type mixing with AMIX =  0.4000 and BMIX =      1.0000
+ Hartree-type preconditioning will be used
+ using additional bands           20
+ reciprocal scheme for non local part
+ use partial core corrections
+ no Harris-corrections to forces 
+ use gradient corrections 
+ use of overlap-Matrix (Vanderbilt PP)
+ Gauss-broadening in eV      SIGMA  =   0.05
+
+
+--------------------------------------------------------------------------------------------------------
+
+
+  energy-cutoff  :      245.34
+  volume of cell :       40.03
+      direct lattice vectors                 reciprocal lattice vectors
+     0.000000000  2.715000000  2.715000000    -0.184162063  0.184162063  0.184162063
+     2.715000000  0.000000000  2.715000000     0.184162063 -0.184162063  0.184162063
+     2.715000000  2.715000000  0.000000000     0.184162063  0.184162063 -0.184162063
+
+  length of vectors
+     3.839589822  3.839589822  3.839589822     0.318978049  0.318978049  0.318978049
+
+
+ 
+ old parameters found on file WAVECAR:
+  energy-cutoff  :      245.34
+  volume of cell :       40.03
+      direct lattice vectors                 reciprocal lattice vectors
+     0.000000000  2.715000000  2.715000000    -0.184162063  0.184162063  0.184162063
+     2.715000000  0.000000000  2.715000000     0.184162063 -0.184162063  0.184162063
+     2.715000000  2.715000000  0.000000000     0.184162063  0.184162063 -0.184162063
+
+  length of vectors
+
+ 
+ k-points in units of 2pi/SCALE and weight: Automatic 6x6x6                         
+   0.00000000  0.00000000  0.00000000       0.005
+  -0.16666667  0.16666667  0.16666667       0.037
+  -0.33333333  0.33333333  0.33333333       0.037
+  -0.50000000  0.50000000  0.50000000       0.019
+   0.00000000  0.00000000  0.33333333       0.028
+  -0.16666667  0.16666667  0.50000000       0.111
+  -0.33333333  0.33333333  0.66666667       0.111
+   0.50000000 -0.50000000 -0.16666667       0.111
+   0.33333333 -0.33333333  0.00000000       0.056
+   0.00000000  0.00000000  0.66666667       0.028
+  -0.16666667  0.16666667  0.83333333       0.111
+   0.66666667 -0.66666667  0.00000000       0.056
+   0.00000000  0.00000000  1.00000000       0.014
+   0.00000000  0.33333333  0.66666667       0.111
+   0.83333333 -0.50000000 -0.16666667       0.111
+   1.00000000 -0.66666667  0.00000000       0.056
+ 
+ k-points in reciprocal lattice and weights: Automatic 6x6x6                         
+   0.00000000  0.00000000  0.00000000       0.005
+   0.16666667  0.00000000  0.00000000       0.037
+   0.33333333  0.00000000  0.00000000       0.037
+   0.50000000  0.00000000  0.00000000       0.019
+   0.16666667  0.16666667  0.00000000       0.028
+   0.33333333  0.16666667  0.00000000       0.111
+   0.50000000  0.16666667  0.00000000       0.111
+  -0.33333333  0.16666667  0.00000000       0.111
+  -0.16666667  0.16666667  0.00000000       0.056
+   0.33333333  0.33333333  0.00000000       0.028
+   0.50000000  0.33333333  0.00000000       0.111
+  -0.33333333  0.33333333  0.00000000       0.056
+   0.50000000  0.50000000  0.00000000       0.014
+   0.50000000  0.33333333  0.16666667       0.111
+  -0.33333333  0.33333333  0.16666667       0.111
+  -0.33333333  0.50000000  0.16666667       0.056
+ 
+ position of ions in fractional coordinates (direct lattice) 
+   0.00000000  0.00000000  0.00000000
+   0.25000000  0.25000000  0.25000000
+ 
+ position of ions in cartesian coordinates  (Angst):
+   0.00000000  0.00000000  0.00000000
+   1.35750000  1.35750000  1.35750000
+ 
+
+
+--------------------------------------------------------------------------------------------------------
+
+
+ k-point     1 :   0.0000 0.0000 0.0000  plane waves:     339
+ k-point     2 :   0.1667 0.0000 0.0000  plane waves:     344
+ k-point     3 :   0.3333 0.0000 0.0000  plane waves:     347
+ k-point     4 :   0.5000 0.0000 0.0000  plane waves:     344
+ k-point     5 :   0.1667 0.1667 0.0000  plane waves:     343
+ k-point     6 :   0.3333 0.1667 0.0000  plane waves:     343
+ k-point     7 :   0.5000 0.1667 0.0000  plane waves:     355
+ k-point     8 :  -0.3333 0.1667 0.0000  plane waves:     352
+ k-point     9 :  -0.1667 0.1667 0.0000  plane waves:     341
+ k-point    10 :   0.3333 0.3333 0.0000  plane waves:     343
+ k-point    11 :   0.5000 0.3333 0.0000  plane waves:     352
+ k-point    12 :  -0.3333 0.3333 0.0000  plane waves:     353
+ k-point    13 :   0.5000 0.5000 0.0000  plane waves:     342
+ k-point    14 :   0.5000 0.3333 0.1667  plane waves:     343
+ k-point    15 :  -0.3333 0.3333 0.1667  plane waves:     354
+ k-point    16 :  -0.3333 0.5000 0.1667  plane waves:     352
+
+ maximum and minimum number of plane-waves per node :       355      339
+
+ maximum number of plane-waves:       355
+ maximum index in each direction: 
+   IXMAX=    5   IYMAX=    4   IZMAX=    4
+   IXMIN=   -5   IYMIN=   -5   IZMIN=   -5
+
+
+ serial   3D FFT for wavefunctions
+ parallel 3D FFT for charge:
+    minimum data exchange during FFTs selected (reduces bandwidth)
+
+ 
+ Radii for the augmentation spheres in the non-local exchange
+ for species   1 augmentation radius   0.989 (default was   0.989)
+ error exchange integrals (PW-AE in eV) (mean, max) 0.149 0.447 density error[0,qmax] 0.0091
+ Maximum index for augmentation-charges in exchange          381
+  SETUP_FOCK is finished
+
+ total amount of memory used by VASP MPI-rank0    33115. kBytes
+=======================================================================
+
+   base                                    :      30000. kBytes
+   nonl-proj                               :        375. kBytes
+   fftplans                                :        302. kBytes
+   grid                                    :        577. kBytes
+   one-center                              :          6. kBytes
+   HF                                      :          9. kBytes
+   nonlr-proj                              :        133. kBytes
+   wavefun                                 :       1713. kBytes
+ 
+     INWAV:  cpu time      0.0056: real time      0.0056
+ Broyden mixing: mesh for mixing (old mesh)
+   NGX =  9   NGY =  9   NGZ =  9
+  (NGX  = 32   NGY  = 32   NGZ  = 32)
+  gives a total of    729 points
+
+ charge density for first step will be calculated from the start-wavefunctions
+
+
+--------------------------------------------------------------------------------------------------------
+
+
+ Maximum index for augmentation-charges          847 (set IRDMAX)
+
+
+--------------------------------------------------------------------------------------------------------
+
+
+ initial charge from wavefunction
+ First call to EWALD:  gamma=   0.518
+ Maximum number of real-space cells   3x   3x   3
+ Maximum number of reciprocal cells   3x   3x   3
+
+    FEWALD:  cpu time      0.0004: real time      0.0004
+ available memory per node:  147.78 GB, setting MAXMEM to  151326
+
+ The Fermi energy was updated, please check that it is located mid-gap
+ values below the HOMO (VB) or above the LUMO (CB) will cause erroneous energies
+ E-fermi :   6.2069
+
+ Response functions by sum over occupied states:
+ ===============================================
+   NOMEGA  =    50    number of frequencies
+   NOMEGAR =    50    number of frequencies along real axis
+   OMEGAMAX=  13.44   maximum frequency
+   OMEGAMIN=   0.72   minimum frequency
+   OMEGATL = 174.75   maximum frequency of tail
+   CSHIFT  =  0.100   complex shift used in evaluation of response functions
+
+
+ Energies iw= 
+ ============
+    0.000    0.000    0.588    0.000    1.174    0.000    1.755    0.000
+    2.330    0.000    2.898    0.000    3.457    0.000    4.006    0.000
+    4.546    0.000    5.076    0.000    5.597    0.000    6.109    0.000
+    6.614    0.000    7.112    0.000    7.605    0.000    8.095    0.000
+    8.583    0.000    9.071    0.000    9.560    0.000   10.053    0.000
+   10.551    0.000   11.058    0.000   11.575    0.000   12.106    0.000
+   12.654    0.000   13.221    0.000   13.812    0.000   14.433    0.000
+   15.087    0.000   15.782    0.000   16.525    0.000   17.323    0.000
+   18.190    0.000   19.138    0.000   20.182    0.000   21.343    0.000
+   22.649    0.000   24.133    0.000   25.839    0.000   27.827    0.000
+   30.182    0.000   33.017    0.000   36.506    0.000   40.904    0.000
+   46.625    0.000   54.363    0.000   65.401    0.000   82.382    0.000
+  111.778    0.000  174.755    0.000
+ 
+
+IMPORTANT INFORMATION: All symmetrisations will be switched off!
+NOSYMM: (Re-)initialisation of all symmetry stuff for point group C_1.
+
+ 
+ KPOINTS: Automatic 6x6x6                         
+
+Automatic generation of k-mesh.
+ Grid dimensions read from file:
+ generate k-points for:    6    6    6
+
+ Generating k-lattice:
+
+  Cartesian coordinates                     Fractional coordinates (reciprocal lattice)
+    -0.030693677  0.030693677  0.030693677     0.166666667 -0.000000000 -0.000000000
+     0.030693677 -0.030693677  0.030693677    -0.000000000  0.166666667  0.000000000
+     0.030693677  0.030693677 -0.030693677     0.000000000  0.000000000  0.166666667
+
+  Length of vectors
+     0.053163008  0.053163008  0.053163008
+
+  Shift w.r.t. Gamma in fractional coordinates (k-lattice)
+     0.000000000  0.000000000  0.000000000
+
+ 
+ Subroutine IBZKPT returns following result:
+ ===========================================
+ 
+ Found    216 irreducible k-points:
+ 
+ Following reciprocal coordinates:
+            Coordinates               Weight
+  0.000000  0.000000  0.000000      1.000000
+  0.166667  0.000000  0.000000      1.000000
+ -0.166667  0.000000  0.000000      1.000000
+  0.000000  0.166667  0.000000      1.000000
+  0.000000 -0.166667  0.000000      1.000000
+  0.000000  0.000000  0.166667      1.000000
+  0.000000  0.000000 -0.166667      1.000000
+  0.166667  0.166667  0.166667      1.000000
+ -0.166667 -0.166667 -0.166667      1.000000
+  0.333333  0.000000  0.000000      1.000000
+ -0.333333  0.000000  0.000000      1.000000
+  0.000000  0.333333  0.000000      1.000000
+  0.000000 -0.333333  0.000000      1.000000
+  0.000000  0.000000  0.333333      1.000000
+  0.000000  0.000000 -0.333333      1.000000
+  0.333333  0.333333  0.333333      1.000000
+ -0.333333 -0.333333 -0.333333      1.000000
+  0.500000  0.000000  0.000000      1.000000
+  0.000000  0.500000  0.000000      1.000000
+  0.000000  0.000000  0.500000      1.000000
+  0.500000  0.500000  0.500000      1.000000
+  0.166667  0.166667  0.000000      1.000000
+ -0.166667 -0.166667  0.000000      1.000000
+  0.000000  0.166667  0.166667      1.000000
+  0.000000 -0.166667 -0.166667      1.000000
+  0.166667  0.000000  0.166667      1.000000
+ -0.166667  0.000000 -0.166667      1.000000
+  0.333333  0.166667  0.000000      1.000000
+ -0.333333 -0.166667  0.000000      1.000000
+  0.000000  0.333333  0.166667      1.000000
+  0.000000 -0.333333 -0.166667      1.000000
+  0.166667  0.000000  0.333333      1.000000
+ -0.166667  0.000000 -0.333333      1.000000
+  0.166667  0.166667 -0.166667      1.000000
+ -0.166667 -0.166667  0.166667      1.000000
+  0.333333  0.166667  0.333333      1.000000
+ -0.333333 -0.166667 -0.333333      1.000000
+  0.166667  0.333333  0.000000      1.000000
+ -0.166667 -0.333333  0.000000      1.000000
+  0.166667 -0.166667 -0.166667      1.000000
+ -0.166667  0.166667  0.166667      1.000000
+  0.333333  0.333333  0.166667      1.000000
+ -0.333333 -0.333333 -0.166667      1.000000
+  0.000000  0.166667  0.333333      1.000000
+  0.000000 -0.166667 -0.333333      1.000000
+ -0.166667  0.166667 -0.166667      1.000000
+  0.166667 -0.166667  0.166667      1.000000
+  0.166667  0.333333  0.333333      1.000000
+ -0.166667 -0.333333 -0.333333      1.000000
+  0.333333  0.000000  0.166667      1.000000
+ -0.333333  0.000000 -0.166667      1.000000
+  0.500000  0.166667  0.000000      1.000000
+  0.500000 -0.166667  0.000000      1.000000
+  0.000000  0.500000  0.166667      1.000000
+  0.000000  0.500000 -0.166667      1.000000
+  0.166667  0.000000  0.500000      1.000000
+ -0.166667  0.000000  0.500000      1.000000
+  0.166667  0.166667 -0.333333      1.000000
+ -0.166667 -0.166667  0.333333      1.000000
+  0.500000  0.333333  0.500000      1.000000
+  0.500000 -0.333333  0.500000      1.000000
+  0.166667  0.500000  0.000000      1.000000
+ -0.166667  0.500000  0.000000      1.000000
+  0.333333 -0.166667 -0.166667      1.000000
+ -0.333333  0.166667  0.166667      1.000000
+  0.500000  0.500000  0.333333      1.000000
+  0.500000  0.500000 -0.333333      1.000000
+  0.000000  0.166667  0.500000      1.000000
+  0.000000 -0.166667  0.500000      1.000000
+ -0.166667  0.333333 -0.166667      1.000000
+  0.166667 -0.333333  0.166667      1.000000
+  0.333333  0.500000  0.500000      1.000000
+ -0.333333  0.500000  0.500000      1.000000
+  0.500000  0.000000  0.166667      1.000000
+  0.500000  0.000000 -0.166667      1.000000
+ -0.333333  0.166667  0.000000      1.000000
+  0.333333 -0.166667  0.000000      1.000000
+  0.000000 -0.333333  0.166667      1.000000
+  0.000000  0.333333 -0.166667      1.000000
+  0.166667  0.000000 -0.333333      1.000000
+ -0.166667  0.000000  0.333333      1.000000
+  0.166667  0.166667  0.500000      1.000000
+ -0.166667 -0.166667  0.500000      1.000000
+ -0.333333  0.500000 -0.333333      1.000000
+  0.333333  0.500000  0.333333      1.000000
+  0.166667 -0.333333  0.000000      1.000000
+ -0.166667  0.333333  0.000000      1.000000
+  0.500000 -0.166667 -0.166667      1.000000
+  0.500000  0.166667  0.166667      1.000000
+ -0.333333 -0.333333  0.500000      1.000000
+  0.333333  0.333333  0.500000      1.000000
+  0.000000  0.166667 -0.333333      1.000000
+  0.000000 -0.166667  0.333333      1.000000
+ -0.166667  0.500000 -0.166667      1.000000
+  0.166667  0.500000  0.166667      1.000000
+  0.500000 -0.333333 -0.333333      1.000000
+  0.500000  0.333333  0.333333      1.000000
+ -0.333333  0.000000  0.166667      1.000000
+  0.333333  0.000000 -0.166667      1.000000
+ -0.166667  0.166667  0.000000      1.000000
+  0.166667 -0.166667  0.000000      1.000000
+  0.000000 -0.166667  0.166667      1.000000
+  0.000000  0.166667 -0.166667      1.000000
+  0.166667  0.000000 -0.166667      1.000000
+ -0.166667  0.000000  0.166667      1.000000
+  0.166667  0.166667  0.333333      1.000000
+ -0.166667 -0.166667 -0.333333      1.000000
+ -0.166667 -0.333333 -0.166667      1.000000
+  0.166667  0.333333  0.166667      1.000000
+ -0.333333 -0.166667 -0.166667      1.000000
+  0.333333  0.166667  0.166667      1.000000
+  0.333333  0.333333  0.000000      1.000000
+ -0.333333 -0.333333  0.000000      1.000000
+  0.000000  0.333333  0.333333      1.000000
+  0.000000 -0.333333 -0.333333      1.000000
+  0.333333  0.000000  0.333333      1.000000
+ -0.333333  0.000000 -0.333333      1.000000
+  0.500000  0.333333  0.000000      1.000000
+  0.500000 -0.333333  0.000000      1.000000
+  0.000000  0.500000  0.333333      1.000000
+  0.000000  0.500000 -0.333333      1.000000
+  0.333333  0.000000  0.500000      1.000000
+ -0.333333  0.000000  0.500000      1.000000
+  0.333333  0.333333 -0.166667      1.000000
+ -0.333333 -0.333333  0.166667      1.000000
+  0.500000  0.166667  0.500000      1.000000
+  0.500000 -0.166667  0.500000      1.000000
+  0.333333  0.500000  0.000000      1.000000
+ -0.333333  0.500000  0.000000      1.000000
+  0.166667 -0.333333 -0.333333      1.000000
+ -0.166667  0.333333  0.333333      1.000000
+  0.500000  0.500000  0.166667      1.000000
+  0.500000  0.500000 -0.166667      1.000000
+  0.000000  0.333333  0.500000      1.000000
+  0.000000 -0.333333  0.500000      1.000000
+ -0.333333  0.166667 -0.333333      1.000000
+  0.333333 -0.166667  0.333333      1.000000
+  0.166667  0.500000  0.500000      1.000000
+ -0.166667  0.500000  0.500000      1.000000
+  0.500000  0.000000  0.333333      1.000000
+  0.500000  0.000000 -0.333333      1.000000
+ -0.333333  0.333333  0.000000      1.000000
+  0.333333 -0.333333  0.000000      1.000000
+  0.000000 -0.333333  0.333333      1.000000
+  0.000000  0.333333 -0.333333      1.000000
+  0.333333  0.000000 -0.333333      1.000000
+ -0.333333  0.000000  0.333333      1.000000
+  0.333333  0.333333 -0.333333      1.000000
+ -0.333333 -0.333333  0.333333      1.000000
+ -0.333333  0.333333 -0.333333      1.000000
+  0.333333 -0.333333  0.333333      1.000000
+  0.333333 -0.333333 -0.333333      1.000000
+ -0.333333  0.333333  0.333333      1.000000
+  0.500000  0.500000  0.000000      1.000000
+  0.000000  0.500000  0.500000      1.000000
+  0.500000  0.000000  0.500000      1.000000
+  0.500000  0.333333  0.166667      1.000000
+  0.500000 -0.333333 -0.166667      1.000000
+  0.166667  0.500000  0.333333      1.000000
+ -0.166667  0.500000 -0.333333      1.000000
+  0.333333  0.166667  0.500000      1.000000
+ -0.333333 -0.166667  0.500000      1.000000
+  0.333333  0.166667 -0.166667      1.000000
+ -0.333333 -0.166667  0.166667      1.000000
+  0.500000  0.166667  0.333333      1.000000
+  0.500000 -0.166667 -0.333333      1.000000
+  0.166667 -0.333333 -0.166667      1.000000
+ -0.166667  0.333333  0.166667      1.000000
+  0.166667  0.333333 -0.166667      1.000000
+ -0.166667 -0.333333  0.166667      1.000000
+  0.166667 -0.166667 -0.333333      1.000000
+ -0.166667  0.166667  0.333333      1.000000
+  0.333333  0.500000  0.166667      1.000000
+ -0.333333  0.500000 -0.166667      1.000000
+ -0.166667  0.166667 -0.333333      1.000000
+  0.166667 -0.166667  0.333333      1.000000
+ -0.333333  0.166667 -0.166667      1.000000
+  0.333333 -0.166667  0.166667      1.000000
+  0.166667  0.333333  0.500000      1.000000
+ -0.166667 -0.333333  0.500000      1.000000
+ -0.333333  0.333333  0.166667      1.000000
+  0.333333 -0.333333 -0.166667      1.000000
+  0.166667 -0.333333  0.333333      1.000000
+ -0.166667  0.333333 -0.333333      1.000000
+  0.333333  0.166667 -0.333333      1.000000
+ -0.333333 -0.166667  0.333333      1.000000
+ -0.333333  0.333333  0.500000      1.000000
+  0.333333 -0.333333  0.500000      1.000000
+  0.166667  0.500000 -0.166667      1.000000
+ -0.166667  0.500000  0.166667      1.000000
+  0.333333 -0.166667 -0.333333      1.000000
+ -0.333333  0.166667  0.333333      1.000000
+  0.500000 -0.333333  0.333333      1.000000
+  0.500000  0.333333 -0.333333      1.000000
+ -0.166667  0.166667  0.500000      1.000000
+  0.166667 -0.166667  0.500000      1.000000
+ -0.333333  0.333333 -0.166667      1.000000
+  0.333333 -0.333333  0.166667      1.000000
+  0.333333  0.500000 -0.333333      1.000000
+ -0.333333  0.500000  0.333333      1.000000
+  0.500000 -0.166667  0.166667      1.000000
+  0.500000  0.166667 -0.166667      1.000000
+ -0.166667 -0.333333  0.333333      1.000000
+  0.166667  0.333333 -0.333333      1.000000
+ -0.333333  0.500000  0.166667      1.000000
+  0.333333  0.500000 -0.166667      1.000000
+  0.166667 -0.333333  0.500000      1.000000
+ -0.166667  0.333333  0.500000      1.000000
+  0.500000  0.166667 -0.333333      1.000000
+  0.500000 -0.166667  0.333333      1.000000
+  0.500000  0.333333 -0.166667      1.000000
+  0.500000 -0.333333  0.166667      1.000000
+ -0.333333  0.166667  0.500000      1.000000
+  0.333333 -0.166667  0.500000      1.000000
+  0.166667  0.500000 -0.333333      1.000000
+ -0.166667  0.500000  0.333333      1.000000
+ 
+ Following cartesian coordinates:
+            Coordinates               Weight
+  0.000000  0.000000  0.000000      1.000000
+ -0.166667  0.166667  0.166667      1.000000
+  0.166667 -0.166667 -0.166667      1.000000
+  0.166667 -0.166667  0.166667      1.000000
+ -0.166667  0.166667 -0.166667      1.000000
+  0.166667  0.166667 -0.166667      1.000000
+ -0.166667 -0.166667  0.166667      1.000000
+  0.166667  0.166667  0.166667      1.000000
+ -0.166667 -0.166667 -0.166667      1.000000
+ -0.333333  0.333333  0.333333      1.000000
+  0.333333 -0.333333 -0.333333      1.000000
+  0.333333 -0.333333  0.333333      1.000000
+ -0.333333  0.333333 -0.333333      1.000000
+  0.333333  0.333333 -0.333333      1.000000
+ -0.333333 -0.333333  0.333333      1.000000
+  0.333333  0.333333  0.333333      1.000000
+ -0.333333 -0.333333 -0.333333      1.000000
+ -0.500000  0.500000  0.500000      1.000000
+  0.500000 -0.500000  0.500000      1.000000
+  0.500000  0.500000 -0.500000      1.000000
+  0.500000  0.500000  0.500000      1.000000
+  0.000000  0.000000  0.333333      1.000000
+  0.000000  0.000000 -0.333333      1.000000
+  0.333333  0.000000  0.000000      1.000000
+ -0.333333  0.000000  0.000000      1.000000
+  0.000000  0.333333  0.000000      1.000000
+  0.000000 -0.333333  0.000000      1.000000
+ -0.166667  0.166667  0.500000      1.000000
+  0.166667 -0.166667 -0.500000      1.000000
+  0.500000 -0.166667  0.166667      1.000000
+ -0.500000  0.166667 -0.166667      1.000000
+  0.166667  0.500000 -0.166667      1.000000
+ -0.166667 -0.500000  0.166667      1.000000
+ -0.166667 -0.166667  0.500000      1.000000
+  0.166667  0.166667 -0.500000      1.000000
+  0.166667  0.500000  0.166667      1.000000
+ -0.166667 -0.500000 -0.166667      1.000000
+  0.166667 -0.166667  0.500000      1.000000
+ -0.166667  0.166667 -0.500000      1.000000
+ -0.500000  0.166667  0.166667      1.000000
+  0.500000 -0.166667 -0.166667      1.000000
+  0.166667  0.166667  0.500000      1.000000
+ -0.166667 -0.166667 -0.500000      1.000000
+  0.500000  0.166667 -0.166667      1.000000
+ -0.500000 -0.166667  0.166667      1.000000
+  0.166667 -0.500000  0.166667      1.000000
+ -0.166667  0.500000 -0.166667      1.000000
+  0.500000  0.166667  0.166667      1.000000
+ -0.500000 -0.166667 -0.166667      1.000000
+ -0.166667  0.500000  0.166667      1.000000
+  0.166667 -0.500000 -0.166667      1.000000
+ -0.333333  0.333333  0.666667      1.000000
+ -0.666667  0.666667  0.333333      1.000000
+  0.666667 -0.333333  0.333333      1.000000
+  0.333333 -0.666667  0.666667      1.000000
+  0.333333  0.666667 -0.333333      1.000000
+  0.666667  0.333333 -0.666667      1.000000
+ -0.333333 -0.333333  0.666667      1.000000
+  0.333333  0.333333 -0.666667      1.000000
+  0.333333  0.666667  0.333333      1.000000
+ -0.333333  1.333333 -0.333333      1.000000
+  0.333333 -0.333333  0.666667      1.000000
+  0.666667 -0.666667  0.333333      1.000000
+ -0.666667  0.333333  0.333333      1.000000
+  0.666667 -0.333333 -0.333333      1.000000
+  0.333333  0.333333  0.666667      1.000000
+ -0.333333 -0.333333  1.333333      1.000000
+  0.666667  0.333333 -0.333333      1.000000
+  0.333333  0.666667 -0.666667      1.000000
+  0.333333 -0.666667  0.333333      1.000000
+ -0.333333  0.666667 -0.333333      1.000000
+  0.666667  0.333333  0.333333      1.000000
+  1.333333 -0.333333 -0.333333      1.000000
+ -0.333333  0.666667  0.333333      1.000000
+ -0.666667  0.333333  0.666667      1.000000
+  0.500000 -0.500000 -0.166667      1.000000
+ -0.500000  0.500000  0.166667      1.000000
+ -0.166667  0.500000 -0.500000      1.000000
+  0.166667 -0.500000  0.500000      1.000000
+ -0.500000 -0.166667  0.500000      1.000000
+  0.500000  0.166667 -0.500000      1.000000
+  0.500000  0.500000 -0.166667      1.000000
+  0.500000  0.500000 -0.833333      1.000000
+  0.500000 -1.166667  0.500000      1.000000
+  0.500000  0.166667  0.500000      1.000000
+ -0.500000  0.500000 -0.166667      1.000000
+  0.500000 -0.500000  0.166667      1.000000
+ -0.833333  0.500000  0.500000      1.000000
+ -0.166667  0.500000  0.500000      1.000000
+  0.500000  0.500000 -1.166667      1.000000
+  0.500000  0.500000  0.166667      1.000000
+ -0.166667 -0.500000  0.500000      1.000000
+  0.166667  0.500000 -0.500000      1.000000
+  0.500000 -0.833333  0.500000      1.000000
+  0.500000 -0.166667  0.500000      1.000000
+ -1.166667  0.500000  0.500000      1.000000
+  0.166667  0.500000  0.500000      1.000000
+  0.500000 -0.166667 -0.500000      1.000000
+ -0.500000  0.166667  0.500000      1.000000
+  0.333333 -0.333333  0.000000      1.000000
+ -0.333333  0.333333  0.000000      1.000000
+  0.000000  0.333333 -0.333333      1.000000
+  0.000000 -0.333333  0.333333      1.000000
+ -0.333333  0.000000  0.333333      1.000000
+  0.333333  0.000000 -0.333333      1.000000
+  0.333333  0.333333  0.000000      1.000000
+ -0.333333 -0.333333  0.000000      1.000000
+ -0.333333  0.000000 -0.333333      1.000000
+  0.333333  0.000000  0.333333      1.000000
+  0.000000 -0.333333 -0.333333      1.000000
+  0.000000  0.333333  0.333333      1.000000
+  0.000000  0.000000  0.666667      1.000000
+  0.000000  0.000000 -0.666667      1.000000
+  0.666667  0.000000  0.000000      1.000000
+ -0.666667  0.000000  0.000000      1.000000
+  0.000000  0.666667  0.000000      1.000000
+  0.000000 -0.666667  0.000000      1.000000
+ -0.166667  0.166667  0.833333      1.000000
+ -0.833333  0.833333  0.166667      1.000000
+  0.833333 -0.166667  0.166667      1.000000
+  0.166667 -0.833333  0.833333      1.000000
+  0.166667  0.833333 -0.166667      1.000000
+  0.833333  0.166667 -0.833333      1.000000
+ -0.166667 -0.166667  0.833333      1.000000
+  0.166667  0.166667 -0.833333      1.000000
+  0.166667  0.833333  0.166667      1.000000
+ -0.166667  1.166667 -0.166667      1.000000
+  0.166667 -0.166667  0.833333      1.000000
+  0.833333 -0.833333  0.166667      1.000000
+ -0.833333  0.166667  0.166667      1.000000
+  0.833333 -0.166667 -0.166667      1.000000
+  0.166667  0.166667  0.833333      1.000000
+ -0.166667 -0.166667  1.166667      1.000000
+  0.833333  0.166667 -0.166667      1.000000
+  0.166667  0.833333 -0.833333      1.000000
+  0.166667 -0.833333  0.166667      1.000000
+ -0.166667  0.833333 -0.166667      1.000000
+  0.833333  0.166667  0.166667      1.000000
+  1.166667 -0.166667 -0.166667      1.000000
+ -0.166667  0.833333  0.166667      1.000000
+ -0.833333  0.166667  0.833333      1.000000
+  0.666667 -0.666667  0.000000      1.000000
+ -0.666667  0.666667  0.000000      1.000000
+  0.000000  0.666667 -0.666667      1.000000
+  0.000000 -0.666667  0.666667      1.000000
+ -0.666667  0.000000  0.666667      1.000000
+  0.666667  0.000000 -0.666667      1.000000
+ -0.333333 -0.333333  1.000000      1.000000
+  0.333333  0.333333 -1.000000      1.000000
+  0.333333 -1.000000  0.333333      1.000000
+ -0.333333  1.000000 -0.333333      1.000000
+ -1.000000  0.333333  0.333333      1.000000
+  1.000000 -0.333333 -0.333333      1.000000
+  0.000000  0.000000  1.000000      1.000000
+  1.000000  0.000000  0.000000      1.000000
+  0.000000  1.000000  0.000000      1.000000
+  0.000000  0.333333  0.666667      1.000000
+ -1.000000  0.666667  0.333333      1.000000
+  0.666667  0.000000  0.333333      1.000000
+  0.333333 -1.000000  0.666667      1.000000
+  0.333333  0.666667  0.000000      1.000000
+  0.666667  0.333333 -1.000000      1.000000
+ -0.333333  0.000000  0.666667      1.000000
+  0.333333  0.000000 -0.666667      1.000000
+  0.000000  0.666667  0.333333      1.000000
+ -1.000000  0.333333  0.666667      1.000000
+ -0.666667  0.333333  0.000000      1.000000
+  0.666667 -0.333333  0.000000      1.000000
+  0.000000 -0.333333  0.666667      1.000000
+  0.000000  0.333333 -0.666667      1.000000
+ -0.666667  0.000000  0.333333      1.000000
+  0.666667  0.000000 -0.333333      1.000000
+  0.333333  0.000000  0.666667      1.000000
+  0.666667 -1.000000  0.333333      1.000000
+  0.000000 -0.666667  0.333333      1.000000
+  0.000000  0.666667 -0.333333      1.000000
+  0.333333 -0.666667  0.000000      1.000000
+ -0.333333  0.666667  0.000000      1.000000
+  0.666667  0.333333  0.000000      1.000000
+  0.333333  0.666667 -1.000000      1.000000
+  0.833333 -0.500000 -0.166667      1.000000
+ -0.833333  0.500000  0.166667      1.000000
+ -0.166667  0.833333 -0.500000      1.000000
+  0.166667 -0.833333  0.500000      1.000000
+ -0.500000 -0.166667  0.833333      1.000000
+  0.500000  0.166667 -0.833333      1.000000
+  1.166667 -0.166667 -0.500000      1.000000
+ -0.166667  1.166667 -0.500000      1.000000
+  0.166667 -0.500000  0.833333      1.000000
+  0.833333 -0.500000  0.166667      1.000000
+ -0.833333  0.166667  0.500000      1.000000
+  0.833333 -0.166667 -0.500000      1.000000
+ -0.500000  1.166667 -0.166667      1.000000
+ -0.500000 -0.166667  1.166667      1.000000
+  0.833333  0.166667 -0.500000      1.000000
+  0.166667  0.833333 -0.500000      1.000000
+  0.500000 -0.833333  0.166667      1.000000
+ -0.500000  0.833333 -0.166667      1.000000
+ -0.166667 -0.500000  1.166667      1.000000
+  1.166667 -0.500000 -0.166667      1.000000
+ -0.500000  0.833333  0.166667      1.000000
+ -0.500000  0.166667  0.833333      1.000000
+  0.166667  0.500000 -0.833333      1.000000
+ -0.166667 -0.500000  0.833333      1.000000
+  1.000000 -0.666667  0.000000      1.000000
+  0.000000 -0.333333  1.000000      1.000000
+  0.000000  1.000000 -0.666667      1.000000
+  1.000000  0.000000 -0.333333      1.000000
+ -0.666667  0.000000  1.000000      1.000000
+ -0.333333  1.000000  0.000000      1.000000
+ -0.333333  0.000000  1.000000      1.000000
+ -0.666667  1.000000  0.000000      1.000000
+  1.000000  0.000000 -0.666667      1.000000
+  0.000000  1.000000 -0.333333      1.000000
+  0.000000 -0.666667  1.000000      1.000000
+  1.000000 -0.333333  0.000000      1.000000
+ 
+ files read and symmetry switched off, memory is now:
+ total amount of memory used by VASP MPI-rank0    44961. kBytes
+=======================================================================
+
+   base                                    :      30000. kBytes
+   nonl-proj                               :       4932. kBytes
+   fftplans                                :        302. kBytes
+   grid                                    :        577. kBytes
+   one-center                              :          6. kBytes
+   HF                                      :          9. kBytes
+   nonlr-proj                              :        133. kBytes
+   wavefun                                 :       8855. kBytes
+   cder                                    :        147. kBytes
+ 
+ Basis sets for responsefunctions:
+ =================================
+ k-point     1 :   0.0000 0.0000 0.0000  plane waves:      89
+ k-point     2 :   0.1667 0.0000 0.0000  plane waves:      95
+ k-point     3 :   0.3333 0.0000 0.0000  plane waves:      92
+ k-point     4 :   0.5000 0.0000 0.0000  plane waves:      90
+ k-point     5 :   0.1667 0.1667 0.0000  plane waves:      85
+ k-point     6 :   0.3333 0.1667 0.0000  plane waves:      85
+ k-point     7 :   0.5000 0.1667 0.0000  plane waves:      91
+ k-point     8 :  -0.3333 0.1667 0.0000  plane waves:      90
+ k-point     9 :  -0.1667 0.1667 0.0000  plane waves:      91
+ k-point    10 :   0.3333 0.3333 0.0000  plane waves:      88
+ k-point    11 :   0.5000 0.3333 0.0000  plane waves:      95
+ k-point    12 :  -0.3333 0.3333 0.0000  plane waves:      91
+ k-point    13 :   0.5000 0.5000 0.0000  plane waves:      92
+ k-point    14 :   0.5000 0.3333 0.1667  plane waves:      91
+ k-point    15 :  -0.3333 0.3333 0.1667  plane waves:      92
+ k-point    16 :  -0.3333 0.5000 0.1667  plane waves:      92
+ k-point    17 :  -0.1667-0.0000-0.0000  plane waves:      95
+ k-point    18 :   0.0000 0.1667 0.0000  plane waves:      95
+ k-point    19 :  -0.0000-0.1667-0.0000  plane waves:      95
+ k-point    20 :   0.0000 0.0000 0.1667  plane waves:      95
+ k-point    21 :  -0.0000-0.0000-0.1667  plane waves:      95
+ k-point    22 :   0.1667 0.1667 0.1667  plane waves:      95
+ k-point    23 :  -0.1667-0.1667-0.1667  plane waves:      95
+ k-point    24 :  -0.3333-0.0000-0.0000  plane waves:      92
+ k-point    25 :   0.0000 0.3333 0.0000  plane waves:      92
+ k-point    26 :  -0.0000-0.3333-0.0000  plane waves:      92
+ k-point    27 :   0.0000 0.0000 0.3333  plane waves:      92
+ k-point    28 :  -0.0000-0.0000-0.3333  plane waves:      92
+ k-point    29 :   0.3333 0.3333 0.3333  plane waves:      92
+ k-point    30 :  -0.3333-0.3333-0.3333  plane waves:      92
+ k-point    31 :   0.0000 0.5000 0.0000  plane waves:      90
+ k-point    32 :   0.0000 0.0000 0.5000  plane waves:      90
+ k-point    33 :  -0.5000-0.5000-0.5000  plane waves:      90
+ k-point    34 :  -0.1667-0.1667 0.0000  plane waves:      85
+ k-point    35 :   0.0000 0.1667 0.1667  plane waves:      85
+ k-point    36 :   0.0000-0.1667-0.1667  plane waves:      85
+ k-point    37 :   0.1667 0.0000 0.1667  plane waves:      85
+ k-point    38 :  -0.1667 0.0000-0.1667  plane waves:      85
+ k-point    39 :  -0.3333-0.1667-0.0000  plane waves:      85
+ k-point    40 :   0.0000 0.3333 0.1667  plane waves:      85
+ k-point    41 :  -0.0000-0.3333-0.1667  plane waves:      85
+ k-point    42 :   0.1667 0.0000 0.3333  plane waves:      85
+ k-point    43 :  -0.1667-0.0000-0.3333  plane waves:      85
+ k-point    44 :   0.1667 0.1667-0.1667  plane waves:      85
+ k-point    45 :  -0.1667-0.1667 0.1667  plane waves:      85
+ k-point    46 :   0.3333 0.1667 0.3333  plane waves:      85
+ k-point    47 :  -0.3333-0.1667-0.3333  plane waves:      85
+ k-point    48 :   0.1667 0.3333-0.0000  plane waves:      85
+ k-point    49 :  -0.1667-0.3333 0.0000  plane waves:      85
+ k-point    50 :   0.1667-0.1667-0.1667  plane waves:      85
+ k-point    51 :  -0.1667 0.1667 0.1667  plane waves:      85
+ k-point    52 :   0.3333 0.3333 0.1667  plane waves:      85
+ k-point    53 :  -0.3333-0.3333-0.1667  plane waves:      85
+ k-point    54 :  -0.0000 0.1667 0.3333  plane waves:      85
+ k-point    55 :   0.0000-0.1667-0.3333  plane waves:      85
+ k-point    56 :  -0.1667 0.1667-0.1667  plane waves:      85
+ k-point    57 :   0.1667-0.1667 0.1667  plane waves:      85
+ k-point    58 :   0.1667 0.3333 0.3333  plane waves:      85
+ k-point    59 :  -0.1667-0.3333-0.3333  plane waves:      85
+ k-point    60 :   0.3333-0.0000 0.1667  plane waves:      85
+ k-point    61 :  -0.3333 0.0000-0.1667  plane waves:      85
+ k-point    62 :  -0.5000-0.1667-0.0000  plane waves:      91
+ k-point    63 :   0.0000 0.5000 0.1667  plane waves:      91
+ k-point    64 :  -0.0000-0.5000-0.1667  plane waves:      91
+ k-point    65 :   0.1667 0.0000 0.5000  plane waves:      91
+ k-point    66 :  -0.1667-0.0000-0.5000  plane waves:      91
+ k-point    67 :   0.1667 0.1667-0.3333  plane waves:      91
+ k-point    68 :  -0.1667-0.1667 0.3333  plane waves:      91
+ k-point    69 :   0.5000 0.3333 0.5000  plane waves:      91
+ k-point    70 :  -0.5000-0.3333-0.5000  plane waves:      91
+ k-point    71 :   0.1667 0.5000-0.0000  plane waves:      91
+ k-point    72 :  -0.1667-0.5000 0.0000  plane waves:      91
+ k-point    73 :   0.3333-0.1667-0.1667  plane waves:      91
+ k-point    74 :  -0.3333 0.1667 0.1667  plane waves:      91
+ k-point    75 :   0.5000 0.5000 0.3333  plane waves:      91
+ k-point    76 :  -0.5000-0.5000-0.3333  plane waves:      91
+ k-point    77 :  -0.0000 0.1667 0.5000  plane waves:      91
+ k-point    78 :   0.0000-0.1667-0.5000  plane waves:      91
+ k-point    79 :  -0.1667 0.3333-0.1667  plane waves:      91
+ k-point    80 :   0.1667-0.3333 0.1667  plane waves:      91
+ k-point    81 :   0.3333 0.5000 0.5000  plane waves:      91
+ k-point    82 :  -0.3333-0.5000-0.5000  plane waves:      91
+ k-point    83 :   0.5000-0.0000 0.1667  plane waves:      91
+ k-point    84 :  -0.5000 0.0000-0.1667  plane waves:      91
+ k-point    85 :   0.3333-0.1667-0.0000  plane waves:      90
+ k-point    86 :   0.0000-0.3333 0.1667  plane waves:      90
+ k-point    87 :  -0.0000 0.3333-0.1667  plane waves:      90
+ k-point    88 :   0.1667 0.0000-0.3333  plane waves:      90
+ k-point    89 :  -0.1667-0.0000 0.3333  plane waves:      90
+ k-point    90 :   0.1667 0.1667 0.5000  plane waves:      90
+ k-point    91 :  -0.1667-0.1667-0.5000  plane waves:      90
+ k-point    92 :  -0.3333-0.5000-0.3333  plane waves:      90
+ k-point    93 :   0.3333 0.5000 0.3333  plane waves:      90
+ k-point    94 :   0.1667-0.3333-0.0000  plane waves:      90
+ k-point    95 :  -0.1667 0.3333 0.0000  plane waves:      90
+ k-point    96 :  -0.5000-0.1667-0.1667  plane waves:      90
+ k-point    97 :   0.5000 0.1667 0.1667  plane waves:      90
+ k-point    98 :  -0.3333-0.3333-0.5000  plane waves:      90
+ k-point    99 :   0.3333 0.3333 0.5000  plane waves:      90
+ k-point   100 :  -0.0000 0.1667-0.3333  plane waves:      90
+ k-point   101 :   0.0000-0.1667 0.3333  plane waves:      90
+ k-point   102 :  -0.1667-0.5000-0.1667  plane waves:      90
+ k-point   103 :   0.1667 0.5000 0.1667  plane waves:      90
+ k-point   104 :  -0.5000-0.3333-0.3333  plane waves:      90
+ k-point   105 :   0.5000 0.3333 0.3333  plane waves:      90
+ k-point   106 :  -0.3333-0.0000 0.1667  plane waves:      90
+ k-point   107 :   0.3333 0.0000-0.1667  plane waves:      90
+ k-point   108 :   0.1667-0.1667-0.0000  plane waves:      91
+ k-point   109 :   0.0000-0.1667 0.1667  plane waves:      91
+ k-point   110 :  -0.0000 0.1667-0.1667  plane waves:      91
+ k-point   111 :   0.1667 0.0000-0.1667  plane waves:      91
+ k-point   112 :  -0.1667-0.0000 0.1667  plane waves:      91
+ k-point   113 :   0.1667 0.1667 0.3333  plane waves:      91
+ k-point   114 :  -0.1667-0.1667-0.3333  plane waves:      91
+ k-point   115 :  -0.1667-0.3333-0.1667  plane waves:      91
+ k-point   116 :   0.1667 0.3333 0.1667  plane waves:      91
+ k-point   117 :  -0.3333-0.1667-0.1667  plane waves:      91
+ k-point   118 :   0.3333 0.1667 0.1667  plane waves:      91
+ k-point   119 :  -0.3333-0.3333 0.0000  plane waves:      88
+ k-point   120 :   0.0000 0.3333 0.3333  plane waves:      88
+ k-point   121 :   0.0000-0.3333-0.3333  plane waves:      88
+ k-point   122 :   0.3333 0.0000 0.3333  plane waves:      88
+ k-point   123 :  -0.3333-0.0000-0.3333  plane waves:      88
+ k-point   124 :  -0.5000-0.3333-0.0000  plane waves:      95
+ k-point   125 :   0.0000 0.5000 0.3333  plane waves:      95
+ k-point   126 :  -0.0000-0.5000-0.3333  plane waves:      95
+ k-point   127 :   0.3333 0.0000 0.5000  plane waves:      95
+ k-point   128 :  -0.3333-0.0000-0.5000  plane waves:      95
+ k-point   129 :   0.3333 0.3333-0.1667  plane waves:      95
+ k-point   130 :  -0.3333-0.3333 0.1667  plane waves:      95
+ k-point   131 :   0.5000 0.1667 0.5000  plane waves:      95
+ k-point   132 :  -0.5000-0.1667-0.5000  plane waves:      95
+ k-point   133 :   0.3333 0.5000-0.0000  plane waves:      95
+ k-point   134 :  -0.3333-0.5000 0.0000  plane waves:      95
+ k-point   135 :   0.1667-0.3333-0.3333  plane waves:      95
+ k-point   136 :  -0.1667 0.3333 0.3333  plane waves:      95
+ k-point   137 :   0.5000 0.5000 0.1667  plane waves:      95
+ k-point   138 :  -0.5000-0.5000-0.1667  plane waves:      95
+ k-point   139 :  -0.0000 0.3333 0.5000  plane waves:      95
+ k-point   140 :   0.0000-0.3333-0.5000  plane waves:      95
+ k-point   141 :  -0.3333 0.1667-0.3333  plane waves:      95
+ k-point   142 :   0.3333-0.1667 0.3333  plane waves:      95
+ k-point   143 :   0.1667 0.5000 0.5000  plane waves:      95
+ k-point   144 :  -0.1667-0.5000-0.5000  plane waves:      95
+ k-point   145 :   0.5000-0.0000 0.3333  plane waves:      95
+ k-point   146 :  -0.5000 0.0000-0.3333  plane waves:      95
+ k-point   147 :   0.3333-0.3333-0.0000  plane waves:      91
+ k-point   148 :   0.0000-0.3333 0.3333  plane waves:      91
+ k-point   149 :  -0.0000 0.3333-0.3333  plane waves:      91
+ k-point   150 :   0.3333 0.0000-0.3333  plane waves:      91
+ k-point   151 :  -0.3333-0.0000 0.3333  plane waves:      91
+ k-point   152 :   0.3333 0.3333 0.6667  plane waves:      91
+ k-point   153 :  -0.3333-0.3333-0.6667  plane waves:      91
+ k-point   154 :  -0.3333-0.6667-0.3333  plane waves:      91
+ k-point   155 :   0.3333 0.6667 0.3333  plane waves:      91
+ k-point   156 :  -0.6667-0.3333-0.3333  plane waves:      91
+ k-point   157 :   0.6667 0.3333 0.3333  plane waves:      91
+ k-point   158 :   0.0000 0.5000 0.5000  plane waves:      92
+ k-point   159 :   0.5000 0.0000 0.5000  plane waves:      92
+ k-point   160 :  -0.5000-0.3333-0.1667  plane waves:      91
+ k-point   161 :   0.1667 0.5000 0.3333  plane waves:      91
+ k-point   162 :  -0.1667-0.5000-0.3333  plane waves:      91
+ k-point   163 :   0.3333 0.1667 0.5000  plane waves:      91
+ k-point   164 :  -0.3333-0.1667-0.5000  plane waves:      91
+ k-point   165 :   0.3333 0.1667-0.1667  plane waves:      91
+ k-point   166 :  -0.3333-0.1667 0.1667  plane waves:      91
+ k-point   167 :   0.5000 0.1667 0.3333  plane waves:      91
+ k-point   168 :  -0.5000-0.1667-0.3333  plane waves:      91
+ k-point   169 :   0.1667-0.3333-0.1667  plane waves:      91
+ k-point   170 :  -0.1667 0.3333 0.1667  plane waves:      91
+ k-point   171 :   0.1667 0.3333-0.1667  plane waves:      91
+ k-point   172 :  -0.1667-0.3333 0.1667  plane waves:      91
+ k-point   173 :   0.1667-0.1667-0.3333  plane waves:      91
+ k-point   174 :  -0.1667 0.1667 0.3333  plane waves:      91
+ k-point   175 :   0.3333 0.5000 0.1667  plane waves:      91
+ k-point   176 :  -0.3333-0.5000-0.1667  plane waves:      91
+ k-point   177 :  -0.1667 0.1667-0.3333  plane waves:      91
+ k-point   178 :   0.1667-0.1667 0.3333  plane waves:      91
+ k-point   179 :  -0.3333 0.1667-0.1667  plane waves:      91
+ k-point   180 :   0.3333-0.1667 0.1667  plane waves:      91
+ k-point   181 :   0.1667 0.3333 0.5000  plane waves:      91
+ k-point   182 :  -0.1667-0.3333-0.5000  plane waves:      91
+ k-point   183 :  -0.6667-0.3333-0.1667  plane waves:      92
+ k-point   184 :   0.1667-0.3333 0.3333  plane waves:      92
+ k-point   185 :  -0.1667-0.6667-0.3333  plane waves:      92
+ k-point   186 :   0.3333 0.1667-0.3333  plane waves:      92
+ k-point   187 :  -0.3333-0.1667-0.6667  plane waves:      92
+ k-point   188 :   0.6667 0.3333 0.5000  plane waves:      92
+ k-point   189 :   0.3333 0.6667 0.5000  plane waves:      92
+ k-point   190 :   0.1667-0.5000-0.1667  plane waves:      92
+ k-point   191 :  -0.1667-0.5000 0.1667  plane waves:      92
+ k-point   192 :  -0.6667-0.1667-0.3333  plane waves:      92
+ k-point   193 :  -0.3333 0.1667 0.3333  plane waves:      92
+ k-point   194 :   0.5000 0.6667 0.3333  plane waves:      92
+ k-point   195 :   0.5000 0.3333 0.6667  plane waves:      92
+ k-point   196 :  -0.1667 0.1667-0.5000  plane waves:      92
+ k-point   197 :   0.1667-0.1667-0.5000  plane waves:      92
+ k-point   198 :  -0.3333-0.6667-0.1667  plane waves:      92
+ k-point   199 :   0.3333-0.3333 0.1667  plane waves:      92
+ k-point   200 :   0.3333 0.5000 0.6667  plane waves:      92
+ k-point   201 :   0.6667 0.5000 0.3333  plane waves:      92
+ k-point   202 :  -0.5000-0.1667 0.1667  plane waves:      92
+ k-point   203 :  -0.5000 0.1667-0.1667  plane waves:      92
+ k-point   204 :  -0.1667-0.3333-0.6667  plane waves:      92
+ k-point   205 :   0.1667 0.3333-0.3333  plane waves:      92
+ k-point   206 :   0.3333-0.5000-0.1667  plane waves:      92
+ k-point   207 :   0.1667-0.3333 0.5000  plane waves:      92
+ k-point   208 :  -0.1667 0.3333-0.5000  plane waves:      92
+ k-point   209 :   0.5000 0.1667-0.3333  plane waves:      92
+ k-point   210 :   0.5000 0.8333 0.3333  plane waves:      92
+ k-point   211 :   0.5000 0.3333 0.8333  plane waves:      92
+ k-point   212 :  -0.5000-0.3333-0.8333  plane waves:      92
+ k-point   213 :  -0.3333-0.8333-0.5000  plane waves:      92
+ k-point   214 :   0.3333 0.8333 0.5000  plane waves:      92
+ k-point   215 :  -0.8333-0.5000-0.3333  plane waves:      92
+ k-point   216 :  -0.1667-0.5000 0.3333  plane waves:      92
+
+ maximum and minimum number of plane-waves per node :        95       85
+
+ maximum number of plane-waves:        95
+ maximum index in each direction: 
+   IXMAX=    3   IYMAX=    3   IZMAX=    3
+   IXMIN=   -3   IYMIN=   -3   IZMIN=   -3
+
+ exchange-correlation table for PE
+   RHO(1)=    0.500       N(1)  =     2000
+   RHO(2)=  100.500       N(2)  =     4000
+
+ min. memory requirement per mpi rank     52.7 MB, per node    210.8 MB
+
+ allocating  50 responsefunctions rank=    96
+ all allocation done, memory is now:
+ total amount of memory used by VASP MPI-rank0    56092. kBytes
+=======================================================================
+
+   base                                    :      30000. kBytes
+   nonl-proj                               :       4932. kBytes
+   fftplans                                :        302. kBytes
+   grid                                    :        577. kBytes
+   one-center                              :          6. kBytes
+   HF                                      :          9. kBytes
+   nonlr-proj                              :        133. kBytes
+   wavefun                                 :       8855. kBytes
+   cder                                    :        147. kBytes
+   response                                :      11131. kBytes
+ 
+
+
+--------------------------------------------------------------------------------------------------------
+
+
+NQ=   1    0.0000    0.0000    0.0000, 
+       CHI:  cpu time      0.2853: real time      0.3003
+   KRAMKRO:  cpu time      0.0072: real time      0.0072
+    LFIELD:  cpu time      0.0000: real time      0.0000
+
+ HEAD OF MICROSCOPIC DIELECTRIC TENSOR (INDEPENDENT PARTICLE)
+ -------------------------------------
+ w=     0.000     0.000
+        16.9557    0.0000     -0.0000    0.0000     -0.0000    0.0000
+        -0.0000   -0.0000     16.9557   -0.0000     -0.0000    0.0000
+        -0.0000   -0.0000     -0.0000   -0.0000     16.9557   -0.0000
+
+        0.000        16.956    -0.000 dielectric  constant
+ 
+ w=     0.588     0.000
+        17.4673    0.1822     -0.0000    0.0000     -0.0000    0.0000
+        -0.0000   -0.0000     17.4673    0.1822     -0.0000    0.0000
+        -0.0000   -0.0000     -0.0000   -0.0000     17.4673    0.1822
+
+        0.588        17.467     0.182 dielectric  constant
+ 
+ w=     1.174     0.000
+        19.2891    0.4823     -0.0000    0.0000     -0.0000    0.0000
+        -0.0000   -0.0000     19.2892    0.4823     -0.0000   -0.0000
+        -0.0000   -0.0000     -0.0000   -0.0000     19.2892    0.4823
+
+        1.174        19.289     0.482 dielectric  constant
+ 
+ w=     1.755     0.000
+        24.1326    1.7641     -0.0000   -0.0000     -0.0000   -0.0000
+        -0.0000   -0.0000     24.1327    1.7641     -0.0000   -0.0000
+        -0.0000   -0.0000     -0.0000   -0.0000     24.1327    1.7641
+
+        1.755        24.133     1.764 dielectric  constant
+ 
+ w=     2.330     0.000
+        31.2088    9.9870     -0.0000   -0.0000     -0.0000   -0.0000
+        -0.0000   -0.0000     31.2088    9.9871     -0.0001   -0.0000
+        -0.0000   -0.0000     -0.0001   -0.0000     31.2088    9.9871
+
+        2.330        31.209     9.987 dielectric  constant
+ 
+ w=     2.898     0.000
+        28.2428   29.1751      0.0000   -0.0001     -0.0000   -0.0001
+         0.0000   -0.0001     28.2428   29.1752      0.0000   -0.0001
+        -0.0000   -0.0001      0.0000   -0.0001     28.2428   29.1752
+
+        2.898        28.243    29.175 dielectric  constant
+ 
+ w=     3.457     0.000
+         9.2788   40.7344      0.0000   -0.0000      0.0000   -0.0000
+         0.0000   -0.0000      9.2788   40.7344      0.0001   -0.0000
+         0.0000   -0.0000      0.0001   -0.0000      9.2788   40.7344
+
+        3.457         9.279    40.734 dielectric  constant
+ 
+ w=     4.006     0.000
+       -12.2958   33.4406      0.0000   -0.0000      0.0000   -0.0000
+         0.0000   -0.0000    -12.2958   33.4407      0.0000   -0.0000
+         0.0000   -0.0000      0.0000   -0.0000    -12.2958   33.4407
+
+        4.006       -12.296    33.441 dielectric  constant
+ 
+ w=     4.546     0.000
+       -17.4393   12.7702      0.0000    0.0000      0.0000    0.0000
+         0.0000    0.0000    -17.4393   12.7702      0.0000    0.0000
+         0.0000    0.0000      0.0000    0.0000    -17.4393   12.7702
+
+        4.546       -17.439    12.770 dielectric  constant
+ 
+ w=     5.076     0.000
+        -9.2431    4.5409      0.0000    0.0000      0.0000    0.0000
+         0.0000    0.0000     -9.2431    4.5409     -0.0000    0.0000
+         0.0000    0.0000     -0.0000    0.0000     -9.2431    4.5409
+
+        5.076        -9.243     4.541 dielectric  constant
+ 
+ w=     5.597     0.000
+        -3.5018    5.3339      0.0000   -0.0000      0.0000    0.0000
+         0.0000   -0.0000     -3.5018    5.3339      0.0000   -0.0000
+         0.0000    0.0000      0.0000   -0.0000     -3.5019    5.3339
+
+        5.597        -3.502     5.334 dielectric  constant
+ 
+ w=     6.109     0.000
+        -3.2787    8.0875      0.0000    0.0000      0.0000    0.0000
+         0.0000   -0.0000     -3.2787    8.0875      0.0000   -0.0000
+         0.0000    0.0000      0.0000   -0.0000     -3.2787    8.0875
+
+        6.109        -3.279     8.087 dielectric  constant
+ 
+ w=     6.614     0.000
+        -5.8803    7.7075      0.0000    0.0000      0.0000    0.0000
+         0.0000   -0.0000     -5.8803    7.7075      0.0000   -0.0000
+         0.0000    0.0000      0.0000   -0.0000     -5.8803    7.7075
+
+        6.614        -5.880     7.707 dielectric  constant
+ 
+ w=     7.112     0.000
+        -6.6549    4.5106      0.0000    0.0000     -0.0000    0.0000
+         0.0000   -0.0000     -6.6549    4.5106      0.0000    0.0000
+        -0.0000   -0.0000      0.0000    0.0000     -6.6549    4.5106
+
+        7.112        -6.655     4.511 dielectric  constant
+ 
+ w=     7.605     0.000
+        -5.7650    2.8397      0.0000    0.0000      0.0000   -0.0000
+         0.0000    0.0000     -5.7650    2.8397      0.0000    0.0000
+         0.0000   -0.0000      0.0000    0.0000     -5.7650    2.8397
+
+        7.605        -5.765     2.840 dielectric  constant
+ 
+ w=     8.095     0.000
+        -4.5439    1.3507      0.0000    0.0000      0.0000   -0.0000
+         0.0000   -0.0000     -4.5439    1.3507     -0.0000    0.0000
+         0.0000   -0.0000     -0.0000    0.0000     -4.5439    1.3507
+
+        8.095        -4.544     1.351 dielectric  constant
+ 
+ w=     8.583     0.000
+        -3.3380    1.2638      0.0000    0.0000      0.0000    0.0000
+         0.0000   -0.0000     -3.3380    1.2638      0.0000    0.0000
+         0.0000   -0.0000      0.0000   -0.0000     -3.3380    1.2638
+
+        8.583        -3.338     1.264 dielectric  constant
+ 
+ w=     9.071     0.000
+        -2.8121    1.1248      0.0000    0.0000      0.0000    0.0000
+         0.0000   -0.0000     -2.8121    1.1248      0.0000    0.0000
+         0.0000   -0.0000      0.0000    0.0000     -2.8121    1.1248
+
+        9.071        -2.812     1.125 dielectric  constant
+ 
+ w=     9.560     0.000
+        -2.3709    0.9726      0.0000    0.0000      0.0000    0.0000
+         0.0000   -0.0000     -2.3709    0.9726      0.0000    0.0000
+         0.0000   -0.0000      0.0000    0.0000     -2.3709    0.9726
+
+        9.560        -2.371     0.973 dielectric  constant
+ 
+ w=    10.053     0.000
+        -2.0136    0.8856      0.0000    0.0000      0.0000    0.0000
+         0.0000   -0.0000     -2.0136    0.8856      0.0000    0.0000
+         0.0000   -0.0000      0.0000   -0.0000     -2.0136    0.8856
+
+       10.053        -2.014     0.886 dielectric  constant
+ 
+ w=    10.551     0.000
+        -1.8113    0.8253      0.0000    0.0000      0.0000    0.0000
+         0.0000   -0.0000     -1.8113    0.8253      0.0000    0.0000
+         0.0000   -0.0000      0.0000   -0.0000     -1.8113    0.8253
+
+       10.551        -1.811     0.825 dielectric  constant
+ 
+ w=    11.058     0.000
+        -1.6194    0.5933      0.0000    0.0000      0.0000    0.0000
+         0.0000   -0.0000     -1.6194    0.5933      0.0000    0.0000
+         0.0000   -0.0000      0.0000   -0.0000     -1.6194    0.5933
+
+       11.058        -1.619     0.593 dielectric  constant
+ 
+ w=    11.575     0.000
+        -1.3182    0.4233      0.0000    0.0000      0.0000    0.0000
+         0.0000   -0.0000     -1.3182    0.4233      0.0000    0.0000
+         0.0000   -0.0000      0.0000   -0.0000     -1.3182    0.4233
+
+       11.575        -1.318     0.423 dielectric  constant
+ 
+ w=    12.106     0.000
+        -0.9936    0.3544      0.0000    0.0000      0.0000    0.0000
+         0.0000   -0.0000     -0.9936    0.3544      0.0000    0.0000
+         0.0000   -0.0000      0.0000    0.0000     -0.9936    0.3544
+
+       12.106        -0.994     0.354 dielectric  constant
+ 
+ w=    12.654     0.000
+        -0.7832    0.4392      0.0000    0.0000      0.0000    0.0000
+         0.0000   -0.0000     -0.7832    0.4392      0.0000    0.0000
+         0.0000   -0.0000      0.0000   -0.0000     -0.7832    0.4392
+
+       12.654        -0.783     0.439 dielectric  constant
+ 
+ w=    13.221     0.000
+        -0.7093    0.4331      0.0000    0.0000      0.0000    0.0000
+         0.0000   -0.0000     -0.7093    0.4331      0.0000   -0.0000
+         0.0000   -0.0000      0.0000   -0.0000     -0.7093    0.4331
+
+       13.221        -0.709     0.433 dielectric  constant
+ 
+ w=    13.812     0.000
+        -0.6145    0.3506      0.0000    0.0000      0.0000    0.0000
+         0.0000   -0.0000     -0.6145    0.3506      0.0000    0.0000
+         0.0000   -0.0000      0.0000    0.0000     -0.6145    0.3506
+
+       13.812        -0.615     0.351 dielectric  constant
+ 
+ w=    14.433     0.000
+        -0.5032    0.2914      0.0000    0.0000      0.0000    0.0000
+         0.0000   -0.0000     -0.5032    0.2914      0.0000    0.0000
+         0.0000   -0.0000      0.0000   -0.0000     -0.5032    0.2914
+
+       14.433        -0.503     0.291 dielectric  constant
+ 
+ w=    15.087     0.000
+        -0.3820    0.2041      0.0000    0.0000      0.0000    0.0000
+         0.0000   -0.0000     -0.3820    0.2041      0.0000    0.0000
+         0.0000   -0.0000      0.0000   -0.0000     -0.3820    0.2041
+
+       15.087        -0.382     0.204 dielectric  constant
+ 
+ w=    15.782     0.000
+        -0.2512    0.1597      0.0000    0.0000      0.0000    0.0000
+         0.0000   -0.0000     -0.2512    0.1597      0.0000    0.0000
+         0.0000   -0.0000      0.0000   -0.0000     -0.2512    0.1597
+
+       15.782        -0.251     0.160 dielectric  constant
+ 
+ w=    16.525     0.000
+        -0.1194    0.1017      0.0000    0.0000      0.0000    0.0000
+         0.0000   -0.0000     -0.1194    0.1017      0.0000    0.0000
+         0.0000   -0.0000      0.0000   -0.0000     -0.1194    0.1017
+
+       16.525        -0.119     0.102 dielectric  constant
+ 
+ w=    17.323     0.000
+         0.0097    0.0951      0.0000    0.0000      0.0000    0.0000
+         0.0000   -0.0000      0.0097    0.0951      0.0000    0.0000
+         0.0000   -0.0000      0.0000   -0.0000      0.0097    0.0951
+
+       17.323         0.010     0.095 dielectric  constant
+ 
+ w=    18.190     0.000
+         0.1136    0.0815      0.0000    0.0000      0.0000    0.0000
+         0.0000   -0.0000      0.1136    0.0815      0.0000    0.0000
+         0.0000   -0.0000      0.0000   -0.0000      0.1136    0.0815
+
+       18.190         0.114     0.081 dielectric  constant
+ 
+ w=    19.138     0.000
+         0.2008    0.0838      0.0000    0.0000      0.0000    0.0000
+         0.0000   -0.0000      0.2008    0.0838      0.0000    0.0000
+         0.0000   -0.0000      0.0000   -0.0000      0.2008    0.0838
+
+       19.138         0.201     0.084 dielectric  constant
+ 
+ w=    20.182     0.000
+         0.2751    0.0627      0.0000    0.0000      0.0000    0.0000
+         0.0000   -0.0000      0.2751    0.0627      0.0000    0.0000
+         0.0000   -0.0000      0.0000    0.0000      0.2751    0.0627
+
+       20.182         0.275     0.063 dielectric  constant
+ 
+ w=    21.343     0.000
+         0.3546    0.0459      0.0000    0.0000      0.0000    0.0000
+         0.0000   -0.0000      0.3546    0.0459      0.0000   -0.0000
+         0.0000   -0.0000      0.0000    0.0000      0.3546    0.0459
+
+       21.343         0.355     0.046 dielectric  constant
+ 
+ w=    22.649     0.000
+         0.4353    0.0287      0.0000    0.0000      0.0000    0.0000
+         0.0000   -0.0000      0.4353    0.0287      0.0000   -0.0000
+         0.0000   -0.0000      0.0000    0.0000      0.4353    0.0287
+
+       22.649         0.435     0.029 dielectric  constant
+ 
+ w=    24.133     0.000
+         0.5118    0.0271      0.0000    0.0000      0.0000    0.0000
+         0.0000   -0.0000      0.5118    0.0271      0.0000   -0.0000
+         0.0000   -0.0000      0.0000    0.0000      0.5118    0.0271
+
+       24.133         0.512     0.027 dielectric  constant
+ 
+ w=    25.839     0.000
+         0.5754    0.0249      0.0000    0.0000      0.0000    0.0000
+         0.0000    0.0000      0.5754    0.0249      0.0000   -0.0000
+         0.0000   -0.0000      0.0000    0.0000      0.5753    0.0249
+
+       25.839         0.575     0.025 dielectric  constant
+ 
+ w=    27.827     0.000
+         0.6347    0.0186      0.0000    0.0000     -0.0000    0.0000
+        -0.0000    0.0000      0.6347    0.0186      0.0000    0.0000
+         0.0000    0.0000     -0.0000    0.0000      0.6347    0.0186
+
+       27.827         0.635     0.019 dielectric  constant
+ 
+ w=    30.182     0.000
+         0.6891    0.0168      0.0000    0.0000     -0.0000    0.0000
+        -0.0000   -0.0000      0.6891    0.0168      0.0000    0.0000
+         0.0000    0.0000     -0.0000   -0.0000      0.6891    0.0167
+
+       30.182         0.689     0.017 dielectric  constant
+ 
+ w=    33.017     0.000
+         0.7390    0.0090      0.0000    0.0000     -0.0000   -0.0000
+         0.0000   -0.0000      0.7390    0.0090     -0.0000    0.0000
+        -0.0000    0.0000     -0.0000   -0.0000      0.7390    0.0089
+
+       33.017         0.739     0.009 dielectric  constant
+ 
+ w=    36.506     0.000
+         0.7884    0.0041     -0.0000    0.0000      0.0000   -0.0000
+         0.0000   -0.0000      0.7884    0.0041     -0.0000   -0.0000
+        -0.0000   -0.0000      0.0000   -0.0000      0.7884    0.0041
+
+       36.506         0.788     0.004 dielectric  constant
+ 
+ w=    40.904     0.000
+         0.8334    0.0018     -0.0000   -0.0000      0.0000    0.0000
+         0.0000    0.0000      0.8334    0.0018      0.0000    0.0000
+         0.0000    0.0000      0.0000    0.0000      0.8334    0.0018
+
+       40.904         0.833     0.002 dielectric  constant
+ 
+ w=    46.625     0.000
+         0.8733    0.0006     -0.0000   -0.0000     -0.0000    0.0000
+        -0.0000    0.0000      0.8733    0.0006     -0.0000   -0.0000
+        -0.0000   -0.0000     -0.0000    0.0000      0.8733    0.0006
+
+       46.625         0.873     0.001 dielectric  constant
+ 
+ w=    54.363     0.000
+         0.9078    0.0003     -0.0000   -0.0000     -0.0000    0.0000
+        -0.0000    0.0000      0.9078    0.0003     -0.0000   -0.0000
+        -0.0000   -0.0000     -0.0000    0.0000      0.9078    0.0003
+
+       54.363         0.908     0.000 dielectric  constant
+ 
+ w=    65.401     0.000
+         0.9367    0.0002     -0.0000   -0.0000     -0.0000    0.0000
+        -0.0000    0.0000      0.9367    0.0002     -0.0000   -0.0000
+        -0.0000   -0.0000     -0.0000    0.0000      0.9367    0.0002
+
+       65.401         0.937     0.000 dielectric  constant
+ 
+ w=    82.382     0.000
+         0.9603    0.0001     -0.0000   -0.0000     -0.0000    0.0000
+        -0.0000    0.0000      0.9603    0.0001     -0.0000   -0.0000
+        -0.0000   -0.0000     -0.0000    0.0000      0.9603    0.0001
+
+       82.382         0.960     0.000 dielectric  constant
+ 
+ w=   111.778     0.000
+         0.9785    0.0000     -0.0000   -0.0000     -0.0000    0.0000
+        -0.0000    0.0000      0.9785    0.0000     -0.0000   -0.0000
+        -0.0000   -0.0000     -0.0000    0.0000      0.9785    0.0000
+
+      111.778         0.979     0.000 dielectric  constant
+ 
+ w=   174.755     0.000
+         0.9912    0.0000     -0.0000   -0.0000     -0.0000    0.0000
+        -0.0000    0.0000      0.9912    0.0000     -0.0000   -0.0000
+        -0.0000   -0.0000     -0.0000    0.0000      0.9912    0.0000
+
+      174.755         0.991     0.000 dielectric  constant
+ 
+  XI_LOCAL:  cpu time      0.0235: real time      0.1499
+
+ 1 + v P,  with REDUCIBLE POLARIZABILTY P=P_0 (1 -(v+f) P_0)^-1
+ -------------------------------------
+ w=     0.000     0.000
+        15.3517    0.0000      0.0000   -0.0000      0.0000   -0.0000
+         0.0000    0.0000     15.3517    0.0000      0.0000   -0.0000
+         0.0000    0.0000      0.0000    0.0000     15.3516    0.0000
+
+        0.000        15.352     0.000 dielectric  constant
+ 
+ w=     0.588     0.000
+        15.7992    0.1593      0.0000   -0.0000      0.0000   -0.0000
+         0.0000    0.0000     15.7992    0.1593      0.0000   -0.0000
+         0.0000    0.0000      0.0000    0.0000     15.7991    0.1593
+
+        0.588        15.799     0.159 dielectric  constant
+ 
+ w=     1.174     0.000
+        17.3904    0.4208      0.0000   -0.0000      0.0000   -0.0000
+         0.0000    0.0000     17.3904    0.4208      0.0000    0.0000
+         0.0000    0.0000      0.0000    0.0000     17.3903    0.4208
+
+        1.174        17.390     0.421 dielectric  constant
+ 
+ w=     1.755     0.000
+        21.6131    1.5435      0.0000    0.0000      0.0000    0.0000
+         0.0000    0.0000     21.6131    1.5435      0.0000    0.0000
+         0.0000    0.0000      0.0000    0.0000     21.6130    1.5435
+
+        1.755        21.613     1.544 dielectric  constant
+ 
+ w=     2.330     0.000
+        27.6401    8.6326      0.0000    0.0000      0.0000    0.0000
+         0.0000    0.0000     27.6401    8.6326      0.0001    0.0000
+         0.0000    0.0000      0.0001    0.0000     27.6400    8.6327
+
+        2.330        27.640     8.633 dielectric  constant
+ 
+ w=     2.898     0.000
+        24.8985   25.1438     -0.0000    0.0001      0.0000    0.0001
+        -0.0000    0.0001     24.8986   25.1438     -0.0000    0.0001
+         0.0000    0.0001     -0.0000    0.0001     24.8982   25.1439
+
+        2.898        24.898    25.144 dielectric  constant
+ 
+ w=     3.457     0.000
+        11.1168   33.7081     -0.0000    0.0000     -0.0000    0.0000
+        -0.0000    0.0000     11.1169   33.7082     -0.0001    0.0000
+        -0.0000    0.0000     -0.0001    0.0000     11.1166   33.7076
+
+        3.457        11.117    33.708 dielectric  constant
+ 
+ w=     4.006     0.000
+        -7.8096   32.2837     -0.0000    0.0000     -0.0000    0.0000
+        -0.0000    0.0000     -7.8096   32.2839     -0.0000    0.0000
+        -0.0000    0.0000     -0.0000    0.0000     -7.8093   32.2834
+
+        4.006        -7.809    32.284 dielectric  constant
+ 
+ w=     4.546     0.000
+       -16.1407   13.1667     -0.0000   -0.0000     -0.0000   -0.0000
+        -0.0000   -0.0000    -16.1408   13.1667     -0.0000   -0.0000
+        -0.0000   -0.0000     -0.0000   -0.0000    -16.1405   13.1667
+
+        4.546       -16.141    13.167 dielectric  constant
+ 
+ w=     5.076     0.000
+        -8.9658    4.3705     -0.0000   -0.0000     -0.0000   -0.0000
+        -0.0000   -0.0000     -8.9658    4.3705      0.0000   -0.0000
+        -0.0000   -0.0000      0.0000   -0.0000     -8.9657    4.3705
+
+        5.076        -8.966     4.371 dielectric  constant
+ 
+ w=     5.597     0.000
+        -3.4472    4.3427     -0.0000    0.0000     -0.0000   -0.0000
+        -0.0000    0.0000     -3.4472    4.3427     -0.0000    0.0000
+        -0.0000   -0.0000     -0.0000    0.0000     -3.4472    4.3426
+
+        5.597        -3.447     4.343 dielectric  constant
+ 
+ w=     6.109     0.000
+        -1.9661    6.2865     -0.0000   -0.0000     -0.0000   -0.0000
+        -0.0000    0.0000     -1.9661    6.2865     -0.0000    0.0000
+        -0.0000   -0.0000     -0.0000    0.0000     -1.9661    6.2863
+
+        6.109        -1.966     6.286 dielectric  constant
+ 
+ w=     6.614     0.000
+        -3.3160    7.4218     -0.0000   -0.0000     -0.0000   -0.0000
+        -0.0000    0.0000     -3.3160    7.4219     -0.0000    0.0000
+        -0.0000   -0.0000     -0.0000    0.0000     -3.3157    7.4217
+
+        6.614        -3.316     7.422 dielectric  constant
+ 
+ w=     7.112     0.000
+        -5.4188    5.5744     -0.0000   -0.0000      0.0000   -0.0000
+        -0.0000    0.0000     -5.4188    5.5744     -0.0000   -0.0000
+         0.0000    0.0000     -0.0000   -0.0000     -5.4186    5.5745
+
+        7.112        -5.419     5.574 dielectric  constant
+ 
+ w=     7.605     0.000
+        -5.3001    3.7043     -0.0000   -0.0000     -0.0000    0.0000
+        -0.0000   -0.0000     -5.3001    3.7043     -0.0000   -0.0000
+        -0.0000    0.0000     -0.0000   -0.0000     -5.3000    3.7044
+
+        7.605        -5.300     3.704 dielectric  constant
+ 
+ w=     8.095     0.000
+        -4.5531    1.6917     -0.0000   -0.0000     -0.0000    0.0000
+        -0.0000    0.0000     -4.5531    1.6917      0.0000   -0.0000
+        -0.0000    0.0000      0.0000   -0.0000     -4.5531    1.6918
+
+        8.095        -4.553     1.692 dielectric  constant
+ 
+ w=     8.583     0.000
+        -3.1739    1.3634     -0.0000   -0.0000     -0.0000   -0.0000
+        -0.0000    0.0000     -3.1739    1.3634     -0.0000   -0.0000
+        -0.0000    0.0000     -0.0000    0.0000     -3.1739    1.3634
+
+        8.583        -3.174     1.363 dielectric  constant
+ 
+ w=     9.071     0.000
+        -2.6059    1.1960     -0.0000   -0.0000     -0.0000   -0.0000
+        -0.0000    0.0000     -2.6059    1.1960     -0.0000   -0.0000
+        -0.0000    0.0000     -0.0000   -0.0000     -2.6058    1.1960
+
+        9.071        -2.606     1.196 dielectric  constant
+ 
+ w=     9.560     0.000
+        -2.1429    1.0195     -0.0000   -0.0000     -0.0000   -0.0000
+        -0.0000    0.0000     -2.1429    1.0195     -0.0000   -0.0000
+        -0.0000    0.0000     -0.0000   -0.0000     -2.1429    1.0195
+
+        9.560        -2.143     1.020 dielectric  constant
+ 
+ w=    10.053     0.000
+        -1.7622    0.9268     -0.0000   -0.0000     -0.0000   -0.0000
+        -0.0000    0.0000     -1.7622    0.9268     -0.0000   -0.0000
+        -0.0000    0.0000     -0.0000    0.0000     -1.7621    0.9269
+
+       10.053        -1.762     0.927 dielectric  constant
+ 
+ w=    10.551     0.000
+        -1.4791    0.9478     -0.0000   -0.0000     -0.0000   -0.0000
+        -0.0000    0.0000     -1.4791    0.9478     -0.0000   -0.0000
+        -0.0000    0.0000     -0.0000    0.0000     -1.4790    0.9478
+
+       10.551        -1.479     0.948 dielectric  constant
+ 
+ w=    11.058     0.000
+        -1.4859    0.7932     -0.0000   -0.0000     -0.0000   -0.0000
+        -0.0000    0.0000     -1.4859    0.7932     -0.0000   -0.0000
+        -0.0000    0.0000     -0.0000    0.0000     -1.4858    0.7933
+
+       11.058        -1.486     0.793 dielectric  constant
+ 
+ w=    11.575     0.000
+        -1.2345    0.5211     -0.0000   -0.0000     -0.0000   -0.0000
+        -0.0000    0.0000     -1.2345    0.5211     -0.0000   -0.0000
+        -0.0000    0.0000     -0.0000    0.0000     -1.2345    0.5211
+
+       11.575        -1.235     0.521 dielectric  constant
+ 
+ w=    12.106     0.000
+        -0.8955    0.3772     -0.0000   -0.0000     -0.0000   -0.0000
+        -0.0000    0.0000     -0.8955    0.3772     -0.0000   -0.0000
+        -0.0000    0.0000     -0.0000   -0.0000     -0.8955    0.3772
+
+       12.106        -0.896     0.377 dielectric  constant
+ 
+ w=    12.654     0.000
+        -0.5970    0.4422     -0.0000   -0.0000     -0.0000   -0.0000
+        -0.0000    0.0000     -0.5970    0.4423     -0.0000   -0.0000
+        -0.0000    0.0000     -0.0000    0.0000     -0.5970    0.4423
+
+       12.654        -0.597     0.442 dielectric  constant
+ 
+ w=    13.221     0.000
+        -0.5156    0.5207     -0.0000   -0.0000     -0.0000   -0.0000
+        -0.0000    0.0000     -0.5156    0.5207     -0.0000    0.0000
+        -0.0000    0.0000     -0.0000    0.0000     -0.5155    0.5207
+
+       13.221        -0.516     0.521 dielectric  constant
+ 
+ w=    13.812     0.000
+        -0.4637    0.4537     -0.0000   -0.0000     -0.0000   -0.0000
+        -0.0000    0.0000     -0.4637    0.4537     -0.0000   -0.0000
+        -0.0000    0.0000     -0.0000   -0.0000     -0.4636    0.4538
+
+       13.812        -0.464     0.454 dielectric  constant
+ 
+ w=    14.433     0.000
+        -0.3631    0.4033     -0.0000   -0.0000     -0.0000   -0.0000
+        -0.0000    0.0000     -0.3631    0.4033     -0.0000   -0.0000
+        -0.0000    0.0000     -0.0000    0.0000     -0.3630    0.4033
+
+       14.433        -0.363     0.403 dielectric  constant
+ 
+ w=    15.087     0.000
+        -0.2851    0.3240     -0.0000   -0.0000     -0.0000   -0.0000
+        -0.0000    0.0000     -0.2851    0.3240     -0.0000   -0.0000
+        -0.0000    0.0000     -0.0000    0.0000     -0.2851    0.3240
+
+       15.087        -0.285     0.324 dielectric  constant
+ 
+ w=    15.782     0.000
+        -0.1422    0.2698     -0.0000   -0.0000     -0.0000   -0.0000
+        -0.0000    0.0000     -0.1422    0.2698     -0.0000   -0.0000
+        -0.0000    0.0000     -0.0000    0.0000     -0.1422    0.2698
+
+       15.782        -0.142     0.270 dielectric  constant
+ 
+ w=    16.525     0.000
+        -0.0613    0.2325     -0.0000   -0.0000     -0.0000   -0.0000
+        -0.0000    0.0000     -0.0613    0.2325     -0.0000   -0.0000
+        -0.0000    0.0000     -0.0000    0.0000     -0.0612    0.2326
+
+       16.525        -0.061     0.233 dielectric  constant
+ 
+ w=    17.323     0.000
+         0.0814    0.2153     -0.0000   -0.0000     -0.0000   -0.0000
+        -0.0000    0.0000      0.0814    0.2153     -0.0000   -0.0000
+        -0.0000    0.0000     -0.0000    0.0000      0.0815    0.2154
+
+       17.323         0.081     0.215 dielectric  constant
+ 
+ w=    18.190     0.000
+         0.1188    0.2313     -0.0000   -0.0000     -0.0000   -0.0000
+        -0.0000    0.0000      0.1188    0.2313     -0.0000   -0.0000
+        -0.0000    0.0000     -0.0000    0.0000      0.1189    0.2314
+
+       18.190         0.119     0.231 dielectric  constant
+ 
+ w=    19.138     0.000
+         0.1687    0.1792     -0.0000   -0.0000     -0.0000   -0.0000
+        -0.0000    0.0000      0.1688    0.1792     -0.0000   -0.0000
+        -0.0000    0.0000     -0.0000    0.0000      0.1687    0.1793
+
+       19.138         0.169     0.179 dielectric  constant
+ 
+ w=    20.182     0.000
+         0.2484    0.1229     -0.0000   -0.0000     -0.0000   -0.0000
+        -0.0000    0.0000      0.2484    0.1229     -0.0000   -0.0000
+        -0.0000    0.0000     -0.0000   -0.0000      0.2484    0.1229
+
+       20.182         0.248     0.123 dielectric  constant
+ 
+ w=    21.343     0.000
+         0.3381    0.0914     -0.0000   -0.0000     -0.0000   -0.0000
+        -0.0000    0.0000      0.3381    0.0914     -0.0000    0.0000
+        -0.0000    0.0000     -0.0000   -0.0000      0.3381    0.0914
+
+       21.343         0.338     0.091 dielectric  constant
+ 
+ w=    22.649     0.000
+         0.4230    0.0700     -0.0000   -0.0000     -0.0000   -0.0000
+        -0.0000    0.0000      0.4230    0.0700     -0.0000    0.0000
+        -0.0000    0.0000     -0.0000   -0.0000      0.4229    0.0700
+
+       22.649         0.423     0.070 dielectric  constant
+ 
+ w=    24.133     0.000
+         0.4906    0.0619     -0.0000   -0.0000     -0.0000   -0.0000
+        -0.0000    0.0000      0.4906    0.0619     -0.0000    0.0000
+        -0.0000    0.0000     -0.0000   -0.0000      0.4905    0.0620
+
+       24.133         0.491     0.062 dielectric  constant
+ 
+ w=    25.839     0.000
+         0.5540    0.0440     -0.0000   -0.0000     -0.0000   -0.0000
+        -0.0000   -0.0000      0.5540    0.0439     -0.0000    0.0000
+        -0.0000    0.0000     -0.0000   -0.0000      0.5538    0.0441
+
+       25.839         0.554     0.044 dielectric  constant
+ 
+ w=    27.827     0.000
+         0.6204    0.0321     -0.0000   -0.0000      0.0000   -0.0000
+         0.0000   -0.0000      0.6204    0.0321     -0.0000   -0.0000
+        -0.0000   -0.0000      0.0000   -0.0000      0.6202    0.0320
+
+       27.827         0.620     0.032 dielectric  constant
+ 
+ w=    30.182     0.000
+         0.6759    0.0245     -0.0000   -0.0000      0.0000   -0.0000
+         0.0000    0.0000      0.6759    0.0246     -0.0000   -0.0000
+        -0.0000   -0.0000      0.0000    0.0000      0.6759    0.0243
+
+       30.182         0.676     0.024 dielectric  constant
+ 
+ w=    33.017     0.000
+         0.7299    0.0109     -0.0000   -0.0000      0.0000    0.0000
+        -0.0000    0.0000      0.7299    0.0109      0.0000   -0.0000
+         0.0000   -0.0000      0.0000    0.0000      0.7301    0.0109
+
+       33.017         0.730     0.011 dielectric  constant
+ 
+ w=    36.506     0.000
+         0.7834    0.0056      0.0000   -0.0000     -0.0000    0.0000
+        -0.0000    0.0000      0.7834    0.0055      0.0000    0.0000
+         0.0000    0.0000     -0.0000    0.0000      0.7834    0.0056
+
+       36.506         0.783     0.006 dielectric  constant
+ 
+ w=    40.904     0.000
+         0.8301    0.0024      0.0000    0.0000     -0.0000   -0.0000
+        -0.0000   -0.0000      0.8301    0.0024     -0.0000   -0.0000
+        -0.0000   -0.0000     -0.0000   -0.0000      0.8301    0.0024
+
+       40.904         0.830     0.002 dielectric  constant
+ 
+ w=    46.625     0.000
+         0.8715    0.0006      0.0000    0.0000      0.0000   -0.0000
+         0.0000   -0.0000      0.8715    0.0006      0.0000    0.0000
+         0.0000    0.0000      0.0000   -0.0000      0.8715    0.0006
+
+       46.625         0.872     0.001 dielectric  constant
+ 
+ w=    54.363     0.000
+         0.9069    0.0004      0.0000    0.0000      0.0000   -0.0000
+         0.0000   -0.0000      0.9069    0.0004      0.0000    0.0000
+         0.0000    0.0000      0.0000   -0.0000      0.9069    0.0004
+
+       54.363         0.907     0.000 dielectric  constant
+ 
+ w=    65.401     0.000
+         0.9363    0.0002      0.0000    0.0000      0.0000   -0.0000
+         0.0000   -0.0000      0.9363    0.0002      0.0000    0.0000
+         0.0000    0.0000      0.0000   -0.0000      0.9363    0.0002
+
+       65.401         0.936     0.000 dielectric  constant
+ 
+ w=    82.382     0.000
+         0.9602    0.0001      0.0000    0.0000      0.0000   -0.0000
+         0.0000   -0.0000      0.9602    0.0001      0.0000    0.0000
+         0.0000    0.0000      0.0000   -0.0000      0.9602    0.0001
+
+       82.382         0.960     0.000 dielectric  constant
+ 
+ w=   111.778     0.000
+         0.9785    0.0000      0.0000    0.0000      0.0000   -0.0000
+         0.0000   -0.0000      0.9785    0.0000      0.0000    0.0000
+         0.0000    0.0000      0.0000   -0.0000      0.9785    0.0000
+
+      111.778         0.978     0.000 dielectric  constant
+ 
+ w=   174.755     0.000
+         0.9912    0.0000      0.0000    0.0000      0.0000   -0.0000
+         0.0000   -0.0000      0.9912    0.0000      0.0000    0.0000
+         0.0000    0.0000      0.0000   -0.0000      0.9912    0.0000
+
+      174.755         0.991     0.000 dielectric  constant
+ 
+  XI_RED_T:  cpu time      0.0025: real time      0.0026
+
+ INVERSE MACROSCOPIC DIELECTRIC TENSOR (including local field effects in RPA (Hartree))
+ -------------------------------------
+ w=     0.000     0.000
+        15.3517    0.0000      0.0000   -0.0000      0.0000   -0.0000
+         0.0000    0.0000     15.3517    0.0000      0.0000   -0.0000
+         0.0000    0.0000      0.0000    0.0000     15.3516    0.0000
+
+        0.000        15.352     0.000 dielectric  constant
+ 
+ w=     0.588     0.000
+        15.7992    0.1593      0.0000   -0.0000      0.0000   -0.0000
+         0.0000    0.0000     15.7992    0.1593      0.0000   -0.0000
+         0.0000    0.0000      0.0000    0.0000     15.7991    0.1593
+
+        0.588        15.799     0.159 dielectric  constant
+ 
+ w=     1.174     0.000
+        17.3904    0.4208      0.0000   -0.0000      0.0000   -0.0000
+         0.0000    0.0000     17.3904    0.4208      0.0000    0.0000
+         0.0000    0.0000      0.0000    0.0000     17.3903    0.4208
+
+        1.174        17.390     0.421 dielectric  constant
+ 
+ w=     1.755     0.000
+        21.6131    1.5435      0.0000    0.0000      0.0000    0.0000
+         0.0000    0.0000     21.6131    1.5435      0.0000    0.0000
+         0.0000    0.0000      0.0000    0.0000     21.6130    1.5435
+
+        1.755        21.613     1.544 dielectric  constant
+ 
+ w=     2.330     0.000
+        27.6401    8.6326      0.0000    0.0000      0.0000    0.0000
+         0.0000    0.0000     27.6401    8.6326      0.0000    0.0000
+         0.0000    0.0000      0.0000    0.0000     27.6400    8.6327
+
+        2.330        27.640     8.633 dielectric  constant
+ 
+ w=     2.898     0.000
+        24.8985   25.1438     -0.0000    0.0000      0.0000    0.0000
+        -0.0000    0.0000     24.8986   25.1438     -0.0000    0.0000
+         0.0000    0.0000     -0.0000    0.0000     24.8982   25.1439
+
+        2.898        24.898    25.144 dielectric  constant
+ 
+ w=     3.457     0.000
+        11.1168   33.7081     -0.0000    0.0000     -0.0000    0.0000
+        -0.0000    0.0000     11.1169   33.7082     -0.0000    0.0000
+        -0.0000    0.0000     -0.0000    0.0000     11.1166   33.7076
+
+        3.457        11.117    33.708 dielectric  constant
+ 
+ w=     4.006     0.000
+        -7.8096   32.2837     -0.0000    0.0000     -0.0000    0.0000
+        -0.0000    0.0000     -7.8096   32.2839     -0.0000    0.0000
+        -0.0000    0.0000     -0.0000    0.0000     -7.8093   32.2834
+
+        4.006        -7.809    32.284 dielectric  constant
+ 
+ w=     4.546     0.000
+       -16.1407   13.1667     -0.0000   -0.0000     -0.0000   -0.0000
+        -0.0000   -0.0000    -16.1408   13.1667     -0.0000   -0.0000
+        -0.0000   -0.0000     -0.0000   -0.0000    -16.1405   13.1667
+
+        4.546       -16.141    13.167 dielectric  constant
+ 
+ w=     5.076     0.000
+        -8.9658    4.3705     -0.0000   -0.0000     -0.0000   -0.0000
+        -0.0000   -0.0000     -8.9658    4.3705      0.0000   -0.0000
+        -0.0000   -0.0000      0.0000   -0.0000     -8.9657    4.3705
+
+        5.076        -8.966     4.371 dielectric  constant
+ 
+ w=     5.597     0.000
+        -3.4472    4.3427     -0.0000    0.0000     -0.0000   -0.0000
+        -0.0000    0.0000     -3.4472    4.3427     -0.0000    0.0000
+        -0.0000   -0.0000     -0.0000    0.0000     -3.4472    4.3426
+
+        5.597        -3.447     4.343 dielectric  constant
+ 
+ w=     6.109     0.000
+        -1.9661    6.2865     -0.0000   -0.0000     -0.0000   -0.0000
+        -0.0000    0.0000     -1.9661    6.2865     -0.0000    0.0000
+        -0.0000   -0.0000     -0.0000    0.0000     -1.9661    6.2863
+
+        6.109        -1.966     6.286 dielectric  constant
+ 
+ w=     6.614     0.000
+        -3.3160    7.4218     -0.0000   -0.0000     -0.0000   -0.0000
+        -0.0000    0.0000     -3.3160    7.4219     -0.0000    0.0000
+        -0.0000   -0.0000     -0.0000    0.0000     -3.3157    7.4217
+
+        6.614        -3.316     7.422 dielectric  constant
+ 
+ w=     7.112     0.000
+        -5.4188    5.5744     -0.0000   -0.0000      0.0000   -0.0000
+        -0.0000    0.0000     -5.4188    5.5744     -0.0000   -0.0000
+         0.0000    0.0000     -0.0000   -0.0000     -5.4186    5.5745
+
+        7.112        -5.419     5.574 dielectric  constant
+ 
+ w=     7.605     0.000
+        -5.3001    3.7043     -0.0000   -0.0000     -0.0000    0.0000
+        -0.0000   -0.0000     -5.3001    3.7043     -0.0000   -0.0000
+        -0.0000    0.0000     -0.0000   -0.0000     -5.3000    3.7044
+
+        7.605        -5.300     3.704 dielectric  constant
+ 
+ w=     8.095     0.000
+        -4.5531    1.6917     -0.0000   -0.0000     -0.0000    0.0000
+        -0.0000    0.0000     -4.5531    1.6917      0.0000   -0.0000
+        -0.0000    0.0000      0.0000   -0.0000     -4.5531    1.6918
+
+        8.095        -4.553     1.692 dielectric  constant
+ 
+ w=     8.583     0.000
+        -3.1739    1.3634     -0.0000   -0.0000     -0.0000   -0.0000
+        -0.0000    0.0000     -3.1739    1.3634     -0.0000   -0.0000
+        -0.0000    0.0000     -0.0000    0.0000     -3.1739    1.3634
+
+        8.583        -3.174     1.363 dielectric  constant
+ 
+ w=     9.071     0.000
+        -2.6059    1.1960     -0.0000   -0.0000     -0.0000   -0.0000
+        -0.0000    0.0000     -2.6059    1.1960     -0.0000   -0.0000
+        -0.0000    0.0000     -0.0000   -0.0000     -2.6058    1.1960
+
+        9.071        -2.606     1.196 dielectric  constant
+ 
+ w=     9.560     0.000
+        -2.1429    1.0195     -0.0000   -0.0000     -0.0000   -0.0000
+        -0.0000    0.0000     -2.1429    1.0195     -0.0000   -0.0000
+        -0.0000    0.0000     -0.0000   -0.0000     -2.1429    1.0195
+
+        9.560        -2.143     1.020 dielectric  constant
+ 
+ w=    10.053     0.000
+        -1.7622    0.9268     -0.0000   -0.0000     -0.0000   -0.0000
+        -0.0000    0.0000     -1.7622    0.9268     -0.0000   -0.0000
+        -0.0000    0.0000     -0.0000    0.0000     -1.7621    0.9269
+
+       10.053        -1.762     0.927 dielectric  constant
+ 
+ w=    10.551     0.000
+        -1.4791    0.9478     -0.0000   -0.0000     -0.0000   -0.0000
+        -0.0000    0.0000     -1.4791    0.9478     -0.0000   -0.0000
+        -0.0000    0.0000     -0.0000    0.0000     -1.4790    0.9478
+
+       10.551        -1.479     0.948 dielectric  constant
+ 
+ w=    11.058     0.000
+        -1.4859    0.7932     -0.0000   -0.0000     -0.0000   -0.0000
+        -0.0000    0.0000     -1.4859    0.7932     -0.0000   -0.0000
+        -0.0000    0.0000     -0.0000    0.0000     -1.4858    0.7933
+
+       11.058        -1.486     0.793 dielectric  constant
+ 
+ w=    11.575     0.000
+        -1.2345    0.5211     -0.0000   -0.0000     -0.0000   -0.0000
+        -0.0000    0.0000     -1.2345    0.5211     -0.0000   -0.0000
+        -0.0000    0.0000     -0.0000    0.0000     -1.2345    0.5211
+
+       11.575        -1.235     0.521 dielectric  constant
+ 
+ w=    12.106     0.000
+        -0.8955    0.3772     -0.0000   -0.0000     -0.0000   -0.0000
+        -0.0000    0.0000     -0.8955    0.3772     -0.0000   -0.0000
+        -0.0000    0.0000     -0.0000   -0.0000     -0.8955    0.3772
+
+       12.106        -0.896     0.377 dielectric  constant
+ 
+ w=    12.654     0.000
+        -0.5970    0.4422     -0.0000   -0.0000     -0.0000   -0.0000
+        -0.0000    0.0000     -0.5970    0.4423     -0.0000   -0.0000
+        -0.0000    0.0000     -0.0000    0.0000     -0.5970    0.4423
+
+       12.654        -0.597     0.442 dielectric  constant
+ 
+ w=    13.221     0.000
+        -0.5156    0.5207     -0.0000   -0.0000     -0.0000   -0.0000
+        -0.0000    0.0000     -0.5156    0.5207     -0.0000    0.0000
+        -0.0000    0.0000     -0.0000    0.0000     -0.5155    0.5207
+
+       13.221        -0.516     0.521 dielectric  constant
+ 
+ w=    13.812     0.000
+        -0.4637    0.4537     -0.0000   -0.0000     -0.0000   -0.0000
+        -0.0000    0.0000     -0.4637    0.4537     -0.0000   -0.0000
+        -0.0000    0.0000     -0.0000   -0.0000     -0.4636    0.4538
+
+       13.812        -0.464     0.454 dielectric  constant
+ 
+ w=    14.433     0.000
+        -0.3631    0.4033     -0.0000   -0.0000     -0.0000   -0.0000
+        -0.0000    0.0000     -0.3631    0.4033     -0.0000   -0.0000
+        -0.0000    0.0000     -0.0000    0.0000     -0.3630    0.4033
+
+       14.433        -0.363     0.403 dielectric  constant
+ 
+ w=    15.087     0.000
+        -0.2851    0.3240     -0.0000   -0.0000     -0.0000   -0.0000
+        -0.0000    0.0000     -0.2851    0.3240     -0.0000   -0.0000
+        -0.0000    0.0000     -0.0000    0.0000     -0.2851    0.3240
+
+       15.087        -0.285     0.324 dielectric  constant
+ 
+ w=    15.782     0.000
+        -0.1422    0.2698     -0.0000   -0.0000     -0.0000   -0.0000
+        -0.0000    0.0000     -0.1422    0.2698     -0.0000   -0.0000
+        -0.0000    0.0000     -0.0000    0.0000     -0.1422    0.2698
+
+       15.782        -0.142     0.270 dielectric  constant
+ 
+ w=    16.525     0.000
+        -0.0613    0.2325     -0.0000   -0.0000     -0.0000   -0.0000
+        -0.0000    0.0000     -0.0613    0.2325     -0.0000   -0.0000
+        -0.0000    0.0000     -0.0000    0.0000     -0.0612    0.2326
+
+       16.525        -0.061     0.233 dielectric  constant
+ 
+ w=    17.323     0.000
+         0.0814    0.2153     -0.0000   -0.0000     -0.0000   -0.0000
+        -0.0000    0.0000      0.0814    0.2153     -0.0000   -0.0000
+        -0.0000    0.0000     -0.0000    0.0000      0.0815    0.2154
+
+       17.323         0.081     0.215 dielectric  constant
+ 
+ w=    18.190     0.000
+         0.1188    0.2313     -0.0000   -0.0000     -0.0000   -0.0000
+        -0.0000    0.0000      0.1188    0.2313     -0.0000   -0.0000
+        -0.0000    0.0000     -0.0000    0.0000      0.1189    0.2314
+
+       18.190         0.119     0.231 dielectric  constant
+ 
+ w=    19.138     0.000
+         0.1687    0.1792     -0.0000   -0.0000     -0.0000   -0.0000
+        -0.0000    0.0000      0.1688    0.1792     -0.0000   -0.0000
+        -0.0000    0.0000     -0.0000    0.0000      0.1687    0.1793
+
+       19.138         0.169     0.179 dielectric  constant
+ 
+ w=    20.182     0.000
+         0.2484    0.1229     -0.0000   -0.0000     -0.0000   -0.0000
+        -0.0000    0.0000      0.2484    0.1229     -0.0000   -0.0000
+        -0.0000    0.0000     -0.0000   -0.0000      0.2484    0.1229
+
+       20.182         0.248     0.123 dielectric  constant
+ 
+ w=    21.343     0.000
+         0.3381    0.0914     -0.0000   -0.0000     -0.0000   -0.0000
+        -0.0000    0.0000      0.3381    0.0914     -0.0000    0.0000
+        -0.0000    0.0000     -0.0000   -0.0000      0.3381    0.0914
+
+       21.343         0.338     0.091 dielectric  constant
+ 
+ w=    22.649     0.000
+         0.4230    0.0700     -0.0000   -0.0000     -0.0000   -0.0000
+        -0.0000    0.0000      0.4230    0.0700     -0.0000    0.0000
+        -0.0000    0.0000     -0.0000   -0.0000      0.4229    0.0700
+
+       22.649         0.423     0.070 dielectric  constant
+ 
+ w=    24.133     0.000
+         0.4906    0.0619     -0.0000   -0.0000     -0.0000   -0.0000
+        -0.0000    0.0000      0.4906    0.0619     -0.0000    0.0000
+        -0.0000    0.0000     -0.0000   -0.0000      0.4905    0.0620
+
+       24.133         0.491     0.062 dielectric  constant
+ 
+ w=    25.839     0.000
+         0.5540    0.0440     -0.0000   -0.0000     -0.0000   -0.0000
+        -0.0000   -0.0000      0.5540    0.0439     -0.0000    0.0000
+        -0.0000    0.0000     -0.0000   -0.0000      0.5538    0.0441
+
+       25.839         0.554     0.044 dielectric  constant
+ 
+ w=    27.827     0.000
+         0.6204    0.0321     -0.0000   -0.0000      0.0000   -0.0000
+         0.0000   -0.0000      0.6204    0.0321     -0.0000   -0.0000
+        -0.0000   -0.0000      0.0000   -0.0000      0.6202    0.0320
+
+       27.827         0.620     0.032 dielectric  constant
+ 
+ w=    30.182     0.000
+         0.6759    0.0245     -0.0000   -0.0000      0.0000   -0.0000
+         0.0000    0.0000      0.6759    0.0246     -0.0000   -0.0000
+        -0.0000   -0.0000      0.0000    0.0000      0.6759    0.0243
+
+       30.182         0.676     0.024 dielectric  constant
+ 
+ w=    33.017     0.000
+         0.7299    0.0109     -0.0000   -0.0000      0.0000    0.0000
+        -0.0000    0.0000      0.7299    0.0109      0.0000   -0.0000
+         0.0000   -0.0000      0.0000    0.0000      0.7301    0.0109
+
+       33.017         0.730     0.011 dielectric  constant
+ 
+ w=    36.506     0.000
+         0.7834    0.0056      0.0000   -0.0000     -0.0000    0.0000
+        -0.0000    0.0000      0.7834    0.0055      0.0000    0.0000
+         0.0000    0.0000     -0.0000    0.0000      0.7834    0.0056
+
+       36.506         0.783     0.006 dielectric  constant
+ 
+ w=    40.904     0.000
+         0.8301    0.0024      0.0000    0.0000     -0.0000   -0.0000
+        -0.0000   -0.0000      0.8301    0.0024     -0.0000   -0.0000
+        -0.0000   -0.0000     -0.0000   -0.0000      0.8301    0.0024
+
+       40.904         0.830     0.002 dielectric  constant
+ 
+ w=    46.625     0.000
+         0.8715    0.0006      0.0000    0.0000      0.0000   -0.0000
+         0.0000   -0.0000      0.8715    0.0006      0.0000    0.0000
+         0.0000    0.0000      0.0000   -0.0000      0.8715    0.0006
+
+       46.625         0.872     0.001 dielectric  constant
+ 
+ w=    54.363     0.000
+         0.9069    0.0004      0.0000    0.0000      0.0000   -0.0000
+         0.0000   -0.0000      0.9069    0.0004      0.0000    0.0000
+         0.0000    0.0000      0.0000   -0.0000      0.9069    0.0004
+
+       54.363         0.907     0.000 dielectric  constant
+ 
+ w=    65.401     0.000
+         0.9363    0.0002      0.0000    0.0000      0.0000   -0.0000
+         0.0000   -0.0000      0.9363    0.0002      0.0000    0.0000
+         0.0000    0.0000      0.0000   -0.0000      0.9363    0.0002
+
+       65.401         0.936     0.000 dielectric  constant
+ 
+ w=    82.382     0.000
+         0.9602    0.0001      0.0000    0.0000      0.0000   -0.0000
+         0.0000   -0.0000      0.9602    0.0001      0.0000    0.0000
+         0.0000    0.0000      0.0000   -0.0000      0.9602    0.0001
+
+       82.382         0.960     0.000 dielectric  constant
+ 
+ w=   111.778     0.000
+         0.9785    0.0000      0.0000    0.0000      0.0000   -0.0000
+         0.0000   -0.0000      0.9785    0.0000      0.0000    0.0000
+         0.0000    0.0000      0.0000   -0.0000      0.9785    0.0000
+
+      111.778         0.978     0.000 dielectric  constant
+ 
+ w=   174.755     0.000
+         0.9912    0.0000      0.0000    0.0000      0.0000   -0.0000
+         0.0000   -0.0000      0.9912    0.0000      0.0000    0.0000
+         0.0000    0.0000      0.0000   -0.0000      0.9912    0.0000
+
+      174.755         0.991     0.000 dielectric  constant
+ 
+   XI_TO_W:  cpu time      0.0021: real time      0.0022
+   CHI_SYM:  cpu time      0.0189: real time      0.0190
+
+ screened Coulomb potential
+ -------------------------------------
+ w=     0.000     0.000
+        -0.9349   -0.0000      0.0000   -0.0000      0.0000   -0.0000
+         0.0000    0.0000     -0.9349   -0.0000      0.0000   -0.0000
+         0.0000    0.0000      0.0000    0.0000     -0.9349   -0.0000
+
+        0.000        -0.935    -0.000 dielectric  constant
+ 
+ w=     0.588     0.000
+        -0.9367   -0.0006      0.0000   -0.0000      0.0000   -0.0000
+         0.0000    0.0000     -0.9367   -0.0006      0.0000   -0.0000
+         0.0000    0.0000      0.0000    0.0000     -0.9367   -0.0006
+
+        0.588        -0.937    -0.001 dielectric  constant
+ 
+ w=     1.174     0.000
+        -0.9425   -0.0014      0.0000   -0.0000      0.0000   -0.0000
+         0.0000    0.0000     -0.9425   -0.0014      0.0000    0.0000
+         0.0000    0.0000      0.0000    0.0000     -0.9425   -0.0014
+
+        1.174        -0.943    -0.001 dielectric  constant
+ 
+ w=     1.755     0.000
+        -0.9540   -0.0033      0.0000    0.0000      0.0000    0.0000
+         0.0000    0.0000     -0.9540   -0.0033      0.0000    0.0000
+         0.0000    0.0000      0.0000    0.0000     -0.9540   -0.0033
+
+        1.755        -0.954    -0.003 dielectric  constant
+ 
+ w=     2.330     0.000
+        -0.9670   -0.0103      0.0000    0.0000      0.0000    0.0000
+         0.0000    0.0000     -0.9670   -0.0103      0.0000    0.0000
+         0.0000    0.0000      0.0000    0.0000     -0.9670   -0.0103
+
+        2.330        -0.967    -0.010 dielectric  constant
+ 
+ w=     2.898     0.000
+        -0.9801   -0.0201     -0.0000    0.0000      0.0000    0.0000
+        -0.0000    0.0000     -0.9801   -0.0201     -0.0000    0.0000
+         0.0000    0.0000     -0.0000    0.0000     -0.9801   -0.0201
+
+        2.898        -0.980    -0.020 dielectric  constant
+ 
+ w=     3.457     0.000
+        -0.9912   -0.0268     -0.0000    0.0000     -0.0000    0.0000
+        -0.0000    0.0000     -0.9912   -0.0268     -0.0000    0.0000
+        -0.0000    0.0000     -0.0000    0.0000     -0.9912   -0.0268
+
+        3.457        -0.991    -0.027 dielectric  constant
+ 
+ w=     4.006     0.000
+        -1.0071   -0.0293     -0.0000    0.0000     -0.0000    0.0000
+        -0.0000    0.0000     -1.0071   -0.0293     -0.0000    0.0000
+        -0.0000    0.0000     -0.0000    0.0000     -1.0071   -0.0293
+
+        4.006        -1.007    -0.029 dielectric  constant
+ 
+ w=     4.546     0.000
+        -1.0372   -0.0303     -0.0000   -0.0000     -0.0000   -0.0000
+        -0.0000   -0.0000     -1.0372   -0.0303     -0.0000   -0.0000
+        -0.0000   -0.0000     -0.0000   -0.0000     -1.0372   -0.0303
+
+        4.546        -1.037    -0.030 dielectric  constant
+ 
+ w=     5.076     0.000
+        -1.0901   -0.0439     -0.0000   -0.0000     -0.0000   -0.0000
+        -0.0000   -0.0000     -1.0901   -0.0439      0.0000   -0.0000
+        -0.0000   -0.0000      0.0000   -0.0000     -1.0901   -0.0439
+
+        5.076        -1.090    -0.044 dielectric  constant
+ 
+ w=     5.597     0.000
+        -1.1121   -0.1413     -0.0000    0.0000     -0.0000   -0.0000
+        -0.0000    0.0000     -1.1121   -0.1413     -0.0000    0.0000
+        -0.0000   -0.0000     -0.0000    0.0000     -1.1121   -0.1413
+
+        5.597        -1.112    -0.141 dielectric  constant
+ 
+ w=     6.109     0.000
+        -1.0453   -0.1449     -0.0000   -0.0000     -0.0000   -0.0000
+        -0.0000    0.0000     -1.0453   -0.1449     -0.0000    0.0000
+        -0.0000   -0.0000     -0.0000    0.0000     -1.0453   -0.1449
+
+        6.109        -1.045    -0.145 dielectric  constant
+ 
+ w=     6.614     0.000
+        -1.0502   -0.1123     -0.0000   -0.0000     -0.0000   -0.0000
+        -0.0000    0.0000     -1.0502   -0.1123     -0.0000    0.0000
+        -0.0000   -0.0000     -0.0000    0.0000     -1.0502   -0.1123
+
+        6.614        -1.050    -0.112 dielectric  constant
+ 
+ w=     7.112     0.000
+        -1.0897   -0.0922     -0.0000   -0.0000      0.0000   -0.0000
+        -0.0000    0.0000     -1.0897   -0.0922     -0.0000   -0.0000
+         0.0000    0.0000     -0.0000   -0.0000     -1.0897   -0.0922
+
+        7.112        -1.090    -0.092 dielectric  constant
+ 
+ w=     7.605     0.000
+        -1.1268   -0.0886     -0.0000   -0.0000     -0.0000    0.0000
+        -0.0000   -0.0000     -1.1268   -0.0886     -0.0000   -0.0000
+        -0.0000    0.0000     -0.0000   -0.0000     -1.1268   -0.0886
+
+        7.605        -1.127    -0.089 dielectric  constant
+ 
+ w=     8.095     0.000
+        -1.1930   -0.0717     -0.0000   -0.0000     -0.0000    0.0000
+        -0.0000    0.0000     -1.1930   -0.0717      0.0000   -0.0000
+        -0.0000    0.0000      0.0000   -0.0000     -1.1930   -0.0717
+
+        8.095        -1.193    -0.072 dielectric  constant
+ 
+ w=     8.583     0.000
+        -1.2660   -0.1143     -0.0000   -0.0000     -0.0000   -0.0000
+        -0.0000    0.0000     -1.2660   -0.1143     -0.0000   -0.0000
+        -0.0000    0.0000     -0.0000    0.0000     -1.2660   -0.1143
+
+        8.583        -1.266    -0.114 dielectric  constant
+ 
+ w=     9.071     0.000
+        -1.3170   -0.1455     -0.0000   -0.0000     -0.0000   -0.0000
+        -0.0000    0.0000     -1.3170   -0.1455     -0.0000   -0.0000
+        -0.0000    0.0000     -0.0000   -0.0000     -1.3170   -0.1455
+
+        9.071        -1.317    -0.145 dielectric  constant
+ 
+ w=     9.560     0.000
+        -1.3805   -0.1810     -0.0000   -0.0000     -0.0000   -0.0000
+        -0.0000    0.0000     -1.3805   -0.1810     -0.0000   -0.0000
+        -0.0000    0.0000     -0.0000   -0.0000     -1.3805   -0.1810
+
+        9.560        -1.381    -0.181 dielectric  constant
+ 
+ w=    10.053     0.000
+        -1.4445   -0.2338     -0.0000   -0.0000     -0.0000   -0.0000
+        -0.0000    0.0000     -1.4445   -0.2338     -0.0000   -0.0000
+        -0.0000    0.0000     -0.0000    0.0000     -1.4445   -0.2338
+
+       10.053        -1.445    -0.234 dielectric  constant
+ 
+ w=    10.551     0.000
+        -1.4793   -0.3071     -0.0000   -0.0000     -0.0000   -0.0000
+        -0.0000    0.0000     -1.4793   -0.3071     -0.0000   -0.0000
+        -0.0000    0.0000     -0.0000    0.0000     -1.4793   -0.3071
+
+       10.551        -1.479    -0.307 dielectric  constant
+ 
+ w=    11.058     0.000
+        -1.5237   -0.2796     -0.0000   -0.0000     -0.0000   -0.0000
+        -0.0000    0.0000     -1.5237   -0.2796     -0.0000   -0.0000
+        -0.0000    0.0000     -0.0000    0.0000     -1.5237   -0.2796
+
+       11.058        -1.524    -0.280 dielectric  constant
+ 
+ w=    11.575     0.000
+        -1.6876   -0.2902     -0.0000   -0.0000     -0.0000   -0.0000
+        -0.0000    0.0000     -1.6875   -0.2902     -0.0000   -0.0000
+        -0.0000    0.0000     -0.0000    0.0000     -1.6875   -0.2902
+
+       11.575        -1.688    -0.290 dielectric  constant
+ 
+ w=    12.106     0.000
+        -1.9484   -0.3995     -0.0000   -0.0000     -0.0000   -0.0000
+        -0.0000    0.0000     -1.9484   -0.3995     -0.0000   -0.0000
+        -0.0000    0.0000     -0.0000   -0.0000     -1.9484   -0.3995
+
+       12.106        -1.948    -0.399 dielectric  constant
+ 
+ w=    12.654     0.000
+        -2.0815   -0.8012     -0.0000   -0.0000     -0.0000   -0.0000
+        -0.0000    0.0000     -2.0815   -0.8012     -0.0000   -0.0000
+        -0.0000    0.0000     -0.0000    0.0000     -2.0815   -0.8012
+
+       12.654        -2.082    -0.801 dielectric  constant
+ 
+ w=    13.221     0.000
+        -1.9603   -0.9698     -0.0000   -0.0000     -0.0000   -0.0000
+        -0.0000    0.0000     -1.9603   -0.9698     -0.0000    0.0000
+        -0.0000    0.0000     -0.0000    0.0000     -1.9602   -0.9698
+
+       13.221        -1.960    -0.970 dielectric  constant
+ 
+ w=    13.812     0.000
+        -2.1017   -1.0781     -0.0000   -0.0000     -0.0000   -0.0000
+        -0.0000    0.0000     -2.1017   -1.0781     -0.0000   -0.0000
+        -0.0000    0.0000     -0.0000   -0.0000     -2.1016   -1.0782
+
+       13.812        -2.102    -1.078 dielectric  constant
+ 
+ w=    14.433     0.000
+        -2.2330   -1.3696     -0.0000   -0.0000     -0.0000   -0.0000
+        -0.0000    0.0000     -2.2330   -1.3696     -0.0000   -0.0000
+        -0.0000    0.0000     -0.0000    0.0000     -2.2329   -1.3697
+
+       14.433        -2.233    -1.370 dielectric  constant
+ 
+ w=    15.087     0.000
+        -2.5307   -1.7394     -0.0000   -0.0000     -0.0000   -0.0000
+        -0.0000    0.0000     -2.5307   -1.7394     -0.0000   -0.0000
+        -0.0000    0.0000     -0.0000    0.0000     -2.5306   -1.7396
+
+       15.087        -2.531    -1.739 dielectric  constant
+ 
+ w=    15.782     0.000
+        -2.5293   -2.9005     -0.0000   -0.0000     -0.0000   -0.0000
+        -0.0000    0.0000     -2.5294   -2.9004     -0.0000   -0.0000
+        -0.0000    0.0000     -0.0000    0.0000     -2.5289   -2.9007
+
+       15.782        -2.529    -2.901 dielectric  constant
+ 
+ w=    16.525     0.000
+        -2.0596   -4.0213     -0.0000   -0.0000     -0.0000   -0.0000
+        -0.0000    0.0000     -2.0598   -4.0213     -0.0000   -0.0000
+        -0.0000    0.0000     -0.0000    0.0000     -2.0587   -4.0209
+
+       16.525        -2.059    -4.021 dielectric  constant
+ 
+ w=    17.323     0.000
+         0.5364   -4.0631     -0.0000   -0.0000     -0.0000   -0.0000
+        -0.0000    0.0000      0.5363   -4.0634     -0.0000   -0.0000
+        -0.0000    0.0000     -0.0000    0.0000      0.5365   -4.0620
+
+       17.323         0.536    -4.063 dielectric  constant
+ 
+ w=    18.190     0.000
+         0.7573   -3.4207     -0.0000   -0.0000     -0.0000   -0.0000
+        -0.0000    0.0000      0.7574   -3.4210     -0.0000   -0.0000
+        -0.0000    0.0000     -0.0000    0.0000      0.7564   -3.4195
+
+       18.190         0.757    -3.420 dielectric  constant
+ 
+ w=    19.138     0.000
+         1.7851   -2.9576     -0.0000   -0.0000     -0.0000   -0.0000
+        -0.0000    0.0000      1.7854   -2.9576     -0.0000   -0.0000
+        -0.0000    0.0000     -0.0000    0.0000      1.7837   -2.9580
+
+       19.138         1.785    -2.958 dielectric  constant
+ 
+ w=    20.182     0.000
+         2.2343   -1.5998     -0.0000   -0.0000     -0.0000   -0.0000
+        -0.0000    0.0000      2.2344   -1.5996     -0.0000   -0.0000
+        -0.0000    0.0000     -0.0000   -0.0000      2.2340   -1.6006
+
+       20.182         2.234    -1.600 dielectric  constant
+ 
+ w=    21.343     0.000
+         1.7563   -0.7448     -0.0000   -0.0000     -0.0000   -0.0000
+        -0.0000    0.0000      1.7564   -0.7448     -0.0000    0.0000
+        -0.0000    0.0000     -0.0000   -0.0000      1.7564   -0.7453
+
+       21.343         1.756    -0.745 dielectric  constant
+ 
+ w=    22.649     0.000
+         1.3012   -0.3807     -0.0000   -0.0000     -0.0000   -0.0000
+        -0.0000    0.0000      1.3012   -0.3807     -0.0000    0.0000
+        -0.0000    0.0000     -0.0000   -0.0000      1.3013   -0.3811
+
+       22.649         1.301    -0.381 dielectric  constant
+ 
+ w=    24.133     0.000
+         1.0064   -0.2532     -0.0000   -0.0000     -0.0000   -0.0000
+        -0.0000    0.0000      1.0064   -0.2532     -0.0000    0.0000
+        -0.0000    0.0000     -0.0000   -0.0000      1.0065   -0.2536
+
+       24.133         1.006    -0.253 dielectric  constant
+ 
+ w=    25.839     0.000
+         0.7938   -0.1423     -0.0000   -0.0000     -0.0000   -0.0000
+        -0.0000   -0.0000      0.7937   -0.1423     -0.0000    0.0000
+        -0.0000    0.0000     -0.0000   -0.0000      0.7942   -0.1427
+
+       25.839         0.794    -0.142 dielectric  constant
+ 
+ w=    27.827     0.000
+         0.6076   -0.0832     -0.0000   -0.0000      0.0000   -0.0000
+         0.0000   -0.0000      0.6075   -0.0832     -0.0000   -0.0000
+        -0.0000   -0.0000      0.0000   -0.0000      0.6082   -0.0831
+
+       27.827         0.608    -0.083 dielectric  constant
+ 
+ w=    30.182     0.000
+         0.4775   -0.0536     -0.0000   -0.0000      0.0000   -0.0000
+         0.0000    0.0000      0.4775   -0.0537     -0.0000   -0.0000
+        -0.0000   -0.0000      0.0000    0.0000      0.4777   -0.0530
+
+       30.182         0.478    -0.053 dielectric  constant
+ 
+ w=    33.017     0.000
+         0.3697   -0.0205     -0.0000   -0.0000      0.0000    0.0000
+        -0.0000    0.0000      0.3697   -0.0205      0.0000   -0.0000
+         0.0000   -0.0000      0.0000    0.0000      0.3694   -0.0204
+
+       33.017         0.370    -0.020 dielectric  constant
+ 
+ w=    36.506     0.000
+         0.2764   -0.0091      0.0000   -0.0000     -0.0000    0.0000
+        -0.0000    0.0000      0.2765   -0.0090      0.0000    0.0000
+         0.0000    0.0000     -0.0000    0.0000      0.2764   -0.0091
+
+       36.506         0.276    -0.009 dielectric  constant
+ 
+ w=    40.904     0.000
+         0.2046   -0.0034      0.0000    0.0000     -0.0000   -0.0000
+        -0.0000   -0.0000      0.2046   -0.0034     -0.0000   -0.0000
+        -0.0000   -0.0000     -0.0000   -0.0000      0.2046   -0.0034
+
+       40.904         0.205    -0.003 dielectric  constant
+ 
+ w=    46.625     0.000
+         0.1474   -0.0008      0.0000    0.0000      0.0000   -0.0000
+         0.0000   -0.0000      0.1474   -0.0008      0.0000    0.0000
+         0.0000    0.0000      0.0000   -0.0000      0.1474   -0.0008
+
+       46.625         0.147    -0.001 dielectric  constant
+ 
+ w=    54.363     0.000
+         0.1026   -0.0004      0.0000    0.0000      0.0000   -0.0000
+         0.0000   -0.0000      0.1026   -0.0004      0.0000    0.0000
+         0.0000    0.0000      0.0000   -0.0000      0.1026   -0.0004
+
+       54.363         0.103    -0.000 dielectric  constant
+ 
+ w=    65.401     0.000
+         0.0680   -0.0002      0.0000    0.0000      0.0000   -0.0000
+         0.0000   -0.0000      0.0680   -0.0002      0.0000    0.0000
+         0.0000    0.0000      0.0000   -0.0000      0.0680   -0.0002
+
+       65.401         0.068    -0.000 dielectric  constant
+ 
+ w=    82.382     0.000
+         0.0415   -0.0001      0.0000    0.0000      0.0000   -0.0000
+         0.0000   -0.0000      0.0415   -0.0001      0.0000    0.0000
+         0.0000    0.0000      0.0000   -0.0000      0.0415   -0.0001
+
+       82.382         0.041    -0.000 dielectric  constant
+ 
+ w=   111.778     0.000
+         0.0220   -0.0000      0.0000    0.0000      0.0000   -0.0000
+         0.0000   -0.0000      0.0220   -0.0000      0.0000    0.0000
+         0.0000    0.0000      0.0000   -0.0000      0.0220   -0.0000
+
+      111.778         0.022    -0.000 dielectric  constant
+ 
+ w=   174.755     0.000
+         0.0089   -0.0000      0.0000    0.0000      0.0000   -0.0000
+         0.0000   -0.0000      0.0089   -0.0000      0.0000    0.0000
+         0.0000    0.0000      0.0000   -0.0000      0.0089   -0.0000
+
+      174.755         0.009    -0.000 dielectric  constant
+ 
+        GW:  cpu time      0.3429: real time      0.4845
+ 
+ performed         34000 updates of chi_q(r,r)
+ total number of BLAS operations          2.19 Gflops
+
+
+--------------------------------------------------------------------------------------------------------
+
+
+NQ=   2    0.1667    0.0000    0.0000, 
+       CHI:  cpu time      0.2879: real time      0.2897
+   KRAMKRO:  cpu time      0.0076: real time      0.0076
+    LFIELD:  cpu time      0.0001: real time      0.0000
+  XI_LOCAL:  cpu time      0.0081: real time      0.0081
+  XI_RED_T:  cpu time      0.0003: real time      0.0003
+   XI_TO_W:  cpu time      0.0005: real time      0.0005
+   CHI_SYM:  cpu time      0.0058: real time      0.0058
+        GW:  cpu time      0.3102: real time      0.3122
+ 
+ performed         68000 updates of chi_q(r,r)
+ total number of BLAS operations          4.69 Gflops
+
+
+--------------------------------------------------------------------------------------------------------
+
+
+NQ=   3    0.3333    0.0000    0.0000, 
+       CHI:  cpu time      0.2917: real time      0.2937
+   KRAMKRO:  cpu time      0.0057: real time      0.0057
+    LFIELD:  cpu time      0.0000: real time      0.0000
+  XI_LOCAL:  cpu time      0.0073: real time      0.0074
+  XI_RED_T:  cpu time      0.0002: real time      0.0002
+   XI_TO_W:  cpu time      0.0004: real time      0.0004
+   CHI_SYM:  cpu time      0.0056: real time      0.0057
+        GW:  cpu time      0.3111: real time      0.3132
+ 
+ performed        102000 updates of chi_q(r,r)
+ total number of BLAS operations          7.03 Gflops
+
+
+--------------------------------------------------------------------------------------------------------
+
+
+NQ=   4    0.5000    0.0000    0.0000, 
+       CHI:  cpu time      0.2894: real time      0.2911
+   KRAMKRO:  cpu time      0.0063: real time      0.0063
+    LFIELD:  cpu time      0.0000: real time      0.0000
+  XI_LOCAL:  cpu time      0.0073: real time      0.0074
+  XI_RED_T:  cpu time      0.0003: real time      0.0003
+   XI_TO_W:  cpu time      0.0005: real time      0.0005
+   CHI_SYM:  cpu time      0.0074: real time      0.0074
+        GW:  cpu time      0.3113: real time      0.3133
+ 
+ performed        136000 updates of chi_q(r,r)
+ total number of BLAS operations          9.26 Gflops
+
+
+--------------------------------------------------------------------------------------------------------
+
+
+NQ=   5    0.1667    0.1667    0.0000, 
+       CHI:  cpu time      0.2880: real time      0.2898
+   KRAMKRO:  cpu time      0.0059: real time      0.0060
+    LFIELD:  cpu time      0.0001: real time      0.0001
+  XI_LOCAL:  cpu time      0.0060: real time      0.0061
+  XI_RED_T:  cpu time      0.0002: real time      0.0002
+   XI_TO_W:  cpu time      0.0004: real time      0.0004
+   CHI_SYM:  cpu time      0.0063: real time      0.0063
+        GW:  cpu time      0.3072: real time      0.3091
+ 
+ performed        170000 updates of chi_q(r,r)
+ total number of BLAS operations         11.26 Gflops
+
+
+--------------------------------------------------------------------------------------------------------
+
+
+NQ=   6    0.3333    0.1667    0.0000, 
+       CHI:  cpu time      0.2881: real time      0.2899
+   KRAMKRO:  cpu time      0.0053: real time      0.0053
+    LFIELD:  cpu time      0.0000: real time      0.0000
+  XI_LOCAL:  cpu time      0.0065: real time      0.0065
+  XI_RED_T:  cpu time      0.0006: real time      0.0006
+   XI_TO_W:  cpu time      0.0005: real time      0.0005
+   CHI_SYM:  cpu time      0.0050: real time      0.0050
+        GW:  cpu time      0.3061: real time      0.3080
+ 
+ performed        204000 updates of chi_q(r,r)
+ total number of BLAS operations         13.26 Gflops
+
+
+--------------------------------------------------------------------------------------------------------
+
+
+NQ=   7    0.5000    0.1667    0.0000, 
+       CHI:  cpu time      0.2964: real time      0.2982
+   KRAMKRO:  cpu time      0.0065: real time      0.0065
+    LFIELD:  cpu time      0.0000: real time      0.0000
+  XI_LOCAL:  cpu time      0.0074: real time      0.0074
+  XI_RED_T:  cpu time      0.0003: real time      0.0003
+   XI_TO_W:  cpu time      0.0005: real time      0.0006
+   CHI_SYM:  cpu time      0.0050: real time      0.0050
+        GW:  cpu time      0.3163: real time      0.3182
+ 
+ performed        238000 updates of chi_q(r,r)
+ total number of BLAS operations         15.55 Gflops
+
+
+--------------------------------------------------------------------------------------------------------
+
+
+NQ=   8   -0.3333    0.1667    0.0000, 
+       CHI:  cpu time      0.2935: real time      0.2953
+   KRAMKRO:  cpu time      0.0068: real time      0.0069
+    LFIELD:  cpu time      0.0000: real time      0.0000
+  XI_LOCAL:  cpu time      0.0070: real time      0.0071
+  XI_RED_T:  cpu time      0.0003: real time      0.0003
+   XI_TO_W:  cpu time      0.0005: real time      0.0005
+   CHI_SYM:  cpu time      0.0050: real time      0.0050
+        GW:  cpu time      0.3132: real time      0.3151
+ 
+ performed        272000 updates of chi_q(r,r)
+ total number of BLAS operations         17.79 Gflops
+
+
+--------------------------------------------------------------------------------------------------------
+
+
+NQ=   9   -0.1667    0.1667    0.0000, 
+       CHI:  cpu time      0.2888: real time      0.2907
+   KRAMKRO:  cpu time      0.0069: real time      0.0069
+    LFIELD:  cpu time      0.0000: real time      0.0000
+  XI_LOCAL:  cpu time      0.0074: real time      0.0074
+  XI_RED_T:  cpu time      0.0002: real time      0.0002
+   XI_TO_W:  cpu time      0.0006: real time      0.0006
+   CHI_SYM:  cpu time      0.0059: real time      0.0059
+        GW:  cpu time      0.3098: real time      0.3119
+ 
+ performed        306000 updates of chi_q(r,r)
+ total number of BLAS operations         20.08 Gflops
+
+
+--------------------------------------------------------------------------------------------------------
+
+
+NQ=  10    0.3333    0.3333    0.0000, 
+       CHI:  cpu time      0.2940: real time      0.2959
+   KRAMKRO:  cpu time      0.0073: real time      0.0073
+    LFIELD:  cpu time      0.0001: real time      0.0000
+  XI_LOCAL:  cpu time      0.0068: real time      0.0068
+  XI_RED_T:  cpu time      0.0003: real time      0.0003
+   XI_TO_W:  cpu time      0.0006: real time      0.0006
+   CHI_SYM:  cpu time      0.0066: real time      0.0066
+        GW:  cpu time      0.3157: real time      0.3177
+ 
+ performed        340000 updates of chi_q(r,r)
+ total number of BLAS operations         22.22 Gflops
+
+
+--------------------------------------------------------------------------------------------------------
+
+
+NQ=  11    0.5000    0.3333    0.0000, 
+       CHI:  cpu time      0.2957: real time      0.2975
+   KRAMKRO:  cpu time      0.0080: real time      0.0081
+    LFIELD:  cpu time      0.0001: real time      0.0001
+  XI_LOCAL:  cpu time      0.0085: real time      0.0085
+  XI_RED_T:  cpu time      0.0003: real time      0.0003
+   XI_TO_W:  cpu time      0.0005: real time      0.0005
+   CHI_SYM:  cpu time      0.0050: real time      0.0051
+        GW:  cpu time      0.3182: real time      0.3202
+ 
+ performed        374000 updates of chi_q(r,r)
+ total number of BLAS operations         24.71 Gflops
+
+
+--------------------------------------------------------------------------------------------------------
+
+
+NQ=  12   -0.3333    0.3333    0.0000, 
+       CHI:  cpu time      0.2958: real time      0.2977
+   KRAMKRO:  cpu time      0.0066: real time      0.0067
+    LFIELD:  cpu time      0.0001: real time      0.0001
+  XI_LOCAL:  cpu time      0.0073: real time      0.0074
+  XI_RED_T:  cpu time      0.0002: real time      0.0002
+   XI_TO_W:  cpu time      0.0004: real time      0.0004
+   CHI_SYM:  cpu time      0.0058: real time      0.0058
+        GW:  cpu time      0.3163: real time      0.3183
+ 
+ performed        408000 updates of chi_q(r,r)
+ total number of BLAS operations         27.00 Gflops
+
+
+--------------------------------------------------------------------------------------------------------
+
+
+NQ=  13    0.5000    0.5000    0.0000, 
+       CHI:  cpu time      0.2990: real time      0.3009
+   KRAMKRO:  cpu time      0.0062: real time      0.0062
+    LFIELD:  cpu time      0.0000: real time      0.0000
+  XI_LOCAL:  cpu time      0.0075: real time      0.0076
+  XI_RED_T:  cpu time      0.0005: real time      0.0005
+   XI_TO_W:  cpu time      0.0005: real time      0.0005
+   CHI_SYM:  cpu time      0.0085: real time      0.0085
+        GW:  cpu time      0.3223: real time      0.3244
+ 
+ performed        442000 updates of chi_q(r,r)
+ total number of BLAS operations         29.34 Gflops
+
+
+--------------------------------------------------------------------------------------------------------
+
+
+NQ=  14    0.5000    0.3333    0.1667, 
+       CHI:  cpu time      0.2936: real time      0.2954
+   KRAMKRO:  cpu time      0.0059: real time      0.0060
+    LFIELD:  cpu time      0.0000: real time      0.0000
+  XI_LOCAL:  cpu time      0.0072: real time      0.0073
+  XI_RED_T:  cpu time      0.0003: real time      0.0003
+   XI_TO_W:  cpu time      0.0005: real time      0.0005
+   CHI_SYM:  cpu time      0.0050: real time      0.0050
+        GW:  cpu time      0.3126: real time      0.3146
+ 
+ performed        476000 updates of chi_q(r,r)
+ total number of BLAS operations         31.63 Gflops
+
+
+--------------------------------------------------------------------------------------------------------
+
+
+NQ=  15   -0.3333    0.3333    0.1667, 
+       CHI:  cpu time      0.2914: real time      0.2932
+   KRAMKRO:  cpu time      0.0047: real time      0.0048
+    LFIELD:  cpu time      0.0000: real time      0.0000
+  XI_LOCAL:  cpu time      0.0072: real time      0.0072
+  XI_RED_T:  cpu time      0.0002: real time      0.0002
+   XI_TO_W:  cpu time      0.0005: real time      0.0005
+   CHI_SYM:  cpu time      0.0054: real time      0.0055
+        GW:  cpu time      0.3096: real time      0.3116
+ 
+ performed        510000 updates of chi_q(r,r)
+ total number of BLAS operations         33.97 Gflops
+
+
+--------------------------------------------------------------------------------------------------------
+
+
+NQ=  16   -0.3333    0.5000    0.1667, 
+       CHI:  cpu time      0.2954: real time      0.2972
+   KRAMKRO:  cpu time      0.0048: real time      0.0048
+    LFIELD:  cpu time      0.0000: real time      0.0000
+  XI_LOCAL:  cpu time      0.0072: real time      0.0073
+  XI_RED_T:  cpu time      0.0002: real time      0.0002
+   XI_TO_W:  cpu time      0.0004: real time      0.0004
+   CHI_SYM:  cpu time      0.0055: real time      0.0055
+        GW:  cpu time      0.3136: real time      0.3156
+ 
+ performed        544000 updates of chi_q(r,r)
+ total number of BLAS operations         36.31 Gflops
+    GWLOOP:  cpu time      5.1042: real time      5.2873
+  LATTYP: Found a face centered cubic cell.
+ ALAT       =     5.4300000000
+  
+  Lattice vectors:
+  
+ A1 = (   0.0000000000,   2.7150000000,   2.7150000000)
+ A2 = (   2.7150000000,   0.0000000000,   2.7150000000)
+ A3 = (   2.7150000000,   2.7150000000,   0.0000000000)
+
+
+Analysis of symmetry for initial positions (statically):
+=====================================================================
+ Subroutine PRICEL returns:
+ Original cell was already a primitive cell.
+ 
+
+ Routine SETGRP: Setting up the symmetry group for a 
+ face centered cubic supercell.
+
+
+ Subroutine GETGRP returns: Found 48 space group operations
+ (whereof 24 operations were pure point group operations)
+ out of a pool of 48 trial point group operations.
+
+
+The static configuration has the point symmetry T_d .
+ The point group associated with its full space group is O_h .
+
+
+Analysis of symmetry for dynamics (positions and initial velocities):
+=====================================================================
+ Subroutine PRICEL returns:
+ Original cell was already a primitive cell.
+ 
+
+ Routine SETGRP: Setting up the symmetry group for a 
+ face centered cubic supercell.
+
+
+ Subroutine GETGRP returns: Found 48 space group operations
+ (whereof 24 operations were pure point group operations)
+ out of a pool of 48 trial point group operations.
+
+
+The dynamic configuration has the point symmetry T_d .
+ The point group associated with its full space group is O_h .
+
+
+ Subroutine INISYM returns: Found 48 space group operations
+ (whereof 24 operations are pure point group operations),
+ and found     1 'primitive' translations
+
+    --------------------------------------------
+   GWTOTAL:  cpu time      5.1448: real time      5.3288
+    4ORBIT:  cpu time      0.0000: real time      0.0000
+
+ total amount of memory used by VASP MPI-rank0    33262. kBytes
+=======================================================================
+
+   base                                    :      30000. kBytes
+   nonl-proj                               :        375. kBytes
+   fftplans                                :        302. kBytes
+   grid                                    :        577. kBytes
+   one-center                              :          6. kBytes
+   HF                                      :          9. kBytes
+   nonlr-proj                              :        133. kBytes
+   wavefun                                 :       1713. kBytes
+   cder                                    :        147. kBytes
+   response                                :          0. kBytes
+ 
+  
+  
+ General timing and accounting informations for this job:
+ ========================================================
+  
+                  Total CPU time used (sec):        6.070
+                            User time (sec):        5.426
+                          System time (sec):        0.644
+                         Elapsed time (sec):        6.870
+  
+                   Maximum memory used (kb):      478912.
+                   Average memory used (kb):          N/A
+  
+                          Minor page faults:        26221
+                          Major page faults:           65
+                 Voluntary context switches:         3612

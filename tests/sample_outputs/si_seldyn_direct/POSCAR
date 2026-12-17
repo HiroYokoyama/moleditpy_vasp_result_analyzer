@@ -1,0 +1,11 @@
+Si diamond, selective dynamics, Direct
+1.0
+  0.0000 2.7150 2.7150
+  2.7150 0.0000 2.7150
+  2.7150 2.7150 0.0000
+Si
+2
+Selective dynamics
+Direct
+  0.000000 0.000000 0.000000   F F F
+  0.265000 0.240000 0.255000   F T T

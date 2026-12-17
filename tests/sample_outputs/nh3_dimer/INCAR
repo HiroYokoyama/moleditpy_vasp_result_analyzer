@@ -1,0 +1,12 @@
+SYSTEM = NH3 inversion dimer
+PREC = Normal
+ENCUT = 400
+ISMEAR = 0
+SIGMA = 0.01
+ISYM = 0
+LWAVE = .FALSE.
+LCHARG = .FALSE.
+EDIFF = 1E-7
+IBRION = 44
+NSW = 60
+EDIFFG = -0.02
