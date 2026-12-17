@@ -498,7 +498,8 @@ class VASPParser:
             if md:
                 step["md_step"] = n
                 if potim_fs:
-                    step["time_ps"] = n * potim_fs * 1e-3
+                    # Step 1 is the starting structure, at t = 0.
+                    step["time_ps"] = (n - 1) * potim_fs * 1e-3
                 kinetic = energy.get("kinetic")
                 if kinetic is not None and math.isfinite(kinetic):
                     step["ekin_ry"] = kinetic / RY_TO_EV
