@@ -184,6 +184,8 @@ class VASPParser:
             "kpoint_list": [],  # [{"k": [kx, ky, kz] (2pi/alat), "weight"}]
             "kpoints_fractional": [],
             "kpoints_mode": None,  # VASP's generation param, e.g. "Gamma", "listgenerated"
+            "band_warnings": [],  # why k points or eigenvalues were left out
+            "bands_kpoints_opt": None,  # VASP 6 KPOINTS_OPT: like "bands", with its kpoint_list
             "converged": False,  # None: unknown (a cell relaxation without OUTCAR)
             "stopped_by_stopcar": False,
             "outcar_read": False,  # the OUTCAR beside the file is of this run
@@ -348,7 +350,7 @@ class VASPParser:
 
     @staticmethod
     def _calculation_kind(params):
-        """scf, nscf, bands, relax, vc-relax, md, vc-md or phonon; None without parameters."""
+        """scf, nscf, bands, relax, vc-relax, md, vc-md, ts-search, irc or phonon; or None."""
         if not params:
             return None
         ibrion = params.get("IBRION")
@@ -363,6 +365,10 @@ class VASPParser:
             return "vc-md" if isif >= 3 else "md"
         if nsw > 0 and ibrion in (1, 2, 3):
             return "vc-relax" if isif >= 3 else "relax"
+        if nsw > 0 and ibrion == 44:
+            return "ts-search"  # the improved dimer method: a saddle point, not a minimum
+        if nsw > 0 and ibrion == 40:
+            return "irc"  # a path down from a transition state, with no end criterion
         return "scf"
 
     def parse_structure(self):
@@ -458,8 +464,10 @@ class VASPParser:
             # The flags fix fractional coordinates; along a skew cell vector
             # they are no Cartesian component, so forces are taken as given.
             free_axes = [axes if not any(axes) else [True] * 3 for axes in free_axes]
-        # VASP applies EDIFFG to relaxations only (IBRION 1, 2, 3).
-        relax = (self.data["calculation"] or "").endswith("relax")
+        # VASP applies EDIFFG to relaxations (IBRION 1, 2, 3) and the dimer method (44).
+        relax = (self.data["calculation"] or "").endswith("relax") or (
+            self.data["calculation"] == "ts-search"
+        )
         thresholds = self._thresholds(params) if relax else {}
         energy_limit = _energy_criterion(params) if relax else None
         # Information on how far a cell relaxation is from zero stress; with a
@@ -680,10 +688,7 @@ class VASPParser:
             return
         lattice = self.data["lattice"]
         kpoints_el = root.find("kpoints")
-        fractional = _varray(kpoints_el, "kpointlist")
-        weights = [row[0] for row in _varray(kpoints_el, "weights")]
-        generation = kpoints_el.find("generation") if kpoints_el is not None else None
-        mode = generation.get("param") if generation is not None else None
+        fractional, weights, mode = self._kpoint_table(kpoints_el, "k-point list")
         self.data["kpoints_mode"] = mode
         self.data["kpoints_fractional"] = fractional
         if mode == "listgenerated" and self.data["calculation"] == "nscf":
@@ -708,7 +713,7 @@ class VASPParser:
         calc = self.reference_calculation()
         if calc is None:
             return
-        dos = calc.find("dos")
+        dos = _first_child(calc, "dos")
         self.data["nscf_fermi_energy_ev"] = None
         if dos is not None:
             fermi = _named(dos).get("efermi")
@@ -719,16 +724,91 @@ class VASPParser:
                     self.data["nscf_fermi_energy_ev"] = fermi
                 else:
                     self.data["fermi_energy_ev"] = fermi
-        channels = _eigenvalues(calc.find("eigenvalues"))
+        channels = _eigenvalues(_first_child(calc, "eigenvalues"))
         if not channels:
+            return
+        counts = sorted({len(values) for values, _occupations in channels})
+        if counts != [len(fractional)]:
+            # A row lost or repeated somewhere: no eigenvalue set can be put at its k point.
+            self._band_warning(
+                f"Eigenvalues left out: {', '.join(map(str, counts))} k points"
+                f" have eigenvalues, the k-point list has {len(fractional)}"
+            )
             return
         # vasprun.xml prints occupations to four decimals: summing them gives
         # the magnetization only roughly, so it comes from OSZICAR instead.
-        if len(channels) == 2:
-            eigen = {"up": channels[0][0], "down": channels[1][0]}
-        else:
-            eigen = {"none": channels[0][0]}
-        self.data["bands"] = {"kpoints": cartesian, "eigenvalues": eigen}
+        self.data["bands"] = {"kpoints": cartesian, "eigenvalues": _channel_names(channels)}
+        self._kpoints_opt(calc, lattice, factor, len(channels))
+
+    def _kpoint_table(self, element, what):
+        """(fractional rows, weights, generation param) of a ``<kpoints>`` element.
+
+        A row without three numbers keeps its place with non-finite
+        coordinates; weights that are not one number per k point are dropped.
+        """
+        rows = _varray(element, "kpointlist")
+        fractional = [row if len(row) == 3 else [float("nan")] * 3 for row in rows]
+        unreadable = [n for n, row in enumerate(rows, start=1) if len(row) != 3]
+        if unreadable:
+            self._band_warning(
+                f"{what}: k point(s) {_format_indices(unreadable)} without three"
+                " coordinates, kept with unknown coordinates"
+            )
+        weight_rows = _varray(element, "weights")
+        weights = [row[0] if len(row) == 1 else float("nan") for row in weight_rows]
+        if weight_rows and (
+            len(weights) != len(fractional) or not all(map(math.isfinite, weights))
+        ):
+            self._band_warning(
+                f"{what}: the weights are unreadable or not one per k point;"
+                " the DOS and a weight-0 band path are left out"
+            )
+            weights = []
+        generation = element.find("generation") if element is not None else None
+        mode = generation.get("param") if generation is not None else None
+        return fractional, weights, mode
+
+    def _kpoints_opt(self, calc, lattice, factor, n_channels):
+        """The k points and eigenvalues of VASP 6's KPOINTS_OPT set, when the step has one.
+
+        VASP (6.3 and later) computes them after the SCF from its density and
+        writes them in ``<eigenvalues_kpoints_opt>``, with a ``<kpoints>`` of
+        their own; ``<eigenvalues>`` keeps the SCF grid.
+        """
+        block = calc.find("eigenvalues_kpoints_opt")
+        if block is None:
+            return
+        fractional, weights, mode = self._kpoint_table(block.find("kpoints"), "KPOINTS_OPT")
+        channels = _eigenvalues(block.find("eigenvalues"))
+        reason = None
+        if not any(_finite_row(k) for k in fractional):
+            reason = "no readable k-point list"
+        elif len(channels) != n_channels:
+            reason = f"{len(channels)} spin sets where the SCF grid has {n_channels}"
+        elif any(len(values) != len(fractional) for values, _occupations in channels):
+            reason = f"the eigenvalue sets do not match its {len(fractional)} k points"
+        if reason:
+            self._band_warning(f"KPOINTS_OPT eigenvalues ignored: {reason}")
+            return
+        cartesian = _cartesian_kpoints(fractional, lattice)
+        self.data["bands_kpoints_opt"] = {
+            "kpoints": cartesian,
+            "eigenvalues": _channel_names(channels),
+            "kpoint_list": [
+                {"k": k, "weight": w * factor, "vasp_weight": w}
+                for k, w in zip(cartesian, weights)
+            ],
+            "kpoints_mode": mode,
+            # A mesh is no path; a line-mode or explicit list is one.
+            "is_path": (mode or "").strip().lower() not in _MESH_MODES,
+        }
+        self.data["settings"].append(["KPOINTS_OPT k points", str(len(fractional))])
+
+    def _band_warning(self, text):
+        logging.warning(
+            "VASP: reading the eigenvalues of %s: %s", self.filename or "vasprun.xml", text
+        )
+        self.data["band_warnings"].append(text)
 
     def parse_status(self):
         """How the run ended, from what the file holds."""
@@ -778,7 +858,11 @@ class VASPParser:
             )
         else:
             data["termination_status"] = "Terminated normally"
-        if not calc.endswith("relax"):
+        if calc == "ts-search":
+            # Whether the dimer method writes "reached required accuracy", and
+            # whose forces its ionic steps hold, is not known here: only a yes is told.
+            data["converged"] = True if data["outcar_read"] and self._outcar_reached else None
+        elif not calc.endswith("relax"):
             data["converged"] = False
         elif data["outcar_read"]:
             data["converged"] = self._outcar_reached
@@ -1115,6 +1199,34 @@ def _cartesian_kpoints(fractional, lattice):
     ]
 
 
+#: ``<generation param>`` values of a k-point mesh (any other list may be a path).
+_MESH_MODES = ("gamma", "monkhorst-pack", "auto")
+
+
+def _finite_row(k):
+    return len(k) == 3 and all(math.isfinite(v) for v in k)
+
+
+def _format_indices(indices, shown=5):
+    text = ", ".join(map(str, indices[:shown]))
+    return text + (f" and {len(indices) - shown} more" if len(indices) > shown else "")
+
+
+def _first_child(calc, tag):
+    """The first *tag* child of *calc* that is not the KPOINTS_OPT copy, or None."""
+    for element in calc.findall(tag):
+        if element.get("comment") != "kpoints_opt":
+            return element
+    return None
+
+
+def _channel_names(channels):
+    """{"none"} or {"up", "down"}: eigenvalues per k point of each spin set."""
+    if len(channels) == 2:
+        return {"up": channels[0][0], "down": channels[1][0]}
+    return {"none": channels[0][0]}
+
+
 def _eigenvalues(element):
     """[(values per k, occupations per k) per spin] from ``<eigenvalues>``."""
     if element is None:
@@ -1128,8 +1240,9 @@ def _eigenvalues(element):
         values, occupations = [], []
         for kpoint in spin.findall("set"):
             rows = [_vector(r) for r in kpoint.findall("r")]
-            values.append([r[0] for r in rows if r])
-            occupations.append([r[1] for r in rows if len(r) > 1])
+            # An unreadable row keeps its band's place.
+            values.append([r[0] if r else float("nan") for r in rows])
+            occupations.append([r[1] if len(r) > 1 else float("nan") for r in rows])
         channels.append((values, occupations))
     return channels
 

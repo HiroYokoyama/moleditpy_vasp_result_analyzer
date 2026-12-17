@@ -211,9 +211,10 @@ def summary_lines(path, data):
         lines.append(f"Pressure:    {data['pressure_kbar']:.2f} kbar")
 
     steps = data.get("scan_steps") or []
-    if len(steps) > 1 or data.get("calculation") in ("relax", "vc-relax", "md", "vc-md"):
+    stepped = ("relax", "vc-relax", "md", "vc-md", "ts-search", "irc")
+    if len(steps) > 1 or data.get("calculation") in stepped:
         step_line = f"Steps:       {len(steps)}"
-        if data.get("calculation") in ("relax", "vc-relax"):
+        if data.get("calculation") in ("relax", "vc-relax", "ts-search"):
             converged = data.get("converged")
             if converged is None:
                 step_line += " (convergence unknown)"

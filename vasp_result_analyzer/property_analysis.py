@@ -123,6 +123,7 @@ def property_rows(data):
         )
     if data.get("site_moments") and data.get("site_moments_warning"):
         rows.append(["Moments note", data["site_moments_warning"]])
+    rows.extend(["Bands note", note] for note in data.get("band_warnings") or [])
     missed = data.get("unconverged_scf") or []
     if missed:
         rows.append(["SCF not converged", unconverged_text(data, missed)])

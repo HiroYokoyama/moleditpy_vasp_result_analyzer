@@ -66,6 +66,10 @@ behind the progress dialog:
 - **Calculation type.** From the parameters: IBRION 5-8 is `phonon`; ICHARG
   >= 10 is `nscf`, or `bands` with a line-mode (`listgenerated`) path;
   NSW > 0 with IBRION 0 is `md`, with IBRION 1-3 `relax`; ISIF >= 3 adds `vc-`.
+  IBRION 44 (the improved dimer method) is `ts-search`: a saddle point, whose
+  convergence is told only by OUTCAR's "reached required accuracy", else
+  unknown. IBRION 40 is `irc`, a path down from a transition state with no
+  convergence of its own.
 - **Status.** `Terminated normally` once `</modeling>` is read; an ionic step
   with NELM electronic steps counts as an unconverged SCF; a relax that used
   NSW steps is `geometry not converged`; a truncated file is `Running or
@@ -78,6 +82,16 @@ behind the progress dialog:
   VASP's own EDIFFG test on the last step. An OSZICAR with the same ionic
   steps and final energy gives the total magnetization (a vector for a
   noncollinear run); without one, none is shown.
+- **Damaged k points.** A k-point row without three numbers keeps its place
+  with unknown coordinates; weights that are not one number per k point are
+  dropped (no DOS); eigenvalue sets whose count differs from the k-point
+  list's are left out, since none can be put at its k point. Each case is
+  logged and listed under `band_warnings` (Properties: "Bands note").
+- **KPOINTS_OPT** (VASP 6.3 and later). `<eigenvalues_kpoints_opt>` in the
+  last ionic step, with its own `<kpoints>`, goes into `bands_kpoints_opt`,
+  which the Bands window draws; `bands` stays the SCF grid, for the gap, the
+  DOS and the Fermi energy (a `<dos comment="kpoints_opt">` is not read). A
+  block whose spin sets or k points do not match is ignored with a warning.
 - **Linear response.** IBRION 7 and 8 append their perturbation iterations
   to the ionic step's `<scstep>` list; the SCF trace ends at the first step
   with the step's final energy.

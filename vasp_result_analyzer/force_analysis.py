@@ -746,13 +746,15 @@ class ForceViewerDialog(QDialog):
         return (data.get("calculation") or "") == "vc-relax"
 
     def _run_kind(self):
-        """"md", "relax" or "" (an SCF or other single-structure run)."""
+        """"md", "relax", "ts-search", "irc" or "" (an SCF or other single-structure run)."""
         data = self.parser.data if self.parser else {}
         calculation = data.get("calculation") or ""
         if calculation.endswith("md"):
             return "md"
         if "relax" in calculation:
             return "relax"
+        if calculation in ("ts-search", "irc"):
+            return calculation
         return ""
 
     def _trajectory_title(self):
@@ -764,15 +766,22 @@ class ForceViewerDialog(QDialog):
             return f"MD Trajectory ({count})"
         if kind == "relax":
             return f"Optimization Trajectory ({count})"
+        if kind == "ts-search":
+            return f"Saddle-Point Search, Improved Dimer ({count})"
+        if kind == "irc":
+            return f"IRC Path ({count})"
         if self._displacement_run():
             return f"Finite-Difference Structures ({count}: undisplaced, then displaced)"
         return f"Computed Structures ({count})"
 
     def _step_name(self):
         """The x-axis name of the threshold graph."""
-        return {"md": "MD Step", "relax": "Optimization Step"}.get(
-            self._run_kind(), "Step"
-        )
+        return {
+            "md": "MD Step",
+            "relax": "Optimization Step",
+            "ts-search": "Dimer Step",
+            "irc": "IRC Step",
+        }.get(self._run_kind(), "Step")
 
     def _final_wording(self):
         """(slider label, info line) for the last step, saying what it really is."""
@@ -788,6 +797,24 @@ class ForceViewerDialog(QDialog):
                     "the other steps are VASP's displaced copies"
                 ),
             )
+        if calculation == "ts-search":
+            if data.get("converged"):
+                return (
+                    "Last step (accuracy reached)",
+                    (
+                        "Showing the last structure of the saddle-point search; OUTCAR "
+                        "says VASP reached the required accuracy"
+                    ),
+                )
+            return (
+                "Last step (convergence unknown)",
+                (
+                    "Showing the last structure of the saddle-point search: whether it "
+                    "reached a saddle point cannot be told from this file"
+                ),
+            )
+        if calculation == "irc":
+            return "Last IRC point", "Showing the last point of the IRC path"
         if "relax" in calculation and data.get("converged") is None:
             return (
                 "Last step (convergence unknown)",

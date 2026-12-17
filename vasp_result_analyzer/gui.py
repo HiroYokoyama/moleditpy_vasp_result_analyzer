@@ -1079,6 +1079,10 @@ class VASPResultAnalyzerDialog(QDialog):
             elif calculation == "phonon":
                 # IBRION 5/6: step 1 undisplaced, then the +/- displaced copies.
                 title = "Finite-difference displacements"
+            elif calculation == "ts-search":
+                title = "Saddle-point search (improved dimer)"
+            elif calculation == "irc":
+                title = "IRC path"
             else:
                 title = "Optimization"
             return TrajectoryResultDialog(
