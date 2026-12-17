@@ -42,7 +42,9 @@ class TestMalformedXml(unittest.TestCase):
         data = parse(text)
         line, _column = line_and_column(text, text.index("&"))
         self.assertEqual(data["xml_error"]["line"], line)
-        self.assertTrue(data["termination_status"].startswith("Unreadable vasprun.xml ("))
+        self.assertTrue(
+            data["termination_status"].startswith("Unreadable vasprun.xml (")
+        )
         self.assertIn(f"at line {line}, column", data["termination_status"])
         self.assertNotIn("Running", data["termination_status"])
 
@@ -52,9 +54,13 @@ class TestMalformedXml(unittest.TestCase):
         text = original[:cut] + "\0" * 300 + original[cut:]
         data = parse(text)
         line, column = line_and_column(text, cut)
-        self.assertEqual((data["xml_error"]["line"], data["xml_error"]["column"]), (line, column))
+        self.assertEqual(
+            (data["xml_error"]["line"], data["xml_error"]["column"]), (line, column)
+        )
         self.assertTrue(data["termination_status"].startswith("Unreadable vasprun.xml"))
-        self.assertTrue(data["termination_status"].endswith("0 complete ionic steps before it)"))
+        self.assertTrue(
+            data["termination_status"].endswith("0 complete ionic steps before it)")
+        )
 
     def test_error_line_counts_the_blank_lines_before_the_declaration(self):
         text = "\n\n" + sample("si_relax").replace("Si relax", "Si & Ge relax")
@@ -69,7 +75,8 @@ class TestEndOfFile(unittest.TestCase):
         data = parse(original[:cut] + "\0" * 4096)
         self.assertIsNone(data["xml_error"])
         self.assertEqual(
-            data["termination_status"], "Running or stopped early (1 complete ionic steps)"
+            data["termination_status"],
+            "Running or stopped early (1 complete ionic steps)",
         )
 
     def test_cut_file_is_no_xml_error(self):

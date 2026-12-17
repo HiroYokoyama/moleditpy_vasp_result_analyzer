@@ -159,6 +159,7 @@ class VASPParser:
             "homo_ev": None,
             "lumo_ev": None,
             "scan_steps": [],
+            "skipped_steps": [],  # [{"ionic_step", "reason"}] not in scan_steps
             "gradients": [],
             "forces_ev_a": [],
             "total_force_ev_a": None,
@@ -419,6 +420,7 @@ class VASPParser:
             or not positions
             or len(positions) != len(atoms)
             or any(len(row) != 3 for row in lattice + positions)
+            or not all(math.isfinite(v) for row in lattice + positions for v in row)
         ):
             return None
         return {
@@ -453,11 +455,17 @@ class VASPParser:
         dof = _degrees_of_freedom(self.data["free_axes"], n_atoms)
         steps = []
         energies = []
+        skipped = []
         for n, calc in enumerate(self._calculations, start=1):
             structure = self._structure(calc.find("structure"))
             energy = _named(calc.find("energy"))
             e_ev = energy.get("e_fr_energy")
-            if structure is None or e_ev is None or not math.isfinite(e_ev):
+            if structure is None:
+                skipped.append({"ionic_step": n, "reason": "no readable structure"})
+                continue
+            if e_ev is None or not math.isfinite(e_ev):
+                reason = "no energy" if e_ev is None else "a non-finite energy"
+                skipped.append({"ionic_step": n, "reason": reason})
                 continue
             e_ry = e_ev / RY_TO_EV
             energies.append(e_ry)
@@ -496,9 +504,11 @@ class VASPParser:
                 total = energy.get("total")
                 if total is not None and math.isfinite(total):
                     step["constant_ry"] = total / RY_TO_EV
+            step["ionic_step"] = n
             steps.append(step)
         self.data["scan_steps"] = steps
         self.data["energies_ry"] = energies
+        self.data["skipped_steps"] = skipped
         last = steps[-1] if steps else {}
         if steps and self._displacement_run():
             last = steps[0]  # the undisplaced structure
@@ -522,10 +532,21 @@ class VASPParser:
         if (
             last
             and not self._displacement_run()
-            and not any(s.get("name") == "finalpos" for s in self.root.findall("structure"))
+            and (
+                self._last_step_skipped() is not None
+                or not any(s.get("name") == "finalpos" for s in self.root.findall("structure"))
+            )
         ):
+            # finalpos is the last calculation's structure; shown only with its energy.
             self._show(last)
         self.data["energy_components"] = self._energy_terms()
+
+    def _last_step_skipped(self):
+        """The skipped_steps entry of the last complete calculation, or None."""
+        skipped = self.data["skipped_steps"]
+        if skipped and skipped[-1]["ionic_step"] == len(self._calculations):
+            return skipped[-1]
+        return None
 
     @staticmethod
     def _thresholds(params):
@@ -681,6 +702,7 @@ class VASPParser:
         steps = len(self._calculations)
         missed = data["unconverged_scf"]
         error = data["error"]
+        skipped_last = self._last_step_skipped()
         if error is not None:
             data["termination_status"] = f"Error termination ({error['message']})"
         elif xml_error is not None:
@@ -692,6 +714,16 @@ class VASPParser:
         elif not self.complete:
             data["termination_status"] = (
                 f"Running or stopped early ({steps} complete ionic steps)"
+                if skipped_last is None
+                else f"Running or stopped early ({steps} complete ionic steps;"
+                f" the last has {skipped_last['reason']})"
+            )
+        elif skipped_last is not None:
+            shown = data["scan_steps"][-1]["ionic_step"] if data["scan_steps"] else None
+            data["termination_status"] = (
+                f"Terminated (ionic step {skipped_last['ionic_step']} has"
+                f" {skipped_last['reason']}; "
+                + (f"results are of step {shown})" if shown else "no step to show)")
             )
         elif missed and missed[-1] == steps:
             data["termination_status"] = "Terminated (SCF not converged)"
@@ -710,6 +742,7 @@ class VASPParser:
                 self.complete
                 and not missed
                 and not data["stopped_by_stopcar"]
+                and skipped_last is None
                 and self._ediffg_reached()
             )
         if (

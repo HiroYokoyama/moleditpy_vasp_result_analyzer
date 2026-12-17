@@ -70,7 +70,9 @@ class TestDispersionTerm(unittest.TestCase):
         terms = {t["label"]: t["value"] for t in data["energy_components"]}
         self.assertAlmostEqual(terms["Edisp"] * RY, EDISP_EV, places=5)
         # With it the terms reach OUTCAR's last TOTEN, -14.22940296 eV.
-        self.assertAlmostEqual((terms["e_fr_energy"] + terms["Edisp"]) * RY, -14.22940296, places=5)
+        self.assertAlmostEqual(
+            (terms["e_fr_energy"] + terms["Edisp"]) * RY, -14.22940296, places=5
+        )
         self.assertAlmostEqual(data["final_energy_ev"], -14.22940296, places=6)
 
     def test_no_row_without_a_correction(self):
