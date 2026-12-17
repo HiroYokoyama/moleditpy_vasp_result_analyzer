@@ -309,5 +309,24 @@ class TestTrajectorySilentFailures(_TrajCase):
         self.assertIn(target, logs.output[0])
 
 
+class TestTrajectoryTitle(_HubCase):
+    def _title(self, name):
+        hub = self.hub(name)
+        captured = {}
+        fake = types.ModuleType("traj_analysis")
+        fake.TrajectoryResultDialog = lambda *a, **kw: captured.update(kw) or MagicMock()
+        with patch.dict(sys.modules, {f"{G.__package__}.traj_analysis": fake}):
+            hub.show_trajectory()
+        return captured["title"]
+
+    def test_phonon_displacements_are_not_an_optimization(self):
+        # si_phonon_fd is IBRION = 5 (its vasprun.xml), 13 steps: 1 + 2 x 6 displacements.
+        self.assertEqual(self._title("si_phonon_fd"), "Finite-difference displacements")
+
+    def test_relax_and_md_titles(self):
+        self.assertEqual(self._title("si_relax"), "Optimization")
+        self.assertEqual(self._title("si_md"), "Molecular Dynamics")
+
+
 if __name__ == "__main__":
     unittest.main()

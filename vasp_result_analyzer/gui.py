@@ -1073,12 +1073,19 @@ class VASPResultAnalyzerDialog(QDialog):
         def factory():
             from .traj_analysis import TrajectoryResultDialog
 
-            md = (self.parser.data.get("calculation") or "").endswith("md")
+            calculation = self.parser.data.get("calculation") or ""
+            if calculation.endswith("md"):
+                title = "Molecular Dynamics"
+            elif calculation == "phonon":
+                # IBRION 5/6: step 1 undisplaced, then the +/- displaced copies.
+                title = "Finite-difference displacements"
+            else:
+                title = "Optimization"
             return TrajectoryResultDialog(
                 self.mw,
                 steps,
                 charge=0,
-                title="Molecular Dynamics" if md else "Optimization",
+                title=title,
                 base_dir=os.path.dirname(self.file_path) if self.file_path else None,
                 output_path=self.file_path,
                 context=self.context,
