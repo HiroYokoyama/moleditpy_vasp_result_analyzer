@@ -348,7 +348,9 @@ class VASPParser:
 
     @staticmethod
     def _calculation_kind(params):
-        """scf, nscf, bands, relax, vc-relax, md, vc-md or phonon from the parameters."""
+        """scf, nscf, bands, relax, vc-relax, md, vc-md or phonon; None without parameters."""
+        if not params:
+            return None
         ibrion = params.get("IBRION")
         nsw = params.get("NSW") or 0
         isif = params.get("ISIF") or 0
@@ -721,6 +723,8 @@ class VASPParser:
                 else f"Running or stopped early ({steps} complete ionic steps;"
                 f" the last has {skipped_last['reason']})"
             )
+        elif not steps:
+            data["termination_status"] = "Terminated without a complete ionic step"
         elif skipped_last is not None:
             shown = data["scan_steps"][-1]["ionic_step"] if data["scan_steps"] else None
             data["termination_status"] = (
