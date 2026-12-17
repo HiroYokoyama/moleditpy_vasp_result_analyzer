@@ -172,5 +172,37 @@ class TestSpinFlipGap(unittest.TestCase):
         self.assertTrue(rows["Smallest direct gap (same spin)"].endswith("spin down"))
 
 
+class TestLineModeCorners(unittest.TestCase):
+    """E9: corner lines VASP accepts (it reads the first three numbers)."""
+
+    HEADER = "path\n10\nLine-mode\nReciprocal\n"
+
+    def read(self, body, n=10):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "KPOINTS")
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(self.HEADER + body)
+            return klabels.read_input_path(path, n)
+
+    def test_weight_column_before_the_name(self):
+        got = self.read("0 0 0 1 G\n0.5 0 0.5 1 X\n")
+        self.assertEqual(got["labels"], {0: "Γ", 9: "X"})
+
+    def test_trailing_text_ends_the_corners(self):
+        got = self.read("0 0 0 G\n0.5 0 0.5 X\n\nend of the path file\n")
+        self.assertEqual(got["labels"], {0: "Γ", 9: "X"})
+
+    def test_leading_hash_comment(self):
+        got = self.read("# first segment of the path\n0 0 0 G\n0.5 0 0.5 X\n")
+        self.assertEqual(got["labels"], {0: "Γ", 9: "X"})
+
+    def test_tex_names(self):
+        got = self.read("0 0 0 \\Gamma\n0.5 0 0.5 $\\Sigma_1$\n")
+        self.assertEqual(got["labels"], {0: "Γ", 9: "Σ₁"})
+
+    def test_odd_corner_count_still_rejected(self):
+        self.assertIsNone(self.read("0 0 0 G\n0.5 0 0.5 X\n0.5 0.25 0.75 W\n"))
+
+
 if __name__ == "__main__":
     unittest.main()

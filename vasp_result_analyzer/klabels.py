@@ -251,12 +251,30 @@ def coordinate_label(k):
     return "(" + ", ".join(f"{v:.3g}" if abs(v) > 1e-9 else "0" for v in k) + ")"
 
 
+_GREEK = {
+    "Gamma": "Γ",
+    "Delta": "Δ",
+    "Lambda": "Λ",
+    "Sigma": "Σ",
+    "Pi": "Π",
+    "Theta": "Θ",
+    "Xi": "Ξ",
+    "Phi": "Φ",
+    "Psi": "Ψ",
+    "Omega": "Ω",
+}
+_SUBSCRIPTS = str.maketrans("0123456789", "₀₁₂₃₄₅₆₇₈₉")
+
+
 def clean_label(text):
-    """A comment label as shown: G, Gamma or \\Gamma become Γ."""
+    """A comment label as shown: G, Gamma or \\Gamma become Γ, \\Sigma_1 Σ₁."""
     label = text.strip().strip("$").strip()
     if label.lower() in _GAMMA_SPELLINGS:
         return GAMMA
-    return label
+    label = re.sub(
+        r"\\(" + "|".join(_GREEK) + r")(?![A-Za-z])", lambda m: _GREEK[m.group(1)], label
+    )
+    return re.sub(r"_\{?(\d+)\}?", lambda m: m.group(1).translate(_SUBSCRIPTS), label)
 
 
 def input_candidates(output_path, named=None):
@@ -321,6 +339,26 @@ def read_input_path(input_path, n_kpoints, max_bytes=2_000_000):
     return None
 
 
+def _numbers(fields, n):
+    """The first *n* fields as floats, or None when they are not numbers."""
+    if len(fields) < n:
+        return None
+    try:
+        return tuple(float(v) for v in fields[:n])
+    except ValueError:
+        return None
+
+
+def _row_label(fields, comment, first):
+    """A row's name: its comment, else the words after the numbers from *first* on."""
+    if comment.strip():
+        return clean_label(comment)
+    words = fields[first:]
+    while words and _numbers(words, 1) is not None:
+        words = words[1:]  # a weight column some generators write before the name
+    return clean_label(" ".join(words)) if words else ""
+
+
 def _vasp_line_mode(lines, n_kpoints):
     """The path of a VASP line-mode KPOINTS file, or None.
 
@@ -338,14 +376,15 @@ def _vasp_line_mode(lines, n_kpoints):
     for line in lines[4:]:
         body, _sep, comment = line.partition("!")
         fields = body.split()
-        if len(fields) < 3:
+        if not fields or fields[0].startswith("#"):
             continue
-        try:
-            k = tuple(float(v) for v in fields[:3])
-        except ValueError:
+        k = _numbers(fields, 3)
+        if k is None:
+            # VASP reads three numbers per corner line; text after the corners ends the list.
+            if len(corners) >= 2:
+                break
             return None
-        name = comment.strip() or " ".join(fields[3:])
-        corners.append((k, clean_label(name) if name else ""))
+        corners.append((k, _row_label(fields, comment, 3)))
     if per_segment < 2 or len(corners) < 2 or len(corners) % 2:
         return None
     segments = len(corners) // 2
