@@ -96,5 +96,29 @@ class TestPropertiesWording(unittest.TestCase):
         self.assertEqual(ENERGY.term_label("some_new_term"), "some_new_term")
 
 
+class TestGifDelay(unittest.TestCase):
+    def test_delays_in_whole_centiseconds_no_faster_than_50_fps(self):
+        # 1000 ms / fps, to the nearest 10 ms, never below 20 ms.
+        expected = {1: 1000, 10: 100, 15: 70, 30: 30, 50: 20, 51: 20, 60: 20}
+        for fps, delay in expected.items():
+            self.assertEqual(GIF.frame_delay_ms(fps), delay, fps)
+        self.assertEqual(GIF.MAX_GIF_FPS, 50)
+
+    @unittest.skipUnless(GIF.HAS_PIL, "Pillow is not installed")
+    def test_written_gif_stores_the_delay(self):
+        from PIL import Image  # pylint: disable=import-outside-toplevel
+
+        frames = [Image.new("RGB", (4, 4), c) for c in ("red", "blue", "green")]
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "anim.gif")
+            GIF.encode_frames_to_gif(frames, path, 60, False, False)
+            with Image.open(path) as gif:
+                delays = []
+                for i in range(gif.n_frames):
+                    gif.seek(i)
+                    delays.append(gif.info["duration"])
+        self.assertEqual(delays, [20, 20, 20])
+
+
 if __name__ == "__main__":
     unittest.main()

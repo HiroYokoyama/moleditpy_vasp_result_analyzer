@@ -11,10 +11,23 @@ except ImportError:
     Image = None
     HAS_PIL = False
 
+# GIF stores delays in whole centiseconds, and browsers play a delay under
+# 2 cs at 10 cs, so 50 FPS is the fastest a GIF really plays.
+MAX_GIF_FPS = 50
+GIF_FPS_TOOLTIP = (
+    "GIF frame delays are whole hundredths of a second; viewers play delays "
+    f"under 20 ms slowly, so GIFs are limited to {MAX_GIF_FPS} FPS"
+)
+
+
+def frame_delay_ms(fps):
+    """The GIF frame delay for *fps*: the nearest whole centisecond, at least 20 ms."""
+    return max(20, round(100 / fps) * 10)
+
 
 def encode_frames_to_gif(images, path, fps, transparent, use_hq):
     """Convert captured plotter screenshots into a GIF and write it to path."""
-    duration = int(1000 / fps)
+    duration = frame_delay_ms(fps)
     processed_images = []
     for img in images:
         if use_hq:

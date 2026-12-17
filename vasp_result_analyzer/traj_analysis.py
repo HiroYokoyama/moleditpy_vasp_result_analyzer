@@ -38,7 +38,13 @@ from PySide6.QtWidgets import (
 
 from . import structure_export
 from .cell_analysis import CellPanel
-from .gif_export import HAS_PIL, Image, encode_frames_to_gif
+from .gif_export import (
+    GIF_FPS_TOOLTIP,
+    HAS_PIL,
+    MAX_GIF_FPS,
+    Image,
+    encode_frames_to_gif,
+)
 from .md_analysis import MDPanel
 from .results import cell_changes, md_available
 from .utils import (
@@ -984,7 +990,8 @@ class TrajectoryResultDialog(QDialog):
         form = QFormLayout(dialog)
 
         spin_fps = QSpinBox()
-        spin_fps.setRange(1, 60)
+        spin_fps.setRange(1, MAX_GIF_FPS)
+        spin_fps.setToolTip(GIF_FPS_TOOLTIP)
         spin_fps.setValue(self.spin_fps.value())
         form.addRow("FPS:", spin_fps)
 
