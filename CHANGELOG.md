@@ -195,7 +195,7 @@ Each affected 0.0.1 to 0.2.0; recheck these runs.
   `vasprun.xml` beside them.
 - The OUTCAR and OSZICAR beside a vasprun.xml give the error VASP stopped
   with, a STOPCAR stop, the relax convergence and the magnetization.
-- Checked against 22 VASP 6.5.1 runs provided by kuwahatakazuaki.
+- Checked against 22 real VASP 6.5.1 runs (`tests/sample_outputs/`).
 - `tools/sanitize_vasp_output.py` prepares sample outputs for the repository
   and refuses POTCAR data.
 - Band path names from a line-mode KPOINTS file.

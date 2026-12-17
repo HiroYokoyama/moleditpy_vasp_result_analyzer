@@ -103,9 +103,8 @@ python scripts/materialize_shared.py
 python run_tests.py
 ```
 
-Real VASP 6.5.1 outputs of textbook systems, kindly provided by
-[kuwahatakazuaki](https://github.com/kuwahatakazuaki), are in
-`tests/sample_outputs/`, cleaned with `tools/sanitize_vasp_output.py`;
+Real VASP 6.5.1 outputs of textbook systems are in
+`tests/sample_outputs/` (see its [README](tests/sample_outputs/README.md)), cleaned with `tools/sanitize_vasp_output.py`;
 `tests/test_real_outputs.py` checks the parser against the OSZICAR and
 OUTCAR beside each one. Small synthetic files (`tests/synthetic.py`,
 invented numbers) cover the parser's edge cases. POTCAR
@@ -125,8 +124,8 @@ python run_tests.py tests_qt
 
 The test fixtures in `tests/sample_outputs/` are input and output files of
 [VASP](https://www.vasp.at/), run on textbook systems (Si, 3C-SiC, alpha-quartz, bcc Fe, fcc Au, and
-water, ammonia and O2 molecules) and kindly provided by
-[kuwahatakazuaki](https://github.com/kuwahatakazuaki).
+water, ammonia and O2 molecules). Where they come from is in
+[tests/sample_outputs/README.md](tests/sample_outputs/README.md).
 
 VASP is proprietary software distributed under its own license. These files
 are included solely as test fixtures for the parser. They are **excluded from

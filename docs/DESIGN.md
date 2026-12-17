@@ -113,9 +113,8 @@ behind the progress dialog:
 ## Sample outputs and privacy
 
 Tests of physical results use only outputs of textbook systems (Si, 3C-SiC,
-bcc Fe, fcc Au, a water molecule in a box), 22 VASP 6.5.1 runs kindly
-provided by [kuwahatakazuaki](https://github.com/kuwahatakazuaki)
-(`tests/sample_outputs/README.md`). Before an output is committed, `tools/sanitize_vasp_output.py`
+alpha-quartz, bcc Fe, fcc Au, and water, ammonia and O2 molecules), 35 real
+VASP 6.5.1 runs (`tests/sample_outputs/README.md`). Before an output is committed, `tools/sanitize_vasp_output.py`
 replaces hosts, users and absolute paths, and refuses to write a file that
 still holds a path, an address, an e-mail address or POTCAR data.
 `tests/test_fixture_privacy.py` checks every sample. **POTCAR files are
