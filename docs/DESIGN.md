@@ -5,7 +5,7 @@ Gaussian, GAMESS, ORCA and Quantum ESPRESSO result analyzers show theirs: one
 hub window that loads the result, puts the structure in the main 3D view, and
 opens one window per kind of result.
 
-Status: **released (0.3.0)**. Started from the Quantum ESPRESSO
+Status: **released (0.3.1)**. Started from the Quantum ESPRESSO
 Result Analyzer 1.1.1: its hub, windows, CLI, supercell, settings file and
 test harness were kept; its pw.x parser and post-processing windows were
 replaced or removed.
