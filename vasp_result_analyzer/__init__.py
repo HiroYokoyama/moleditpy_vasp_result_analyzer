@@ -1,10 +1,10 @@
 """Plugin entry points and metadata for the VASP Result Analyzer plugin."""
 
 PLUGIN_NAME = "VASP Result Analyzer"
-PLUGIN_VERSION = "0.1.0"
+PLUGIN_VERSION = "0.0.1"
 PLUGIN_AUTHOR = "HiroYokoyama"
 PLUGIN_DESCRIPTION = (
-    "[Under development] Analyzer for VASP results (vasprun.xml): structure "
+    "[Under dev.] Analyzer for VASP results (vasprun.xml): structure "
     "and cell, optimization and MD steps, forces, stress, cell changes, SCF "
     "trace, bands, DOS, energy terms."
 )

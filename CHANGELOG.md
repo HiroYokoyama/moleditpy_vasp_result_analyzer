@@ -3,7 +3,7 @@
 Dates are those of the releases. Bugs that gave wrong results are marked
 **Wrong results**, with the versions they affected.
 
-## 0.1.0 — unreleased
+## 0.0.1 — unreleased
 
 - First version, started from the Quantum ESPRESSO Result Analyzer 1.1.1:
   its windows (SCF trace, optimization / MD, forces, cell changes, bands, DOS,

@@ -89,7 +89,7 @@ class TestMetadata(unittest.TestCase):
 
     def test_description_is_marked_under_development(self):
         # Until real VASP outputs have checked every window.
-        self.assertTrue(M.PLUGIN_DESCRIPTION.startswith("[Under development]"))
+        self.assertTrue(M.PLUGIN_DESCRIPTION.startswith("[Under dev.]"))
 
 
 class TestDetection(unittest.TestCase):
