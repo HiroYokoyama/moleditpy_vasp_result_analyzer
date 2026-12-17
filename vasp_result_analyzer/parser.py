@@ -847,22 +847,28 @@ class VASPParser:
         return bool(match and date and match.group(1).split(".") == date and match.group(2) == time)
 
     def _read_oszicar(self, text):
+        # A last line without its newline may still be being written.
+        text = text[: text.rfind("\n") + 1]
         finals = _OSZICAR_STEP.findall(text)
         steps = self.data["scan_steps"]
         if not finals or len(finals) != len(steps):
             return
-        last_ev = float(finals[-1][0])
-        if abs(last_ev - steps[-1]["energy_ry"] * RY_TO_EV) > 1e-4:
+        try:
+            last_ev = float(finals[-1][0])
+            # The magnetization of the step the run is shown by.
+            mag = [float(v) for v in finals[0 if self._displacement_run() else -1][1].split()]
+        except ValueError:
+            return
+        final_ev = steps[-1]["energy_ry"] * RY_TO_EV
+        # OSZICAR prints F= to 8 significant digits.
+        if not abs(last_ev - final_ev) <= max(1e-4, 1e-7 * abs(final_ev)):
             return
         self.data["oszicar_read"] = True
-        # The magnetization of the step the run is shown by.
-        mag = finals[0 if self._displacement_run() else -1][1].split()
-        if len(mag) == 3:
-            vector = [float(v) for v in mag]
-            self.data["total_magnetization_vector"] = vector
-            self.data["total_magnetization"] = math.sqrt(sum(v * v for v in vector))
-        elif len(mag) == 1:
-            self.data["total_magnetization"] = float(mag[0])
+        if self.data["noncollinear"] and len(mag) == 3:
+            self.data["total_magnetization_vector"] = mag
+            self.data["total_magnetization"] = math.sqrt(sum(v * v for v in mag))
+        elif not self.data["noncollinear"] and len(mag) == 1:
+            self.data["total_magnetization"] = mag[0]
 
 
 #: OUTCAR's start line: "executed on  LinuxIFC date 2026.12.17  18:17:33".
