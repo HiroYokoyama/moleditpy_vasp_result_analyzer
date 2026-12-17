@@ -17,7 +17,10 @@ PLUGIN_LICENSE = "LGPL-3.0-or-later"
 
 import logging
 
-from PySide6.QtWidgets import QApplication, QMessageBox
+try:
+    from PySide6.QtWidgets import QApplication, QMessageBox
+except ImportError:  # the command line runs headless; the windows need the host's Qt
+    QApplication = QMessageBox = None
 
 from .detect import (  # noqa: F401
     OUTPUT_EXTENSIONS,

@@ -10,42 +10,14 @@ import os
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QApplication, QProgressDialog
 
+from .detect import ENCODINGS, read_vasp_text  # noqa: F401  # re-exported
 from .parser import ParseCancelled, VASPParser
-
-#: Tried in order for BOM-less files. UTF-16 is deliberately absent: almost any
-#: even-length byte string decodes as UTF-16, so a cp1252 file would come back
-#: as CJK garbage instead of reaching the 8-bit codecs. latin-1 never fails, so
-#: it must stay last.
-ENCODINGS = ("utf-8", "cp1252", "latin-1")
-
-_UTF16_BOMS = (b"\xff\xfe", b"\xfe\xff")
 
 #: Reading counts as this fraction of the whole load in the progress bar.
 _READ_FRACTION = 0.25
 
 #: Don't flash a dialog for a small file that loads instantly (ms).
 _MIN_DURATION_MS = 300
-
-
-def read_vasp_text(path: str) -> str:
-    """Return the text of *path*, trying several encodings.
-
-    UTF-16 is used only when the file starts with its byte-order mark.
-    Undecodable bytes are replaced rather than failing the load; I/O errors
-    propagate.
-    """
-    with open(path, "rb") as f:
-        raw = f.read()
-    if raw.startswith(_UTF16_BOMS):
-        text = raw.decode("utf-16", errors="replace")
-        return text.replace("\r\n", "\n").replace("\r", "\n")
-    for enc in ENCODINGS:
-        try:
-            text = raw.decode(enc)
-        except UnicodeError:
-            continue
-        return text.replace("\r\n", "\n").replace("\r", "\n")
-    return raw.decode("utf-8", errors="replace")
 
 
 class LoadProgress:

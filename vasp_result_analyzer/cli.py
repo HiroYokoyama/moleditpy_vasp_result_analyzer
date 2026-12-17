@@ -14,7 +14,7 @@ from collections import Counter
 
 from . import PLUGIN_VERSION
 from .bandgap import band_gap
-from .loading import read_vasp_text
+from .detect import read_vasp_text
 from .parser import VASPParser
 from .results import cell_parameters
 
