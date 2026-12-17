@@ -7,11 +7,6 @@
 [![GitHub Downloads](https://img.shields.io/github/downloads/HiroYokoyama/moleditpy_vasp_result_analyzer/total)](https://github.com/HiroYokoyama/moleditpy_vasp_result_analyzer/releases)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25331500.svg)](https://doi.org/10.5281/zenodo.25331500)
 
-The parser is checked against 35 VASP 6.5.1 runs (energies, MD
-temperatures, magnetization and status agree with OSZICAR and OUTCAR), the
-post-processing readers against OUTCAR's tables, and the windows under
-PySide6 on every one of those runs.
-
 A [MoleditPy](https://github.com/HiroYokoyama/python_molecular_editor)
 plugin that reads VASP's `vasprun.xml` and shows it the way the Gaussian,
 GAMESS, ORCA and Quantum ESPRESSO result analyzers do: one window that loads
