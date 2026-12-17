@@ -418,7 +418,7 @@ class VASPParser:
         """One record per complete ionic step: energy, forces, stress, MD terms."""
         params = self.data["parameters"]
         md = (self.data["calculation"] or "").endswith("md")
-        free_axes = self.data["free_axes"]
+        free_axes = list(self.data["free_axes"] or [])
         if free_axes and not _axis_aligned(self.data["lattice"]):
             # The flags fix fractional coordinates; along a skew cell vector
             # they are no Cartesian component, so forces are taken as given.

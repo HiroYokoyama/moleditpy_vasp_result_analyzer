@@ -15,8 +15,8 @@ import tempfile
 import unittest
 
 sys.path.insert(0, os.path.dirname(__file__))
-import synthetic  # noqa: E402
-from _parser_loader import load_standalone_parser  # noqa: E402
+import synthetic
+from _parser_loader import load_standalone_parser
 
 P = load_standalone_parser("vasp_regression_parser")
 RY = P.RY_TO_EV
