@@ -330,6 +330,28 @@ class TestEpsilonWindow(unittest.TestCase):
 
 
 @unittest.skipUnless(HAVE_SAMPLES, "no sample outputs")
+class TestFatBandsPath(unittest.TestCase):
+    def test_path_jumps(self):
+        # G -> X in 5 steps, then a jump to K -> G.
+        line1 = [[0.1 * i, 0.0, 0.0] for i in range(6)]
+        line2 = [[0.0, 0.5 - 0.1 * i, 0.5] for i in range(6)]
+        kpoints = line1 + line2
+        jumps = W.path_jumps(kpoints, None)
+        self.assertEqual(jumps, {5})
+        xs = W.path_distances(kpoints, jumps)
+        self.assertAlmostEqual(xs[5], xs[6])  # no length across the jump
+        self.assertAlmostEqual(xs[-1], 0.5 + 0.5)
+        self.assertEqual(W.path_jumps(kpoints, set()), set())
+        self.assertEqual(W.path_jumps(kpoints, {5}), {5})
+
+    def test_fat_bands_path_has_no_jump_for_si(self):
+        with gui_harness.qt_available():
+            dialog = W.FatBandsDialog(hub_for("si_bands"))
+        self.assertEqual(dialog.jumps, set())
+        self.assertEqual(dialog.table[1][0], W.path_distances(dialog.proj["kpoints"]))
+
+
+@unittest.skipUnless(HAVE_SAMPLES, "no sample outputs")
 class TestWindowErrors(unittest.TestCase):
     def test_open_window_survives_any_reader_error(self):
         hub = hub_for("si_scf")
@@ -375,6 +397,7 @@ class TestWindowErrors(unittest.TestCase):
         with patch.object(W, "QMessageBox") as box:
             dialog.export_csv()
         box.information.assert_called_once()
+
 
 if __name__ == "__main__":
     unittest.main()

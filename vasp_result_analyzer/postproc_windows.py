@@ -47,7 +47,7 @@ from PySide6.QtWidgets import (
 
 from . import klabels, postproc
 from .arrow_style import ArrowStyle
-from .bands_analysis import path_distances, reference_level
+from .bands_analysis import path_distances, reference_level, split_at_jumps
 from .gif_export import HAS_PIL, Image, encode_frames_to_gif
 from .utils import get_default_export_path, notify
 
@@ -89,12 +89,17 @@ def hub_fermi(hub):
     return level, f"({name} of vasprun.xml)"
 
 
-def path_ticks(kpoints, xs, mode="names", input_labels=None, ibrav=None, axes=None):
-    """[(x, label)] at the corners of a k path."""
+def path_ticks(
+    kpoints, xs, mode="names", input_labels=None, ibrav=None, axes=None, jumps=None
+):
+    """[(x, label)] at the corners of a k path; both ends of a jump are corners."""
     n = min(len(kpoints), len(xs))
     if n < 2:
         return []
-    vertices = sorted(set(klabels.path_vertices(kpoints[:n])) | set(input_labels or ()))
+    ends = {e for i in jumps or () for e in (i, i + 1)}
+    vertices = sorted(
+        set(klabels.path_vertices(kpoints[:n])) | set(input_labels or ()) | ends
+    )
     vertices = [i for i in vertices if i < n]
     if len(vertices) > max(12, n // 2):
         return []  # a grid, not a path
@@ -102,6 +107,17 @@ def path_ticks(kpoints, xs, mode="names", input_labels=None, ibrav=None, axes=No
         return [(xs[i], "") for i in vertices]
     labels = klabels.vertex_labels(kpoints, vertices, mode, input_labels, ibrav, axes)
     return klabels.merged_ticks(xs, labels)
+
+
+def path_jumps(kpoints, input_jumps):
+    """{i: the path jumps from point i to i + 1}, found as the Bands window does.
+
+    *input_jumps* come from the KPOINTS beside the run (None without one);
+    only a step much longer than the others is a jump.
+    """
+    if input_jumps is None:
+        return klabels.detect_jumps(kpoints, klabels.path_vertices(kpoints))
+    return klabels.long_jumps(kpoints, input_jumps) if input_jumps else set()
 
 
 def draw_ticks(ax, ticks, lines=True):
@@ -420,9 +436,15 @@ class FatBandsDialog(PlotDialog):
             self.update_plot,
         )
         self.controls.addStretch()
-        self.input_labels = self._kpoints_labels()
+        self.input_labels, input_jumps = self._kpoints_labels()
         # A mesh (not a line-mode path) is drawn against the k-point index.
         self.is_path = hub_data(parent).get("kpoints_mode") == "listgenerated"
+        n_k = len(self.proj["kpoints"]) // (2 if self.proj["spin"] else 1)
+        self.jumps = (
+            path_jumps(self.proj["kpoints"][:n_k], input_jumps)
+            if self.is_path
+            else set()
+        )
         self.weights = {}
         self.list = checklist([], self.update_plot)
         tabs = QTabWidget()
@@ -438,14 +460,19 @@ class FatBandsDialog(PlotDialog):
         self.regroup()
 
     def _kpoints_labels(self):
-        """{k index: name} from a line-mode KPOINTS beside the vasprun.xml."""
+        """({k index: name}, jumps or None) from a line-mode KPOINTS beside the run."""
         n_k = len(self.proj["kpoints"]) // (2 if self.proj["spin"] else 1)
+        jumps = None
         for candidate in klabels.input_candidates(self.path):
             if os.path.isfile(candidate):
                 path = klabels.read_input_path(candidate, n_k)
-                if path and path["labels"]:
-                    return path["labels"]
-        return {}
+                if not path:
+                    continue
+                if jumps is None:
+                    jumps = path["jumps"]
+                if path["labels"]:
+                    return path["labels"], path["jumps"]
+        return {}, jumps
 
     def _charge_table(self):
         rows = self.proj["charges"]
@@ -514,7 +541,10 @@ class FatBandsDialog(PlotDialog):
         for b in range(n_bands):
             ys = [energies[k][b] - shift for k in range(len(xs))]
             if self.is_path:
-                ax.plot(xs, ys, color="#bbbbbb", linewidth=0.8, zorder=1)
+                for piece_xs, piece_ys in split_at_jumps(xs, ys, self.jumps):
+                    ax.plot(
+                        piece_xs, piece_ys, color="#bbbbbb", linewidth=0.8, zorder=1
+                    )
             headers.append(f"Band {b + 1} (eV)")
             columns.append([energies[k][b] for k in range(len(xs))])
         shown = set(checked_labels(self.list))
@@ -552,6 +582,7 @@ class FatBandsDialog(PlotDialog):
                 self.input_labels,
                 self.ibrav,
                 self.axes,
+                self.jumps,
             )
             if self.is_path
             else []
