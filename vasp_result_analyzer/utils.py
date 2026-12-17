@@ -6,6 +6,7 @@ import math
 import os
 import stat
 import time
+import uuid
 
 # Known dummy / pseudo-atom labels used in quantum-chemistry output files.
 _DUMMY_SYMBOLS: frozenset[str] = frozenset(
@@ -65,9 +66,10 @@ def save_json_atomic(path, data, indent=2):
     The temp file is removed if the write or the replace fails, so a failing
     save cannot leave a growing pile of ``*.json.tmp`` beside the real file.
     """
-    tmp_path = f"{path}.tmp"
+    # Unique per writer, so two running instances never share a temp file.
+    tmp_path = f"{path}.{os.getpid()}.{uuid.uuid4().hex}.tmp"
     try:
-        with open(tmp_path, "w", encoding="utf-8") as f:
+        with open(tmp_path, "x", encoding="utf-8") as f:
             json.dump(data, f, indent=indent)
         _replace_with_retry(tmp_path, path)
     except (OSError, TypeError, ValueError):

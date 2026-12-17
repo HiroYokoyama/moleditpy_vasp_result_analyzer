@@ -17,20 +17,28 @@ import os
 from .utils import save_json_atomic
 
 
-def load_all(path):
-    """Return the whole settings mapping, or {} if it is missing or unusable."""
+def _read(path):
+    """(mapping, readable): the settings, and False when the file exists but could not be opened."""
     if not os.path.exists(path):
-        return {}
+        return {}, True
     try:
         with open(path, "r", encoding="utf-8") as fh:
             data = json.load(fh)
-    except (OSError, ValueError) as e:
+    except OSError as e:
         logging.warning("Could not read settings from %s: %s", path, e)
-        return {}
+        return {}, False
+    except ValueError as e:
+        logging.warning("Could not read settings from %s: %s", path, e)
+        return {}, True
     if not isinstance(data, dict):
         logging.warning("Settings file %s is not a JSON object; ignoring it", path)
-        return {}
-    return data
+        return {}, True
+    return data, True
+
+
+def load_all(path):
+    """Return the whole settings mapping, or {} if it is missing or unusable."""
+    return _read(path)[0]
 
 
 def load_section(path, key, default=None):
@@ -42,13 +50,21 @@ def load_section(path, key, default=None):
 
 
 def save_section(path, key, values):
-    """Merge *values* under *key*, preserving the other dialogs' sections.
+    """Merge *values* into the section *key*, preserving its other keys and the other sections.
 
     Returns True on success. Failures are logged rather than raised: settings
     are never important enough to take down the closeEvent that saves them.
+    A file that exists but cannot be opened is left alone, so a transient
+    lock does not wipe every other dialog's settings.
     """
-    data = load_all(path)
-    data[key] = values
+    data, readable = _read(path)
+    if not readable:
+        logging.warning("Not saving %s settings: %s could not be read", key, path)
+        return False
+    section = data.get(key)
+    merged = dict(section) if isinstance(section, dict) else {}
+    merged.update(values)
+    data[key] = merged
     try:
         save_json_atomic(path, data)
         return True

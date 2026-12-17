@@ -19,6 +19,8 @@ from _parser_loader import load_standalone_parser
 
 T = gui_harness.load_isolated("traj_analysis")
 G = gui_harness.load_isolated("gui")
+S = gui_harness.load_isolated("settings")
+U = gui_harness.load_isolated("utils")
 P = load_standalone_parser("vasp_gui_audit_parser")
 
 SAMPLES = os.path.join(os.path.dirname(__file__), "sample_outputs")
@@ -191,6 +193,57 @@ class TestSupercellCellRecord(_HubCase):
     def test_whole_box_draws_the_repeated_cell(self):
         _, record, box = self._record_and_box(whole_box=True)
         self.assertEqual(box, record)
+
+
+class TestStructureSettings(_HubCase):
+    def test_options_survive_each_other(self):
+        hub = self.hub("si_relax")
+        hub._supercell_box_toggled(True)
+        hub._toggle_attach_cell(False)
+        saved = S.load_section(hub.settings_file, "structure_settings")
+        self.assertEqual(saved, {"attach_cell": False, "supercell_box": True})
+        again = self.hub("si_relax")
+        self.assertFalse(again.attach_cell)
+        self.assertTrue(again.supercell_box)
+
+
+class TestSettingsFile(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.path = os.path.join(tmp.name, "settings.json")
+
+    def test_section_keys_are_merged(self):
+        S.save_section(self.path, "a", {"x": 1})
+        S.save_section(self.path, "b", {"z": 3})
+        S.save_section(self.path, "a", {"y": 2})
+        self.assertEqual(S.load_all(self.path), {"a": {"x": 1, "y": 2}, "b": {"z": 3}})
+
+    def test_unreadable_file_is_not_overwritten(self):
+        S.save_section(self.path, "other", {"kept": True})
+        # A transient sharing violation, as a scanner or a second instance causes.
+        locked = MagicMock(side_effect=PermissionError("locked"))
+        with patch.object(S, "open", locked, create=True), self.assertLogs(
+            level="WARNING"
+        ):
+            self.assertFalse(S.save_section(self.path, "a", {"x": 1}))
+        self.assertEqual(S.load_all(self.path), {"other": {"kept": True}})
+
+    def test_temp_files_are_unique_and_cleaned_up(self):
+        names = []
+        real_open = open
+
+        def recording_open(path, *args, **kwargs):
+            if str(path).endswith(".tmp"):
+                names.append(path)
+            return real_open(path, *args, **kwargs)
+
+        with patch.object(U, "open", recording_open, create=True):
+            U.save_json_atomic(self.path, {"n": 1})
+            U.save_json_atomic(self.path, {"n": 2})
+        self.assertEqual(len(set(names)), 2)
+        self.assertEqual(os.listdir(os.path.dirname(self.path)), ["settings.json"])
+        self.assertEqual(S.load_all(self.path), {"n": 2})
 
 
 if __name__ == "__main__":
