@@ -105,8 +105,12 @@ provided by [kuwahatakazuaki](https://github.com/kuwahatakazuaki)
 replaces hosts, users and absolute paths, and refuses to write a file that
 still holds a path, an address, an e-mail address or POTCAR data.
 `tests/test_fixture_privacy.py` checks every sample. **POTCAR files are
-licensed VASP data and are never committed**; OUTCAR's echo of their headers
-is kept, since the parser may need it.
+licensed VASP data and are never committed**. The sanitizer also replaces
+the header OUTCAR repeats of each POTCAR (SHA256, copyright lines,
+parameters, Description table) with the line `POTCAR_HEADER_REMOVED`; only
+the `POTCAR:` line with the potential's name stays. The parser reads nothing
+from that block, which `tests/test_potcar_header_ignored.py` checks by
+putting a header of the same shape back.
 
 `tests/synthetic.py` adds small vasprun.xml files with invented numbers for
 edge cases (a truncated file, another program's XML); they exercise the

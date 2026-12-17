@@ -3,6 +3,12 @@
 Dates are those of the releases. Bugs that gave wrong results are marked
 **Wrong results**, with the versions they affected.
 
+## Unreleased
+
+- The sample OUTCARs no longer hold the POTCAR headers VASP repeats in
+  them; a test checks the parser reads the same with a header in place.
+- Licence note on the sample outputs (`tests/sample_outputs/NOTICE`).
+
 ## 0.2.0 — 2026-12-17
 
 - Post-processing button: projected DOS and fat bands (LORBIT), the

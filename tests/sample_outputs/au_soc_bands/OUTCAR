@@ -26,77 +26,7 @@
 
  POTCAR:    PAW_PBE Au 04Oct2007                  
  POTCAR:    PAW_PBE Au 04Oct2007                  
-   SHA256 =  d0044ae04e2bdce24051b198fc5c053d722a5bc6fe3c3b100514a13fc5d2db88 Au/POTCAR             
-   COPYR  = (c) Copyright 04Oct2007 Georg Kresse                                                    
-   COPYR  = This file is part of the software VASP. Any use, copying, and all other rights are regul
-   COPYR  = If you do not have a valid VASP license, you may not use, copy or distribute this file. 
-   VRHFIN =Au: s1d10                                                                                
-   LEXCH  = PE                                                                                      
-   EATOM  =   926.0867 eV,   68.0654 Ry                                                             
-                                                                                                    
-   TITEL  = PAW_PBE Au 04Oct2007                                                                    
-   LULTRA =        F    use ultrasoft PP ?                                                          
-   IUNSCR =        1    unscreen: 0-lin 1-nonlin 2-no                                               
-   RPACOR =    2.330    partial core radius                                                         
-   POMASS =  196.966; ZVAL   =   11.000    mass and valenz                                          
-   RCORE  =    2.500    outmost cutoff radius                                                       
-   RWIGS  =    2.840; RWIGS  =    1.503    wigner-seitz radius (au A)                               
-   ENMAX  =  229.943; ENMIN  =  172.457 eV                                                          
-   ICORE  =        3    local potential                                                             
-   LCOR   =        T    correct aug charges                                                         
-   LPAW   =        T    paw PP                                                                      
-   EAUG   =  356.670                                                                                
-   DEXC   =    0.000                                                                                
-   RMAX   =    2.562    core radius for proj-oper                                                   
-   RAUG   =    1.300    factor for augmentation sphere                                              
-   RDEP   =    2.598    radius for radial grids                                                     
-   RDEPT  =    2.193    core radius for aug-charge                                                  
-                                                                                                    
-   Atomic configuration                                                                             
-   16 entries                                                                                       
-     n  l   j            E        occ.                                                              
-     1  0  0.50    -80748.5001   2.0000                                                             
-     2  0  0.50    -14244.7466   2.0000                                                             
-     2  1  1.50    -12310.9591   6.0000                                                             
-     3  0  0.50     -3362.1768   2.0000                                                             
-     3  1  1.50     -2801.5463   6.0000                                                             
-     3  2  2.50     -2203.8206  10.0000                                                             
-     4  0  0.50      -729.8168   2.0000                                                             
-     4  1  1.50      -546.0527   6.0000                                                             
-     4  2  2.50      -325.7302  10.0000                                                             
-     4  3  3.50       -81.1472  14.0000                                                             
-     5  0  0.50      -108.3201   2.0000                                                             
-     5  1  1.50       -59.7479   6.0000                                                             
-     5  2  2.50        -6.8783  10.0000                                                             
-     6  0  0.50        -5.7602   1.0000                                                             
-     6  1  1.50        -6.8029   0.0000                                                             
-     5  3  2.50        -1.3606   0.0000                                                             
-   Description                                                                                      
-     l       E           TYP  RCUT    TYP  RCUT                                                     
-     2     -6.8782861     23  2.500                                                                 
-     2     -8.2388687     23  2.500                                                                 
-     0     -5.7601759     23  2.500                                                                 
-     0     -0.8493231     23  2.500                                                                 
-     1     -2.7211652     23  2.500                                                                 
-     1     27.2116520     23  2.500                                                                 
-     3     -1.3605826     23  2.500                                                                 
-  local pseudopotential read in
-  partial core-charges read in
-  partial kinetic energy density read in
-  atomic valenz-charges read in
-  non local Contribution for L=           2  read in
-    real space projection operators read in
-  non local Contribution for L=           2  read in
-    real space projection operators read in
-  non local Contribution for L=           0  read in
-    real space projection operators read in
-  non local Contribution for L=           0  read in
-    real space projection operators read in
-  non local Contribution for L=           1  read in
-    real space projection operators read in
-  non local Contribution for L=           1  read in
-    real space projection operators read in
-    PAW grid and wavefunctions read in
+   POTCAR_HEADER_REMOVED
  
    number of l-projection  operators is LMAX  =           6
    number of lm-projection operators is LMMAX =          18

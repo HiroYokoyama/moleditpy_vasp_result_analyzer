@@ -12,9 +12,13 @@ again, and the script fails without writing if anything that looks like a
 path, a host, an address or POTCAR data is left.
 
 POTCAR files are licensed VASP data and must never be committed. OUTCAR
-echoes each POTCAR's header (``POTCAR:``, ``TITEL``, ``ZVAL``, ``SHA256``,
-``COPYR`` and the ``Description`` table), which is kept; lines only the body
-of a POTCAR holds make the check fail.
+repeats each POTCAR's header after its ``POTCAR:`` line (``SHA256``,
+``COPYR``, ``VRHFIN``, ``TITEL``, the parameters, the atomic configuration and
+the ``Description`` table, through "PAW grid and wavefunctions read in"). The
+sanitizer replaces that block with one line, ``POTCAR_HEADER_REMOVED``, and
+keeps the ``POTCAR:`` line with the potential's name, which vasprun.xml also
+holds. A header line or a line of a POTCAR's body left behind makes the
+check fail.
 """
 
 import argparse
@@ -43,12 +47,58 @@ POTCAR_BODY = re.compile(
     re.MULTILINE,
 )
 
+#: The first line of a POTCAR header in OUTCAR, after its "POTCAR:" line.
+_HEADER_START = re.compile(r"^\s*(?:SHA256|COPYR|VRHFIN|TITEL)\s*=")
+#: The last line VASP prints for each POTCAR it read.
+_HEADER_END = re.compile(r"^\s*PAW grid and wavefunctions read in")
+#: Put where a header was.
+HEADER_REMOVED = "   POTCAR_HEADER_REMOVED"
+
+#: Lines of a POTCAR header, never in a sanitized output.
+POTCAR_HEADER = re.compile(
+    r"^\s*(?:SHA256|COPYR|VRHFIN|TITEL|LULTRA|IUNSCR|RPACOR|RCORE|RDEPT?)\s*=",
+    re.MULTILINE,
+)
+
 #: VASP's first line on standard output ("running on ...", "vasp.6.4.2 ...").
 _BANNER = re.compile(r"^\s*(?:running\s|vasp\.\d)", re.MULTILINE)
 
 
+def strip_potcar_headers(text):
+    """*text* with each POTCAR header block of an OUTCAR replaced by one line.
+
+    A block starts on the line after a ``POTCAR:`` line, when that line is a
+    header line (SHA256, COPYR, VRHFIN or TITEL), and ends with "PAW grid and
+    wavefunctions read in", or at the first blank line if VASP never printed
+    that (an ultrasoft potential).
+    """
+    lines = text.split("\n")
+    out = []
+    i = 0
+    while i < len(lines):
+        line = lines[i]
+        out.append(line)
+        i += 1
+        if not line.lstrip().startswith("POTCAR:") or i >= len(lines):
+            continue
+        if not _HEADER_START.match(lines[i]):
+            continue
+        end = i
+        while end < len(lines) and not _HEADER_END.match(lines[end]):
+            end += 1
+        if end == len(lines):  # no PAW line: stop at the first blank line
+            end = i
+            while end < len(lines) and lines[end].strip():
+                end += 1
+            end -= 1
+        out.append(HEADER_REMOVED)
+        i = end + 1
+    return "\n".join(out)
+
+
 def sanitize(text, hosts=(), strip_preamble=False):
     """The sanitized text."""
+    text = strip_potcar_headers(text)
     if strip_preamble:
         match = _BANNER.search(text)
         if match:
@@ -65,6 +115,9 @@ def problems(text, hosts=()):
     """What is left that must not be committed, as sorted strings."""
     found = {m.group(0) for m in SUSPICIOUS.finditer(text)}
     found |= {f"POTCAR data: {m.group(0).strip()}" for m in POTCAR_BODY.finditer(text)}
+    found |= {
+        f"POTCAR header: {m.group(0).strip()}" for m in POTCAR_HEADER.finditer(text)
+    }
     for host in hosts:
         if host and re.search(re.escape(host), text, flags=re.IGNORECASE):
             found.add(host)

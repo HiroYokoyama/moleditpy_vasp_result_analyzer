@@ -119,8 +119,8 @@ are included solely as test fixtures for the parser. They are **excluded from
 this project's LGPL-3.0-or-later license**: they are not source code of this
 project and carry no additional redistribution grant beyond what the general
 scientific community norm considers acceptable for test data. No POTCAR file
-is included; each OUTCAR repeats only the header of the POTCAR it used, as
-VASP writes it. See [tests/sample_outputs/NOTICE](tests/sample_outputs/NOTICE).
+is included, and the POTCAR header VASP repeats in each OUTCAR has been
+removed (only the potential's name is left). See [tests/sample_outputs/NOTICE](tests/sample_outputs/NOTICE).
 
 If you need to regenerate these files, you will need your own VASP
 installation, licence and POTCAR files.

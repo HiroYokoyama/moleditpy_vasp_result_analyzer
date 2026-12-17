@@ -10,9 +10,9 @@ are NOT covered by the LGPL-3.0-or-later license that governs the source code
 of this project.
 
 No POTCAR file is included: POTCAR files are licensed VASP data and are never
-committed. Each OUTCAR repeats, as VASP writes it, the header of the POTCAR
-it was run with (its name, SHA256, copyright line and parameters), not the
-potential itself.
+committed. The header VASP repeats in each OUTCAR for every POTCAR it read
+(SHA256, copyright lines, parameters) has been replaced by the line
+POTCAR_HEADER_REMOVED; only the potential's name is left.
 
 To regenerate these files you need your own VASP installation, licence and
 POTCAR files.

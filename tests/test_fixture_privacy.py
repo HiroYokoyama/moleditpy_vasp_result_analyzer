@@ -61,17 +61,59 @@ class TestSanitizer(unittest.TestCase):
         text = '<i name="SYSTEM" type="string">Si scf</i>\n'
         self.assertEqual(S.sanitize(text), text)
 
-    def test_potcar_header_is_kept_and_its_body_refused(self):
-        # OUTCAR echoes the header, its Description table included.
-        header = (
-            "   POTCAR:    PAW_PBE Si 05Jan2001\n   TITEL  = PAW_PBE Si 05Jan2001\n"
-            "   Description\n     l       E           TYP  RCUT    TYP  RCUT\n"
-            "     0    -10.8127223     23  1.900\n"
+    def test_potcar_header_is_removed_and_refused(self):
+        # The shape of OUTCAR's echo of a POTCAR header; the values are invented.
+        text = (
+            " POTCAR:    PAW_PBE Xx 01Jan2000\n"
+            " POTCAR:    PAW_PBE Xx 01Jan2000\n"
+            "   SHA256 =  0123abcd Xx/POTCAR\n"
+            "   COPYR  = (c) Copyright 01Jan2000 Test Author\n"
+            "   VRHFIN =Xx: s1\n"
+            "   TITEL  = PAW_PBE Xx 01Jan2000\n"
+            "   RCORE  =    1.000    outmost cutoff radius\n"
+            "   Description\n"
+            "     0    -1.0000000     23  1.000\n"
+            "    PAW grid and wavefunctions read in\n"
+            " \n"
+            "   number of l-projection  operators is LMAX  =           2\n"
         )
-        self.assertEqual(S.problems(header), [])
-        body = header + "  Non local Part\n    0    6    1.90000000000000\n"
-        self.assertTrue(S.problems(body))
+        self.assertTrue(S.problems(text))
+        out = S.sanitize(text)
+        self.assertEqual(
+            out,
+            " POTCAR:    PAW_PBE Xx 01Jan2000\n"
+            " POTCAR:    PAW_PBE Xx 01Jan2000\n"
+            f"{S.HEADER_REMOVED}\n"
+            " \n"
+            "   number of l-projection  operators is LMAX  =           2\n",
+        )
+        self.assertEqual(S.problems(out), [])
+        self.assertEqual(S.sanitize(out), out)  # a second run changes nothing
+
+    def test_header_without_paw_line_ends_at_blank_line(self):
+        text = " POTCAR:    US Xx\n   TITEL  = US Xx\n   RCORE  =    1.0\n\n next\n"
+        self.assertEqual(
+            S.strip_potcar_headers(text),
+            f" POTCAR:    US Xx\n{S.HEADER_REMOVED}\n\n next\n",
+        )
+
+    def test_potcar_body_is_refused(self):
+        self.assertTrue(S.problems("  Non local Part\n    0    6    1.90000000000000\n"))
         self.assertTrue(S.problems("   End of Dataset\n"))
+
+    def test_samples_hold_no_potcar_header(self):
+        if not os.path.isdir(_SAMPLES):
+            self.skipTest("no sample outputs yet")
+        for case in sorted(os.listdir(_SAMPLES)):
+            path = os.path.join(_SAMPLES, case, "OUTCAR")
+            if not os.path.isfile(path):
+                continue
+            with open(path, encoding="utf-8") as f:
+                text = f.read()
+            with self.subTest(case=case):
+                self.assertNotIn("COPYR", text)
+                self.assertNotIn("SHA256", text)
+                self.assertIn(S.HEADER_REMOVED, text)
 
     def test_main_refuses_to_write_what_it_cannot_clean(self):
         with tempfile.TemporaryDirectory() as tmp:
