@@ -167,5 +167,127 @@ class TestScfZeroChange(unittest.TestCase):
         self.assertIn("SCF: drawing the trace", logs.output[0])
 
 
+class _Hub:
+    """The analyzer window as the Forces window sees it."""
+
+    def __init__(self):
+        self.context = None
+        self.mw = None
+        self.refreshed = []
+
+    def update_file_info_labels(self):
+        self.refreshed.append("labels")
+
+    def update_button_states(self):
+        self.refreshed.append("buttons")
+
+
+class _ForcesCase(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+        saved = FORCES.__file__
+        FORCES.__file__ = os.path.join(self.tmp, "force_analysis.py")
+        self.addCleanup(lambda: setattr(FORCES, "__file__", saved))
+
+    def open(self, parser, hub=None):
+        hub = hub or _Hub()
+        return FORCES.ForceViewerDialog(hub, parser.data["gradients"], parser=parser)
+
+
+class TestForcesFiniteDifference(_ForcesCase):
+    def test_opens_on_the_undisplaced_structure(self):
+        # si_phonon_fd (IBRION = 6): OSZICAR step 1, the undisplaced cell,
+        # F= -.10814393E+02; step 13 is a displaced copy (-.10812851E+02).
+        parser = parsed("si_phonon_fd")
+        dlg = self.open(parser)
+        self.assertEqual(dlg.traj_slider.value(), 0)
+        self.assertIn("undisplaced", dlg.traj_label.text())
+        self.assertEqual(dlg.traj_info.text(), "Energy: -10.814393 eV")
+        self.assertIs(dlg._final_step(), parser.data["scan_steps"][0])
+        dlg.on_trajectory_change(5)
+        self.assertIn("displaced copy", dlg.traj_label.text())
+
+    def test_slot_error_is_logged_not_raised(self):
+        dlg = self.open(parsed("si_phonon_fd"))
+        failing = mock.patch.object(dlg, "populate_force_table", side_effect=RuntimeError("x"))
+        with failing, self.assertLogs(level=logging.ERROR) as logs:
+            dlg.on_trajectory_change(1)
+        self.assertIn("showing step 1 failed", logs.output[0])
+
+
+class TestForcesCellRelax(_ForcesCase):
+    def test_force_verdict_marked_forces_only(self):
+        # si_vcrelax (ISIF = 3): forces are zero by symmetry at every step,
+        # while OUTCAR's pressure is still -54.92 kB after step 1.
+        dlg = self.open(parsed("si_vcrelax"))
+        dlg.on_trajectory_change(0)
+        self.assertIn("(YES, forces only)", dlg.traj_conv.text())
+
+    def test_cell_gradient_shown(self):
+        dlg = self.open(parsed("si_vcrelax"))
+        dlg._update_conv_label({"cell gradient": {"value": 54.92, "converged": "INFO"}})
+        self.assertIn("<b>Cell Grad (kbar):</b> 54.9", dlg.traj_conv.text())
+
+    def test_unknown_convergence_is_said(self):
+        parser = parsed("si_vcrelax")
+        parser.data["converged"] = None
+        dlg = self.open(parser)
+        label, info = dlg._final_wording()
+        self.assertEqual(label, "Last step (convergence unknown)")
+        self.assertNotIn("optimized", info)
+
+    def test_relax_keeps_a_plain_yes(self):
+        dlg = self.open(parsed("si_relax"))
+        self.assertIn("(YES)</span>", dlg.traj_conv.text())
+        self.assertNotIn("forces only", dlg.traj_conv.text())
+
+
+class TestForcesReload(_ForcesCase):
+    def test_reload_replaces_the_whole_parser_state(self):
+        full = sample_text("si_relax")
+        n_calc = full.count("</calculation>")
+        first_end = full.index("</calculation>") + len("</calculation>")
+        shared = parsed("si_relax", full[:first_end])  # a run still being written
+        data = shared.data
+        fresh = parsed("si_relax", full)
+        hub = _Hub()
+        dlg = self.open(shared, hub)
+        with mock.patch.object(FORCES, "load_vasp_parser", lambda path, parent: fresh):
+            dlg.reload_data()
+        self.assertIs(shared.data, data)
+        self.assertEqual(len(shared._calculations), n_calc)
+        self.assertTrue(shared.complete)
+        self.assertEqual(len(data["scan_steps"]), n_calc)
+        ref = shared.reference_calculation()
+        e_fr = [i for i in ref.find("energy").findall("i") if i.get("name") == "e_fr_energy"]
+        self.assertAlmostEqual(float(e_fr[0].text), data["final_energy_ev"], 6)
+        self.assertEqual(hub.refreshed, ["labels", "buttons"])
+        self.assertEqual(len(dlg.traj_steps), n_calc)
+
+    def test_reload_failure_logged(self):
+        dlg = self.open(parsed("si_relax"))
+
+        def boom(path, parent):
+            raise OSError("disk gone")
+
+        loader = mock.patch.object(FORCES, "load_vasp_parser", boom)
+        box = mock.patch.object(FORCES, "QMessageBox").start()
+        self.addCleanup(mock.patch.stopall)
+        with loader, self.assertLogs(level=logging.ERROR) as logs:
+            dlg.reload_data()
+        self.assertTrue(re.search(r"reloading .*vasprun.xml failed", logs.output[0]))
+        box.critical.assert_called_once()
+
+
+class TestForcesClose(_ForcesCase):
+    def test_render_failure_does_not_skip_saving(self):
+        hub = _Hub()
+        hub.mw = MagicMock()
+        hub.mw.plotter.render.side_effect = RuntimeError("plotter gone")
+        dlg = self.open(parsed("si_relax"), hub)
+        dlg.closeEvent(MagicMock())
+        self.assertTrue(os.path.exists(os.path.join(self.tmp, "settings.json")))
+
+
 if __name__ == "__main__":
     unittest.main()
