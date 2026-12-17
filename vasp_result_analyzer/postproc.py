@@ -12,7 +12,9 @@ programs (projwfc.x, ph.x, epsilon.x); VASP writes them into vasprun.xml:
 
 Every reader takes the VASPParser after parsing and returns plain lists and
 dicts in the shapes the windows of postproc_windows.py draw; nothing here
-imports Qt. The readers use the last complete ionic step.
+imports Qt. The readers use the ionic step the parser shows the run by: the
+last complete one, or the undisplaced first one of a finite-difference
+phonon run (IBRION 5, 6).
 """
 
 import math
@@ -62,8 +64,20 @@ def _floats(element):
 
 
 def _last_calculation(parser):
+    """The parser's reference ionic step (see the module docstring), or None."""
+    reference = getattr(parser, "reference_calculation", None)
+    if callable(reference):
+        return reference()
     calculations = getattr(parser, "_calculations", None) or []
     return calculations[-1] if calculations else None
+
+
+def _calculations_from_reference(parser):
+    """Every ionic step, the reference one first, then the latest first."""
+    calculations = list(getattr(parser, "_calculations", None) or [])
+    first = _last_calculation(parser)
+    rest = [c for c in reversed(calculations) if c is not first]
+    return ([first] if first is not None else []) + rest
 
 
 def _fields(array):
@@ -301,9 +315,9 @@ def group_pdos(pdos, by):
 
 
 def _dynmat(parser):
-    calc = _last_calculation(parser)
-    if calc is not None and calc.find("dynmat") is not None:
-        return calc.find("dynmat")
+    for calc in _calculations_from_reference(parser):
+        if calc.find("dynmat") is not None:
+            return calc.find("dynmat")
     root = getattr(parser, "root", None)
     return root.find("dynmat") if root is not None else None
 
@@ -345,27 +359,23 @@ def _free_components(parser, n_atoms):
 
 
 def _born_charges(parser):
-    calc = _last_calculation(parser)
-    if calc is None:
-        return []
-    for array in calc.findall("array"):
-        if array.get("name") == "born_charges":
-            return [
-                [_floats(v) for v in ion.findall("v")]
-                for ion in array.findall("set")
-            ]
+    for calc in _calculations_from_reference(parser):
+        for array in calc.findall("array"):
+            if array.get("name") == "born_charges":
+                return [
+                    [_floats(v) for v in ion.findall("v")]
+                    for ion in array.findall("set")
+                ]
     return []
 
 
 def _tensor(parser, name):
-    calc = _last_calculation(parser)
-    if calc is None:
-        return None
-    for varray in calc.findall("varray"):
-        if varray.get("name") == name:
-            rows = [_floats(v) for v in varray.findall("v")]
-            if len(rows) == 3 and all(len(r) == 3 for r in rows):
-                return rows
+    for calc in _calculations_from_reference(parser):
+        for varray in calc.findall("varray"):
+            if varray.get("name") == name:
+                rows = [_floats(v) for v in varray.findall("v")]
+                if len(rows) == 3 and all(len(r) == 3 for r in rows):
+                    return rows
     return None
 
 

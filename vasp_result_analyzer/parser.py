@@ -261,6 +261,33 @@ class VASPParser:
 
     # -- steps ---------------------------------------------------------------
 
+    def _displacement_run(self):
+        """Whether VASP displaced the atoms itself (IBRION 5, 6: finite differences).
+
+        Its first ionic step is the undisplaced structure; every later one,
+        and ``finalpos``, is a displaced copy.
+        """
+        return self.data["parameters"].get("IBRION") in (5, 6)
+
+    def _linear_response(self):
+        """Whether VASP appended linear-response steps to the SCF (DFPT)."""
+        params = self.data["parameters"]
+        return bool(
+            params.get("IBRION") in (7, 8) or params.get("LEPSILON") or params.get("LCALCEPS")
+        )
+
+    def reference_calculation(self):
+        """The ``<calculation>`` whose results describe the run, or None.
+
+        The last complete ionic step, except for a finite-difference phonon
+        run (IBRION 5, 6), whose undisplaced structure is the first.
+        """
+        if not self._calculations:
+            return None
+        if self._displacement_run():
+            return self._calculations[0]
+        return self._calculations[-1]
+
     def parse_basic(self):
         """Program, version, INCAR, parameters, calculation type."""
         root = self.root
@@ -352,7 +379,10 @@ class VASPParser:
             if parsed is not None:
                 structures.append(parsed)
         self.data["structures"] = structures
-        shown = final or (structures[-1] if structures else None)
+        if self._displacement_run() and initial is not None:
+            shown = initial  # finalpos is the last displaced copy
+        else:
+            shown = final or (structures[-1] if structures else None)
         if shown is not None:
             self._show(shown)
 
@@ -388,9 +418,14 @@ class VASPParser:
         params = self.data["parameters"]
         md = (self.data["calculation"] or "").endswith("md")
         free_axes = self.data["free_axes"]
+        if free_axes and not _axis_aligned(self.data["lattice"]):
+            # The flags fix fractional coordinates; along a skew cell vector
+            # they are no Cartesian component, so forces are taken as given.
+            free_axes = [axes if not any(axes) else [True] * 3 for axes in free_axes]
         thresholds = self._thresholds(params)
         potim_fs = params.get("POTIM") if isinstance(params.get("POTIM"), float) else None
         n_atoms = len(self._atoms)
+        dof = _degrees_of_freedom(self.data["free_axes"], n_atoms)
         steps = []
         energies = []
         for n, calc in enumerate(self._calculations, start=1):
@@ -432,7 +467,6 @@ class VASPParser:
                 kinetic = energy.get("kinetic")
                 if kinetic is not None and math.isfinite(kinetic):
                     step["ekin_ry"] = kinetic / RY_TO_EV
-                    dof = max(3 * n_atoms - 3, 1)
                     step["temperature_k"] = 2.0 * kinetic / (dof * KB_EV)
                 total = energy.get("total")
                 if total is not None and math.isfinite(total):
@@ -440,16 +474,22 @@ class VASPParser:
             steps.append(step)
         self.data["scan_steps"] = steps
         self.data["energies_ry"] = energies
-        if energies:
-            self.data["final_energy_ry"] = energies[-1]
-            self.data["final_energy_ev"] = energies[-1] * RY_TO_EV
         last = steps[-1] if steps else {}
+        if steps and self._displacement_run():
+            last = steps[0]  # the undisplaced structure
+        if last:
+            self.data["final_energy_ry"] = last["energy_ry"]
+            self.data["final_energy_ev"] = last["energy_ry"] * RY_TO_EV
         self.data["gradients"] = last.get("gradients", [])
         self.data["forces_ev_a"] = last.get("forces_ev_a", [])
         self.data["total_force_ev_a"] = last.get("total_force_ev_a")
         self.data["pressure_kbar"] = last.get("pressure_kbar")
         self.data["stress_kbar"] = last.get("stress_kbar")
-        if last and not any(s.get("name") == "finalpos" for s in self.root.findall("structure")):
+        if (
+            last
+            and not self._displacement_run()
+            and not any(s.get("name") == "finalpos" for s in self.root.findall("structure"))
+        ):
             self._show(last)
         self.data["energy_components"] = self._energy_terms()
 
@@ -462,10 +502,15 @@ class VASPParser:
         return {}
 
     def _energy_terms(self):
-        """The last SCF step's energy terms, Ry (VASP prints them in eV)."""
-        if not self._calculations:
+        """The ground-state SCF's last energy terms, Ry (VASP prints them in eV).
+
+        A linear-response run (IBRION 7, 8) appends its perturbation steps to
+        the same ionic step; their terms are not the ground state's.
+        """
+        calc = self.reference_calculation()
+        if calc is None:
             return []
-        scsteps = self._calculations[-1].findall("scstep")
+        scsteps = _ground_state_steps(calc, self._linear_response())
         if not scsteps:
             return []
         energy = scsteps[-1].find("energy")
@@ -484,10 +529,13 @@ class VASPParser:
         traces = []
         missed = []
         nelm = self.data["parameters"].get("NELM")
+        ediff = self.data["parameters"].get("EDIFF")
+        if not isinstance(ediff, float) or ediff <= 0:
+            ediff = 1e-4
         for n, calc in enumerate(self._calculations, start=1):
             iterations = []
             previous = None
-            scsteps = _ground_state_steps(calc)
+            scsteps = _ground_state_steps(calc, self._linear_response())
             for i, scstep in enumerate(scsteps, start=1):
                 energy = _named(scstep.find("energy")).get("e_fr_energy")
                 if energy is None or not math.isfinite(energy):
@@ -509,7 +557,13 @@ class VASPParser:
                         "converged_energy": iterations[-1]["energy"],
                     }
                 )
-            if isinstance(nelm, int) and 0 < nelm <= len(scsteps):
+            last_change = iterations[-1]["accuracy"] if iterations else None
+            if (
+                isinstance(nelm, int)
+                and 0 < nelm <= len(scsteps)
+                and not (last_change is not None and last_change < ediff)
+            ):
+                # NELM steps without the energy settling: VASP gave up.
                 missed.append(n)
         self.data["scf_traces"] = traces
         self.data["unconverged_scf"] = missed
@@ -541,7 +595,7 @@ class VASPParser:
             self.data["settings"].append(
                 ["Unit-cell volume", f"{cell_volume(lattice):.4f} Angstrom^3"]
             )
-        calc = self._calculations[-1] if self._calculations else None
+        calc = self.reference_calculation()
         if calc is None:
             return
         dos = calc.find("dos")
@@ -587,8 +641,6 @@ class VASPParser:
             data["termination_status"] = (
                 f"Terminated (SCF not converged in {len(missed)} of {steps} steps)"
             )
-        elif calc.endswith("relax") and nsw and steps >= nsw:
-            data["termination_status"] = "Terminated (geometry not converged)"
         else:
             data["termination_status"] = "Terminated normally"
         if not calc.endswith("relax"):
@@ -602,6 +654,15 @@ class VASPParser:
                 and not data["stopped_by_stopcar"]
                 and self._ediffg_reached()
             )
+        if (
+            calc.endswith("relax")
+            and data["termination_status"] == "Terminated normally"
+            and nsw
+            and steps >= nsw
+            and not data["converged"]
+        ):
+            # All NSW ionic steps used without reaching EDIFFG.
+            data["termination_status"] = "Terminated (geometry not converged)"
 
     def _ediffg_reached(self):
         """VASP's own test of EDIFFG on the last ionic step.
@@ -616,6 +677,7 @@ class VASPParser:
         if not isinstance(ediffg, float):
             ediffg = 10 * (self.data["parameters"].get("EDIFF") or 1e-4)
         if ediffg < 0:
+            # The largest force on any atom (its norm), as VASP tests it.
             largest = steps[-1]["convergence"].get("max gradient", {}).get("value")
             return largest is not None and largest < -ediffg
         if len(steps) < 2:
@@ -696,10 +758,11 @@ class VASPParser:
         if not finals or len(finals) != len(steps):
             return
         last_ev = float(finals[-1][0])
-        if abs(last_ev - (self.data["final_energy_ev"] or math.inf)) > 1e-4:
+        if abs(last_ev - steps[-1]["energy_ry"] * RY_TO_EV) > 1e-4:
             return
         self.data["oszicar_read"] = True
-        mag = finals[-1][1].split()
+        # The magnetization of the step the run is shown by.
+        mag = finals[0 if self._displacement_run() else -1][1].split()
         if len(mag) == 3:
             vector = [float(v) for v in mag]
             self.data["total_magnetization_vector"] = vector
@@ -781,21 +844,31 @@ def _error_message(text):
     return found
 
 
-def _ground_state_steps(calc):
+def _ground_state_steps(calc, linear_response=True):
     """The ``<scstep>`` elements of the ground-state SCF of one ionic step.
 
-    A linear-response run (IBRION 7, 8) appends its perturbation iterations
-    to the same step; the ground-state SCF ends at the first electronic step
-    whose energy is the step's final energy.
+    A linear-response run (IBRION 7, 8, LEPSILON, LCALCEPS) appends its
+    perturbation iterations to the same step: the ground-state SCF ends with
+    the last of the electronic steps, in a row, whose energy is the step's
+    final energy. Any other run keeps every step.
     """
     scsteps = calc.findall("scstep")
+    if not linear_response:
+        return scsteps
     final = _named(calc.find("energy")).get("e_fr_energy")
     if final is None or not math.isfinite(final):
         return scsteps
-    for i, scstep in enumerate(scsteps):
+
+    def at_final(scstep):
         energy = _named(scstep.find("energy")).get("e_fr_energy")
-        if energy is not None and abs(energy - final) < 1e-6:
-            return scsteps[: i + 1]
+        return energy is not None and abs(energy - final) < 1e-6
+
+    for i, scstep in enumerate(scsteps):
+        if at_final(scstep):
+            end = i + 1
+            while end < len(scsteps) and at_final(scsteps[end]):
+                end += 1
+            return scsteps[:end]
     return scsteps
 
 
@@ -852,11 +925,31 @@ def _axes_of(free_axes, i):
     return [True, True, True]
 
 
+def _degrees_of_freedom(free_axes, n_atoms):
+    """The degrees of freedom VASP's MD temperature is divided by.
+
+    3N - 3 (the centre of mass is fixed); with selective dynamics, the
+    number of free coordinates.
+    """
+    if free_axes and any(not all(axes) for axes in free_axes):
+        return max(sum(bool(f) for axes in free_axes for f in axes), 1)
+    return max(3 * n_atoms - 3, 1)
+
+
+def _axis_aligned(lattice, tol=1e-6):
+    """Whether each cell vector lies along x, y and z in turn."""
+    if len(lattice or []) != 3:
+        return False
+    return all(abs(lattice[i][j]) < tol for i in range(3) for j in range(3) if i != j)
+
+
 def gradient_records(forces, free_axes=None):
     """Gradient records for the Forces window: minus the force, eV/Angstrom.
 
     VASP zeroes the forces on fixed components itself; fixed atoms are still
-    marked for the window.
+    marked for the window. *free_axes* is per atom and Cartesian (parse_steps
+    passes the selective-dynamics flags only for an axis-aligned cell, or for
+    atoms fixed in all three directions).
     """
     records = []
     for i, force in enumerate(forces):
@@ -872,16 +965,23 @@ def gradient_records(forces, free_axes=None):
 
 
 def _convergence(forces, free_axes=None, thresholds=None):
-    """The largest and RMS force on the free components, in the window's keys."""
-    components = [
-        v
-        for i, force in enumerate(forces)
-        for v, free in zip(force, _axes_of(free_axes, i))
-        if free
-    ]
+    """The largest force on an atom and the RMS force, in the window's keys.
+
+    The largest is the norm of an atom's force on its free components, the
+    quantity VASP compares with a negative EDIFFG; atoms fixed in every
+    direction are left out.
+    """
+    norms, components = [], []
+    for i, force in enumerate(forces):
+        axes = _axes_of(free_axes, i)
+        if not any(axes):
+            continue
+        free = [v if f else 0.0 for v, f in zip(force, axes)]
+        norms.append(math.sqrt(sum(v * v for v in free)))
+        components.extend(v for v, f in zip(force, axes) if f)
     conv = {}
-    if components:
-        conv["max gradient"] = {"value": max(abs(v) for v in components)}
+    if norms:
+        conv["max gradient"] = {"value": max(norms)}
         conv["rms gradient"] = {
             "value": math.sqrt(sum(v * v for v in components) / len(components))
         }
