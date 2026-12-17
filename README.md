@@ -66,7 +66,9 @@ python run_tests.py
 
 The tests use small **synthetic** vasprun.xml files written by
 `tests/synthetic.py`; their numbers are invented. Real VASP outputs of
-textbook systems go into `tests/sample_outputs/` after
+textbook systems, kindly provided by
+[kuwahatakazuaki](https://github.com/kuwahatakazuaki), go into
+`tests/sample_outputs/` after
 `tools/sanitize_vasp_output.py` has removed hosts, users and paths. POTCAR
 files are licensed VASP data and are never committed. The design is in
 [docs/DESIGN.md](docs/DESIGN.md).
