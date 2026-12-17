@@ -5,6 +5,38 @@ Dates are those of the releases. Bugs that gave wrong results are marked
 
 ## Unreleased
 
+### Wrong results
+
+Each affected 0.0.1 to 0.2.0; recheck these runs.
+
+- **Finite-difference phonons (IBRION 5, 6):** the total energy, the
+  structure in the 3D view (and the mode arrows drawn on it), the exported
+  structure, the energy terms, the bands, the DOS and the Fermi energy were
+  those of the last displaced copy VASP computed, not of the structure.
+  They now come from the undisplaced first ionic step; VASP writes no
+  eigenvalues for it, so such a run shows none.
+- **Linear response (IBRION 7, 8, LEPSILON):** the Energy Terms tab showed
+  the last perturbation step's terms (3C-SiC: -312 eV instead of
+  -15.05 eV).
+- **SCF Trace:** the last electronic steps of every ionic step were left out
+  when their energy equalled the final one (an MD run: 84 of 101 steps). The
+  trace now matches OSZICAR step for step.
+- **Force convergence:** the largest force was the largest Cartesian
+  component; VASP tests the norm of each atom's force against a negative
+  EDIFFG, so a relax could be shown converged when it was not. Partial
+  selective-dynamics flags of a non-orthogonal cell no longer zero
+  Cartesian components.
+- **Status:** a relax that converged on its last allowed ionic step (NSW)
+  was reported "geometry not converged"; an SCF that converged on step NELM
+  was reported unconverged.
+- **MD temperature with selective dynamics** divided the kinetic energy by
+  3N - 3 instead of the number of free coordinates.
+- **Non-self-consistent runs (ICHARG >= 10):** their energy and stress were
+  shown as the structure's; the stress is now left out and the energy
+  marked.
+
+### Other
+
 - The sample OUTCARs no longer hold the POTCAR headers VASP repeats in
   them; a test checks the parser reads the same with a header in place.
 - Licence note on the sample outputs (`tests/sample_outputs/NOTICE`).

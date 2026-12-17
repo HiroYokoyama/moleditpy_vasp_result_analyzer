@@ -178,7 +178,8 @@ def summary_lines(path, data):
         e_ev = data.get("final_energy_ev")
         if e_ev is None:
             e_ev = e_ry * _RY_TO_EV
-        lines.append(f"Energy:      {e_ev:.6f} eV ({e_ry:.8f} Ry)")
+        note = " non-self-consistent, not a total energy" if data.get("non_self_consistent") else ""
+        lines.append(f"Energy:      {e_ev:.6f} eV ({e_ry:.8f} Ry){note}")
 
     opt_e = data.get("optimized_energy_ry")
     if opt_e is not None:

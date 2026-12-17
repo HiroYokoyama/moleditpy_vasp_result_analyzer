@@ -32,7 +32,10 @@ def property_rows(data):
         rows.append(["Symmetry", data["symmetry"]])
     energy = data.get("final_energy_ry")
     if energy is not None:
-        rows.append(["Total energy", f"{energy * RY_TO_EV:.6f} eV ({energy:.8f} Ry)"])
+        text = f"{energy * RY_TO_EV:.6f} eV ({energy:.8f} Ry)"
+        if data.get("non_self_consistent"):
+            text += "; non-self-consistent (ICHARG >= 10), not a total energy"
+        rows.append(["Total energy", text])
     if data.get("optimized_energy_ry") is not None:
         label = f"Final {data.get('optimized_quantity') or 'energy'}"
         rows.append([label, f"{data['optimized_energy_ry']:.10f} Ry"])
