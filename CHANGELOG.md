@@ -17,4 +17,5 @@ Dates are those of the releases. Bugs that gave wrong results are marked
 - Checked against 22 VASP 6.5.1 runs provided by kuwahatakazuaki.
 - `tools/sanitize_vasp_output.py` prepares sample outputs for the repository
   and refuses POTCAR data.
+- Band path names from a line-mode KPOINTS file.
 - Light purple window theme.

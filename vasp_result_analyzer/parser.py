@@ -124,6 +124,7 @@ class VASPParser:
         self.complete = False
         self._calculations = []
         self._atoms = []
+        self._outcar_reached = False
         self._reset_data()
 
     def _reset_data(self):

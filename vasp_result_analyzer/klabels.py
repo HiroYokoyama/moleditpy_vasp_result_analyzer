@@ -267,6 +267,9 @@ def input_candidates(output_path, named=None):
     the output's own stem with the usual suffixes.
     """
     out = []
+    if output_path:
+        # VASP: the KPOINTS of the run, beside its vasprun.xml.
+        out.append(os.path.join(os.path.dirname(output_path), "KPOINTS"))
     if named:
         if os.path.isabs(named):
             out.append(named)
@@ -305,6 +308,8 @@ def read_input_path(input_path, n_kpoints, max_bytes=2_000_000):
             lines = f.read().splitlines()
     except OSError:
         return None
+    if len(lines) > 3 and lines[2].strip()[:1].lower() == "l":
+        return _vasp_line_mode(lines, n_kpoints)
     for i, line in enumerate(lines):
         head = line.split("!")[0].split("#")[0].strip()
         match = re.match(r"K_POINTS\s*[({]?\s*(\w+)", head, re.IGNORECASE)
@@ -314,6 +319,51 @@ def read_input_path(input_path, n_kpoints, max_bytes=2_000_000):
             return None
         return _path_from_block(lines[i + 1 :], n_kpoints)
     return None
+
+
+def _vasp_line_mode(lines, n_kpoints):
+    """The path of a VASP line-mode KPOINTS file, or None.
+
+    Line 2 is the number of points per segment, and the corners come in
+    pairs, start and end of each segment, each named after its coordinates
+    ("0.5 0.5 0.5 L" or "0.5 0.5 0.5 ! L"). VASP computes every segment's
+    ends, so a corner shared by two segments is two k points in a row; the
+    path jumps where a segment does not start where the last one ended.
+    """
+    try:
+        per_segment = int(lines[1].split()[0])
+    except (ValueError, IndexError):
+        return None
+    corners = []
+    for line in lines[4:]:
+        body, _sep, comment = line.partition("!")
+        fields = body.split()
+        if len(fields) < 3:
+            continue
+        try:
+            k = tuple(float(v) for v in fields[:3])
+        except ValueError:
+            return None
+        name = comment.strip() or " ".join(fields[3:])
+        corners.append((k, clean_label(name) if name else ""))
+    if per_segment < 2 or len(corners) < 2 or len(corners) % 2:
+        return None
+    segments = len(corners) // 2
+    if segments * per_segment != n_kpoints:
+        return None
+    labels = {}
+    jumps = set()
+    for s in range(segments):
+        (_start, first), (end, last) = corners[2 * s], corners[2 * s + 1]
+        if first:
+            labels[s * per_segment] = first
+        if last:
+            labels[(s + 1) * per_segment - 1] = last
+        if s + 1 < segments:
+            following = corners[2 * s + 2][0]
+            if any(abs(a - b) > 1e-6 for a, b in zip(end, following)):
+                jumps.add((s + 1) * per_segment - 1)
+    return {"labels": labels, "jumps": jumps}
 
 
 def _block_rows(lines):

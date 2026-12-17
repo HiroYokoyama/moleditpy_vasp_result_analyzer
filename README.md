@@ -14,12 +14,24 @@ the result and puts the structure and its cell in MoleditPy's 3D view, and one
 window per kind of result. It started as a copy of the
 [Quantum ESPRESSO Result Analyzer](https://github.com/HiroYokoyama/moleditpy_quantum_espresso_result_analyzer).
 
+![MoleditPy with the analyzer open on a silicon vc-relax run, shown as a 3 x 3 x 3 supercell](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_vasp_result_analyzer/main/img/main.png)
+
+| | |
+|---|---|
+| ![Total energy per SCF iteration for bcc iron](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_vasp_result_analyzer/main/img/scf.png) | ![Silicon band structure along L-Γ-X-W-K, named from KPOINTS, with the valence band maximum and conduction band minimum marked](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_vasp_result_analyzer/main/img/bands.png) |
+| ![Spin-polarized DOS of bcc iron from the eigenvalues in vasprun.xml](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_vasp_result_analyzer/main/img/dos.png) | ![Forces on each atom of a water relax, in Ry/Bohr](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_vasp_result_analyzer/main/img/forces.png) |
+| ![Energy against step for a silicon vc-relax](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_vasp_result_analyzer/main/img/optimization.png) | ![Energy against step for a silicon MD run](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_vasp_result_analyzer/main/img/md.png) |
+
+![Run settings of a silicon vc-relax](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_vasp_result_analyzer/main/img/properties.png)
+
 ## Features
 
 - **Opening files**: File > Open on a `vasprun.xml`, dropping it (or the
   `OUTCAR`, `OSZICAR`, ... beside it) on MoleditPy or on the analyzer window,
   or Extensions > VASP Result Analyzer. Other `.xml` files are passed on to
   whatever else opens them.
+- **Bands**: path names (L, Γ, X, ...) from a line-mode KPOINTS beside the
+  vasprun.xml.
 - **Status**: finished, SCF not converged (NELM reached), geometry not
   converged, stopped by STOPCAR, the error VASP stopped with, or still
   running: a file VASP is still writing keeps every complete ionic step. The
