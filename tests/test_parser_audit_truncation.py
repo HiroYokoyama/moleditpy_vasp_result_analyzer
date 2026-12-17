@@ -86,5 +86,20 @@ class TestCutInsideAnElement(unittest.TestCase):
                 self.check(text, m.start() - 1)
 
 
+class TestDamagedRows(unittest.TestCase):
+    def test_short_stress_row_is_left_out(self):
+        text = sample("si_relax")
+        start = text.index('<varray name="stress" >')
+        row = text.index("<v>", start)
+        end = text.index("</v>", row)
+        # A number lost from the first stress row of step 1.
+        damaged = text[:row] + "<v>  1.0  2.0 " + text[end:]
+        parser = parse(damaged)
+        steps = parser.data["scan_steps"]
+        self.assertEqual(len(steps), 3)
+        self.assertNotIn("stress_kbar", steps[0])
+        self.assertIn("stress_kbar", steps[1])
+
+
 if __name__ == "__main__":
     unittest.main()

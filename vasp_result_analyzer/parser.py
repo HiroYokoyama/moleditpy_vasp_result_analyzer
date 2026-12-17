@@ -507,11 +507,11 @@ class VASPParser:
                     "converged": "YES" if abs(change) < energy_limit else "NO",
                 }
             stress = _varray(calc, "stress")
-            if len(stress) == 3:
+            if len(stress) == 3 and all(len(row) == 3 for row in stress):
                 step["stress_kbar"] = stress
                 step["pressure_kbar"] = sum(stress[k][k] for k in range(3)) / 3.0
                 components = [abs(v) for row in stress for v in row]
-                if cell_info and len(components) == 9 and all(map(math.isfinite, components)):
+                if cell_info and all(map(math.isfinite, components)):
                     step["convergence"]["cell gradient"] = {
                         "value": max(components),
                         "converged": "INFO",
