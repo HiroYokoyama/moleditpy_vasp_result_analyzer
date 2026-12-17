@@ -29,7 +29,7 @@ from . import PLUGIN_VERSION, structure_export
 from .detect import is_vasp_output, is_vasprun_name
 from .detect import vasprun_for as _beside
 from .fixed_theme import FixedTheme
-from .loading import load_vasp_parser
+from .loading import load_vasp_parser, loading_in_progress
 from .postproc import available as postproc_available
 from .results import dos_available
 from .settings import load_section, save_section
@@ -680,6 +680,14 @@ class VASPResultAnalyzerDialog(QDialog):
                 self,
                 "Not vasprun.xml",
                 f"{os.path.basename(path)} is not a vasprun.xml written by VASP.",
+            )
+            return
+        if loading_in_progress():  # reached while another load pumps events
+            QMessageBox.information(
+                self,
+                "Still Loading",
+                f"Another vasprun.xml is still loading; open {os.path.basename(path)} "
+                "again when it has finished.",
             )
             return
         if not self.close_all_sub_dialogs():
