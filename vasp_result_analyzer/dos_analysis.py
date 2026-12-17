@@ -1,12 +1,16 @@
 """DOS window: a density of states built from the eigenvalues in vasprun.xml.
 
 Each eigenvalue is broadened with a Gaussian and weighted by its k point's
-weight ``wk``. The parser scales VASP's weights to sum to 2 for a non-spin-polarized run (both spins
-in one channel) and to 1 per channel for a spin-polarized one, so integrating
-the curve up to the Fermi level gives the number of electrons in either case.
+weight ``wk``. The parser keeps VASP's weights (summing to 1) for display and
+scales the ones used here to sum to 2 for a non-spin-polarized run (both
+spins in one channel) and to 1 per channel for a spin-polarized one, so
+integrating the curve up to the Fermi level gives the number of electrons in
+either case; an insulator is counted midgap instead, which does not depend
+on the broadening.
 
-This is an estimate from the k points of the SCF grid, not dos.x output: with
-few k points the curve is coarse, and a wider broadening hides that.
+This is an estimate from the eigenvalues at the run's k points, not VASP's
+DOSCAR: with few k points the curve is coarse, and a wider broadening hides
+that.
 """
 
 import bisect
@@ -38,6 +42,7 @@ try:
 except ImportError:  # the pure-Python loop below does the same, slower
     np = None
 
+from .bandgap import band_gap
 from .bands_analysis import reference_levels
 from .results import dos_available  # noqa: F401  # pylint: disable=unused-import
 from .utils import get_default_export_path, notify
@@ -149,25 +154,20 @@ def gaussian_dos(data, energies, sigma):
     return out
 
 
-def count_levels(data, sigma):
+def count_levels(data, sigma):  # pylint: disable=unused-argument
     """({channel: energy}, description) of where to count the occupied states.
 
-    The Fermi energy of a metal (each spin's own when there are two); for an
-    insulator midgap between the highest occupied and lowest unoccupied
-    levels, or 5 sigma above the highest occupied level when the file has no
-    lowest unoccupied one. ({}, "") when the run gives no level.
+    For an insulator midgap between the valence band maximum and the
+    conduction band minimum: VASP's E-fermi sits only a few smearing widths
+    above the VBM, where the broadened DOS still has a tail. Otherwise the
+    Fermi energy (each spin's own when there are two). ({}, "") when the run
+    gives no level.
     """
     levels, name = reference_levels(data)
-    homo, lumo = data.get("homo_ev"), data.get("lumo_ev")
-    if data.get("fermi_energy_ev") is None and homo is not None and levels:
-        if lumo is not None and math.isfinite(lumo) and lumo >= homo:
-            mid = 0.5 * (homo + lumo)
-            return dict.fromkeys(levels, mid), f"States below midgap ({mid:.4f} eV)"
-        top = homo + 5 * sigma
-        return (
-            dict.fromkeys(levels, top),
-            f"States up to 5σ above the highest occupied level ({top:.4f} eV)",
-        )
+    gap = band_gap(data)
+    if gap and not gap["metal"] and gap["gap"] is not None and levels:
+        mid = 0.5 * (gap["vbm"]["energy"] + gap["cbm"]["energy"])
+        return dict.fromkeys(levels, mid), f"States below midgap ({mid:.4f} eV)"
     if not levels:
         return {}, ""
     return levels, f"States below the {name}"

@@ -119,5 +119,24 @@ class TestKpointTable(unittest.TestCase):
         self.assertAlmostEqual(sum(float(r[4]) for r in rows), 1.0, places=5)
 
 
+@unittest.skipUnless(HAVE_SAMPLES, "no sample outputs")
+class TestInsulatorCount(unittest.TestCase):
+    """E7: an insulator is counted midgap, whatever the broadening."""
+
+    def test_water_counts_nelect_at_default_sigma(self):
+        data = parsed("h2o_relax")
+        levels, what = DOS.count_levels(data, 0.2)
+        self.assertTrue(what.startswith("States below midgap"))
+        counts = DOS.states_below(data, levels, 0.2)
+        self.assertAlmostEqual(sum(counts.values()), outcar_nelect("h2o_relax"), places=2)
+
+    def test_metal_counts_at_the_fermi_energy(self):
+        data = parsed("fe_scf")
+        levels, what = DOS.count_levels(data, 0.05)
+        self.assertEqual(what, "States below the Fermi energy")
+        counts = DOS.states_below(data, levels, 0.05)
+        self.assertAlmostEqual(sum(counts.values()), outcar_nelect("fe_scf"), places=1)
+
+
 if __name__ == "__main__":
     unittest.main()
