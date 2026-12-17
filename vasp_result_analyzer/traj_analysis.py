@@ -89,6 +89,7 @@ class TrajectoryResultDialog(QDialog):
         attach_cell=True,
         restore_structure=None,
         free_axes=None,
+        parent_dlg=None,
     ):
         super().__init__()
         self.setWindowTitle(title)
@@ -107,6 +108,8 @@ class TrajectoryResultDialog(QDialog):
         self.output_path = output_path
         # Called on close to put the hub's final structure back in the main window.
         self.restore_structure = restore_structure
+        # The hub: parentless here, so its File > New flag is read through this.
+        self.parent_dlg = parent_dlg
         # Per atom, which of x, y, z may move: Selective dynamics in a POSCAR.
         self.free_axes = free_axes
 
@@ -1095,7 +1098,8 @@ class TrajectoryResultDialog(QDialog):
         if getattr(self, "timer", None) is not None and self.timer.isActive():
             self.timer.stop()
         self.is_playing = False  # ensure bond orders run in update_structure below
-        suppress = getattr(self.parent(), "_suppress_restore", False) is True
+        hub = self.parent_dlg if self.parent_dlg is not None else self.parent()
+        suppress = getattr(hub, "_suppress_restore", False) is True
         if not suppress and self.restore_structure is not None:
             try:
                 self.restore_structure()

@@ -1041,6 +1041,7 @@ class VASPResultAnalyzerDialog(QDialog):
                 # Closing it puts the final structure back, not the slider's step.
                 restore_structure=self.redraw_structure,
                 free_axes=self.parser.data.get("free_axes"),
+                parent_dlg=self,
             )
 
         self._show("traj_dlg", factory, "Optimization / MD")

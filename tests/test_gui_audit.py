@@ -18,6 +18,7 @@ import gui_harness
 from _parser_loader import load_standalone_parser
 
 T = gui_harness.load_isolated("traj_analysis")
+G = gui_harness.load_isolated("gui")
 P = load_standalone_parser("vasp_gui_audit_parser")
 
 SAMPLES = os.path.join(os.path.dirname(__file__), "sample_outputs")
@@ -45,6 +46,12 @@ class _TrajCase(unittest.TestCase):
         patcher.start()
         self.addCleanup(patcher.stop)
         self.steps = sample_parser("si_md").data["scan_steps"]
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.tmp = tmp.name
+        saved = G.__file__
+        G.__file__ = os.path.join(tmp.name, "gui.py")
+        self.addCleanup(setattr, G, "__file__", saved)
 
 
 class TestSaveGif(_TrajCase):
@@ -107,6 +114,36 @@ class TestSaveGif(_TrajCase):
         box.critical.assert_called_once()
         self.assertIn("/tmp/x.gif", logs.output[0])
         self.assertTrue(dlg.btn_save_gif.isEnabled())
+
+
+class TestRestoreOnDocumentReset(_TrajCase):
+    def _close(self, suppress):
+        restore = MagicMock()
+        hub = types.SimpleNamespace(_suppress_restore=suppress)
+        dlg = T.TrajectoryResultDialog(
+            MagicMock(), self.steps, context=MagicMock(),
+            restore_structure=restore, parent_dlg=hub,
+        )
+        dlg.parent = lambda: None  # top-level window under real Qt
+        dlg.closeEvent(MagicMock())
+        return restore
+
+    def test_file_new_does_not_restore(self):
+        self.assertFalse(self._close(True).called)
+
+    def test_ordinary_close_restores(self):
+        self.assertTrue(self._close(False).called)
+
+    def test_hub_passes_itself(self):
+        hub = G.VASPResultAnalyzerDialog(
+            MagicMock(), sample_parser("si_md"), "vasprun.xml", MagicMock()
+        )
+        captured = {}
+        fake = types.ModuleType("traj_analysis")
+        fake.TrajectoryResultDialog = lambda *a, **kw: captured.update(kw) or MagicMock()
+        with patch.dict(sys.modules, {f"{G.__package__}.traj_analysis": fake}):
+            hub.show_trajectory()
+        self.assertIs(captured["parent_dlg"], hub)
 
 
 if __name__ == "__main__":
