@@ -10,8 +10,7 @@
 A [MoleditPy](https://github.com/HiroYokoyama/python_molecular_editor)
 plugin that reads VASP's `vasprun.xml`: one window that loads the result and
 puts the structure and its cell in MoleditPy's 3D view, and one window per
-kind of result. It started as a copy of the
-[Quantum ESPRESSO Result Analyzer](https://github.com/HiroYokoyama/moleditpy_quantum_espresso_result_analyzer).
+kind of result.
 
 ![MoleditPy with the analyzer open on a silicon vc-relax run, shown as a 3 x 3 x 3 supercell](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_vasp_result_analyzer/main/img/main.png)
 
@@ -35,28 +34,29 @@ Post-processing, from what VASP wrote into the same vasprun.xml:
 - **Opening files**: File > Open on a `vasprun.xml`, dropping it (or the
   `OUTCAR`, `OSZICAR`, ... beside it) on MoleditPy or on the analyzer window,
   or Extensions > VASP Result Analyzer. Other `.xml` files are passed on to
-  whatever else opens them.
-- **Bands**: path names (L, Γ, X, ...) from a line-mode KPOINTS beside the
-  vasprun.xml; the zero-weight path points of a hybrid (HSE) run and the
-  KPOINTS_OPT path of VASP 6 are drawn as the band structure.
-- **Status**: finished, SCF not converged (NELM reached), geometry not
-  converged, stopped by STOPCAR, the error VASP stopped with, or still
-  running: a file VASP is still writing keeps every complete ionic step. The
-  OUTCAR and OSZICAR beside the vasprun.xml are read when they are of the
-  same run (error message, STOPCAR, "reached required accuracy", the exact
-  magnetization). An improved dimer run (IBRION 44) is a transition-state
-  search, converged only when OUTCAR says so; an IRC run (IBRION 40) is
-  shown as a path.
+  whatever else opens them. Large files load in the background and can be
+  cancelled.
 - **Structure and cell**: the final structure goes into the 3D view with its
   unit cell drawn as a box, and the cell is stored on the molecule for the
   other periodic plugins. A supercell control repeats it a x b x c times.
-- **SCF Trace**: the energy of each electronic step, per ionic step.
-- **Optimization / MD**: energy, forces and the cell per ionic step;
-  temperature and the conserved energy of an MD run.
-- **Forces**: per atom, with the fixed components of selective dynamics.
-- **Bands** and **DOS**: from the eigenvalues and k-point weights.
+- **Status**: finished, SCF not converged (NELM reached), geometry not
+  converged, stopped by STOPCAR, the error VASP stopped with, or still
+  running (a file VASP is still writing keeps every complete ionic step).
+  The OUTCAR and OSZICAR beside the vasprun.xml are read when they are of
+  the same run, for the error message, STOPCAR, "reached required accuracy"
+  and the exact magnetization. An improved dimer run (IBRION 44) is a
+  transition-state search, converged only when OUTCAR says so; an IRC run
+  (IBRION 40) is shown as a path.
 - **Properties**: run settings, energies, energy terms, k points, and the
   per-site charge and magnetic moment from OUTCAR.
+- **SCF Trace**: the energy of each electronic step, per ionic step.
+- **Optimization / MD**: energy, forces and the cell per ionic step;
+  temperature and the conserved energy of an MD run; playback and GIF.
+- **Forces**: per atom, with the fixed components of selective dynamics.
+- **Bands** and **DOS**: from the eigenvalues and k-point weights, with the
+  band gap. Path names (L, Γ, X, ...) come from a line-mode KPOINTS beside
+  the vasprun.xml; the zero-weight path points of a hybrid (HSE) run and the
+  KPOINTS_OPT path of VASP 6 are drawn as the band structure.
 - **Post-processing** (the button is enabled when the file has the data):
   - **Projected DOS** (LORBIT): by atom, element or orbital, per spin.
   - **Fat bands** (LORBIT): the weight of each orbital as the marker size,
@@ -122,8 +122,8 @@ python run_tests.py tests_qt
 ## License Note on Sample Output Files
 
 The test fixtures in `tests/sample_outputs/` are input and output files of
-[VASP](https://www.vasp.at/), run on textbook systems (Si, 3C-SiC, bcc Fe,
-fcc Au, a water molecule) and kindly provided by
+[VASP](https://www.vasp.at/), run on textbook systems (Si, 3C-SiC, alpha-quartz, bcc Fe, fcc Au, and
+water, ammonia and O2 molecules) and kindly provided by
 [kuwahatakazuaki](https://github.com/kuwahatakazuaki).
 
 VASP is proprietary software distributed under its own license. These files
