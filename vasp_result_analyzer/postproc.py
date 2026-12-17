@@ -17,6 +17,7 @@ last complete one, or the undisplaced first one of a finite-difference
 phonon run (IBRION 5, 6).
 """
 
+import logging
 import math
 
 #: THz to cm^-1 and meV.
@@ -57,10 +58,45 @@ KIND_TITLES = {
 
 
 def _floats(element):
-    try:
-        return [float(v) for v in (element.text or "").split()]
-    except ValueError:
-        return []
+    """The numbers of *element*, NaN for a token that is not one (``****``)."""
+    out = []
+    bad = 0
+    for token in (element.text or "").split():
+        try:
+            out.append(float(token))
+        except ValueError:
+            out.append(math.nan)
+            bad += 1
+    if bad:
+        logging.warning(
+            "vasprun.xml: %d unreadable number(s) in <%s> %r, read as NaN",
+            bad,
+            element.tag,
+            (element.text or "").strip()[:80],
+        )
+    return out
+
+
+def _rows(set_element, width):
+    """The ``<r>`` rows of *set_element*, each *width* long.
+
+    A row with a different number of numbers (two of VASP's fixed-width
+    fields run together on overflow) becomes NaNs, so the rows keep their
+    place and the columns of parallel arrays stay aligned.
+    """
+    rows = []
+    for r in set_element.findall("r"):
+        values = _floats(r)
+        if len(values) != width:
+            logging.warning(
+                "vasprun.xml: a row of <%s> has %d numbers, not %d; read as NaN",
+                set_element.tag,
+                len(values),
+                width,
+            )
+            values = [math.nan] * width
+        rows.append(values)
+    return rows
 
 
 def _last_calculation(parser):
@@ -147,8 +183,9 @@ def read_pdos(parser):
     channels = _channel_names(parser, len(total_sets))
     energies = []
     total = {}
+    total_width = len(_fields(dos.find("total/array")))
     for channel, spin_set in zip(channels, total_sets):
-        rows = [_floats(r) for r in spin_set.findall("r")]
+        rows = _rows(spin_set, total_width)
         if not energies:
             energies = [r[0] for r in rows]
         total[channel] = [r[1] for r in rows]
@@ -162,7 +199,7 @@ def read_pdos(parser):
         element = atoms[ion_index] if ion_index < len(atoms) else "X"
         by_l = {l: {} for l in order}
         for channel, spin_set in zip(channels, ion.findall("set")):
-            rows = [_floats(r)[1:] for r in spin_set.findall("r")]
+            rows = [r[1:] for r in _rows(spin_set, len(fields) + 1)]
             for l in order:
                 columns = [i for i, name in enumerate(l_names) if name == l]
                 by_l[l][channel] = [sum(row[i] for i in columns) for row in rows]
@@ -222,6 +259,7 @@ def read_projections(parser):
         for wfc, l in enumerate(order, start=1):
             states[len(states) + 1] = (ion + 1, atoms[ion], wfc, L_VALUE.get(l, 4))
     eigen = projected.find("eigenvalues/array/set").findall("set")[: len(channels)]
+    eig_width = len(_fields(projected.find("eigenvalues/array")))
     data = parser.data
     k_cart = (data.get("bands") or {}).get("kpoints") or []
     k_weights = [kp["weight"] for kp in data.get("kpoint_list") or []]
@@ -232,7 +270,7 @@ def read_projections(parser):
         for k, (kset, ekset) in enumerate(
             zip(spin_set.findall("set"), eig_set.findall("set"))
         ):
-            rows = [_floats(r) for r in ekset.findall("r")]
+            rows = _rows(ekset, eig_width)
             energies.append([r[0] for r in rows])
             occ = [r[1] if len(r) > 1 else 0.0 for r in rows]
             kpoints.append(k_cart[k] if k < len(k_cart) else [0.0, 0.0, float(k)])
@@ -241,8 +279,7 @@ def read_projections(parser):
             for b, band in enumerate(kset.findall("set")):
                 entry = {}
                 n = 0
-                for ion, r in enumerate(band.findall("r")[:n_ions]):
-                    values = _floats(r)
+                for ion, values in enumerate(_rows(band, len(fields))[:n_ions]):
                     for l in order:
                         n += 1
                         w = sum(v for v, name in zip(values, l_names) if name == l)
