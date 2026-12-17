@@ -330,7 +330,7 @@ class TestTrajectoryTitle(_HubCase):
 
 
 class TestPoscarSpeciesGroups(unittest.TestCase):
-    CELL = [[5.0, 0.0, 0.0], [0.0, 5.0, 0.0], [0.0, 0.0, 5.0]]
+    CELL = ((5.0, 0.0, 0.0), (0.0, 5.0, 0.0), (0.0, 0.0, 5.0))
 
     def _species(self, text):
         lines = text.splitlines()

@@ -14,8 +14,8 @@ import unittest
 from unittest.mock import MagicMock, patch
 
 sys.path.insert(0, os.path.dirname(__file__))
-import synthetic  # noqa: E402
-from test_init import M, StubContext  # noqa: E402
+import synthetic
+from test_init import M, StubContext
 
 _PKG = "vasp_result_analyzer"
 

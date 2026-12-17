@@ -22,7 +22,7 @@ try:
 except ImportError:  # the command line runs headless; the windows need the host's Qt
     QApplication = QMessageBox = None
 
-from .detect import (  # noqa: F401
+from .detect import (
     OUTPUT_EXTENSIONS,
     is_vasp_output,
     is_vasprun_name,
