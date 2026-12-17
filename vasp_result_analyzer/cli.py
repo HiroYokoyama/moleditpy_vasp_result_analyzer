@@ -8,13 +8,14 @@ No QApplication is created.
 
 import argparse
 import json
+import math
 import os
 import sys
 from collections import Counter
 
 from . import PLUGIN_VERSION
-from .bandgap import band_gap
-from .loading import read_vasp_text
+from .bandgap import band_gap, gap_kind
+from .detect import read_vasp_text, vasprun_for
 from .parser import VASPParser
 from .results import cell_parameters
 
@@ -45,6 +46,17 @@ def _found_anything(data):
         for key, value in data.items()
         if key not in _ALWAYS_SET
     )
+
+
+def jsonable(value):
+    """*value* with every non-finite float (VASP's ****** overflow) turned into None."""
+    if isinstance(value, float) and not math.isfinite(value):
+        return None
+    if isinstance(value, dict):
+        return {key: jsonable(item) for key, item in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [jsonable(item) for item in value]
+    return value
 
 
 def parse_file(path):
@@ -83,7 +95,8 @@ def _format_status(data):
         routine = err.get("routine")
         msg = err.get("message")
         detail = f"{routine}: {msg}" if routine and msg else (msg or routine or "")
-        if detail:
+        # The parser's status already quotes VASP's message for an error run.
+        if detail and not (msg and msg in status):
             extras.append(detail)
     unconv = data.get("unconverged_scf") or []
     if unconv:
@@ -130,6 +143,11 @@ def _append_electronic_lines(lines, data):
         )
     elif fermi is not None:
         lines.append(f"Fermi:       {fermi:.4f} eV")
+    elif data.get("nscf_fermi_energy_ev") is not None:
+        lines.append(
+            f"E-fermi:     {data['nscf_fermi_energy_ev']:.4f} eV"
+            " (non-SCF run; along a band path not the Fermi level)"
+        )
 
     homo = data.get("homo_ev")
     lumo = data.get("lumo_ev")
@@ -143,8 +161,7 @@ def _append_electronic_lines(lines, data):
         if gap.get("metal"):
             lines.append("Band gap:    none (metal)")
         elif gap.get("gap") is not None:
-            kind = "direct" if gap.get("direct") else "indirect"
-            lines.append(f"Band gap:    {gap['gap']:.4f} eV ({kind})")
+            lines.append(f"Band gap:    {gap['gap']:.4f} eV ({gap_kind(gap)})")
 
     _append_magnetization_and_bands(lines, data)
 
@@ -194,10 +211,15 @@ def summary_lines(path, data):
         lines.append(f"Pressure:    {data['pressure_kbar']:.2f} kbar")
 
     steps = data.get("scan_steps") or []
-    if len(steps) > 1 or data.get("calculation") in ("relax", "vc-relax", "md", "vc-md"):
+    stepped = ("relax", "vc-relax", "md", "vc-md", "ts-search", "irc")
+    if len(steps) > 1 or data.get("calculation") in stepped:
         step_line = f"Steps:       {len(steps)}"
-        if data.get("calculation") in ("relax", "vc-relax"):
-            step_line += " (converged)" if data.get("converged") else " (not converged)"
+        if data.get("calculation") in ("relax", "vc-relax", "ts-search"):
+            converged = data.get("converged")
+            if converged is None:
+                step_line += " (convergence unknown)"
+            else:
+                step_line += " (converged)" if converged else " (not converged)"
         lines.append(step_line)
 
     if data.get("wall_time"):
@@ -269,24 +291,57 @@ def _build_parser():
 
 
 def _load(path):
-    """Parse *path*, or report why not; returns (data, None) or (None, status)."""
+    """Parse *path*, or report why not; returns (data, None, read) or (None, status, None).
+
+    *read* is the file actually parsed: the vasprun.xml beside an OUTCAR etc.
+    """
+    target = vasprun_for(path)
+    if target is None:
+        print(
+            f"Error: {path} is not a vasprun.xml, and no matching vasprun.xml is beside it.",
+            file=sys.stderr,
+        )
+        return None, 1, None
+    if target != path:
+        print(f"Reading {target}", file=sys.stderr)
     try:
-        data = parse_file(path)
+        data = parse_file(target)
     except OSError as exc:
-        print(f"Error: cannot read {path}: {exc}", file=sys.stderr)
-        return None, 1
+        print(f"Error: cannot read {target}: {exc}", file=sys.stderr)
+        return None, 1, None
+    # Command-line boundary: a parser failure is reported, not a traceback
+    except Exception as exc:  # pylint: disable=broad-exception-caught
+        print(f"Error: could not parse {target}: {exc!r}", file=sys.stderr)
+        return None, 1, None
     if not _found_anything(data):
-        print(f"Error: {path} does not look like {PROGRAM} output.", file=sys.stderr)
-        return None, 1
-    return data, None
+        print(f"Error: {target} does not look like {PROGRAM} output.", file=sys.stderr)
+        if _is_gzip(target):
+            print("It is gzip-compressed: decompress it first.", file=sys.stderr)
+        return None, 1, None
+    return data, None, target
+
+
+def _is_gzip(path):
+    try:
+        with open(path, "rb") as handle:
+            return handle.read(2) == b"\x1f\x8b"
+    except OSError:
+        return False
 
 
 def _write(args, text):
+    """Write *text* to -o PATH or standard output; returns the exit status."""
     if args.output:
-        with open(args.output, "w", encoding="utf-8", newline="\n") as handle:
-            handle.write(text + "\n")
+        try:
+            with open(args.output, "w", encoding="utf-8", newline="\n") as handle:
+                handle.write(text + "\n")
+        except OSError as exc:
+            print(f"Error: cannot write {args.output}: {exc}", file=sys.stderr)
+            return 1
     else:
         sys.stdout.write(text + "\n")
+        sys.stdout.flush()
+    return 0
 
 
 def xyz_frame(atoms, coords, comment):
@@ -324,10 +379,10 @@ def _step_comment(step, index):
 
 
 def _xyz_command(args):
-    data, status = _load(args.file)
+    data, status, read = _load(args.file)
     if data is None:
         return status
-    name = os.path.basename(args.file)
+    name = os.path.basename(read)
     if args.all:
         steps = trajectory_steps(data)
         if not steps:
@@ -345,15 +400,14 @@ def _xyz_command(args):
         if data.get("final_energy_ry") is not None:
             comment += f"  E = {data['final_energy_ry'] * _RY_TO_EV:.6f} eV"
         frames = [xyz_frame(data["atoms"], data["coords"], comment)]
-    _write(args, "\n".join(frames))
-    return 0
+    return _write(args, "\n".join(frames))
 
 
 def _parse_command(args):
     if args.section and not args.json:
         print("Error: --section needs --json.", file=sys.stderr)
         return 2
-    data, status = _load(args.file)
+    data, status, read = _load(args.file)
     if data is None:
         return status
     if args.json:
@@ -367,20 +421,33 @@ def _parse_command(args):
                 )
                 return 2
             data = {name: data[name] for name in args.section}
-        text = json.dumps(data, indent=args.indent, ensure_ascii=False, default=str)
+        text = json.dumps(
+            jsonable(data),
+            indent=args.indent,
+            ensure_ascii=False,
+            default=str,
+            allow_nan=False,
+        )
     else:
-        text = "\n".join(summary_lines(os.path.abspath(args.file), data))
-    _write(args, text)
-    return 0
+        text = "\n".join(summary_lines(os.path.abspath(read), data))
+    return _write(args, text)
 
 
 def main(argv=None):
     """Run the command line with *argv* (default sys.argv[1:]); return the status."""
     parser = _build_parser()
     args = parser.parse_args(argv)
-    if args.command == "parse":
-        return _parse_command(args)
-    if args.command == "xyz":
-        return _xyz_command(args)
-    parser.print_help()
-    return 2
+    commands = {"parse": _parse_command, "xyz": _xyz_command}
+    if args.command not in commands:
+        parser.print_help()
+        return 2
+    try:
+        return commands[args.command](args)
+    except BrokenPipeError:
+        # The reader (head, less) quit early; keep the exit-time flush from failing too.
+        try:
+            stdout = sys.stdout.fileno()
+        except (OSError, ValueError):
+            return 141  # no OS-level stdout to quiet
+        os.dup2(os.open(os.devnull, os.O_WRONLY), stdout)
+        return 141

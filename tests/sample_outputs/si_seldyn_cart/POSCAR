@@ -1,0 +1,11 @@
+Si diamond, selective dynamics, Cartesian
+1.0
+  0.0000 2.7150 2.7150
+  2.7150 0.0000 2.7150
+  2.7150 2.7150 0.0000
+Si
+2
+Selective dynamics
+Cartesian
+  0.000000 0.000000 0.000000   F F F
+  1.343925 1.411800 1.371075   F T T

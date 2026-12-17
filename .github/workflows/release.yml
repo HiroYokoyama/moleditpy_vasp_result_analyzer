@@ -25,12 +25,19 @@ jobs:
       - name: Materialize the shared periodic modules
         run: python3 scripts/materialize_shared.py
 
+      # The input reaches the shell as data, never as script text.
       - name: Resolve version
+        env:
+          INPUT_VERSION: ${{ github.event.inputs.version }}
         run: |
-          if [ "${{ github.event_name }}" = "push" ]; then
+          if [ "$GITHUB_EVENT_NAME" = "push" ]; then
             VERSION="${GITHUB_REF_NAME#v}"
           else
-            VERSION="${{ github.event.inputs.version }}"
+            VERSION="$INPUT_VERSION"
+          fi
+          if [[ ! "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+((a|b|rc)[0-9]+)?$ ]]; then
+            echo "Invalid release version: $VERSION" >&2
+            exit 1
           fi
           echo "VERSION=$VERSION" >> "$GITHUB_ENV"
 
@@ -69,4 +76,4 @@ jobs:
           echo
           echo "Open a 'Request Plugin Registration / Update' issue with the release URL:"
           echo "  https://github.com/HiroYokoyama/moleditpy-plugins/issues/new/choose"
-          echo "  asset: my_plugin_$VERSION.zip"
+          echo "  asset: vasp_result_analyzer_$VERSION.zip"

@@ -280,6 +280,9 @@ class _ComboBox(_StatefulBase):
     def findText(self, text):
         return self._items.index(text) if text in self._items else -1
 
+    def findData(self, data):
+        return self._data.index(data) if data in self._data else -1
+
 
 class _CheckBox(_StatefulBase):
     def __init__(self, *a, **k):
@@ -814,15 +817,6 @@ _QTC_BASES = ["QThread", "QObject"]
 _BACKEND_BASES = ["FigureCanvasQTAgg", "NavigationToolbar2QT"]
 
 
-def _ensure_module(name):
-    mod = sys.modules.get(name)
-    if mod is None:
-        mod = MagicMock()
-        mod.__name__ = name
-        sys.modules[name] = mod
-    return mod
-
-
 _SENTINEL = object()
 
 
@@ -991,6 +985,7 @@ _load_counter = [0]
 
 # sys.modules keys we swap for the duration of an isolated load.
 _SWAP_KEYS = [
+    "PySide6",
     "PySide6.QtWidgets",
     "PySide6.QtCore",
     "PySide6.QtGui",
@@ -1007,16 +1002,21 @@ _SWAP_KEYS = [
 
 
 def load_isolated(modname):
-    _ensure_module("PySide6")
-
+    """Load ``vasp_result_analyzer/<modname>.py`` against the stand-ins, then restore."""
+    qt = types.ModuleType("PySide6")
+    qt.__path__ = []
+    qt.QtWidgets = _fresh_module(
+        "PySide6.QtWidgets", _QTW_BASES, _make_widget, extra=_stateful_widgets()
+    )
+    qt.QtCore = _fresh_module("PySide6.QtCore", _QTC_BASES, _make_widget)
+    qt.QtGui = _fresh_module(
+        "PySide6.QtGui", [], _make_widget, extra={"QColor": QColorStub}
+    )
     swapped = {
-        "PySide6.QtWidgets": _fresh_module(
-            "PySide6.QtWidgets", _QTW_BASES, _make_widget, extra=_stateful_widgets()
-        ),
-        "PySide6.QtCore": _fresh_module("PySide6.QtCore", _QTC_BASES, _make_widget),
-        "PySide6.QtGui": _fresh_module(
-            "PySide6.QtGui", [], _make_widget, extra={"QColor": QColorStub}
-        ),
+        "PySide6": qt,
+        "PySide6.QtWidgets": qt.QtWidgets,
+        "PySide6.QtCore": qt.QtCore,
+        "PySide6.QtGui": qt.QtGui,
         "pyvista": _pyvista_module(),
     }
     swapped.update(_real_tree("numpy", {"numpy": ("linspace", "exp", "zeros_like")}))

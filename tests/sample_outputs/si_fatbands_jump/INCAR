@@ -1,0 +1,10 @@
+SYSTEM = Si fat bands with path jump
+PREC = Normal
+ISMEAR = 0
+SIGMA = 0.05
+LWAVE = .FALSE.
+ICHARG = 11
+LCHARG = .FALSE.
+LORBIT = 11
+NBANDS = 12
+EDIFF = 1E-7

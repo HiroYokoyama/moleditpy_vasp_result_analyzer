@@ -8,7 +8,7 @@ programs (projwfc.x, ph.x, epsilon.x); VASP writes them into vasprun.xml:
 * ``<dynmat>``        the Gamma-point modes of IBRION 5-8, with the Born
                       charges of LEPSILON / LCALCEPS (``born_charges``)
 * ``<dielectricfunction>``  the frequency-dependent dielectric function
-                      (LOPTICS, or the static one of LEPSILON)
+                      (LOPTICS), or the ionic one of IBRION 7/8 with LEPSILON
 
 Every reader takes the VASPParser after parsing and returns plain lists and
 dicts in the shapes the windows of postproc_windows.py draw; nothing here
@@ -17,6 +17,7 @@ last complete one, or the undisplaced first one of a finite-difference
 phonon run (IBRION 5, 6).
 """
 
+import logging
 import math
 
 #: THz to cm^-1 and meV.
@@ -48,7 +49,7 @@ KIND_TITLES = {
     "pdos": "Projected DOS (LORBIT)",
     "fatbands": "Fat bands / projections (LORBIT)",
     "modes": "Gamma-point modes (IBRION 5-8)",
-    "optics": "Dielectric function (LOPTICS / LEPSILON)",
+    "optics": "Dielectric function (LOPTICS, or ionic of IBRION 7/8)",
 }
 
 
@@ -57,10 +58,45 @@ KIND_TITLES = {
 
 
 def _floats(element):
-    try:
-        return [float(v) for v in (element.text or "").split()]
-    except ValueError:
-        return []
+    """The numbers of *element*, NaN for a token that is not one (``****``)."""
+    out = []
+    bad = 0
+    for token in (element.text or "").split():
+        try:
+            out.append(float(token))
+        except ValueError:
+            out.append(math.nan)
+            bad += 1
+    if bad:
+        logging.warning(
+            "vasprun.xml: %d unreadable number(s) in <%s> %r, read as NaN",
+            bad,
+            element.tag,
+            (element.text or "").strip()[:80],
+        )
+    return out
+
+
+def _rows(set_element, width):
+    """The ``<r>`` rows of *set_element*, each *width* long.
+
+    A row with a different number of numbers (two of VASP's fixed-width
+    fields run together on overflow) becomes NaNs, so the rows keep their
+    place and the columns of parallel arrays stay aligned.
+    """
+    rows = []
+    for r in set_element.findall("r"):
+        values = _floats(r)
+        if len(values) != width:
+            logging.warning(
+                "vasprun.xml: a row of <%s> has %d numbers, not %d; read as NaN",
+                set_element.tag,
+                len(values),
+                width,
+            )
+            values = [math.nan] * width
+        rows.append(values)
+    return rows
 
 
 def _last_calculation(parser):
@@ -147,8 +183,9 @@ def read_pdos(parser):
     channels = _channel_names(parser, len(total_sets))
     energies = []
     total = {}
+    total_width = len(_fields(dos.find("total/array")))
     for channel, spin_set in zip(channels, total_sets):
-        rows = [_floats(r) for r in spin_set.findall("r")]
+        rows = _rows(spin_set, total_width)
         if not energies:
             energies = [r[0] for r in rows]
         total[channel] = [r[1] for r in rows]
@@ -162,7 +199,7 @@ def read_pdos(parser):
         element = atoms[ion_index] if ion_index < len(atoms) else "X"
         by_l = {l: {} for l in order}
         for channel, spin_set in zip(channels, ion.findall("set")):
-            rows = [_floats(r)[1:] for r in spin_set.findall("r")]
+            rows = [r[1:] for r in _rows(spin_set, len(fields) + 1)]
             for l in order:
                 columns = [i for i, name in enumerate(l_names) if name == l]
                 by_l[l][channel] = [sum(row[i] for i in columns) for row in rows]
@@ -222,6 +259,7 @@ def read_projections(parser):
         for wfc, l in enumerate(order, start=1):
             states[len(states) + 1] = (ion + 1, atoms[ion], wfc, L_VALUE.get(l, 4))
     eigen = projected.find("eigenvalues/array/set").findall("set")[: len(channels)]
+    eig_width = len(_fields(projected.find("eigenvalues/array")))
     data = parser.data
     k_cart = (data.get("bands") or {}).get("kpoints") or []
     k_weights = [kp["weight"] for kp in data.get("kpoint_list") or []]
@@ -232,7 +270,7 @@ def read_projections(parser):
         for k, (kset, ekset) in enumerate(
             zip(spin_set.findall("set"), eig_set.findall("set"))
         ):
-            rows = [_floats(r) for r in ekset.findall("r")]
+            rows = _rows(ekset, eig_width)
             energies.append([r[0] for r in rows])
             occ = [r[1] if len(r) > 1 else 0.0 for r in rows]
             kpoints.append(k_cart[k] if k < len(k_cart) else [0.0, 0.0, float(k)])
@@ -241,8 +279,7 @@ def read_projections(parser):
             for b, band in enumerate(kset.findall("set")):
                 entry = {}
                 n = 0
-                for ion, r in enumerate(band.findall("r")[:n_ions]):
-                    values = _floats(r)
+                for ion, values in enumerate(_rows(band, len(fields))[:n_ions]):
                     for l in order:
                         n += 1
                         w = sum(v for v, name in zip(values, l_names) if name == l)
@@ -277,15 +314,22 @@ def fat_weights(proj, by):
             "element_l": f"{element} {l_name}",
             "atom_l": f"{element}{atom} {l_name}",
         }[by]
-    out = {}
-    for label in dict.fromkeys(labels.values()):
-        out[label] = [
-            [
-                sum(w for s, w in band.items() if labels.get(s) == label)
-                for band in per_k
-            ]
-            for per_k in proj["weights"]
-        ]
+    names = list(dict.fromkeys(labels.values()))
+    out = {label: [] for label in names}
+    # One pass over each band's states; sum() of each group's list adds the
+    # same numbers in the same order (and so rounds) as a per-label scan.
+    for per_k in proj["weights"]:
+        rows = {label: [] for label in names}
+        for band in per_k:
+            groups = {label: [] for label in names}
+            for s, w in band.items():
+                label = labels.get(s)
+                if label is not None:
+                    groups[label].append(w)
+            for label, values in groups.items():
+                rows[label].append(sum(values))
+        for label in names:
+            out[label].append(rows[label])
     return out
 
 
@@ -388,7 +432,8 @@ def read_modes(parser):
     frequency up; an imaginary one has a negative frequency. The vector of
     each mode is its displacement per atom (eigenvector / sqrt(mass)); the
     IR intensity, with Born charges, is sum_a |sum_kb Z*_k,ab u_kb|^2 in
-    e^2/amu.
+    e^2/amu. "warning" says why the displacements are left out when the
+    matrix does not match the structure's free coordinates (else "").
     """
     dynmat = _dynmat(parser)
     if dynmat is None:
@@ -408,11 +453,20 @@ def read_modes(parser):
     coords = list(data.get("coords") or [])
     masses = _masses(parser)
     rows = _free_components(parser, len(atoms))
+    warning = ""
     if len(rows) != len(eigenvalues):
-        rows = [(a, x) for a in range(len(atoms)) for x in range(3)][
-            : len(eigenvalues)
-        ]
-    born = _born_charges(parser)
+        if len(eigenvalues) == 3 * len(atoms):
+            # The matrix covers every atom although selective dynamics fixes some.
+            rows = [(a, x) for a in range(len(atoms)) for x in range(3)]
+        else:
+            warning = (
+                f"The dynamical matrix has {len(eigenvalues)} rows, but the "
+                f"structure has {len(rows)} free coordinates: which atom moves in "
+                "each mode is unknown, so no displacements or IR intensities are shown"
+            )
+            logging.warning("vasprun.xml modes: %s", warning)
+            rows = []
+    born = _born_charges(parser) if rows else []
     factor = 1.0 if "THz" in unit else VASP_TO_THZ
     modes = []
     for value, vector in zip(eigenvalues, vectors):
@@ -455,6 +509,7 @@ def read_modes(parser):
         "epsilon": _tensor(parser, "epsilon"),
         "epsilon_ion": _tensor(parser, "epsilon_ion"),
         "unit": unit or "eV/Angstrom^2/amu",
+        "warning": warning,
     }
 
 
@@ -534,54 +589,186 @@ EPS_QUANTITIES = (
     ("eels", "EELS"),
 )
 _AXES = ("x", "y", "z")
+#: The x axis of a variant: the electronic functions' energy, and the ionic
+#: one's frequency (VASP writes it in 2 pi THz; it is converted to cm^-1).
+X_ENERGY = "Energy (eV)"
+X_FREQUENCY = "Frequency (cm⁻¹)"
+IONIC_NAME = "Ionic ε(ω), lattice only (no ε∞)"
+TOTAL_NAME = "Total ε∞ + ionic ε(ω)"
+
+
+def is_screened_coulomb_label(comment):
+    """True for VASP's "screened Coulomb potential" block (ALGO=CHI, GW).
+
+    It holds ε⁻¹ - 1 (W/v - 1 of the head): in si_chi_inverse it is exactly
+    1/ε - 1 of the "INVERSE MACROSCOPIC DIELECTRIC TENSOR" block at every
+    frequency. That block, despite its name, is ε itself (15.35 at 0 eV for
+    Si), the macroscopic ε got by inverting the microscopic matrix.
+    """
+    return "SCREENED COULOMB" in (comment or "").upper()
+
+
+def _follows_dielectric_ion(children, pos):
+    """True when the element before *children[pos]* is the dielectric_ion tensor.
+
+    IBRION 7/8 with LEPSILON writes the ionic dielectric function, without a
+    comment, right after that tensor.
+    """
+    if pos == 0:
+        return False
+    before = children[pos - 1]
+    return before.tag == "varray" and before.get("name") == "dielectric_ion"
+
+
+def _read_part(block, tag):
+    """{"energies", "components"} of the <real> or <imag> part, or None."""
+    array = block.find(f"{tag}/array")
+    if array is None:
+        return None
+    fields = _fields(array)
+    rows = _rows(array.find("set"), len(fields))
+    index = {f: i for i, f in enumerate(fields)}
+    comps = {
+        axis: [r[index[axis * 2]] for r in rows] for axis in _AXES if axis * 2 in index
+    }
+    return {"energies": [r[0] for r in rows], "components": comps}
+
+
+def _loss(re_part, im_part):
+    """Im(-1/ε) = ε2 / (ε1² + ε2²) point by point; NaN where an input is NaN."""
+    out = []
+    for a, b in zip(re_part, im_part):
+        norm = a * a + b * b
+        if math.isnan(norm):
+            out.append(math.nan)
+        else:
+            out.append(b / norm if norm > 0 else 0.0)
+    return out
+
+
+def _with_eels(entry, name):
+    """Add the EELS of *entry*'s Re and Im parts, when their energies agree."""
+    re_part, im_part = entry.get("epsr"), entry.get("epsi")
+    if re_part is None or im_part is None:
+        return
+    e_re, e_im = re_part["energies"], im_part["energies"]
+    if len(e_re) != len(e_im):
+        logging.warning(
+            "vasprun.xml: the dielectric function %r has %d real and %d imaginary "
+            "rows; no EELS is built from it",
+            name,
+            len(e_re),
+            len(e_im),
+        )
+        return
+    energies = [b if math.isnan(a) else a for a, b in zip(e_re, e_im)]
+    comps = {
+        axis: _loss(values, im_part["components"].get(axis, []))
+        for axis, values in re_part["components"].items()
+    }
+    entry["eels"] = {
+        "energies": energies,
+        "components": comps,
+        "x_label": re_part["x_label"],
+    }
+
+
+def _ionic_variants(parts, eps_inf):
+    """The ionic function on a cm^-1 axis, and ε∞ + it when ε∞ is known."""
+    to_cm1 = THZ_TO_CM1 / (2 * math.pi)
+    ionic = {}
+    for key, part in parts.items():
+        ionic[key] = {
+            "energies": [x * to_cm1 for x in part["energies"]],
+            "components": part["components"],
+            "x_label": X_FREQUENCY,
+        }
+    out = {IONIC_NAME: ionic}
+    if eps_inf and "epsr" in ionic and "epsi" in ionic:
+        total = {
+            "epsr": {
+                "energies": ionic["epsr"]["energies"],
+                "components": {
+                    axis: [
+                        v + eps_inf[_AXES.index(axis)][_AXES.index(axis)]
+                        for v in values
+                    ]
+                    for axis, values in ionic["epsr"]["components"].items()
+                },
+                "x_label": X_FREQUENCY,
+            },
+            "epsi": ionic["epsi"],
+        }
+        _with_eels(total, TOTAL_NAME)
+        out[TOTAL_NAME] = total
+    return out
 
 
 def read_optics(parser):
-    """{variant: {quantity: {"energies", "components": {"x","y","z": [..]}}}}.
+    """{variant: {quantity: {"energies", "components": {axis: [..]}, "x_label"}}}.
 
-    One variant per ``<dielectricfunction>``: LOPTICS writes a
-    "density-density" and a "current-current" one, LEPSILON an unnamed one.
-    The components are the diagonal (xx, yy, zz); EELS is Im(-1/ε) of each.
+    One variant per ``<dielectricfunction>``. VASP 6's LOPTICS writes a
+    "density-density" and a "current-current" one; VASP 5 writes them with
+    no label, and they are named by their place ("Unlabelled block 1", "2").
+    The unlabelled block that follows the dielectric_ion tensor (IBRION 7/8
+    with LEPSILON) is the ionic ε(ω) on an angular-frequency axis (2 pi THz):
+    it becomes the variant IONIC_NAME in cm^-1, without EELS, and with the
+    ``epsilon`` tensor also the variant TOTAL_NAME, ε∞ + ionic ε(ω), with its
+    EELS. VASP's "screened Coulomb potential" block (ALGO=CHI and the GW
+    algorithms) holds ε⁻¹ - 1: its parts carry "inverse" and "minus_one" and
+    get no EELS; its "INVERSE MACROSCOPIC ..." block is ε and is read as any
+    other. The components are the diagonal (xx, yy, zz); EELS is
+    Im(-1/ε) of each. "energies" holds the x values in the unit of "x_label".
     """
     calc = _last_calculation(parser)
-    blocks = calc.findall("dielectricfunction") if calc is not None else []
+    children = list(calc) if calc is not None else []
+    blocks = [
+        (pos, child)
+        for pos, child in enumerate(children)
+        if child.tag == "dielectricfunction"
+    ]
     if not blocks:
         raise ValueError("This vasprun.xml has no dielectric function (LOPTICS)")
+    unlabelled = [
+        pos
+        for pos, block in blocks
+        if not (block.get("comment") or "").strip()
+        and not _follows_dielectric_ion(children, pos)
+    ]
     out = {}
-    for block in blocks:
-        name = (block.get("comment") or "").strip() or "LEPSILON"
-        entry = {}
+    for pos, block in blocks:
         parts = {}
         for key, tag in (("epsr", "real"), ("epsi", "imag")):
-            array = block.find(f"{tag}/array")
-            if array is None:
-                continue
-            fields = _fields(array)
-            rows = [_floats(r) for r in array.find("set").findall("r")]
-            rows = [r for r in rows if len(r) == len(fields)]
-            index = {f: i for i, f in enumerate(fields)}
-            comps = {
-                axis: [r[index[axis * 2]] for r in rows]
-                for axis in _AXES
-                if axis * 2 in index
-            }
-            parts[key] = {"energies": [r[0] for r in rows], "components": comps}
-        entry.update(parts)
-        if "epsr" in parts and "epsi" in parts:
-            comps = {}
-            for axis in parts["epsr"]["components"]:
-                re_part = parts["epsr"]["components"][axis]
-                im_part = parts["epsi"]["components"].get(axis, [])
-                comps[axis] = [
-                    (b / (a * a + b * b)) if (a * a + b * b) > 0 else 0.0
-                    for a, b in zip(re_part, im_part)
-                ]
-            entry["eels"] = {
-                "energies": parts["epsr"]["energies"],
-                "components": comps,
-            }
-        if entry:
-            out[name] = entry
+            part = _read_part(block, tag)
+            if part is not None:
+                part["x_label"] = X_ENERGY
+                parts[key] = part
+        if not parts:
+            continue
+        comment = (block.get("comment") or "").strip()
+        if not comment and _follows_dielectric_ion(children, pos):
+            variants = _ionic_variants(parts, _tensor(parser, "epsilon"))
+        else:
+            if comment:
+                name = comment
+            elif len(unlabelled) == 1:
+                name = "Unlabelled block"
+            else:
+                name = f"Unlabelled block {unlabelled.index(pos) + 1}"
+            if is_screened_coulomb_label(comment):
+                # ε⁻¹ - 1, so Im(-1/x) of it would not be the loss.
+                for part in parts.values():
+                    part["inverse"] = True
+                    part["minus_one"] = True
+            else:
+                _with_eels(parts, name)
+            variants = {name: parts}
+        for name, entry in variants.items():
+            key, n = name, 2
+            while key in out:
+                key = f"{name} ({n})"
+                n += 1
+            out[key] = entry
     if not out:
         raise ValueError("The dielectric function in this vasprun.xml is empty")
     return out

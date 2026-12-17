@@ -169,7 +169,7 @@ class TestOther(unittest.TestCase):
         self.assertEqual(data["calculation"], "md")
         steps = data["scan_steps"]
         self.assertEqual([s["md_step"] for s in steps], [1, 2, 3])
-        self.assertAlmostEqual(steps[1]["time_ps"], 0.004)
+        self.assertAlmostEqual(steps[1]["time_ps"], 0.002)
         self.assertAlmostEqual(steps[0]["ekin_ry"], 0.05 / RY)
         self.assertAlmostEqual(steps[0]["temperature_k"], 2 * 0.05 / (3 * 8.617333262e-5))
         self.assertAlmostEqual(steps[0]["constant_ry"], -10.75 / RY)

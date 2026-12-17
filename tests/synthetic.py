@@ -9,7 +9,9 @@ computed with VASP go into tests/sample_outputs once they exist
 (docs/DESIGN.md, "Sample outputs and privacy"), and tests of results use those.
 """
 
+import atexit
 import os
+import shutil
 import tempfile
 
 _HEADER = """<?xml version="1.0" encoding="ISO-8859-1"?>
@@ -266,9 +268,10 @@ _DIR = []
 
 
 def directory():
-    """A temporary directory holding every file of FILES, written once per run."""
+    """A temporary directory holding every file of FILES, removed at exit."""
     if not _DIR:
         tmp = tempfile.mkdtemp(prefix="vasp_synthetic_")
+        atexit.register(shutil.rmtree, tmp, ignore_errors=True)
         for name, build in FILES.items():
             with open(os.path.join(tmp, name), "w", encoding="utf-8") as f:
                 f.write(build())

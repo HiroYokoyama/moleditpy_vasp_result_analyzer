@@ -3,6 +3,114 @@
 Dates are those of the releases. Bugs that gave wrong results are marked
 **Wrong results**, with the versions they affected.
 
+## 0.2.2 — 2026-12-17
+
+### Wrong results
+
+Each affected 0.0.1 to 0.2.1; recheck these runs.
+
+- **Non-self-consistent band runs (ICHARG >= 10):** the bands were zeroed at
+  that run's own E-fermi, which along a band path is not the Fermi level
+  (fcc Au: 0.84 eV off the SCF run's). An insulator is now zeroed at the
+  VBM; a metal's reference is labelled as the non-SCF run's E-fermi, also in
+  Properties and the command line.
+- **Dielectric function of a DFPT run (LEPSILON, IBRION 7, 8):** the block
+  VASP writes after `dielectric_ion` is the ionic ε(ω) on a 2π·THz axis; it
+  was shown as the electronic ε(ω) against eV, with an EELS. It is now named
+  as the ionic function on a cm⁻¹ axis, without EELS, beside a total
+  ε∞ + ionic variant.
+- **VASP 5 optics (LOPTICS):** the two unlabelled blocks overwrote each
+  other under one name; both are kept.
+- **Cell relaxations (ISIF >= 3):** convergence was decided from the forces
+  alone, so a vc-relax whose stress was still far from zero read as
+  converged. Without OUTCAR's verdict it is now "convergence unknown", and
+  each step shows its largest stress component as Cell Grad.
+- **Linear response with a dispersion correction:** the run was reported
+  "SCF not converged" and Edisp was missing from the energy terms.
+- **MD time axis:** every step was one POTIM late; step 1 is now t = 0.
+- **Last ionic step with a non-finite energy or no structure:** the previous
+  step was shown as the final one with "Terminated normally".
+- **ISPIN = 2 band gap between spin channels** was called "direct"; it is
+  now "spin-flip", with the smallest same-spin direct gap beside it.
+- **Insulator DOS electron count** at the Fermi energy (H2O: 7.85 instead of
+  8): an insulator is now counted mid-gap.
+- **k-point weights** in Properties were twice VASP's for ISPIN = 1.
+- **Hybrid-functional band structures** (zero-weight k points in one run)
+  were not drawn as a path.
+- **Fat bands** and short line-mode KPOINTS segments dropped path jumps.
+- **IBRION 44 (improved dimer) and IBRION 40 (IRC)** were called SCF runs.
+  They are now a saddle-point search and an IRC path. A dimer run is never
+  called an optimized structure, and its convergence is unknown unless
+  OUTCAR says the required accuracy was reached.
+- **ALGO=CHI / GW dielectric blocks:** "screened Coulomb potential" is
+  ε⁻¹ - 1 (in si_chi_inverse, 1/ε - 1 of the macroscopic block at every
+  frequency) and was drawn as ε with an EELS; it is now labelled ε⁻¹ - 1,
+  without EELS. The block VASP labels "INVERSE MACROSCOPIC DIELECTRIC
+  TENSOR" is, despite the name, ε itself (15.35 at 0 eV for Si) and is
+  shown as ε, with its EELS.
+- **Selective dynamics on a skew cell:** VASP's flags fix fractional
+  coordinates, in Direct and Cartesian POSCARs alike, and VASP tests EDIFFG
+  on the force left once the fixed cell-vector parts are removed. Partly
+  fixed atoms of a non-orthogonal cell were taken as free, so the largest
+  force and the verdict without OUTCAR were wrong (si_seldyn_direct: 0.82
+  eV/Å shown where VASP saw 0.009 and stopped). Each step now matches VASP.
+- **A k-point row with fewer than three numbers** crashed the band reader,
+  and an unreadable eigenvalue row moved every band above it down by one.
+  Such rows keep their place as NaN, and band data whose counts do not
+  match is left out with a note in Properties.
+
+### Errors
+
+- An ALGO=CHI run read as "ionic step 1 has no readable structure": its
+  calculation holds no structure, energy or SCF steps, and is no ionic step.
+
+- A vasprun.xml cut inside an element no longer crashes the parser; a
+  malformed one is reported with its line and column instead of
+  "Running"; an empty file reads "nothing written yet".
+- An OUTCAR over 50 MB is read from its start and end instead of skipped.
+- Opening or dropping a file that fails to parse shows the error and tells
+  MoleditPy it was not opened.
+- Save GIF in the Optimization / MD window works; GIF frame delays are at
+  least 20 ms.
+- File > New no longer brings the old structure back from the trajectory
+  window; a supercell carries its own lattice as its cell record; a drawing
+  failure is no longer reported as a successful load.
+- Forces' Reload from File refreshes the whole parser and the main window.
+- `parse --json` writes null for non-finite numbers; ordinary command-line
+  failures print a message, not a traceback; the command line runs without
+  PySide6 and accepts OUTCAR and other sibling files.
+- POSCAR export keeps the run's species groups.
+- An unreadable number in DOSCAR / PROCAR / optics blocks reads as NaN
+  instead of shifting rows or crashing.
+- vasprun.xml is read on a worker thread, so the window stays responsive
+  and Cancel stops the load within a fraction of a second. A file opened
+  during a load gets a "still loading" message.
+- Esc in the modes window runs its close cleanup, so the animation stops.
+- Closed analysis and post-processing windows are freed with their data.
+- Save GIF samples runs of more than 500 steps (every Nth step, shown in
+  the dialog), so a long MD run no longer holds every frame in memory.
+
+### Other
+
+- VASP terms (NELM, EDIFF, KPOINTS, NBANDS, free energy F) replace Quantum
+  ESPRESSO wording left from the fork.
+- `run_tests.py` keeps to tests/ when only options are given; the sanitizer
+  replaces `--host` names as whole words and reports cluster paths; the
+  release workflow passes its version input through the environment; the
+  test harness no longer leaves a PySide6 stub in `sys.modules`.
+- VASP 6 KPOINTS_OPT band structures are drawn in the Bands window; the
+  gap, DOS and Fermi level still come from the SCF grid.
+- CI installs RDKit, and the molecule handed to MoleditPy, the MD and Cell
+  tabs and the copyable tables have tests. The release workflow names the
+  asset it builds.
+- Thirteen VASP 6.5.1 runs were added to tests/sample_outputs, and the
+  audit items checked before only on synthetic data are tested on them:
+  the improved dimer method and IRC, KPOINTS_OPT, the ALGO=CHI blocks, the
+  spin-flip gap (triplet O2), the fat-band path jump, the GIF frames of a
+  510-step MD, the HSE band path, selective dynamics, the MD temperature
+  with fixed atoms, and the Born-charge orientation (alpha-quartz, against
+  VASP's ionic dielectric tensor).
+
 ## 0.2.1 — 2026-12-17
 
 ### Wrong results

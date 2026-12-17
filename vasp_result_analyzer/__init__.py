@@ -1,7 +1,7 @@
 """Plugin entry points and metadata for the VASP Result Analyzer plugin."""
 
 PLUGIN_NAME = "VASP Result Analyzer"
-PLUGIN_VERSION = "0.2.1"
+PLUGIN_VERSION = "0.2.2"
 PLUGIN_AUTHOR = "HiroYokoyama"
 PLUGIN_DESCRIPTION = (
     "[Under dev.] Analyzer for VASP results (vasprun.xml): structure "
@@ -17,52 +17,78 @@ PLUGIN_LICENSE = "LGPL-3.0-or-later"
 
 import logging
 
-from PySide6.QtWidgets import QApplication, QMessageBox
+try:
+    from PySide6.QtWidgets import QApplication, QMessageBox
+except ImportError:  # the command line runs headless; the windows need the host's Qt
+    QApplication = QMessageBox = None
 
-from .detect import OUTPUT_EXTENSIONS, is_vasp_output, vasprun_for  # noqa: F401
+from .detect import (
+    OUTPUT_EXTENSIONS,
+    is_vasp_output,
+    is_vasprun_name,
+    vasprun_for,
+)
 
 _context = None  # Stored from initialize() so run() can use the registry API
 
 
 def _open_vasp_file(path, context):
-    """Parse and display a vasprun.xml in the analyzer window."""
+    """Parse and display a vasprun.xml in the analyzer window; True if it was opened."""
     QApplication.processEvents()
     mw = context.get_main_window()
 
-    from .loading import load_vasp_parser
+    from .loading import LoadBusy, load_vasp_parser
 
     try:
         parser = load_vasp_parser(path, mw)
-    except (OSError, ValueError) as e:
+    except LoadBusy as e:
+        logging.warning("Opening %s refused: %s", path, e)
+        QMessageBox.information(mw, "Still Loading", str(e))
+        return False
+    except OSError as e:
+        logging.error("Reading %s failed: %s", path, e)
         QMessageBox.critical(mw, "Error Reading File", f"Could not read file:\n{e}")
-        return
+        return False
+    # Plugin boundary: the host only logs what escapes, so the user would see nothing
+    except Exception as e:  # pylint: disable=broad-exception-caught
+        logging.error("Parsing %s failed: %s", path, e, exc_info=True)
+        QMessageBox.critical(mw, "Error Reading File", f"Could not parse file:\n{e}")
+        return False
     if parser is None:  # cancelled by the user
-        return
+        return False
 
     existing = context.get_window("analyzer")
     if existing is not None:
         try:
             if existing.close() is False:
-                return
+                return False
         except (RuntimeError, AttributeError) as e:
             logging.warning("Could not close the previous analyzer window: %s", e)
 
-    from .utils import sync_main_window_file
+    try:
+        from .utils import sync_main_window_file
 
-    sync_main_window_file(mw, path, context)
+        sync_main_window_file(mw, path, context)
 
-    from .gui import VASPResultAnalyzerDialog
+        from .gui import VASPResultAnalyzerDialog
 
-    win = VASPResultAnalyzerDialog(mw, parser, path, context)
-    context.register_window("analyzer", win)
+        win = VASPResultAnalyzerDialog(mw, parser, path, context)
+        context.register_window("analyzer", win)
 
-    win.show()
-    win.raise_()
-    win.activateWindow()
+        win.show()
+        win.raise_()
+        win.activateWindow()
 
-    QApplication.processEvents()
-    win.load_structure_3d(fit_camera=True)
-    QApplication.processEvents()
+        QApplication.processEvents()
+        if not win.load_structure_3d(fit_camera=True):
+            win.warn_not_drawn()
+        QApplication.processEvents()
+    # Plugin boundary, as above
+    except Exception as e:  # pylint: disable=broad-exception-caught
+        logging.error("Opening the analyzer window for %s failed: %s", path, e, exc_info=True)
+        QMessageBox.critical(mw, "Error", f"Could not open the analyzer window:\n{e}")
+        return False
+    return True
 
 
 def _open_vasp_analyzer_empty(context):
@@ -128,28 +154,44 @@ def initialize(context):
     global _context
     _context = context
 
+    def not_opened(path, reason):
+        if _can_decline(context):
+            return False
+        raise ValueError(f"{path} was not opened: {reason}")
+
     def open_vasp_file(path):
-        if not is_vasp_output(path):
-            if _can_decline(context):
-                return False
-            raise ValueError(f"{path} is not a vasprun.xml")
-        _open_vasp_file(path, context)
+        try:
+            ours = is_vasp_output(path)
+        except IsADirectoryError:
+            return not_opened(path, "it is a directory")
+        except OSError as e:
+            logging.error("Reading %s failed: %s", path, e)
+            QMessageBox.critical(
+                context.get_main_window(),
+                "Error Reading File",
+                f"Could not read file:\n{e}",
+            )
+            return not_opened(path, str(e))
+        if not ours:
+            return not_opened(path, "it is not a vasprun.xml")
+        if _open_vasp_file(path, context):
+            return True
+        return not_opened(path, "loading failed or was cancelled")
 
     def handle_drop(path):
         target = vasprun_for(path)
-        if target and target.lower().endswith(OUTPUT_EXTENSIONS):
-            try:
-                if is_vasp_output(target):
-                    _open_vasp_file(target, context)
-                    return True
-            except (OSError, ValueError) as e:
-                logging.warning(
-                    "Could not read dropped file %s to check for a "
-                    "vasprun.xml header: %s",
-                    target,
-                    e,
-                )
-        return False
+        if not target or not is_vasprun_name(target):
+            return False
+        try:
+            ours = is_vasp_output(target)
+        except OSError as e:
+            logging.warning(
+                "Could not read dropped file %s to check for a vasprun.xml header: %s",
+                target,
+                e,
+            )
+            return False
+        return bool(ours) and _open_vasp_file(target, context) is not False
 
     for extension in OUTPUT_EXTENSIONS:
         context.register_file_opener(extension, open_vasp_file, priority=110)

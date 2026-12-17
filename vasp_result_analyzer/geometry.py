@@ -1,5 +1,7 @@
 """Cell geometry the parser and the structure export share; no Qt here."""
 
+import math
+
 #: Extra room around a molecule that marks it as isolated in its cell, Angstrom.
 _ISOLATION_MARGIN = 3.0
 
@@ -53,6 +55,8 @@ def is_isolated(coords, lattice):
     _ISOLATION_MARGIN along all three, for any cell shape.
     """
     if not lattice or len(lattice) != 3 or not coords:
+        return False
+    if not all(math.isfinite(v) for row in list(lattice) + list(coords) for v in row):
         return False
     inverse = _inverse(lattice)
     volume = abs(_det(lattice))

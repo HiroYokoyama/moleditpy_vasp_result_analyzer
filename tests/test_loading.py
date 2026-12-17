@@ -226,7 +226,7 @@ class TestReadVaspTextFallbacks(_LoadingCase):
 
     def test_the_replacement_fallback_is_used_when_every_codec_fails(self):
         path = self._write("e.out", "TERMINATED\n")
-        with patch.object(M, "ENCODINGS", ("ascii",)):
+        with patch.dict(M.read_vasp_text.__globals__, {"ENCODINGS": ("ascii",)}):
             with open(path, "ab") as fh:
                 fh.write(b"\xff")
             self.assertIn("TERMINATED", M.read_vasp_text(path))

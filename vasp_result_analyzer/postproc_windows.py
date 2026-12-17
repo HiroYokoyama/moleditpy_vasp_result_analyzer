@@ -47,8 +47,14 @@ from PySide6.QtWidgets import (
 
 from . import klabels, postproc
 from .arrow_style import ArrowStyle
-from .bands_analysis import path_distances, reference_level
-from .gif_export import HAS_PIL, Image, encode_frames_to_gif
+from .bands_analysis import path_distances, reference_level, split_at_jumps
+from .gif_export import (
+    GIF_FPS_TOOLTIP,
+    HAS_PIL,
+    MAX_GIF_FPS,
+    Image,
+    encode_frames_to_gif,
+)
 from .utils import get_default_export_path, notify
 
 COLOURS = (
@@ -89,12 +95,17 @@ def hub_fermi(hub):
     return level, f"({name} of vasprun.xml)"
 
 
-def path_ticks(kpoints, xs, mode="names", input_labels=None, ibrav=None, axes=None):
-    """[(x, label)] at the corners of a k path."""
+def path_ticks(
+    kpoints, xs, mode="names", input_labels=None, ibrav=None, axes=None, jumps=None
+):
+    """[(x, label)] at the corners of a k path; both ends of a jump are corners."""
     n = min(len(kpoints), len(xs))
     if n < 2:
         return []
-    vertices = sorted(set(klabels.path_vertices(kpoints[:n])) | set(input_labels or ()))
+    ends = {e for i in jumps or () for e in (i, i + 1)}
+    vertices = sorted(
+        set(klabels.path_vertices(kpoints[:n])) | set(input_labels or ()) | ends
+    )
     vertices = [i for i in vertices if i < n]
     if len(vertices) > max(12, n // 2):
         return []  # a grid, not a path
@@ -102,6 +113,17 @@ def path_ticks(kpoints, xs, mode="names", input_labels=None, ibrav=None, axes=No
         return [(xs[i], "") for i in vertices]
     labels = klabels.vertex_labels(kpoints, vertices, mode, input_labels, ibrav, axes)
     return klabels.merged_ticks(xs, labels)
+
+
+def path_jumps(kpoints, input_jumps):
+    """{i: the path jumps from point i to i + 1}, found as the Bands window does.
+
+    *input_jumps* come from the KPOINTS beside the run (None without one);
+    only a step much longer than the others is a jump.
+    """
+    if input_jumps is None:
+        return klabels.detect_jumps(kpoints, klabels.path_vertices(kpoints))
+    return klabels.long_jumps(kpoints, input_jumps) if input_jumps else set()
 
 
 def draw_ticks(ax, ticks, lines=True):
@@ -122,9 +144,22 @@ class PlotDialog(QDialog):
 
     export_suffix = "_postproc"
 
-    def __init__(self, parent, title):
+    def __init__(self, parent, title, data=None):
         super().__init__(parent)
+        try:
+            self._build_frame(parent, title)
+            self.build(data)
+        # The half-built window must not stay parented to the hub; re-raised.
+        except Exception:  # pylint: disable=broad-exception-caught
+            self.deleteLater()
+            raise
+
+    def build(self, data):
+        """Fill the window with *data*, what the reader of postproc.py returned."""
+
+    def _build_frame(self, parent, title):
         self.hub = parent
+        self.title = title
         self.path = getattr(parent, "file_path", "") or ""
         self.setWindowTitle(title)
         self.resize(900, 620)
@@ -149,6 +184,16 @@ class PlotDialog(QDialog):
         bottom.addWidget(btn_close)
         self.layout_main.addLayout(bottom)
 
+    def guarded(self, operation, func, *args):
+        """Run a slot's work; log and report a failure instead of raising into Qt."""
+        try:
+            return func(*args)
+        # Qt slot: a slot must never crash the app (CONTRIBUTING.md 4B)
+        except Exception as e:  # pylint: disable=broad-exception-caught
+            logging.exception("%s window: %s failed", self.title, operation)
+            notify(self.hub, f"{self.title}: {operation} failed: {e}", 8000)
+            return None
+
     def add_control(self, label, widget):
         if label:
             self.controls.addWidget(QLabel(label))
@@ -169,10 +214,16 @@ class PlotDialog(QDialog):
         box.toggled.connect(slot)
         return self.add_control(None, box)
 
-    def export_csv(self):
+    def export_csv(self, *_args):
         """Write the drawn curves, one column each."""
+        self.guarded("exporting the CSV", self._export_csv)
+
+    def _export_csv(self):
         headers, columns = self.table
         if not headers:
+            QMessageBox.information(
+                self, "Export CSV", "Nothing is drawn, so there is nothing to export."
+            )
             return
         default_path = get_default_export_path(
             self.path, suffix=self.export_suffix, extension=".csv"
@@ -190,7 +241,9 @@ class PlotDialog(QDialog):
                     writer.writerow([c[i] if i < len(c) else "" for c in columns])
             notify(self.hub, f"Saved {path}")
         except OSError as e:
-            logging.error("Writing the CSV failed: %s", e)
+            logging.error(
+                "%s window: writing the CSV %s failed: %s", self.title, path, e
+            )
             QMessageBox.critical(self, "Export Error", str(e))
 
 
@@ -251,9 +304,11 @@ class PDOSDialog(PlotDialog):
     export_suffix = "_pdos"
 
     def __init__(self, parent):
-        super().__init__(parent, "Projected DOS")
-        self.pdos = postproc.read_pdos(parent.parser)
-        self.fermi, self.fermi_source = hub_fermi(parent)
+        super().__init__(parent, "Projected DOS", postproc.read_pdos(parent.parser))
+
+    def build(self, data):
+        self.pdos = data
+        self.fermi, self.fermi_source = hub_fermi(self.hub)
         self.combo_group = self.combo("Group by:", GROUPINGS, self.regroup)
         self.chk_total = self.check("Total DOS", True, self.update_plot)
         self.chk_fill = self.check("Fill", True, self.update_plot)
@@ -268,11 +323,17 @@ class PDOSDialog(PlotDialog):
         self.regroup()
 
     def regroup(self, *_args):
+        self.guarded("regrouping", self._regroup)
+
+    def _regroup(self):
         self.groups = postproc.group_pdos(self.pdos, self.combo_group.currentData())
         fill_checklist(self.list, list(self.groups))
         self.update_plot()
 
     def update_plot(self, *_args):
+        self.guarded("redrawing the plot", self._redraw)
+
+    def _redraw(self):
         shift = (
             self.fermi if self.fermi is not None and self.chk_shift.isChecked() else 0.0
         )
@@ -348,8 +409,13 @@ class FatBandsDialog(PlotDialog):
     export_suffix = "_fatbands"
 
     def __init__(self, parent):
-        super().__init__(parent, "Fat bands (LORBIT)")
-        self.proj = postproc.read_projections(parent.parser)
+        super().__init__(
+            parent, "Fat bands (LORBIT)", postproc.read_projections(parent.parser)
+        )
+
+    def build(self, data):
+        self.proj = data
+        parent = self.hub
         self.fermi, self.fermi_source = hub_fermi(parent)
         data = hub_data(parent)
         self.ibrav = klabels.bravais_index(data)
@@ -376,9 +442,15 @@ class FatBandsDialog(PlotDialog):
             self.update_plot,
         )
         self.controls.addStretch()
-        self.input_labels = self._kpoints_labels()
+        self.input_labels, input_jumps = self._kpoints_labels()
         # A mesh (not a line-mode path) is drawn against the k-point index.
         self.is_path = hub_data(parent).get("kpoints_mode") == "listgenerated"
+        n_k = len(self.proj["kpoints"]) // (2 if self.proj["spin"] else 1)
+        self.jumps = (
+            path_jumps(self.proj["kpoints"][:n_k], input_jumps)
+            if self.is_path
+            else set()
+        )
         self.weights = {}
         self.list = checklist([], self.update_plot)
         tabs = QTabWidget()
@@ -394,14 +466,19 @@ class FatBandsDialog(PlotDialog):
         self.regroup()
 
     def _kpoints_labels(self):
-        """{k index: name} from a line-mode KPOINTS beside the vasprun.xml."""
+        """({k index: name}, jumps or None) from a line-mode KPOINTS beside the run."""
         n_k = len(self.proj["kpoints"]) // (2 if self.proj["spin"] else 1)
+        jumps = None
         for candidate in klabels.input_candidates(self.path):
             if os.path.isfile(candidate):
                 path = klabels.read_input_path(candidate, n_k)
-                if path and path["labels"]:
-                    return path["labels"]
-        return {}
+                if not path:
+                    continue
+                if jumps is None:
+                    jumps = path["jumps"]
+                if path["labels"]:
+                    return path["labels"], path["jumps"]
+        return {}, jumps
 
     def _charge_table(self):
         rows = self.proj["charges"]
@@ -425,11 +502,14 @@ class FatBandsDialog(PlotDialog):
         )
         table.setToolTip(
             "The projections summed over the occupied states with the k-point "
-            "weights: OUTCAR's \"total charge\" table, inside the PAW spheres"
+            'weights: OUTCAR\'s "total charge" table, inside the PAW spheres'
         )
         return table
 
     def regroup(self, *_args):
+        self.guarded("regrouping", self._regroup)
+
+    def _regroup(self):
         weights = postproc.fat_weights(self.proj, self.combo_group.currentData())
         # The heaviest group first, so the smaller ones stay visible on top.
         self.weights = dict(
@@ -446,11 +526,14 @@ class FatBandsDialog(PlotDialog):
         return (0, half) if self.combo_spin.currentData() == 0 else (half, n)
 
     def update_plot(self, *_args):
+        self.guarded("redrawing the plot", self._redraw)
+
+    def _redraw(self):
         lo, hi = self._channel_slice()
         kpoints = self.proj["kpoints"][lo:hi]
         energies = self.proj["energies"][lo:hi]
         if self.is_path:
-            xs = path_distances(kpoints)
+            xs = path_distances(kpoints, self.jumps)
         else:
             xs = [float(k + 1) for k in range(len(kpoints))]
         shift = (
@@ -464,7 +547,10 @@ class FatBandsDialog(PlotDialog):
         for b in range(n_bands):
             ys = [energies[k][b] - shift for k in range(len(xs))]
             if self.is_path:
-                ax.plot(xs, ys, color="#bbbbbb", linewidth=0.8, zorder=1)
+                for piece_xs, piece_ys in split_at_jumps(xs, ys, self.jumps):
+                    ax.plot(
+                        piece_xs, piece_ys, color="#bbbbbb", linewidth=0.8, zorder=1
+                    )
             headers.append(f"Band {b + 1} (eV)")
             columns.append([energies[k][b] for k in range(len(xs))])
         shown = set(checked_labels(self.list))
@@ -502,6 +588,7 @@ class FatBandsDialog(PlotDialog):
                 self.input_labels,
                 self.ibrav,
                 self.axes,
+                self.jumps,
             )
             if self.is_path
             else []
@@ -545,8 +632,12 @@ class ModesDialog(PlotDialog):
     FRAMES = 16
 
     def __init__(self, parent):
-        super().__init__(parent, "Gamma-point modes")
-        data = postproc.read_modes(parent.parser)
+        super().__init__(
+            parent, "Gamma-point modes", postproc.read_modes(parent.parser)
+        )
+
+    def build(self, data):
+        parent = self.hub
         self.structure = data["structure"]
         self.q = data["q"]
         self.modes = data["modes"]
@@ -561,6 +652,8 @@ class ModesDialog(PlotDialog):
             info.append("ε ion = " + ", ".join(f"{eps[i][i]:.3f}" for i in range(3)))
         if any(m["thz"] < 0 for m in self.modes):
             info.append("negative values are imaginary modes")
+        if data.get("warning"):
+            info.append(data["warning"])
         self.lbl_info.setText("; ".join(info))
 
         has_ir = any("ir" in m for m in self.modes)
@@ -701,13 +794,16 @@ class ModesDialog(PlotDialog):
             return None
         return self.modes[selected[0].row() if selected else len(self.modes) - 1]
 
-    def on_mode_changed(self):
+    def on_mode_changed(self, *_args):
         self.update_plot()
         self.show_static()
 
     # -- plot
 
     def update_plot(self, *_args):
+        self.guarded("redrawing the plot", self._redraw)
+
+    def _redraw(self):
         ax = self.ax
         ax.clear()
         rows = self.modes
@@ -839,7 +935,9 @@ class ModesDialog(PlotDialog):
         """The structure at rest, with the arrows when they are on."""
         if self.timer.isActive() or not self.can_3d:
             return
-        self._draw(None, self.chk_arrows.isChecked())
+        self.guarded(
+            "drawing the mode in 3D", self._draw, None, self.chk_arrows.isChecked()
+        )
 
     def toggle_animation(self, on):
         if on:
@@ -852,8 +950,15 @@ class ModesDialog(PlotDialog):
             self.show_static()
 
     def _frame(self):
-        self._draw(2 * math.pi * self.phase / self.FRAMES, False)
-        self.phase = (self.phase + 1) % self.FRAMES
+        try:
+            self._draw(2 * math.pi * self.phase / self.FRAMES, False)
+            self.phase = (self.phase + 1) % self.FRAMES
+        # Qt timer slot: stop the animation rather than fail every 70 ms.
+        except Exception as e:  # pylint: disable=broad-exception-caught
+            logging.exception("Gamma-point modes window: animating the mode failed")
+            self.timer.stop()
+            self.btn_play.setChecked(False)
+            notify(self.hub, f"Gamma-point modes: animating the mode failed: {e}", 8000)
 
     def save_gif(self):
         """One period of the selected mode, captured from the 3D view, as a GIF."""
@@ -867,7 +972,8 @@ class ModesDialog(PlotDialog):
         dialog.setWindowTitle("GIF Settings")
         form = QFormLayout(dialog)
         spin_fps = QSpinBox()
-        spin_fps.setRange(1, 60)
+        spin_fps.setRange(1, MAX_GIF_FPS)
+        spin_fps.setToolTip(GIF_FPS_TOOLTIP)
         spin_fps.setValue(15)
         form.addRow("FPS:", spin_fps)
         spin_frames = QSpinBox()
@@ -924,21 +1030,71 @@ class ModesDialog(PlotDialog):
                 notify(self.hub, f"GIF saved to: {os.path.basename(path)}", 5000)
         # Qt slot: a slot must never crash the app (CONTRIBUTING.md 4B)
         except Exception as e:  # pylint: disable=broad-exception-caught
+            logging.exception(
+                "Gamma-point modes window: saving the GIF %s failed", path
+            )
             QMessageBox.critical(self, "Error", f"Failed to save GIF:\n{e}")
         finally:
             self.setCursor(Qt.CursorShape.ArrowCursor)
             self.show_static()
+
+    def reject(self):
+        """Route Esc through close() so closeEvent cleanup always runs."""
+        # Esc must run closeEvent cleanup (QDialog.reject only hides)
+        self.close()
 
     def closeEvent(self, event):  # pylint: disable=invalid-name
         self.timer.stop()
         self.clear_arrows()
         if self.can_3d and self._fitted:
             self.hub.load_structure_3d(fit_camera=True)
-        super().closeEvent(event)
+        # accept() not super().closeEvent(): QDialog.closeEvent calls reject(),
+        # which is routed back through close() and would recurse.
+        event.accept()
 
 
 # --------------------------------------------------------------------------
 # Dielectric function
+
+
+def optics_note(name, data):
+    """The explanation shown above the plot of the dielectric function *name*."""
+    xs = next((data[k]["energies"] for k in ("epsr", "epsi") if k in data), [])
+    finite = [x for x in xs if math.isfinite(x)]
+    reach = f" The file's frequencies end at {max(finite):.0f} cm⁻¹." if finite else ""
+    if name == postproc.IONIC_NAME:
+        return (
+            "Ionic (lattice) dielectric function of an IBRION 7/8 run with "
+            "LEPSILON. VASP writes its axis as angular frequency (2π THz); it is "
+            "shown in cm⁻¹. ε∞ is not included, so no EELS is drawn for it; see "
+            f"the function {postproc.TOTAL_NAME!r}." + reach
+        )
+    if name == postproc.TOTAL_NAME:
+        return (
+            "ε∞ (the epsilon tensor of vasprun.xml) plus the ionic dielectric "
+            "function of IBRION 7/8, against frequency in cm⁻¹. EELS = Im(-1/ε) "
+            "of each component; an LO peak shows only below the end of VASP's "
+            "frequencies." + reach
+        )
+    if any(data.get(k, {}).get("inverse") for k in ("epsr", "epsi")):
+        return (
+            f"vasprun.xml labels this function {name!r}. It is ε⁻¹ - 1 of a "
+            "response (ALGO=CHI) or GW run (W/v - 1), not ε: its real and "
+            "imaginary parts are drawn exactly as written, and no EELS is derived "
+            "from them, because Im(-1/ε) is the loss function only for ε itself; "
+            "-Im of this function is the loss function."
+        )
+    if str(name).startswith("Unlabelled block"):
+        return (
+            "A dielectric function without a label. VASP 5 writes LOPTICS's "
+            "density-density and current-current functions without one, and this "
+            "file does not say which block is which. EELS = Im(-1/ε) of each "
+            "component."
+        )
+    return (
+        f"Dielectric function {name!r} from vasprun.xml (LOPTICS: density-density "
+        "and current-current). EELS = Im(-1/ε) of each component."
+    )
 
 
 class EpsilonDialog(PlotDialog):
@@ -947,8 +1103,12 @@ class EpsilonDialog(PlotDialog):
     export_suffix = "_epsilon"
 
     def __init__(self, parent):
-        super().__init__(parent, "Dielectric function")
-        self.variants = postproc.read_optics(parent.parser)
+        super().__init__(
+            parent, "Dielectric function", postproc.read_optics(parent.parser)
+        )
+
+    def build(self, data):
+        self.variants = data
         self.combo_variant = self.combo(
             "Function:",
             [(name, name) for name in self.variants],
@@ -972,18 +1132,27 @@ class EpsilonDialog(PlotDialog):
             self.update_plot,
         )
         self.controls.addStretch()
-        self.lbl_info.setText(
-            "Independent-particle dielectric function from vasprun.xml "
-            "(LOPTICS: density-density and current-current; LEPSILON: one "
-            "function). EELS = Im(-1/ε) of each component."
-        )
         self.ax = self.figure.add_subplot(111)
         self.update_plot()
 
     def update_plot(self, *_args):
+        self.guarded("redrawing the plot", self._redraw)
+
+    def _redraw(self):
         ax = self.ax
         ax.clear()
-        data = self.variants.get(self.combo_variant.currentData()) or {}
+        name = self.combo_variant.currentData()
+        data = self.variants.get(name) or {}
+        self.lbl_info.setText(optics_note(name, data))
+        x_label = next(
+            (data[k].get("x_label") for k in ("epsr", "epsi") if k in data),
+            postproc.X_ENERGY,
+        )
+        inverse = any(data[k].get("inverse") for k in ("epsr", "epsi") if k in data)
+        minus_one = any(
+            data[k].get("minus_one") for k in ("epsr", "epsi") if k in data
+        )
+        symbol = ("ε⁻¹ − 1" if minus_one else "ε⁻¹") if inverse else "ε"
         comp = self.combo_comp.currentData()
         headers, columns = [], []
         colours = {"epsr": "#1f77b4", "epsi": "#d62728", "eels": "#2ca02c"}
@@ -996,7 +1165,7 @@ class EpsilonDialog(PlotDialog):
             xs = entry["energies"]
             comps = entry["components"]
             if not headers:
-                headers.append("Energy (eV)")
+                headers.append(x_label)
                 columns.append(xs)
             if comp == "avg":
                 series = {"": [sum(v) / len(v) for v in zip(*comps.values())]}
@@ -1007,7 +1176,7 @@ class EpsilonDialog(PlotDialog):
             for axis, ys in series.items():
                 if not ys:
                     continue
-                label = f"{title} {axis}".strip()
+                label = f"{title.replace('ε', symbol)} {axis}".strip()
                 ax.plot(
                     xs,
                     ys,
@@ -1020,14 +1189,20 @@ class EpsilonDialog(PlotDialog):
                 columns.append(ys)
                 # The interesting part: where Im ε has its weight.
                 if key == "epsi":
-                    peak = max(range(len(ys)), key=ys.__getitem__)
+                    # Im ε⁻¹ = -Im ε / |ε|² is negative where Im ε is positive.
+                    weights = [-y for y in ys] if inverse else ys
+                    peak = max(range(len(ys)), key=weights.__getitem__)
                     top = max(top, xs[peak])
         if top > 0:
-            ax.set_xlim(0, top * 2.5)
+            ends = [x for x in columns[0] if math.isfinite(x)] if columns else []
+            ax.set_xlim(0, min(top * 2.5, max(ends)) if ends else top * 2.5)
         ax.axhline(0, color="#444444", linewidth=0.8)
-        ax.set_xlabel("Energy (eV)")
-        ax.set_ylabel("ε")
-        ax.set_title(f"Dielectric function ({self.combo_variant.currentText()})")
+        ax.set_xlabel(x_label)
+        ax.set_ylabel(symbol)
+        ax.set_title(
+            f"{'Inverse dielectric' if inverse else 'Dielectric'} function "
+            f"({self.combo_variant.currentText()})"
+        )
         ax.grid(True, linestyle="--", alpha=0.4)
         if headers:
             ax.legend(loc="best", fontsize=8)
@@ -1052,19 +1227,28 @@ def open_postproc_window(hub, kind):
     """Open the window for *kind* of the hub's vasprun.xml; True if one opened."""
     try:
         dialog = WINDOWS[kind](hub)
-    except (OSError, ValueError, KeyError, IndexError, AttributeError) as e:
-        logging.error("Opening the %s window failed: %s", kind, e, exc_info=True)
+    # Reached from a button: a failing reader or window must not crash the app.
+    except Exception as e:  # pylint: disable=broad-exception-caught
+        logging.exception("Opening the %s post-processing window failed", kind)
         QMessageBox.warning(hub, "Post-processing", f"Could not read the data:\n{e}")
         return False
     windows = getattr(hub, "postproc_windows", None)
     if windows is None:
         windows = hub.postproc_windows = []
     windows.append(dialog)
-    dialog.finished.connect(
-        lambda *_a, d=dialog: windows.remove(d) if d in windows else None
-    )
+    # Freed once closed, with its figure and data, rather than kept by the hub.
+    dialog.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
+    dialog.finished.connect(lambda *_a, d=dialog: forget_postproc_window(hub, d))
+    dialog.destroyed.connect(lambda *_a, d=dialog: forget_postproc_window(hub, d))
     dialog.show()
     return True
+
+
+def forget_postproc_window(hub, dialog):
+    """Remove *dialog*, closed or deleted, from the hub's open post-processing windows."""
+    windows = getattr(hub, "postproc_windows", None)
+    if windows:
+        windows[:] = [w for w in windows if w is not dialog]
 
 
 class PostProcessingDialog(QDialog):

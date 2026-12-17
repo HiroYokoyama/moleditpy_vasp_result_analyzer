@@ -26,10 +26,10 @@ from PySide6.QtWidgets import (
 )
 
 from . import PLUGIN_VERSION, structure_export
-from .detect import OUTPUT_EXTENSIONS, is_vasp_output
+from .detect import is_vasp_output, is_vasprun_name
 from .detect import vasprun_for as _beside
 from .fixed_theme import FixedTheme
-from .loading import load_vasp_parser
+from .loading import load_vasp_parser, loading_in_progress
 from .postproc import available as postproc_available
 from .results import dos_available
 from .settings import load_section, save_section
@@ -92,7 +92,7 @@ def vasprun_for(path):
     if not os.path.isfile(path):
         return None
     target = _beside(path)
-    if target and target.lower().endswith(OUTPUT_EXTENSIONS):
+    if target and is_vasprun_name(target):
         return target
     return None
 
@@ -227,12 +227,16 @@ class VASPResultAnalyzerDialog(QDialog):
         self.props_dlg = None
         self.postproc_dlg = None
         self.postproc_windows = []
+        self.draw_error = None
         self.settings_file = os.path.join(os.path.dirname(__file__), "settings.json")
         structure_settings = load_section(self.settings_file, "structure_settings")
         self.attach_cell = bool(structure_settings.get("attach_cell", True))
         # False: a supercell is drawn inside the original cell's box.
         self.supercell_box = bool(structure_settings.get("supercell_box", False))
 
+        # Freed once closed: Qt would otherwise keep it, and its parser, as a
+        # child of the main window until MoleditPy exits.
+        self.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
         self.setWindowTitle(f"VASP Result Analyzer (v{PLUGIN_VERSION})")
         self.resize(450, 615)
         self.setAcceptDrops(True)
@@ -681,6 +685,14 @@ class VASPResultAnalyzerDialog(QDialog):
                 f"{os.path.basename(path)} is not a vasprun.xml written by VASP.",
             )
             return
+        if loading_in_progress():  # reached while another load pumps events
+            QMessageBox.information(
+                self,
+                "Still Loading",
+                f"Another vasprun.xml is still loading; open {os.path.basename(path)} "
+                "again when it has finished.",
+            )
+            return
         if not self.close_all_sub_dialogs():
             return
         try:
@@ -692,9 +704,12 @@ class VASPResultAnalyzerDialog(QDialog):
             self.file_path = path
             sync_main_window_file(self.mw, path, self.context)
             self.update_file_info_labels()
-            self.load_structure_3d(fit_camera=True)
+            drawn = self.load_structure_3d(fit_camera=True)
             self.update_button_states()
-            notify(self, f"Successfully loaded: {os.path.basename(path)}", 5000)
+            if drawn:
+                notify(self, f"Successfully loaded: {os.path.basename(path)}", 5000)
+            else:
+                self.warn_not_drawn()
         # Qt slot: a slot must never crash the app (CONTRIBUTING.md 4B)
         except Exception as e:  # pylint: disable=broad-exception-caught
             logging.error("Loading %s failed: %s", path, e, exc_info=True)
@@ -835,7 +850,11 @@ class VASPResultAnalyzerDialog(QDialog):
         return tuple(spin.value() for spin in getattr(self, "supercell_spins", []))
 
     def _supercell_structure(self, repeats):
-        """(atoms, coords, lattice) of the final structure repeated *repeats* times."""
+        """(atoms, coords, lattice, box) of the final structure repeated *repeats* times.
+
+        *lattice* is the repeated cell, the one the atoms are periodic in and so
+        the one recorded on the molecule; *box* is the cell drawn around them.
+        """
         data = self.parser.data
         cell = supercell(
             data.get("atoms") or [],
@@ -844,16 +863,18 @@ class VASPResultAnalyzerDialog(QDialog):
             repeats,
             isolated=bool(data.get("isolated_molecule")),
         )
+        lattice = [[float(v) for v in row] for row in cell.lattice]
+        # By default the box stays the original cell: the repeats show inside it.
+        box = (
+            lattice
+            if self.supercell_box
+            else [[float(v) for v in row] for row in data.get("lattice") or []]
+        )
         return (
             [site.element for site in cell.atoms],
             [[float(v) for v in site.cart] for site in cell.atoms],
-            # By default the box stays the original cell: the repeats show inside it.
-            [
-                [float(v) for v in row]
-                for row in (
-                    cell.lattice if self.supercell_box else data.get("lattice") or []
-                )
-            ],
+            lattice,
+            box,
         )
 
     def show_supercell(self):
@@ -867,7 +888,8 @@ class VASPResultAnalyzerDialog(QDialog):
         except (ImportError, ValueError) as e:
             QMessageBox.warning(self, "Supercell", str(e))
             return
-        self.load_structure_3d(fit_camera=True, structure=structure)
+        if not self.load_structure_3d(fit_camera=True, structure=structure):
+            self.warn_not_drawn()
 
     def redraw_structure(self):
         """Draw the final structure again as the supercell boxes show it.
@@ -881,10 +903,15 @@ class VASPResultAnalyzerDialog(QDialog):
         if repeats and repeats != (1, 1, 1):
             try:
                 structure = self._supercell_structure(repeats)
-            except (ImportError, ValueError):
+            except (ImportError, ValueError) as e:
+                logging.warning(
+                    "Building the %s supercell of %s failed: %s", repeats, self.file_path, e
+                )
+                QMessageBox.warning(self, "Supercell", f"Showing one cell instead:\n{e}")
                 for spin in self.supercell_spins:
                     spin.setValue(1)
-        self.load_structure_3d(structure=structure)
+        if not self.load_structure_3d(structure=structure):
+            self.warn_not_drawn()
 
     def _toggle_attach_cell(self, checked):
         """Persist the unit-cell option and redraw the structure with it applied."""
@@ -913,12 +940,14 @@ class VASPResultAnalyzerDialog(QDialog):
     def build_molecule(self, structure=None):
         """The final structure as an RDKit molecule, with its cell attached, or None.
 
-        *structure* is (atoms, coords, lattice) to draw instead, e.g. a supercell.
+        *structure* is (atoms, coords, lattice[, box]) to draw instead, e.g. a supercell.
         """
         data = self.parser.data
         if structure is None:
             structure = (data.get("atoms"), data.get("coords"), data.get("lattice"))
-        atoms, coords, lattice = (part if part is not None else [] for part in structure)
+        atoms, coords, lattice = (
+            part if part is not None else [] for part in structure[:3]
+        )
         if not atoms or len(atoms) != len(coords) or Chem is None:
             return None
         mol = Chem.RWMol()  # pylint: disable=no-member
@@ -937,7 +966,11 @@ class VASPResultAnalyzerDialog(QDialog):
         return final_mol
 
     def load_structure_3d(self, fit_camera=False, structure=None):
-        """Draw the final structure (or *structure*, see build_molecule) in 3D."""
+        """Draw the final structure (or *structure*, see build_molecule) in 3D; False on failure.
+
+        The reason is kept in draw_error; the caller tells the user.
+        """
+        self.draw_error = None
         try:
             final_mol = self.build_molecule(structure)
             if final_mol is None:
@@ -946,7 +979,7 @@ class VASPResultAnalyzerDialog(QDialog):
                 # Not for the empty window, which must not blank out the host.
                 if self.file_path and Chem is not None:
                     self.clear_structure_3d()
-                return
+                return True
             if hasattr(self.mw, "current_mol"):
                 self.mw.current_mol = final_mol
             self.context.draw_molecule_3d(final_mol)
@@ -957,8 +990,11 @@ class VASPResultAnalyzerDialog(QDialog):
                 else:
                     self.context.set_3d_features_enabled(True)
             # Before the camera fit, so the view takes in the whole cell.
-            lattice = structure[2] if structure else self.parser.data.get("lattice")
-            draw_cell_box(self.context, lattice, self.mw)
+            if structure:
+                box = structure[3] if len(structure) > 3 else structure[2]
+            else:
+                box = self.parser.data.get("lattice")
+            draw_cell_box(self.context, box, self.mw)
             if fit_camera:
                 self.context.reset_3d_camera()
             plotter = getattr(
@@ -966,6 +1002,7 @@ class VASPResultAnalyzerDialog(QDialog):
             )
             if plotter is not None:
                 plotter.render()
+            return True
         # C++ library boundary: RDKit/VTK/pyvista exceptions do not map to Python types
         except Exception as e:  # pylint: disable=broad-exception-caught
             logging.error(
@@ -974,6 +1011,26 @@ class VASPResultAnalyzerDialog(QDialog):
                 e,
                 exc_info=True,
             )
+            self.draw_error = str(e) or type(e).__name__
+        # Do not leave the previous file's molecule and cell under the new name.
+        if self.file_path:
+            try:
+                self.clear_structure_3d()
+            # Same C++ boundary as the draw above
+            except Exception as e:  # pylint: disable=broad-exception-caught
+                logging.error(
+                    "Clearing the 3D view after drawing %s failed: %s", self.file_path, e
+                )
+        return False
+
+    def warn_not_drawn(self):
+        """Tell the user the structure could not be drawn, and why."""
+        QMessageBox.warning(
+            self,
+            "Structure",
+            f"{os.path.basename(self.file_path) or 'The structure'} was read, but its "
+            f"structure could not be drawn:\n{self.draw_error}",
+        )
 
     def clear_structure_3d(self):
         """Remove the molecule and the cell box from the main 3D view."""
@@ -995,11 +1052,22 @@ class VASPResultAnalyzerDialog(QDialog):
             if self.scf_dlg is not None:
                 self.scf_dlg.close()
             self.scf_dlg = SCFTraceDialog(self, traces)
+            self._free_on_close("scf_dlg", self.scf_dlg)
             self.scf_dlg.show()
         # Qt slot: a slot must never crash the app (CONTRIBUTING.md 4B)
         except Exception as e:  # pylint: disable=broad-exception-caught
             logging.error("Opening the SCF Trace window failed: %s", e, exc_info=True)
             QMessageBox.critical(self, "Error", f"Could not open SCF Trace:\n{e}")
+
+    def _free_on_close(self, attr, dlg):
+        """Have Qt delete *dlg* once closed, and forget it in *attr* when it is gone."""
+        dlg.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
+        dlg.destroyed.connect(lambda *_a, d=dlg: self._forget(attr, d))
+
+    def _forget(self, attr, dlg):
+        """Drop *attr* if it still holds *dlg*, a window Qt has deleted."""
+        if getattr(self, attr, None) is dlg:
+            setattr(self, attr, None)
 
     def _show(self, attr, factory, title):
         """Close the window stored in *attr*, open a new one from *factory*."""
@@ -1009,6 +1077,7 @@ class VASPResultAnalyzerDialog(QDialog):
                 old.close()
             dlg = factory()
             setattr(self, attr, dlg)
+            self._free_on_close(attr, dlg)
             dlg.show()
         # Qt slot: a slot must never crash the app (CONTRIBUTING.md 4B)
         except Exception as e:  # pylint: disable=broad-exception-caught
@@ -1027,12 +1096,23 @@ class VASPResultAnalyzerDialog(QDialog):
         def factory():
             from .traj_analysis import TrajectoryResultDialog
 
-            md = (self.parser.data.get("calculation") or "").endswith("md")
+            calculation = self.parser.data.get("calculation") or ""
+            if calculation.endswith("md"):
+                title = "Molecular Dynamics"
+            elif calculation == "phonon":
+                # IBRION 5/6: step 1 undisplaced, then the +/- displaced copies.
+                title = "Finite-difference displacements"
+            elif calculation == "ts-search":
+                title = "Saddle-point search (improved dimer)"
+            elif calculation == "irc":
+                title = "IRC path"
+            else:
+                title = "Optimization"
             return TrajectoryResultDialog(
                 self.mw,
                 steps,
                 charge=0,
-                title="Molecular Dynamics" if md else "Optimization",
+                title=title,
                 base_dir=os.path.dirname(self.file_path) if self.file_path else None,
                 output_path=self.file_path,
                 context=self.context,
@@ -1041,6 +1121,8 @@ class VASPResultAnalyzerDialog(QDialog):
                 # Closing it puts the final structure back, not the slider's step.
                 restore_structure=self.redraw_structure,
                 free_axes=self.parser.data.get("free_axes"),
+                parent_dlg=self,
+                atom_types=self.parser.data.get("atom_types"),
             )
 
         self._show("traj_dlg", factory, "Optimization / MD")

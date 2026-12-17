@@ -1,10 +1,15 @@
 """Bands window: the eigenvalues in vasprun.xml at each k point.
 
-For a ``bands`` run the k points follow the path given in the input, and the
-plot is a band structure along the path length. For an SCF run they are the
-irreducible k points of the grid, and the plot is a per-k-point listing.
-Energies can be shifted so that the Fermi level (or the highest occupied
-level) is zero.
+For a ``bands`` run (line-mode KPOINTS) the k points follow the path, and the
+plot is a band structure along the path length; so is it for the weight-0
+points of a hybrid-functional run, which lists the grid and then the path.
+For an SCF run they are the irreducible k points of the grid, and the plot is
+a per-k-point listing. Energies can be shifted so that the Fermi level is
+zero. A non-SCF run (ICHARG >= 10) has no Fermi level of its own: VASP's
+E-fermi there was bisected again on that run's k points. An insulator is then
+measured from its valence band maximum, and a metal from that E-fermi, which
+the window says is not the Fermi level along a band path. A VASP 6 run with a
+KPOINTS_OPT file draws those k points; the gap line stays the SCF grid's.
 """
 
 import csv
@@ -74,12 +79,20 @@ def split_at_jumps(xs, ys, jumps):
     return [piece for piece in pieces if piece[0]]
 
 
+#: The name of a non-SCF run's E-fermi wherever it serves as a reference level.
+NSCF_FERMI_NAME = "E-fermi of this non-SCF run"
+
+
 def reference_level(data):
-    """(energy in eV, name) of the level to put at zero, or (None, "")."""
+    """(energy in eV, name) of the level to put at zero, or (None, "").
+
+    The Fermi energy of an SCF run; else the E-fermi of a non-SCF run, named
+    so that it is not taken for the Fermi level.
+    """
     if data.get("fermi_energy_ev") is not None:
         return data["fermi_energy_ev"], "Fermi energy"
-    if data.get("homo_ev") is not None:
-        return data["homo_ev"], "highest occupied level"
+    if data.get("nscf_fermi_energy_ev") is not None:
+        return data["nscf_fermi_energy_ev"], NSCF_FERMI_NAME
     return None, ""
 
 
@@ -90,13 +103,122 @@ def reference_levels(data):
     magnetization has a Fermi energy of its own for each spin, and each
     channel is then measured from its own. ({}, "") when there is none.
     """
+    if data.get("fermi_energy_ev") is None:
+        both = data.get("fermi_energies_ev") or []
+        if len(both) == 2 and all(v is not None and math.isfinite(v) for v in both):
+            return {"up": both[0], "down": both[1]}, "Fermi energy of each spin"
     level, name = reference_level(data)
     if level is not None:
         return {"none": level, "up": level, "down": level}, name
-    both = data.get("fermi_energies_ev") or []
-    if len(both) == 2 and all(v is not None and math.isfinite(v) for v in both):
-        return {"up": both[0], "down": both[1]}, "Fermi energy of each spin"
     return {}, ""
+
+
+def bands_reference(data, gap):
+    """({channel: energy}, name, note) of the Bands window's zero.
+
+    An insulator with no Fermi energy of its own (a non-SCF run) is measured
+    from its valence band maximum; a non-SCF metal from that run's E-fermi,
+    with a *note* saying that it is not the Fermi level.
+    """
+    references, name = reference_levels(data)
+    if name and name != NSCF_FERMI_NAME:
+        return references, name, ""
+    insulator = gap and not gap.get("metal") and gap.get("gap") is not None
+    if gap and gap.get("vbm") and (insulator or not references):
+        vbm = gap["vbm"]["energy"]
+        return {"none": vbm, "up": vbm, "down": vbm}, "valence band maximum", ""
+    if name == NSCF_FERMI_NAME:
+        note = (
+            "Zero: the E-fermi of this non-SCF run (ICHARG >= 10), which VASP "
+            "bisected again on this run's own k points. Along a band path it is "
+            "not the Fermi level: take E-fermi from the SCF run (its OUTCAR or "
+            "vasprun.xml)."
+        )
+        return references, name, note
+    return references, name, ""
+
+
+def path_view(data):
+    """(bands, kpoint_list, indices) of the k points to draw as a band path.
+
+    A hybrid-functional run lists the grid with weights and then the path
+    with weight 0: only those points (``band_path_indices``) are the path.
+    Every other run keeps all its k points; *indices* is then None.
+    """
+    bands = data["bands"]
+    indices = [
+        i for i in data.get("band_path_indices") or [] if i < len(bands["kpoints"])
+    ]
+    if len(indices) < 2:
+        return bands, data.get("kpoint_list") or [], None
+    listed = data.get("kpoint_list") or []
+    view = {
+        "kpoints": [bands["kpoints"][i] for i in indices],
+        "eigenvalues": {
+            channel: [per_k[i] for i in indices if i < len(per_k)]
+            for channel, per_k in bands["eigenvalues"].items()
+        },
+    }
+    return view, [listed[i] for i in indices if i < len(listed)], indices
+
+
+def kpoints_opt_view(data):
+    """(bands, kpoint_list, is_path) of VASP 6's KPOINTS_OPT set, or None without one.
+
+    VASP computes these k points after the SCF, from its density; the gap,
+    the DOS and the Fermi energy stay those of the SCF grid.
+    """
+    opt = data.get("bands_kpoints_opt") or {}
+    if not opt.get("kpoints") or not opt.get("eigenvalues"):
+        return None
+    view = {"kpoints": opt["kpoints"], "eigenvalues": opt["eigenvalues"]}
+    return view, opt.get("kpoint_list") or [], bool(opt.get("is_path"))
+
+
+def kpoints_opt_text(data, edge_gap):
+    """One line on what the Bands window draws for a run with KPOINTS_OPT."""
+    n = len(data["bands_kpoints_opt"]["kpoints"])
+    path = gap_text(edge_gap).replace("Band gap: ", "", 1)
+    return (
+        f"Drawn: the {n} KPOINTS_OPT k points (non-self-consistent, from the SCF"
+        f" density); band gap among them: {path}. The line above is the SCF grid's."
+    )
+
+
+def view_index(k_index, indices, kpoints, tol=1e-6):
+    """The position of full k point *k_index* among the drawn *indices*, or None.
+
+    A point off the path (an edge at a grid point) is found on the path when
+    the path has the same k point.
+    """
+    if indices is None:
+        return k_index
+    if k_index in indices:
+        return indices.index(k_index)
+    if not 0 <= k_index < len(kpoints):
+        return None
+    for pos, i in enumerate(indices):
+        if i < len(kpoints) and math.dist(kpoints[i], kpoints[k_index]) < tol:
+            return pos
+    return None
+
+
+def path_jumps(kpoints, precision, is_path, input_jumps, exact=False):
+    """{i: the path jumps from point i to i + 1} for the Bands window.
+
+    Jumps of a VASP line-mode KPOINTS (*exact*) are taken as written; other
+    input jumps must also be long steps; a path with no input to tell gets
+    adjacent corners with a long step between them.
+    """
+    if exact:
+        return set(input_jumps or ())
+    if is_path and input_jumps is None:
+        return klabels.detect_jumps(
+            kpoints, klabels.path_vertices(kpoints, precision=precision)
+        )
+    if input_jumps:
+        return klabels.long_jumps(kpoints, input_jumps)
+    return set()
 
 
 def band_series(bands, use_distance=True, shift=0.0, kpoints=None, jumps=None):
@@ -132,14 +254,14 @@ def gap_text(gap):
     if not gap:
         return "Band gap: occupations not known"
     if gap.get("metal"):
-        return "Band gap: none, bands cross the Fermi energy (metal)"
+        return f"Band gap: {bandgap.metal_text(gap)}"
     if gap.get("gap") is None:
         return "Band gap: no empty band computed"
-    kind = "direct" if gap["direct"] else "indirect"
-    text = f"Band gap: {gap['gap']:.4f} eV ({kind})"
+    text = f"Band gap: {gap['gap']:.4f} eV ({bandgap.gap_kind(gap)})"
     direct = gap.get("direct_gap")
     if direct and not gap["direct"]:
-        text += f", smallest direct gap {direct['gap']:.4f} eV"
+        same = " (same spin)" if direct.get("channel") in ("up", "down") else ""
+        text += f", smallest direct gap{same} {direct['gap']:.4f} eV"
     return text
 
 
@@ -149,34 +271,41 @@ class BandsDialog(QDialog):
     def __init__(self, parent, data, output_path=None):
         super().__init__(parent)
         self.data = data
-        self.bands = data["bands"]
+        opt = kpoints_opt_view(data)
+        self.kpoints_opt = opt is not None
+        if opt is not None:
+            # VASP 6's KPOINTS_OPT set is the band structure; the SCF grid gives the gap.
+            self.bands, view_list, opt_path = opt
+            self.view_indices = None
+        else:
+            # The gap uses every k point; the plot only the path of a hybrid run.
+            self.bands, view_list, self.view_indices = path_view(data)
         self.ibrav = klabels.bravais_index(data)
         self.axes = klabels.axes_in_alat(data)
-        self.kpoints, self.k_precision = klabels.path_kpoints(data)
-        self.input_path, self.input_labels, input_jumps = self._find_input_labels(
-            output_path
+        self.kpoints, self.k_precision = klabels.path_kpoints(
+            dict(data, bands=self.bands, kpoint_list=view_list)
         )
-        self.setWindowTitle("Bands")
+        self.input_path, self.input_labels, input_jumps, exact = (
+            self._find_input_labels(output_path)
+        )
+        self.setWindowTitle("Bands (KPOINTS_OPT)" if self.kpoints_opt else "Bands")
         self.resize(760, 560)
-        is_path = data.get("calculation") == "bands"
-        self.references, self.reference_name = reference_levels(data)
+        if self.kpoints_opt:
+            is_path = opt_path
+        else:
+            is_path = data.get("calculation") == "bands" or self.view_indices is not None
         self.gap = bandgap.band_gap(data)
-        if not self.references and self.gap and self.gap.get("vbm"):
-            # A bands run prints no Fermi energy; its top valence band can serve.
-            vbm = self.gap["vbm"]["energy"]
-            self.references = {"none": vbm, "up": vbm, "down": vbm}
-            self.reference_name = "valence band maximum"
+        # The edges marked on the plot: among the k points drawn.
+        self.edge_gap = (
+            bandgap.band_gap(dict(data, bands=self.bands)) if self.kpoints_opt else self.gap
+        )
+        self.references, self.reference_name, reference_note = bands_reference(
+            data, self.gap
+        )
         self.reference = next(iter(self.references.values()), None)
-        if is_path and input_jumps is None:
-            # No input to say where the path jumps: two adjacent corners with
-            # a long step between them.
-            input_jumps = klabels.detect_jumps(
-                self.kpoints,
-                klabels.path_vertices(self.kpoints, precision=self.k_precision),
-            )
-        elif input_jumps:
-            input_jumps = klabels.long_jumps(self.kpoints, input_jumps)
-        self.jumps = input_jumps or set()
+        self.jumps = path_jumps(
+            self.kpoints, self.k_precision, is_path, input_jumps, exact
+        )
 
         layout = QVBoxLayout(self)
         controls = QHBoxLayout()
@@ -194,6 +323,8 @@ class BandsDialog(QDialog):
         )
         self.chk_shift.setEnabled(self.reference is not None)
         self.chk_shift.setChecked(self.reference is not None)
+        if reference_note:
+            self.chk_shift.setToolTip(reference_note)
         self.chk_shift.toggled.connect(self.update_plot)
         controls.addWidget(self.chk_shift)
         controls.addStretch()
@@ -215,8 +346,8 @@ class BandsDialog(QDialog):
         self.combo_labels.addItem("Coordinates (2π/alat)", "coordinates")
         self.combo_labels.addItem("None", "none")
         self.combo_labels.setToolTip(
-            "Names: from the input file's K_POINTS comments, else the standard "
-            "names of cubic lattices (ibrav 1, 2, 3, -3), else the coordinates"
+            "Names: from the KPOINTS file beside vasprun.xml (the name after "
+            "each corner), else Γ, else the coordinates"
         )
         self.combo_labels.setCurrentIndex(0 if is_path else 2)
         self.combo_labels.currentIndexChanged.connect(self.update_plot)
@@ -224,14 +355,14 @@ class BandsDialog(QDialog):
         self.chk_input = QCheckBox(
             f"Names from {os.path.basename(self.input_path)}"
             if self.input_path
-            else "Names from the input file"
+            else "Names from KPOINTS"
         )
         self.chk_input.setChecked(bool(self.input_labels))
         self.chk_input.setEnabled(bool(self.input_labels))
         self.chk_input.setToolTip(
-            "K_POINTS comments such as '0.5 0.5 0.5 10 ! L'"
+            "Names after the corner coordinates, such as '0.5 0.5 0.5 ! L'"
             if self.input_labels
-            else "No input file beside the output with labelled K_POINTS (*_b) found"
+            else "No KPOINTS beside vasprun.xml with named corners of this path"
         )
         self.chk_input.toggled.connect(self.update_plot)
         labels_row.addWidget(self.chk_input)
@@ -245,6 +376,14 @@ class BandsDialog(QDialog):
             "From the k points computed: a path or grid can miss the true edges"
         )
         layout.addWidget(self.lbl_gap)
+        if self.kpoints_opt:
+            self.lbl_kpoints_opt = QLabel(kpoints_opt_text(data, self.edge_gap))
+            self.lbl_kpoints_opt.setWordWrap(True)
+            layout.addWidget(self.lbl_kpoints_opt)
+        if reference_note:
+            self.lbl_reference = QLabel(reference_note)
+            self.lbl_reference.setWordWrap(True)
+            layout.addWidget(self.lbl_reference)
 
         self.figure = Figure(figsize=(6, 4), dpi=100)
         self.canvas = FigureCanvas(self.figure)
@@ -261,24 +400,33 @@ class BandsDialog(QDialog):
         self.update_plot()
 
     def _find_input_labels(self, output_path):
-        """(input path, {k index: label}, jumps) from the input beside the output.
+        """(input path, {k index: label}, jumps, exact) from the input beside the output.
 
         The path is the first labelled input's; jumps come from the first input
-        whose path matches the k points, or are None when there is none.
+        whose path matches the k points, or are None when there is none;
+        *exact* says that they are written in the input (VASP line mode).
         """
         n_k = len(self.bands.get("kpoints") or [])
         named = self.data.get("input_file")
-        jumps = None
-        for candidate in klabels.input_candidates(output_path, named):
+        jumps, exact = None, False
+        candidates = klabels.input_candidates(output_path, named)
+        if self.kpoints_opt and output_path:
+            # The KPOINTS beside such a run holds the SCF grid, not these k points.
+            candidates = [os.path.join(os.path.dirname(output_path), "KPOINTS_OPT")] + [
+                c for c in candidates if os.path.basename(c) != "KPOINTS"
+            ]
+        for candidate in candidates:
             if os.path.isfile(candidate):
                 path = klabels.read_input_path(candidate, n_k)
                 if not path:
                     continue
-                if jumps is None:
-                    jumps = path["jumps"]
+                if jumps is None and path["jumps"] is not None:
+                    jumps, exact = path["jumps"], bool(path.get("exact"))
                 if path["labels"]:
-                    return candidate, path["labels"], path["jumps"]
-        return None, {}, jumps
+                    if path["jumps"] is not None:
+                        jumps, exact = path["jumps"], bool(path.get("exact"))
+                    return candidate, path["labels"], jumps, exact
+        return None, {}, jumps, exact
 
     def k_ticks(self, xs):
         """[(x, label)] for the path corners under the current options."""
@@ -372,18 +520,25 @@ class BandsDialog(QDialog):
 
     def _draw_band_edges(self, series, shift):
         """Markers on the valence band maximum and conduction band minimum."""
-        gap = self.gap
+        gap = self.edge_gap
         if not gap or gap.get("metal") or gap.get("gap") is None:
             return False
         drawn = False
         for key, colour in (("vbm", "#2e8b57"), ("cbm", "#d2691e")):
             edge = gap[key]
             xs = series.get(edge["channel"], (None,))[0]
-            if not xs or edge["k_index"] >= len(xs):
+            # The edge's index counts every k point; the plot may hold only a path.
+            if self.kpoints_opt:
+                at = edge["k_index"]  # found among the drawn k points themselves
+            else:
+                at = view_index(
+                    edge["k_index"], self.view_indices, self.data["bands"]["kpoints"]
+                )
+            if not xs or at is None or at >= len(xs):
                 continue
             y = edge["energy"] - shift.get(edge["channel"], 0.0)
             self.ax.plot(
-                [xs[edge["k_index"]]],
+                [xs[at]],
                 [y],
                 marker="D",
                 markersize=8,

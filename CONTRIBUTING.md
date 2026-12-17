@@ -36,10 +36,14 @@ We maintain high code quality standards. Before submitting a Pull Request (PR), 
 **Running the suite**
 
 ```bash
-python run_tests.py                  # whole suite, exactly as CI runs it
+python run_tests.py                  # whole suite (tests/), plugin autoload off
 python run_tests.py -k parser        # any pytest arguments are forwarded
 python run_tests.py tests/test_parser.py -v
 ```
+
+Without a path, `run_tests.py` collects `tests/` only (`testpaths` in
+`pytest.ini`), as CI's `python -m pytest tests/` does; the shared submodule's
+own suite needs PySide6 and is not part of this one.
 
 Use `run_tests.py` rather than calling `pytest` directly. It disables
 third-party plugin autoload so local runs match CI: CI installs no Qt binding,

@@ -1,14 +1,14 @@
 """Names for the corners of a band-structure path.
 
-pw.x prints only the coordinates of each k point (cartesian, units of
-2pi/alat), never their names. Three sources are used, each optional:
+vasprun.xml holds only the coordinates of each k point, never their names.
+Three sources are used, each optional:
 
 - the path's corners themselves, found where the path changes direction;
-- the names written as comments in the input's ``K_POINTS`` block
-  (``0.5 0.5 0.5 10 ! L``), which pw.x ignores but people commonly write;
-- the standard names of the cubic lattices (ibrav 1, 2, 3 and -3), where alat
-  is the cubic lattice constant and the names are unambiguous. Other lattices
-  depend on how the cell was set up, so their corners keep their coordinates.
+- the names after the corner coordinates of a line-mode KPOINTS file
+  (``0.5 0.5 0.5 L`` or ``0.5 0.5 0.5 ! L``), and the fifth field of the
+  weight-0 rows of an explicit KPOINTS file (a hybrid-functional path);
+- Γ, recognised in any lattice. (The standard names of the cubic lattices
+  are kept for inputs that give a Bravais-lattice index, which VASP does not.)
 
 Every function here is pure: no Qt, no plotting.
 """
@@ -251,12 +251,30 @@ def coordinate_label(k):
     return "(" + ", ".join(f"{v:.3g}" if abs(v) > 1e-9 else "0" for v in k) + ")"
 
 
+_GREEK = {
+    "Gamma": "Γ",
+    "Delta": "Δ",
+    "Lambda": "Λ",
+    "Sigma": "Σ",
+    "Pi": "Π",
+    "Theta": "Θ",
+    "Xi": "Ξ",
+    "Phi": "Φ",
+    "Psi": "Ψ",
+    "Omega": "Ω",
+}
+_SUBSCRIPTS = str.maketrans("0123456789", "₀₁₂₃₄₅₆₇₈₉")
+
+
 def clean_label(text):
-    """A comment label as shown: G, Gamma or \\Gamma become Γ."""
+    """A comment label as shown: G, Gamma or \\Gamma become Γ, \\Sigma_1 Σ₁."""
     label = text.strip().strip("$").strip()
     if label.lower() in _GAMMA_SPELLINGS:
         return GAMMA
-    return label
+    label = re.sub(
+        r"\\(" + "|".join(_GREEK) + r")(?![A-Za-z])", lambda m: _GREEK[m.group(1)], label
+    )
+    return re.sub(r"_\{?(\d+)\}?", lambda m: m.group(1).translate(_SUBSCRIPTS), label)
 
 
 def input_candidates(output_path, named=None):
@@ -294,12 +312,12 @@ def read_input_labels(input_path, n_kpoints, max_bytes=2_000_000):
 
 
 def read_input_path(input_path, n_kpoints, max_bytes=2_000_000):
-    """{"labels": {k index: label}, "jumps": {k index}} of a ``*_b`` block, or None.
+    """{"labels", "jumps", "exact"} of the path in a KPOINTS file (or a ``*_b`` block), or None.
 
-    A path point with weight 1 is followed directly by the next one: the path
-    jumps there (``U 1`` then ``K 10``), and *jumps* holds the index of the
-    point before the jump. None when the file has no such block or a path
-    whose length does not match the *n_kpoints* pw.x computed.
+    *jumps* holds the index of the point before each jump of the path (None
+    when the file cannot tell); *exact* says whether they need no check
+    against the step lengths. None when the file holds no path, or one whose
+    length does not match the *n_kpoints* computed.
     """
     try:
         if os.path.getsize(input_path) > max_bytes:
@@ -310,6 +328,8 @@ def read_input_path(input_path, n_kpoints, max_bytes=2_000_000):
         return None
     if len(lines) > 3 and lines[2].strip()[:1].lower() == "l":
         return _vasp_line_mode(lines, n_kpoints)
+    if len(lines) > 3 and _count(lines[1]):
+        return _vasp_explicit(lines, n_kpoints)
     for i, line in enumerate(lines):
         head = line.split("!")[0].split("#")[0].strip()
         match = re.match(r"K_POINTS\s*[({]?\s*(\w+)", head, re.IGNORECASE)
@@ -321,6 +341,34 @@ def read_input_path(input_path, n_kpoints, max_bytes=2_000_000):
     return None
 
 
+def _count(line):
+    """The positive k-point count of a KPOINTS file's second line, or 0."""
+    try:
+        return max(0, int(line.split()[0]))
+    except (ValueError, IndexError):
+        return 0
+
+
+def _numbers(fields, n):
+    """The first *n* fields as floats, or None when they are not numbers."""
+    if len(fields) < n:
+        return None
+    try:
+        return tuple(float(v) for v in fields[:n])
+    except ValueError:
+        return None
+
+
+def _row_label(fields, comment, first):
+    """A row's name: its comment, else the words after the numbers from *first* on."""
+    if comment.strip():
+        return clean_label(comment)
+    words = fields[first:]
+    while words and _numbers(words, 1) is not None:
+        words = words[1:]  # a weight column some generators write before the name
+    return clean_label(" ".join(words)) if words else ""
+
+
 def _vasp_line_mode(lines, n_kpoints):
     """The path of a VASP line-mode KPOINTS file, or None.
 
@@ -328,7 +376,8 @@ def _vasp_line_mode(lines, n_kpoints):
     pairs, start and end of each segment, each named after its coordinates
     ("0.5 0.5 0.5 L" or "0.5 0.5 0.5 ! L"). VASP computes every segment's
     ends, so a corner shared by two segments is two k points in a row; the
-    path jumps where a segment does not start where the last one ended.
+    path jumps where a segment does not start where the last one ended. Those
+    jumps are exact (``"exact": True``): no step length has to confirm them.
     """
     try:
         per_segment = int(lines[1].split()[0])
@@ -338,14 +387,15 @@ def _vasp_line_mode(lines, n_kpoints):
     for line in lines[4:]:
         body, _sep, comment = line.partition("!")
         fields = body.split()
-        if len(fields) < 3:
+        if not fields or fields[0].startswith("#"):
             continue
-        try:
-            k = tuple(float(v) for v in fields[:3])
-        except ValueError:
+        k = _numbers(fields, 3)
+        if k is None:
+            # VASP reads three numbers per corner line; text after the corners ends the list.
+            if len(corners) >= 2:
+                break
             return None
-        name = comment.strip() or " ".join(fields[3:])
-        corners.append((k, clean_label(name) if name else ""))
+        corners.append((k, _row_label(fields, comment, 3)))
     if per_segment < 2 or len(corners) < 2 or len(corners) % 2:
         return None
     segments = len(corners) // 2
@@ -363,7 +413,37 @@ def _vasp_line_mode(lines, n_kpoints):
             following = corners[2 * s + 2][0]
             if any(abs(a - b) > 1e-6 for a, b in zip(end, following)):
                 jumps.add((s + 1) * per_segment - 1)
-    return {"labels": labels, "jumps": jumps}
+    return {"labels": labels, "jumps": jumps, "exact": True}
+
+
+def _vasp_explicit(lines, n_kpoints):
+    """The weight-0 rows of an explicit KPOINTS file as a path, or None.
+
+    A hybrid-functional band structure lists the grid with its weights, then
+    the path with weight 0, a name as an optional fifth field
+    (``0.5 0.0 0.5 0 X``). None unless there are *n_kpoints* weight-0 rows.
+    Jumps are not written in such a file (``"jumps": None``).
+    """
+    count = _count(lines[1])
+    labels = {}
+    index = 0
+    for line in lines[3 : 3 + count]:
+        body, sep, comment = line.partition("!")
+        if not sep:
+            body, sep, comment = line.partition("#")
+        fields = body.split()
+        row = _numbers(fields, 4)
+        if row is None:
+            return None
+        if row[3] != 0:
+            continue
+        label = _row_label(fields, comment, 4)
+        if label:
+            labels[index] = label
+        index += 1
+    if index != n_kpoints or index < 2:
+        return None
+    return {"labels": labels, "jumps": None, "exact": False}
 
 
 def _block_rows(lines):

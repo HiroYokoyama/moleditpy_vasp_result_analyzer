@@ -52,11 +52,12 @@ class TestProperties(unittest.TestCase):
         self.assertEqual(rows["VASP version"], "6.4.2")
         self.assertEqual(rows["Calculation"], "scf")
         self.assertEqual(rows["Fermi energy"], "6.2000 eV")
-        self.assertTrue(rows["Total energy"].startswith(f"{-10.851:.6f} eV ("))
+        self.assertTrue(rows["Free energy F (TOTEN)"].startswith(f"{-10.851:.6f} eV ("))
 
     def test_kpoint_rows(self):
         rows = PROPS.kpoint_rows(parsed("si_scf.xml").data)
-        self.assertEqual(rows[0], [1, "0.0000000", "0.0000000", "0.0000000", "0.5000000"])
+        # vasprun.xml's weight 0.25, not the doubled one the DOS uses.
+        self.assertEqual(rows[0], [1, "0.0000000", "0.0000000", "0.0000000", "0.2500000"])
 
 
 class TestBands(unittest.TestCase):
@@ -139,11 +140,12 @@ class TestScf(unittest.TestCase):
 
 
 class TestEnergyTerms(unittest.TestCase):
-    def test_rows_in_ry_and_ev_with_the_total_last(self):
+    def test_rows_in_ry_and_ev_with_the_free_energy_once(self):
         rows = ENERGY.energy_rows(parsed("si_scf.xml").data)
-        one = dict((r[0], r) for r in rows)["ewald"]
+        one = dict((r[0], r) for r in rows)["Ewald energy (TEWEN) [ewald]"]
         self.assertAlmostEqual(float(one[2]), -100.0, places=4)
-        self.assertEqual(rows[-1][0], "Total energy")
+        free = [r[0] for r in rows if "e_fr_energy" in r[0]]
+        self.assertEqual(free, ["Free energy F (TOTEN) [e_fr_energy]"])
 
 
 @unittest.skipUnless(_has_numpy(), "numpy is not installed")

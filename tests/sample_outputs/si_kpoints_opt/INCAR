@@ -1,0 +1,7 @@
+SYSTEM = Si scf with KPOINTS_OPT
+PREC = Normal
+ISMEAR = 0
+SIGMA = 0.05
+LWAVE = .FALSE.
+EDIFF = 1E-7
+LCHARG = .TRUE.
