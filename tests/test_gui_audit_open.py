@@ -17,7 +17,8 @@ sys.path.insert(0, os.path.dirname(__file__))
 import synthetic
 from test_init import M, StubContext
 
-_PKG = "vasp_result_analyzer"
+# Relative imports in the loaded __init__ resolve against its own package.
+_PKG = M.__package__
 
 
 def _loading(result=None, error=None):
