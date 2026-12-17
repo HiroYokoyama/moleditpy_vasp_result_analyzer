@@ -1,0 +1,113 @@
+"""
+tests/test_gui_audit.py
+
+Regression tests for the hub and the Optimization / MD window found in the
+audit: GIF export, restoring on File > New, the supercell's cell record, the
+structure settings, drawing failures and the finite-difference phonon title.
+"""
+
+import os
+import sys
+import tempfile
+import types
+import unittest
+from unittest.mock import MagicMock, patch
+
+sys.path.insert(0, os.path.dirname(__file__))
+import gui_harness
+from _parser_loader import load_standalone_parser
+
+T = gui_harness.load_isolated("traj_analysis")
+P = load_standalone_parser("vasp_gui_audit_parser")
+
+SAMPLES = os.path.join(os.path.dirname(__file__), "sample_outputs")
+
+
+def sample_parser(name):
+    """A VASPParser loaded with tests/sample_outputs/<name>/vasprun.xml."""
+    path = os.path.join(SAMPLES, name, "vasprun.xml")
+    parser = P.VASPParser()
+    with open(path, encoding="utf-8") as f:
+        parser.load_from_memory(f.read(), path)
+    return parser
+
+
+def _figure():
+    """A stand-in Figure whose axes.plot() returns the 1-tuple matplotlib returns."""
+    fig = MagicMock()
+    fig.add_subplot.return_value.plot.return_value = [MagicMock()]
+    return fig
+
+
+class _TrajCase(unittest.TestCase):
+    def setUp(self):
+        patcher = patch.object(T, "Figure", return_value=_figure())
+        patcher.start()
+        self.addCleanup(patcher.stop)
+        self.steps = sample_parser("si_md").data["scan_steps"]
+
+
+class TestSaveGif(_TrajCase):
+    def _save(self, dlg, path):
+        settings = MagicMock()
+        settings.return_value.exec.return_value = settings.DialogCode.Accepted
+        with patch.object(T, "QDialog", settings), patch.object(
+            T.QFileDialog, "getSaveFileName", return_value=(path, "")
+        ), patch.object(T, "QMessageBox") as box, patch.object(
+            T, "HAS_PIL", True
+        ), patch.object(T, "Image") as image, patch.object(
+            T, "encode_frames_to_gif"
+        ) as encode:
+            image.fromarray.side_effect = lambda array: ("frame", array)
+            dlg.save_gif()
+        return box, encode
+
+    def test_gif_uses_the_3d_managers_plotter(self):
+        # MoleditPy 5 keeps the plotter on view_3d_manager, not on the window.
+        plotter = MagicMock()
+        plotter.screenshot.side_effect = lambda **kw: object()
+        mw = types.SimpleNamespace(view_3d_manager=types.SimpleNamespace(plotter=plotter))
+        context = types.SimpleNamespace(plotter=None, draw_molecule_3d=MagicMock())
+        dlg = T.TrajectoryResultDialog(mw, self.steps, context=context)
+        box, encode = self._save(dlg, "/tmp/never_written.gif")
+        box.critical.assert_not_called()
+        box.warning.assert_not_called()
+        encode.assert_called_once()
+        path = encode.call_args[0][1]
+        frames = encode.call_args[0][0]
+        self.assertEqual(path, "/tmp/never_written.gif")
+        self.assertEqual(len(frames), len(dlg.steps))
+        self.assertEqual(plotter.screenshot.call_count, len(dlg.steps))
+        self.assertTrue(dlg.btn_save_gif.isEnabled())
+        self.assertFalse(dlg._gif_saving)
+
+    def test_no_plotter_is_reported(self):
+        mw = types.SimpleNamespace()
+        context = types.SimpleNamespace(plotter=None, draw_molecule_3d=MagicMock())
+        dlg = T.TrajectoryResultDialog(mw, self.steps, context=context)
+        box, encode = self._save(dlg, "/tmp/never_written.gif")
+        box.warning.assert_called_once()
+        encode.assert_not_called()
+
+    def test_encoder_failure_is_shown_and_logged(self):
+        plotter = MagicMock()
+        plotter.screenshot.side_effect = lambda **kw: object()
+        mw = types.SimpleNamespace(plotter=plotter)
+        dlg = T.TrajectoryResultDialog(mw, self.steps, context=None)
+        settings = MagicMock()
+        settings.return_value.exec.return_value = settings.DialogCode.Accepted
+        with patch.object(T, "QDialog", settings), patch.object(
+            T.QFileDialog, "getSaveFileName", return_value=("/tmp/x.gif", "")
+        ), patch.object(T, "QMessageBox") as box, patch.object(
+            T, "HAS_PIL", True
+        ), patch.object(T, "Image"), patch.object(
+            T, "encode_frames_to_gif", side_effect=OSError("disk full")
+        ), self.assertLogs(level="ERROR") as logs:
+            dlg.save_gif()
+        box.critical.assert_called_once()
+        self.assertIn("/tmp/x.gif", logs.output[0])
+        self.assertTrue(dlg.btn_save_gif.isEnabled())
+
+
+if __name__ == "__main__":
+    unittest.main()

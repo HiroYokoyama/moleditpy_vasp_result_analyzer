@@ -46,6 +46,7 @@ from .utils import (
     determine_bonds_without_dummies,
     draw_cell_box,
     get_default_export_path,
+    host_plotter,
     normalize_atom_symbol,
     notify,
 )
@@ -127,6 +128,8 @@ class TrajectoryResultDialog(QDialog):
         self.show_coord_x = has_coord_values
         self.use_log_scale = False
         self.is_playing = False
+        self._is_closing = False
+        self._gif_saving = False
         self.timer = QTimer()
         self.timer.timeout.connect(self.next_frame)
         # pylint: disable-next=no-member
@@ -1021,6 +1024,11 @@ class TrajectoryResultDialog(QDialog):
         if not path.lower().endswith(".gif"):
             path += ".gif"
 
+        plotter = host_plotter(self.context, self.gl_widget)
+        if plotter is None:
+            QMessageBox.warning(self, "Error", "Cannot access 3D plotter for capture.")
+            return
+
         # Stop playback if running
         was_playing = self.is_playing
         if self.is_playing:
@@ -1029,15 +1037,6 @@ class TrajectoryResultDialog(QDialog):
         # Capture logic
         images = []
         original_idx = self.slider.value()
-
-        # Access Plotter from gl_widget?
-        # Ideally gl_widget IS the main window or has controller.
-        # The constructor passed 'gl_widget' which in show_scan is 'self.mw'.
-        mw = self.gl_widget
-
-        if not hasattr(mw, "plotter"):
-            QMessageBox.warning(self, "Error", "Cannot access 3D plotter for capture.")
-            return
 
         self._gif_saving = True
         self.btn_save_gif.setEnabled(False)
@@ -1051,9 +1050,9 @@ class TrajectoryResultDialog(QDialog):
                 QApplication.processEvents()
                 if self._is_closing:
                     break
-                mw.plotter.render()
+                plotter.render()
 
-                img_array = mw.plotter.screenshot(
+                img_array = plotter.screenshot(
                     transparent_background=transparent, return_img=True
                 )
                 if img_array is not None:
@@ -1067,6 +1066,7 @@ class TrajectoryResultDialog(QDialog):
 
         # Qt slot: a slot must never crash the app (CONTRIBUTING.md 4B)
         except Exception as e:  # pylint: disable=broad-exception-caught
+            logging.error("Trajectory: saving GIF to %s failed: %s", path, e)
             if not self._is_closing:
                 QMessageBox.critical(self, "Error", f"Failed to save GIF:\n{e}")
         finally:
