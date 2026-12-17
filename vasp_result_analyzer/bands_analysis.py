@@ -1,13 +1,14 @@
 """Bands window: the eigenvalues in vasprun.xml at each k point.
 
 For a ``bands`` run (line-mode KPOINTS) the k points follow the path, and the
-plot is a band structure along the path length. For an SCF run they are the
-irreducible k points of the grid, and the plot is a per-k-point listing.
-Energies can be shifted so that the Fermi level is zero. A non-SCF run
-(ICHARG >= 10) has no Fermi level of its own: VASP's E-fermi there was
-bisected again on that run's k points. An insulator is then measured from its
-valence band maximum, and a metal from that E-fermi, which the window says is
-not the Fermi level along a band path.
+plot is a band structure along the path length; so is it for the weight-0
+points of a hybrid-functional run, which lists the grid and then the path.
+For an SCF run they are the irreducible k points of the grid, and the plot is
+a per-k-point listing. Energies can be shifted so that the Fermi level is
+zero. A non-SCF run (ICHARG >= 10) has no Fermi level of its own: VASP's
+E-fermi there was bisected again on that run's k points. An insulator is then
+measured from its valence band maximum, and a metal from that E-fermi, which
+the window says is not the Fermi level along a band path.
 """
 
 import csv
@@ -136,6 +137,48 @@ def bands_reference(data, gap):
     return references, name, ""
 
 
+def path_view(data):
+    """(bands, kpoint_list, indices) of the k points to draw as a band path.
+
+    A hybrid-functional run lists the grid with weights and then the path
+    with weight 0: only those points (``band_path_indices``) are the path.
+    Every other run keeps all its k points; *indices* is then None.
+    """
+    bands = data["bands"]
+    indices = [
+        i for i in data.get("band_path_indices") or [] if i < len(bands["kpoints"])
+    ]
+    if len(indices) < 2:
+        return bands, data.get("kpoint_list") or [], None
+    listed = data.get("kpoint_list") or []
+    view = {
+        "kpoints": [bands["kpoints"][i] for i in indices],
+        "eigenvalues": {
+            channel: [per_k[i] for i in indices if i < len(per_k)]
+            for channel, per_k in bands["eigenvalues"].items()
+        },
+    }
+    return view, [listed[i] for i in indices if i < len(listed)], indices
+
+
+def view_index(k_index, indices, kpoints, tol=1e-6):
+    """The position of full k point *k_index* among the drawn *indices*, or None.
+
+    A point off the path (an edge at a grid point) is found on the path when
+    the path has the same k point.
+    """
+    if indices is None:
+        return k_index
+    if k_index in indices:
+        return indices.index(k_index)
+    if not 0 <= k_index < len(kpoints):
+        return None
+    for pos, i in enumerate(indices):
+        if i < len(kpoints) and math.dist(kpoints[i], kpoints[k_index]) < tol:
+            return pos
+    return None
+
+
 def band_series(bands, use_distance=True, shift=0.0, kpoints=None, jumps=None):
     """{channel: (xs, [band values per band index])} ready to draw.
 
@@ -186,16 +229,19 @@ class BandsDialog(QDialog):
     def __init__(self, parent, data, output_path=None):
         super().__init__(parent)
         self.data = data
-        self.bands = data["bands"]
+        # The gap uses every k point; the plot only the path of a hybrid run.
+        self.bands, view_list, self.view_indices = path_view(data)
         self.ibrav = klabels.bravais_index(data)
         self.axes = klabels.axes_in_alat(data)
-        self.kpoints, self.k_precision = klabels.path_kpoints(data)
+        self.kpoints, self.k_precision = klabels.path_kpoints(
+            dict(data, bands=self.bands, kpoint_list=view_list)
+        )
         self.input_path, self.input_labels, input_jumps = self._find_input_labels(
             output_path
         )
         self.setWindowTitle("Bands")
         self.resize(760, 560)
-        is_path = data.get("calculation") == "bands"
+        is_path = data.get("calculation") == "bands" or self.view_indices is not None
         self.gap = bandgap.band_gap(data)
         self.references, self.reference_name, reference_note = bands_reference(
             data, self.gap
@@ -419,11 +465,13 @@ class BandsDialog(QDialog):
         for key, colour in (("vbm", "#2e8b57"), ("cbm", "#d2691e")):
             edge = gap[key]
             xs = series.get(edge["channel"], (None,))[0]
-            if not xs or edge["k_index"] >= len(xs):
+            # The edge's index counts every k point; the plot may hold only a path.
+            at = view_index(edge["k_index"], self.view_indices, self.data["bands"]["kpoints"])
+            if not xs or at is None or at >= len(xs):
                 continue
             y = edge["energy"] - shift.get(edge["channel"], 0.0)
             self.ax.plot(
-                [xs[edge["k_index"]]],
+                [xs[at]],
                 [y],
                 marker="D",
                 markersize=8,

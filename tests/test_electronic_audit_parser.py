@@ -204,5 +204,33 @@ class TestLineModeCorners(unittest.TestCase):
         self.assertIsNone(self.read("0 0 0 G\n0.5 0 0.5 X\n0.5 0.25 0.75 W\n"))
 
 
+class TestHybridPath(unittest.TestCase):
+    """E2: the weight-0 points of an SCF run are the band path."""
+
+    def test_zero_weight_points_are_the_path(self):
+        data = parse_text(hse_text())
+        self.assertEqual(data["calculation"], "scf")
+        self.assertEqual(data["band_path_indices"], [2, 3, 4])
+
+    def test_ordinary_grid_has_no_path(self):
+        data = parse_text(synthetic.text("si_scf.xml"))
+        self.assertEqual(data["band_path_indices"], [])
+
+    def test_explicit_kpoints_names_the_weight_zero_rows(self):
+        text = (
+            "HSE path\n5\nReciprocal\n"
+            "0.0 0.0 0.0 0.25\n0.5 0.0 0.0 0.75\n"
+            "0.0 0.0 0.0 0 GAMMA\n0.25 0.0 0.25 0\n0.5 0.0 0.5 0 X\n"
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "KPOINTS")
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(text)
+            got = klabels.read_input_path(path, 3)
+            self.assertEqual(got["labels"], {0: "Γ", 2: "X"})
+            self.assertIsNone(got["jumps"])
+            self.assertIsNone(klabels.read_input_path(path, 5))
+
+
 if __name__ == "__main__":
     unittest.main()

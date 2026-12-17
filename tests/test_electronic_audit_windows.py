@@ -138,5 +138,39 @@ class TestInsulatorCount(unittest.TestCase):
         self.assertAlmostEqual(sum(counts.values()), outcar_nelect("fe_scf"), places=1)
 
 
+class TestHybridPathWindow(unittest.TestCase):
+    """E2: only the weight-0 points of a hybrid run are drawn, as a path."""
+
+    def test_path_view_and_length(self):
+        data = parse_text(hse_text())
+        view, listed, indices = BANDS.path_view(data)
+        self.assertEqual(indices, [2, 3, 4])
+        self.assertEqual(len(view["kpoints"]), 3)
+        self.assertEqual(len(view["eigenvalues"]["none"]), 3)
+        self.assertEqual(len(listed), 3)
+        # fcc, a = 5.43: X = (0.5, 0, 0.5) is (0, 1, 0) 2pi/a, so 2pi/alat * alat/a,
+        # alat = 2.715 * sqrt 2. Γ-X is alat/a = 1/sqrt 2 = 0.7071 long.
+        xs = BANDS.path_distances(view["kpoints"])
+        self.assertAlmostEqual(xs[-1], 1 / math.sqrt(2), places=6)
+        self.assertAlmostEqual(xs[1], 0.5 / math.sqrt(2), places=6)
+
+    def test_edge_at_a_grid_point_found_on_the_path(self):
+        data = parse_text(hse_text())
+        kpoints = data["bands"]["kpoints"]
+        # Index 0 is Γ of the grid; the path's Γ is its first point.
+        self.assertEqual(BANDS.view_index(0, [2, 3, 4], kpoints), 0)
+        self.assertEqual(BANDS.view_index(4, [2, 3, 4], kpoints), 2)
+        self.assertIsNone(BANDS.view_index(1, [2, 3, 4], kpoints))
+        self.assertEqual(BANDS.view_index(1, None, kpoints), 1)
+
+    def test_dialog_draws_the_path(self):
+        data = parse_text(hse_text())
+        with tempfile.TemporaryDirectory() as tmp:
+            dlg = bands_dialog(data, os.path.join(tmp, "vasprun.xml"))
+        self.assertEqual(len(dlg.kpoints), 3)
+        self.assertEqual(dlg.combo_x.currentIndex(), 0)  # path length
+        self.assertTrue(dlg.chk_corners.isChecked())
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -328,6 +328,8 @@ def read_input_path(input_path, n_kpoints, max_bytes=2_000_000):
         return None
     if len(lines) > 3 and lines[2].strip()[:1].lower() == "l":
         return _vasp_line_mode(lines, n_kpoints)
+    if len(lines) > 3 and _count(lines[1]):
+        return _vasp_explicit(lines, n_kpoints)
     for i, line in enumerate(lines):
         head = line.split("!")[0].split("#")[0].strip()
         match = re.match(r"K_POINTS\s*[({]?\s*(\w+)", head, re.IGNORECASE)
@@ -337,6 +339,14 @@ def read_input_path(input_path, n_kpoints, max_bytes=2_000_000):
             return None
         return _path_from_block(lines[i + 1 :], n_kpoints)
     return None
+
+
+def _count(line):
+    """The positive k-point count of a KPOINTS file's second line, or 0."""
+    try:
+        return max(0, int(line.split()[0]))
+    except (ValueError, IndexError):
+        return 0
 
 
 def _numbers(fields, n):
@@ -403,6 +413,36 @@ def _vasp_line_mode(lines, n_kpoints):
             if any(abs(a - b) > 1e-6 for a, b in zip(end, following)):
                 jumps.add((s + 1) * per_segment - 1)
     return {"labels": labels, "jumps": jumps}
+
+
+def _vasp_explicit(lines, n_kpoints):
+    """The weight-0 rows of an explicit KPOINTS file as a path, or None.
+
+    A hybrid-functional band structure lists the grid with its weights, then
+    the path with weight 0, a name as an optional fifth field
+    (``0.5 0.0 0.5 0 X``). None unless there are *n_kpoints* weight-0 rows.
+    Jumps are not written in such a file (``"jumps": None``).
+    """
+    count = _count(lines[1])
+    labels = {}
+    index = 0
+    for line in lines[3 : 3 + count]:
+        body, sep, comment = line.partition("!")
+        if not sep:
+            body, sep, comment = line.partition("#")
+        fields = body.split()
+        row = _numbers(fields, 4)
+        if row is None:
+            return None
+        if row[3] != 0:
+            continue
+        label = _row_label(fields, comment, 4)
+        if label:
+            labels[index] = label
+        index += 1
+    if index != n_kpoints or index < 2:
+        return None
+    return {"labels": labels, "jumps": None, "exact": False}
 
 
 def _block_rows(lines):

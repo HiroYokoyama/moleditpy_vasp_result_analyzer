@@ -593,6 +593,10 @@ class VASPParser:
         self.data["kpoints_fractional"] = fractional
         if mode == "listgenerated" and self.data["calculation"] == "nscf":
             self.data["calculation"] = "bands"
+        # A hybrid band structure: the grid with weights, then the path with weight 0.
+        zero = [i for i, w in enumerate(weights) if w == 0]
+        weighted = len(zero) < len(weights)
+        self.data["band_path_indices"] = zero if weighted and len(zero) >= 2 else []
         cartesian = _cartesian_kpoints(fractional, lattice)
         spin = self.data["parameters"].get("ISPIN") or 1
         # The DOS windows (from the QE analyzer) expect weights that hold the spin degeneracy.
