@@ -127,14 +127,32 @@ class TestNonSCFFermi(unittest.TestCase):
         self.assertIn("E-fermi of this non-SCF run", bandgap.gap_rows(parsed("fe_dos"))[0][1])
 
 
-class TestWeights(unittest.TestCase):
-    """E6: VASP's weight is kept beside the one with the spin factor."""
+class TestHybridPath(unittest.TestCase):
+    """E2: the weight-0 points of an SCF run are the band path."""
 
-    def test_vasp_weight_kept(self):
+    def test_zero_weight_points_are_the_path(self):
+        data = parse_text(hse_text())
+        self.assertEqual(data["calculation"], "scf")
+        self.assertEqual(data["band_path_indices"], [2, 3, 4])
+
+    def test_ordinary_grid_has_no_path(self):
         data = parse_text(synthetic.text("si_scf.xml"))
-        self.assertEqual([p["vasp_weight"] for p in data["kpoint_list"]], [0.25, 0.75])
-        # The DOS still integrates to the electron count with the factor 2.
-        self.assertAlmostEqual(sum(p["weight"] for p in data["kpoint_list"]), 2.0)
+        self.assertEqual(data["band_path_indices"], [])
+
+    def test_explicit_kpoints_names_the_weight_zero_rows(self):
+        text = (
+            "HSE path\n5\nReciprocal\n"
+            "0.0 0.0 0.0 0.25\n0.5 0.0 0.0 0.75\n"
+            "0.0 0.0 0.0 0 GAMMA\n0.25 0.0 0.25 0\n0.5 0.0 0.5 0 X\n"
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "KPOINTS")
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(text)
+            got = klabels.read_input_path(path, 3)
+            self.assertEqual(got["labels"], {0: "Γ", 2: "X"})
+            self.assertIsNone(got["jumps"])
+            self.assertIsNone(klabels.read_input_path(path, 5))
 
 
 class TestSpinFlipGap(unittest.TestCase):
@@ -170,6 +188,16 @@ class TestSpinFlipGap(unittest.TestCase):
         self.assertEqual(rows["Band gap"], "1.0000 eV (spin-flip)")
         self.assertTrue(rows["Smallest direct gap (same spin)"].startswith("2.0000 eV"))
         self.assertTrue(rows["Smallest direct gap (same spin)"].endswith("spin down"))
+
+
+class TestWeights(unittest.TestCase):
+    """E6: VASP's weight is kept beside the one with the spin factor."""
+
+    def test_vasp_weight_kept(self):
+        data = parse_text(synthetic.text("si_scf.xml"))
+        self.assertEqual([p["vasp_weight"] for p in data["kpoint_list"]], [0.25, 0.75])
+        # The DOS still integrates to the electron count with the factor 2.
+        self.assertAlmostEqual(sum(p["weight"] for p in data["kpoint_list"]), 2.0)
 
 
 class TestLineModeCorners(unittest.TestCase):
@@ -209,32 +237,17 @@ class TestLineModeCorners(unittest.TestCase):
         self.assertIsNone(self.read("0 0 0 G\n0.5 0 0.5 X\n0.5 0.25 0.75 W\n"))
 
 
-class TestHybridPath(unittest.TestCase):
-    """E2: the weight-0 points of an SCF run are the band path."""
+class TestVaspWording(unittest.TestCase):
+    """E10: VASP's tag names in the gap rows."""
 
-    def test_zero_weight_points_are_the_path(self):
-        data = parse_text(hse_text())
-        self.assertEqual(data["calculation"], "scf")
-        self.assertEqual(data["band_path_indices"], [2, 3, 4])
-
-    def test_ordinary_grid_has_no_path(self):
-        data = parse_text(synthetic.text("si_scf.xml"))
-        self.assertEqual(data["band_path_indices"], [])
-
-    def test_explicit_kpoints_names_the_weight_zero_rows(self):
-        text = (
-            "HSE path\n5\nReciprocal\n"
-            "0.0 0.0 0.0 0.25\n0.5 0.0 0.0 0.75\n"
-            "0.0 0.0 0.0 0 GAMMA\n0.25 0.0 0.25 0\n0.5 0.0 0.5 0 X\n"
+    def test_no_empty_band_names_nbands(self):
+        data = {
+            "fermi_energy_ev": 10.0,
+            "bands": {"kpoints": [[0.0, 0.0, 0.0]], "eigenvalues": {"none": [[1.0, 2.0]]}},
+        }
+        self.assertEqual(
+            bandgap.gap_rows(data), [["Band gap", "no empty band computed (raise NBANDS)"]]
         )
-        with tempfile.TemporaryDirectory() as tmp:
-            path = os.path.join(tmp, "KPOINTS")
-            with open(path, "w", encoding="utf-8") as f:
-                f.write(text)
-            got = klabels.read_input_path(path, 3)
-            self.assertEqual(got["labels"], {0: "Γ", 2: "X"})
-            self.assertIsNone(got["jumps"])
-            self.assertIsNone(klabels.read_input_path(path, 5))
 
 
 if __name__ == "__main__":

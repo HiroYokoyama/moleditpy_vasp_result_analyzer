@@ -272,7 +272,7 @@ def gap_rows(data):
     rows = []
     if result["gap"] is None:
         if result["vbm"] and not result["cbm"]:
-            rows.append(["Band gap", "no empty band computed (raise nbnd)"])
+            rows.append(["Band gap", "no empty band computed (raise NBANDS)"])
         return rows
     rows.append(["Band gap", f"{result['gap']:.4f} eV ({gap_kind(result)})"])
     for name, key in (("Valence band maximum", "vbm"), ("Conduction band minimum", "cbm")):

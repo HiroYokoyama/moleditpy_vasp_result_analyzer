@@ -308,8 +308,8 @@ class BandsDialog(QDialog):
         self.combo_labels.addItem("Coordinates (2π/alat)", "coordinates")
         self.combo_labels.addItem("None", "none")
         self.combo_labels.setToolTip(
-            "Names: from the input file's K_POINTS comments, else the standard "
-            "names of cubic lattices (ibrav 1, 2, 3, -3), else the coordinates"
+            "Names: from the KPOINTS file beside vasprun.xml (the name after "
+            "each corner), else Γ, else the coordinates"
         )
         self.combo_labels.setCurrentIndex(0 if is_path else 2)
         self.combo_labels.currentIndexChanged.connect(self.update_plot)
@@ -317,14 +317,14 @@ class BandsDialog(QDialog):
         self.chk_input = QCheckBox(
             f"Names from {os.path.basename(self.input_path)}"
             if self.input_path
-            else "Names from the input file"
+            else "Names from KPOINTS"
         )
         self.chk_input.setChecked(bool(self.input_labels))
         self.chk_input.setEnabled(bool(self.input_labels))
         self.chk_input.setToolTip(
-            "K_POINTS comments such as '0.5 0.5 0.5 10 ! L'"
+            "Names after the corner coordinates, such as '0.5 0.5 0.5 ! L'"
             if self.input_labels
-            else "No input file beside the output with labelled K_POINTS (*_b) found"
+            else "No KPOINTS beside vasprun.xml with named corners of this path"
         )
         self.chk_input.toggled.connect(self.update_plot)
         labels_row.addWidget(self.chk_input)

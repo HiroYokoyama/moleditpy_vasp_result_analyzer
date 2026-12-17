@@ -102,42 +102,6 @@ class TestNonSCFReference(unittest.TestCase):
         self.assertNotIn("Fermi:       10.3670", out.getvalue())
 
 
-class TestKpointTable(unittest.TestCase):
-    """E6: the Properties k-point table shows VASP's weights, summing to 1."""
-
-    def test_synthetic_weights(self):
-        rows = PROPS.kpoint_rows(parse_text(synthetic.text("si_scf.xml")))
-        self.assertEqual([r[4] for r in rows], ["0.2500000", "0.7500000"])
-
-    @unittest.skipUnless(HAVE_SAMPLES, "no sample outputs")
-    def test_sample_weights_match_vasprun(self):
-        with open(sample_path("si_scf"), encoding="latin-1") as f:
-            block = re.search(r'<varray name="weights" >(.*?)</varray>', f.read(), re.DOTALL).group(1)
-        written = [float(v) for v in re.findall(r"<v>\s*(\S+)\s*</v>", block)]
-        rows = PROPS.kpoint_rows(parsed("si_scf"))
-        self.assertEqual(rows[0][4], f"{written[0]:.7f}")
-        self.assertAlmostEqual(sum(float(r[4]) for r in rows), 1.0, places=5)
-
-
-@unittest.skipUnless(HAVE_SAMPLES, "no sample outputs")
-class TestInsulatorCount(unittest.TestCase):
-    """E7: an insulator is counted midgap, whatever the broadening."""
-
-    def test_water_counts_nelect_at_default_sigma(self):
-        data = parsed("h2o_relax")
-        levels, what = DOS.count_levels(data, 0.2)
-        self.assertTrue(what.startswith("States below midgap"))
-        counts = DOS.states_below(data, levels, 0.2)
-        self.assertAlmostEqual(sum(counts.values()), outcar_nelect("h2o_relax"), places=2)
-
-    def test_metal_counts_at_the_fermi_energy(self):
-        data = parsed("fe_scf")
-        levels, what = DOS.count_levels(data, 0.05)
-        self.assertEqual(what, "States below the Fermi energy")
-        counts = DOS.states_below(data, levels, 0.05)
-        self.assertAlmostEqual(sum(counts.values()), outcar_nelect("fe_scf"), places=1)
-
-
 class TestHybridPathWindow(unittest.TestCase):
     """E2: only the weight-0 points of a hybrid run are drawn, as a path."""
 
@@ -208,6 +172,53 @@ class TestCoarseJump(unittest.TestCase):
     def test_qe_style_jumps_still_filtered(self):
         kpoints = [[0.0, 0.0, 0.0], [0.1, 0.0, 0.0], [0.2, 0.0, 0.0], [0.3, 0.0, 0.0]]
         self.assertEqual(BANDS.path_jumps(kpoints, 5e-8, True, {1}, False), set())
+
+
+@unittest.skipUnless(HAVE_SAMPLES, "no sample outputs")
+class TestInsulatorCount(unittest.TestCase):
+    """E7: an insulator is counted midgap, whatever the broadening."""
+
+    def test_water_counts_nelect_at_default_sigma(self):
+        data = parsed("h2o_relax")
+        levels, what = DOS.count_levels(data, 0.2)
+        self.assertTrue(what.startswith("States below midgap"))
+        counts = DOS.states_below(data, levels, 0.2)
+        self.assertAlmostEqual(sum(counts.values()), outcar_nelect("h2o_relax"), places=2)
+
+    def test_metal_counts_at_the_fermi_energy(self):
+        data = parsed("fe_scf")
+        levels, what = DOS.count_levels(data, 0.05)
+        self.assertEqual(what, "States below the Fermi energy")
+        counts = DOS.states_below(data, levels, 0.05)
+        self.assertAlmostEqual(sum(counts.values()), outcar_nelect("fe_scf"), places=1)
+
+
+class TestKpointTable(unittest.TestCase):
+    """E6: the Properties k-point table shows VASP's weights, summing to 1."""
+
+    def test_synthetic_weights(self):
+        rows = PROPS.kpoint_rows(parse_text(synthetic.text("si_scf.xml")))
+        self.assertEqual([r[4] for r in rows], ["0.2500000", "0.7500000"])
+
+    @unittest.skipUnless(HAVE_SAMPLES, "no sample outputs")
+    def test_sample_weights_match_vasprun(self):
+        with open(sample_path("si_scf"), encoding="latin-1") as f:
+            block = re.search(r'<varray name="weights" >(.*?)</varray>', f.read(), re.DOTALL).group(1)
+        written = [float(v) for v in re.findall(r"<v>\s*(\S+)\s*</v>", block)]
+        rows = PROPS.kpoint_rows(parsed("si_scf"))
+        self.assertEqual(rows[0][4], f"{written[0]:.7f}")
+        self.assertAlmostEqual(sum(float(r[4]) for r in rows), 1.0, places=5)
+
+
+class TestVaspWording(unittest.TestCase):
+    """E10: no Quantum ESPRESSO names in these windows' text."""
+
+    def test_no_qe_terms_in_ui_strings(self):
+        for name in ("bands_analysis.py", "bandgap.py", "dos_analysis.py"):
+            with open(os.path.join(PKG, name), encoding="utf-8") as f:
+                source = f.read()
+            for term in ("K_POINTS", "(*_b)", "nbnd", "ibrav 1, 2, 3"):
+                self.assertFalse(term in source, f"{term} in {name}")
 
 
 if __name__ == "__main__":

@@ -1,14 +1,14 @@
 """Names for the corners of a band-structure path.
 
-pw.x prints only the coordinates of each k point (cartesian, units of
-2pi/alat), never their names. Three sources are used, each optional:
+vasprun.xml holds only the coordinates of each k point, never their names.
+Three sources are used, each optional:
 
 - the path's corners themselves, found where the path changes direction;
-- the names written as comments in the input's ``K_POINTS`` block
-  (``0.5 0.5 0.5 10 ! L``), which pw.x ignores but people commonly write;
-- the standard names of the cubic lattices (ibrav 1, 2, 3 and -3), where alat
-  is the cubic lattice constant and the names are unambiguous. Other lattices
-  depend on how the cell was set up, so their corners keep their coordinates.
+- the names after the corner coordinates of a line-mode KPOINTS file
+  (``0.5 0.5 0.5 L`` or ``0.5 0.5 0.5 ! L``), and the fifth field of the
+  weight-0 rows of an explicit KPOINTS file (a hybrid-functional path);
+- Γ, recognised in any lattice. (The standard names of the cubic lattices
+  are kept for inputs that give a Bravais-lattice index, which VASP does not.)
 
 Every function here is pure: no Qt, no plotting.
 """
