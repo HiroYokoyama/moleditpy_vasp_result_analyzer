@@ -87,6 +87,11 @@ behind the progress dialog:
   dropped (no DOS); eigenvalue sets whose count differs from the k-point
   list's are left out, since none can be put at its k point. Each case is
   logged and listed under `band_warnings` (Properties: "Bands note").
+- **KPOINTS_OPT** (VASP 6.3 and later). `<eigenvalues_kpoints_opt>` in the
+  last ionic step, with its own `<kpoints>`, goes into `bands_kpoints_opt`,
+  which the Bands window draws; `bands` stays the SCF grid, for the gap, the
+  DOS and the Fermi energy (a `<dos comment="kpoints_opt">` is not read). A
+  block whose spin sets or k points do not match is ignored with a warning.
 - **Linear response.** IBRION 7 and 8 append their perturbation iterations
   to the ionic step's `<scstep>` list; the SCF trace ends at the first step
   with the step's final energy.

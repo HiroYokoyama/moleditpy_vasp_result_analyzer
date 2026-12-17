@@ -8,7 +8,8 @@ a per-k-point listing. Energies can be shifted so that the Fermi level is
 zero. A non-SCF run (ICHARG >= 10) has no Fermi level of its own: VASP's
 E-fermi there was bisected again on that run's k points. An insulator is then
 measured from its valence band maximum, and a metal from that E-fermi, which
-the window says is not the Fermi level along a band path.
+the window says is not the Fermi level along a band path. A VASP 6 run with a
+KPOINTS_OPT file draws those k points; the gap line stays the SCF grid's.
 """
 
 import csv
@@ -161,6 +162,29 @@ def path_view(data):
     return view, [listed[i] for i in indices if i < len(listed)], indices
 
 
+def kpoints_opt_view(data):
+    """(bands, kpoint_list, is_path) of VASP 6's KPOINTS_OPT set, or None without one.
+
+    VASP computes these k points after the SCF, from its density; the gap,
+    the DOS and the Fermi energy stay those of the SCF grid.
+    """
+    opt = data.get("bands_kpoints_opt") or {}
+    if not opt.get("kpoints") or not opt.get("eigenvalues"):
+        return None
+    view = {"kpoints": opt["kpoints"], "eigenvalues": opt["eigenvalues"]}
+    return view, opt.get("kpoint_list") or [], bool(opt.get("is_path"))
+
+
+def kpoints_opt_text(data, edge_gap):
+    """One line on what the Bands window draws for a run with KPOINTS_OPT."""
+    n = len(data["bands_kpoints_opt"]["kpoints"])
+    path = gap_text(edge_gap).replace("Band gap: ", "", 1)
+    return (
+        f"Drawn: the {n} KPOINTS_OPT k points (non-self-consistent, from the SCF"
+        f" density); band gap among them: {path}. The line above is the SCF grid's."
+    )
+
+
 def view_index(k_index, indices, kpoints, tol=1e-6):
     """The position of full k point *k_index* among the drawn *indices*, or None.
 
@@ -247,8 +271,15 @@ class BandsDialog(QDialog):
     def __init__(self, parent, data, output_path=None):
         super().__init__(parent)
         self.data = data
-        # The gap uses every k point; the plot only the path of a hybrid run.
-        self.bands, view_list, self.view_indices = path_view(data)
+        opt = kpoints_opt_view(data)
+        self.kpoints_opt = opt is not None
+        if opt is not None:
+            # VASP 6's KPOINTS_OPT set is the band structure; the SCF grid gives the gap.
+            self.bands, view_list, opt_path = opt
+            self.view_indices = None
+        else:
+            # The gap uses every k point; the plot only the path of a hybrid run.
+            self.bands, view_list, self.view_indices = path_view(data)
         self.ibrav = klabels.bravais_index(data)
         self.axes = klabels.axes_in_alat(data)
         self.kpoints, self.k_precision = klabels.path_kpoints(
@@ -257,10 +288,17 @@ class BandsDialog(QDialog):
         self.input_path, self.input_labels, input_jumps, exact = (
             self._find_input_labels(output_path)
         )
-        self.setWindowTitle("Bands")
+        self.setWindowTitle("Bands (KPOINTS_OPT)" if self.kpoints_opt else "Bands")
         self.resize(760, 560)
-        is_path = data.get("calculation") == "bands" or self.view_indices is not None
+        if self.kpoints_opt:
+            is_path = opt_path
+        else:
+            is_path = data.get("calculation") == "bands" or self.view_indices is not None
         self.gap = bandgap.band_gap(data)
+        # The edges marked on the plot: among the k points drawn.
+        self.edge_gap = (
+            bandgap.band_gap(dict(data, bands=self.bands)) if self.kpoints_opt else self.gap
+        )
         self.references, self.reference_name, reference_note = bands_reference(
             data, self.gap
         )
@@ -338,6 +376,10 @@ class BandsDialog(QDialog):
             "From the k points computed: a path or grid can miss the true edges"
         )
         layout.addWidget(self.lbl_gap)
+        if self.kpoints_opt:
+            self.lbl_kpoints_opt = QLabel(kpoints_opt_text(data, self.edge_gap))
+            self.lbl_kpoints_opt.setWordWrap(True)
+            layout.addWidget(self.lbl_kpoints_opt)
         if reference_note:
             self.lbl_reference = QLabel(reference_note)
             self.lbl_reference.setWordWrap(True)
@@ -367,7 +409,13 @@ class BandsDialog(QDialog):
         n_k = len(self.bands.get("kpoints") or [])
         named = self.data.get("input_file")
         jumps, exact = None, False
-        for candidate in klabels.input_candidates(output_path, named):
+        candidates = klabels.input_candidates(output_path, named)
+        if self.kpoints_opt and output_path:
+            # The KPOINTS beside such a run holds the SCF grid, not these k points.
+            candidates = [os.path.join(os.path.dirname(output_path), "KPOINTS_OPT")] + [
+                c for c in candidates if os.path.basename(c) != "KPOINTS"
+            ]
+        for candidate in candidates:
             if os.path.isfile(candidate):
                 path = klabels.read_input_path(candidate, n_k)
                 if not path:
@@ -472,7 +520,7 @@ class BandsDialog(QDialog):
 
     def _draw_band_edges(self, series, shift):
         """Markers on the valence band maximum and conduction band minimum."""
-        gap = self.gap
+        gap = self.edge_gap
         if not gap or gap.get("metal") or gap.get("gap") is None:
             return False
         drawn = False
@@ -480,7 +528,12 @@ class BandsDialog(QDialog):
             edge = gap[key]
             xs = series.get(edge["channel"], (None,))[0]
             # The edge's index counts every k point; the plot may hold only a path.
-            at = view_index(edge["k_index"], self.view_indices, self.data["bands"]["kpoints"])
+            if self.kpoints_opt:
+                at = edge["k_index"]  # found among the drawn k points themselves
+            else:
+                at = view_index(
+                    edge["k_index"], self.view_indices, self.data["bands"]["kpoints"]
+                )
             if not xs or at is None or at >= len(xs):
                 continue
             y = edge["energy"] - shift.get(edge["channel"], 0.0)

@@ -185,6 +185,7 @@ class VASPParser:
             "kpoints_fractional": [],
             "kpoints_mode": None,  # VASP's generation param, e.g. "Gamma", "listgenerated"
             "band_warnings": [],  # why k points or eigenvalues were left out
+            "bands_kpoints_opt": None,  # VASP 6 KPOINTS_OPT: like "bands", with its kpoint_list
             "converged": False,  # None: unknown (a cell relaxation without OUTCAR)
             "stopped_by_stopcar": False,
             "outcar_read": False,  # the OUTCAR beside the file is of this run
@@ -712,7 +713,7 @@ class VASPParser:
         calc = self.reference_calculation()
         if calc is None:
             return
-        dos = calc.find("dos")
+        dos = _first_child(calc, "dos")
         self.data["nscf_fermi_energy_ev"] = None
         if dos is not None:
             fermi = _named(dos).get("efermi")
@@ -723,7 +724,7 @@ class VASPParser:
                     self.data["nscf_fermi_energy_ev"] = fermi
                 else:
                     self.data["fermi_energy_ev"] = fermi
-        channels = _eigenvalues(calc.find("eigenvalues"))
+        channels = _eigenvalues(_first_child(calc, "eigenvalues"))
         if not channels:
             return
         counts = sorted({len(values) for values, _occupations in channels})
@@ -737,6 +738,7 @@ class VASPParser:
         # vasprun.xml prints occupations to four decimals: summing them gives
         # the magnetization only roughly, so it comes from OSZICAR instead.
         self.data["bands"] = {"kpoints": cartesian, "eigenvalues": _channel_names(channels)}
+        self._kpoints_opt(calc, lattice, factor, len(channels))
 
     def _kpoint_table(self, element, what):
         """(fractional rows, weights, generation param) of a ``<kpoints>`` element.
@@ -765,6 +767,42 @@ class VASPParser:
         generation = element.find("generation") if element is not None else None
         mode = generation.get("param") if generation is not None else None
         return fractional, weights, mode
+
+    def _kpoints_opt(self, calc, lattice, factor, n_channels):
+        """The k points and eigenvalues of VASP 6's KPOINTS_OPT set, when the step has one.
+
+        VASP (6.3 and later) computes them after the SCF from its density and
+        writes them in ``<eigenvalues_kpoints_opt>``, with a ``<kpoints>`` of
+        their own; ``<eigenvalues>`` keeps the SCF grid.
+        """
+        block = calc.find("eigenvalues_kpoints_opt")
+        if block is None:
+            return
+        fractional, weights, mode = self._kpoint_table(block.find("kpoints"), "KPOINTS_OPT")
+        channels = _eigenvalues(block.find("eigenvalues"))
+        reason = None
+        if not any(_finite_row(k) for k in fractional):
+            reason = "no readable k-point list"
+        elif len(channels) != n_channels:
+            reason = f"{len(channels)} spin sets where the SCF grid has {n_channels}"
+        elif any(len(values) != len(fractional) for values, _occupations in channels):
+            reason = f"the eigenvalue sets do not match its {len(fractional)} k points"
+        if reason:
+            self._band_warning(f"KPOINTS_OPT eigenvalues ignored: {reason}")
+            return
+        cartesian = _cartesian_kpoints(fractional, lattice)
+        self.data["bands_kpoints_opt"] = {
+            "kpoints": cartesian,
+            "eigenvalues": _channel_names(channels),
+            "kpoint_list": [
+                {"k": k, "weight": w * factor, "vasp_weight": w}
+                for k, w in zip(cartesian, weights)
+            ],
+            "kpoints_mode": mode,
+            # A mesh is no path; a line-mode or explicit list is one.
+            "is_path": (mode or "").strip().lower() not in _MESH_MODES,
+        }
+        self.data["settings"].append(["KPOINTS_OPT k points", str(len(fractional))])
 
     def _band_warning(self, text):
         logging.warning(
@@ -1161,9 +1199,25 @@ def _cartesian_kpoints(fractional, lattice):
     ]
 
 
+#: ``<generation param>`` values of a k-point mesh (any other list may be a path).
+_MESH_MODES = ("gamma", "monkhorst-pack", "auto")
+
+
+def _finite_row(k):
+    return len(k) == 3 and all(math.isfinite(v) for v in k)
+
+
 def _format_indices(indices, shown=5):
     text = ", ".join(map(str, indices[:shown]))
     return text + (f" and {len(indices) - shown} more" if len(indices) > shown else "")
+
+
+def _first_child(calc, tag):
+    """The first *tag* child of *calc* that is not the KPOINTS_OPT copy, or None."""
+    for element in calc.findall(tag):
+        if element.get("comment") != "kpoints_opt":
+            return element
+    return None
 
 
 def _channel_names(channels):

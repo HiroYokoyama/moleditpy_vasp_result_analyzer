@@ -189,5 +189,95 @@ class TestSaddlePointKinds(unittest.TestCase):
                 self.assertEqual(data["calculation"], "scf")
 
 
+# fcc Si, a = 5.43: Γ, halfway, X = (0.5, 0, 0.5) in reciprocal units.
+OPT_PATH = [[0.0, 0.0, 0.0], [0.25, 0.0, 0.25], [0.5, 0.0, 0.5]]
+# Four valence bands, the top one at 6.0, 5.5, 5.0; the lowest conduction
+# band at 7.0, 7.5, 6.6: a 0.6 eV indirect gap from Γ to X, below and above
+# the SCF Fermi energy of 6.2 eV.
+OPT_LEVELS = [
+    [(-5.0, 1.0), (2.0, 1.0), (4.0, 1.0), (6.0, 1.0), (7.0, 0.0), (9.0, 0.0)],
+    [(-4.5, 1.0), (2.5, 1.0), (4.0, 1.0), (5.5, 1.0), (7.5, 0.0), (9.0, 0.0)],
+    [(-4.0, 1.0), (3.0, 1.0), (4.0, 1.0), (5.0, 1.0), (6.6, 0.0), (9.0, 0.0)],
+]
+
+
+def opt_block(points=OPT_PATH, spins=(OPT_LEVELS,), param="listgenerated"):
+    generation = f'    <generation param="{param}">\n    </generation>\n' if param else ""
+    text = "  <eigenvalues_kpoints_opt comment=\"kpoints_opt\">\n   <kpoints>\n" + generation
+    text += synthetic._varray("kpointlist", points)
+    text += synthetic._varray("weights", [[0.0]] * len(points))
+    text += "   </kpoints>\n   <eigenvalues>\n    <array>\n     <set>\n"
+    for s, per_k in enumerate(spins, start=1):
+        text += f'      <set comment="spin {s}">\n'
+        for k, levels in enumerate(per_k, start=1):
+            text += f'       <set comment="kpoint {k}">\n'
+            text += "".join(f"        <r> {e} {o} </r>\n" for e, o in levels)
+            text += "       </set>\n"
+        text += "      </set>\n"
+    return text + "     </set>\n    </array>\n   </eigenvalues>\n  </eigenvalues_kpoints_opt>\n"
+
+
+#: Its own E-fermi, bisected on the path: never the Fermi energy.
+OPT_DOS = '  <dos comment="kpoints_opt">\n   <i name="efermi">99.0</i>\n  </dos>\n'
+
+
+def with_opt(block, text=None, dos_first=False):
+    """si_scf with *block* (and a KPOINTS_OPT DOS) added to its calculation."""
+    text = text or synthetic.si_scf()
+    if dos_first:
+        at = text.index("  <dos>")
+        return text[:at] + OPT_DOS + text[at:].replace(" </calculation>", block + " </calculation>", 1)
+    return text.replace(" </calculation>", block + OPT_DOS + " </calculation>", 1)
+
+
+class TestKpointsOpt(unittest.TestCase):
+    """V24: the eigenvalues of a VASP 6 KPOINTS_OPT set are read beside the SCF grid's."""
+
+    def test_path_read_and_grid_kept(self):
+        plain = parse(synthetic.si_scf()).data
+        data = parse(with_opt(opt_block())).data
+        opt = data["bands_kpoints_opt"]
+        self.assertEqual(len(opt["kpoints"]), 3)
+        self.assertTrue(opt["is_path"])
+        # Γ to X of fcc: |b1 + b3| / 2 in 2pi/a is 1, and alat = |a1| = a / sqrt 2.
+        x = opt["kpoints"][-1]
+        self.assertAlmostEqual(math.sqrt(sum(v * v for v in x)), 1 / math.sqrt(2), places=9)
+        self.assertEqual(opt["eigenvalues"]["none"][2][4], 6.6)
+        # The SCF grid still feeds the gap and the DOS, and the Fermi energy is the SCF's.
+        self.assertEqual(data["bands"], plain["bands"])
+        self.assertEqual(data["kpoint_list"], plain["kpoint_list"])
+        self.assertEqual(data["fermi_energy_ev"], 6.2)
+        self.assertIn(["KPOINTS_OPT k points", "3"], data["settings"])
+        self.assertEqual(data["band_warnings"], [])
+
+    def test_kpoints_opt_dos_before_the_main_one(self):
+        data = parse(with_opt(opt_block(), dos_first=True)).data
+        self.assertEqual(data["fermi_energy_ev"], 6.2)
+        self.assertIsNotNone(data["bands_kpoints_opt"])
+
+    def test_mesh_and_explicit_lists(self):
+        mesh = parse(with_opt(opt_block(param="Gamma"))).data["bands_kpoints_opt"]
+        self.assertFalse(mesh["is_path"])
+        explicit = parse(with_opt(opt_block(param=None))).data["bands_kpoints_opt"]
+        self.assertTrue(explicit["is_path"])
+
+    def test_without_the_block(self):
+        self.assertIsNone(parse(synthetic.si_scf()).data["bands_kpoints_opt"])
+
+    def test_mismatched_blocks_are_ignored_with_a_warning(self):
+        cases = {
+            "spin sets": opt_block(spins=(OPT_LEVELS, OPT_LEVELS)),
+            "do not match": opt_block(points=OPT_PATH[:2]),
+            "no readable k-point list": opt_block(points=[[0.0, 0.0]] * 3),
+        }
+        for reason, block in cases.items():
+            with self.subTest(reason=reason), self.assertLogs(level="WARNING") as logs:
+                data = parse(with_opt(block)).data
+                self.assertIsNone(data["bands_kpoints_opt"])
+                self.assertIsNotNone(data["bands"])
+                self.assertIn(reason, logs.output[-1])
+                self.assertTrue(data["band_warnings"][-1].startswith("KPOINTS_OPT"))
+
+
 if __name__ == "__main__":
     unittest.main()
