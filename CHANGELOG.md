@@ -3,7 +3,7 @@
 Dates are those of the releases. Bugs that gave wrong results are marked
 **Wrong results**, with the versions they affected.
 
-## Unreleased
+## 0.2.0 — 2026-12-17
 
 - Post-processing button: projected DOS and fat bands (LORBIT), the
   Gamma-point modes of IBRION 5-8 with IR intensities, an animation and a
