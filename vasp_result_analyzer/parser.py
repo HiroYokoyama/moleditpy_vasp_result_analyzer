@@ -11,6 +11,7 @@ A file that is still being written, or that VASP left when it stopped, ends
 inside an element: everything up to the last complete ionic step is kept.
 """
 
+import logging
 import math
 import os
 import re
@@ -791,7 +792,7 @@ class VASPParser:
         if self.root is None or not self.filename:
             return
         folder = os.path.dirname(os.path.abspath(self.filename))
-        outcar = _read_beside(folder, "OUTCAR")
+        outcar = _read_beside(folder, "OUTCAR", head_and_tail=True)
         if outcar and self._same_run(outcar):
             self.data["outcar_read"] = True
             self._outcar_reached = "reached required accuracy" in outcar
@@ -871,6 +872,12 @@ _OSZICAR_STEP = re.compile(
     r"^\s*\d+\s+(?:T=.*?)?F=\s*(\S+).*?(?:mag=\s*([-\d.E+\s]+?))?\s*$",
     re.MULTILINE,
 )
+#: Files beside vasprun.xml larger than this are not read whole.
+_BESIDE_MAX_BYTES = 50_000_000
+#: Of a larger OUTCAR: the start (date and time) and the end (the last ionic
+#: step's tables, "reached required accuracy", a STOPCAR stop, an error).
+_HEAD_BYTES = 1 << 16
+_TAIL_BYTES = 20 << 20
 _BOX_EDGE = re.compile(r"^\s*\|(.*)\|\s*$")
 _ART = re.compile(r"^[\sERO#]+$")
 
@@ -930,15 +937,46 @@ def _last_table(text, title):
     return values
 
 
-def _read_beside(folder, name, max_bytes=50_000_000):
+def _read_beside(folder, name, head_and_tail=False):
+    """The text of *name* in *folder*, or "" when there is none.
+
+    A file over _BESIDE_MAX_BYTES is not read whole: with *head_and_tail*
+    its first _HEAD_BYTES and last _TAIL_BYTES are, otherwise nothing is.
+    """
     path = os.path.join(folder, name)
     try:
-        if os.path.isfile(path) and os.path.getsize(path) <= max_bytes:
+        if not os.path.isfile(path):
+            return ""
+        size = os.path.getsize(path)
+        if size <= _BESIDE_MAX_BYTES:
             with open(path, encoding="latin-1") as f:
                 return f.read()
-    except OSError:
-        pass
-    return ""
+        if not head_and_tail:
+            logging.warning(
+                "VASP: %s is %d bytes, over the %d read beside vasprun.xml; it is ignored",
+                path,
+                size,
+                _BESIDE_MAX_BYTES,
+            )
+            return ""
+        with open(path, "rb") as f:
+            head = f.read(_HEAD_BYTES)
+            f.seek(max(size - _TAIL_BYTES, _HEAD_BYTES))
+            tail = f.read()
+    except OSError as error:
+        logging.warning("VASP: reading %s beside vasprun.xml failed: %s", path, error)
+        return ""
+    logging.info(
+        "VASP: %s is %d bytes; reading its first %d and last %d bytes",
+        path,
+        size,
+        _HEAD_BYTES,
+        _TAIL_BYTES,
+    )
+    # The tail starts inside a line; the gap is marked by a blank line.
+    tail = tail[tail.find(b"\n") + 1 :]
+    text = (head + b"\n\n" + tail).decode("latin-1")
+    return text.replace("\r\n", "\n").replace("\r", "\n")
 
 
 def _error_message(text):
