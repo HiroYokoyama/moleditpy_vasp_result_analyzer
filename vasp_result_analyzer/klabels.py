@@ -312,12 +312,12 @@ def read_input_labels(input_path, n_kpoints, max_bytes=2_000_000):
 
 
 def read_input_path(input_path, n_kpoints, max_bytes=2_000_000):
-    """{"labels": {k index: label}, "jumps": {k index}} of a ``*_b`` block, or None.
+    """{"labels", "jumps", "exact"} of the path in a KPOINTS file (or a ``*_b`` block), or None.
 
-    A path point with weight 1 is followed directly by the next one: the path
-    jumps there (``U 1`` then ``K 10``), and *jumps* holds the index of the
-    point before the jump. None when the file has no such block or a path
-    whose length does not match the *n_kpoints* pw.x computed.
+    *jumps* holds the index of the point before each jump of the path (None
+    when the file cannot tell); *exact* says whether they need no check
+    against the step lengths. None when the file holds no path, or one whose
+    length does not match the *n_kpoints* computed.
     """
     try:
         if os.path.getsize(input_path) > max_bytes:
@@ -376,7 +376,8 @@ def _vasp_line_mode(lines, n_kpoints):
     pairs, start and end of each segment, each named after its coordinates
     ("0.5 0.5 0.5 L" or "0.5 0.5 0.5 ! L"). VASP computes every segment's
     ends, so a corner shared by two segments is two k points in a row; the
-    path jumps where a segment does not start where the last one ended.
+    path jumps where a segment does not start where the last one ended. Those
+    jumps are exact (``"exact": True``): no step length has to confirm them.
     """
     try:
         per_segment = int(lines[1].split()[0])
@@ -412,7 +413,7 @@ def _vasp_line_mode(lines, n_kpoints):
             following = corners[2 * s + 2][0]
             if any(abs(a - b) > 1e-6 for a, b in zip(end, following)):
                 jumps.add((s + 1) * per_segment - 1)
-    return {"labels": labels, "jumps": jumps}
+    return {"labels": labels, "jumps": jumps, "exact": True}
 
 
 def _vasp_explicit(lines, n_kpoints):

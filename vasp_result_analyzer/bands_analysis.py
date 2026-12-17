@@ -179,6 +179,24 @@ def view_index(k_index, indices, kpoints, tol=1e-6):
     return None
 
 
+def path_jumps(kpoints, precision, is_path, input_jumps, exact=False):
+    """{i: the path jumps from point i to i + 1} for the Bands window.
+
+    Jumps of a VASP line-mode KPOINTS (*exact*) are taken as written; other
+    input jumps must also be long steps; a path with no input to tell gets
+    adjacent corners with a long step between them.
+    """
+    if exact:
+        return set(input_jumps or ())
+    if is_path and input_jumps is None:
+        return klabels.detect_jumps(
+            kpoints, klabels.path_vertices(kpoints, precision=precision)
+        )
+    if input_jumps:
+        return klabels.long_jumps(kpoints, input_jumps)
+    return set()
+
+
 def band_series(bands, use_distance=True, shift=0.0, kpoints=None, jumps=None):
     """{channel: (xs, [band values per band index])} ready to draw.
 
@@ -236,8 +254,8 @@ class BandsDialog(QDialog):
         self.kpoints, self.k_precision = klabels.path_kpoints(
             dict(data, bands=self.bands, kpoint_list=view_list)
         )
-        self.input_path, self.input_labels, input_jumps = self._find_input_labels(
-            output_path
+        self.input_path, self.input_labels, input_jumps, exact = (
+            self._find_input_labels(output_path)
         )
         self.setWindowTitle("Bands")
         self.resize(760, 560)
@@ -247,16 +265,9 @@ class BandsDialog(QDialog):
             data, self.gap
         )
         self.reference = next(iter(self.references.values()), None)
-        if is_path and input_jumps is None:
-            # No input to say where the path jumps: two adjacent corners with
-            # a long step between them.
-            input_jumps = klabels.detect_jumps(
-                self.kpoints,
-                klabels.path_vertices(self.kpoints, precision=self.k_precision),
-            )
-        elif input_jumps:
-            input_jumps = klabels.long_jumps(self.kpoints, input_jumps)
-        self.jumps = input_jumps or set()
+        self.jumps = path_jumps(
+            self.kpoints, self.k_precision, is_path, input_jumps, exact
+        )
 
         layout = QVBoxLayout(self)
         controls = QHBoxLayout()
@@ -347,24 +358,27 @@ class BandsDialog(QDialog):
         self.update_plot()
 
     def _find_input_labels(self, output_path):
-        """(input path, {k index: label}, jumps) from the input beside the output.
+        """(input path, {k index: label}, jumps, exact) from the input beside the output.
 
         The path is the first labelled input's; jumps come from the first input
-        whose path matches the k points, or are None when there is none.
+        whose path matches the k points, or are None when there is none;
+        *exact* says that they are written in the input (VASP line mode).
         """
         n_k = len(self.bands.get("kpoints") or [])
         named = self.data.get("input_file")
-        jumps = None
+        jumps, exact = None, False
         for candidate in klabels.input_candidates(output_path, named):
             if os.path.isfile(candidate):
                 path = klabels.read_input_path(candidate, n_k)
                 if not path:
                     continue
-                if jumps is None:
-                    jumps = path["jumps"]
+                if jumps is None and path["jumps"] is not None:
+                    jumps, exact = path["jumps"], bool(path.get("exact"))
                 if path["labels"]:
-                    return candidate, path["labels"], path["jumps"]
-        return None, {}, jumps
+                    if path["jumps"] is not None:
+                        jumps, exact = path["jumps"], bool(path.get("exact"))
+                    return candidate, path["labels"], jumps, exact
+        return None, {}, jumps, exact
 
     def k_ticks(self, xs):
         """[(x, label)] for the path corners under the current options."""

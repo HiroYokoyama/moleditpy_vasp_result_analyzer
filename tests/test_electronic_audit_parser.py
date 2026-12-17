@@ -200,6 +200,11 @@ class TestLineModeCorners(unittest.TestCase):
         got = self.read("0 0 0 \\Gamma\n0.5 0 0.5 $\\Sigma_1$\n")
         self.assertEqual(got["labels"], {0: "Γ", 9: "Σ₁"})
 
+    def test_line_mode_jumps_are_exact(self):
+        got = self.read("0 0 0 G\n0.5 0 0.5 X\n0.5 0.5 0.5 L\n0.5 0.25 0.75 W\n", 20)
+        self.assertEqual(got["jumps"], {9})
+        self.assertTrue(got["exact"])
+
     def test_odd_corner_count_still_rejected(self):
         self.assertIsNone(self.read("0 0 0 G\n0.5 0 0.5 X\n0.5 0.25 0.75 W\n"))
 

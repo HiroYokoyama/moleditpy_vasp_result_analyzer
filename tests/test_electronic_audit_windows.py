@@ -172,5 +172,43 @@ class TestHybridPathWindow(unittest.TestCase):
         self.assertTrue(dlg.chk_corners.isChecked())
 
 
+class TestCoarseJump(unittest.TestCase):
+    """E4: a jump written in a line-mode KPOINTS is kept for short segments."""
+
+    CELL = ((4.0, 0.0, 0.0), (0.0, 4.0, 0.0), (0.0, 0.0, 4.0))
+    CORNERS = (
+        ((0, 0, 0), "G"),
+        ((0, 0.5, 0), "X"),
+        ((0.5, 0.5, 0), "M"),
+        ((0.5, 0.5, 0.5), "R"),
+    )
+
+    def test_five_points_per_segment(self):
+        n = 5
+        frac = []
+        for s in range(2):
+            a, b = self.CORNERS[2 * s][0], self.CORNERS[2 * s + 1][0]
+            frac += [[a[j] + (b[j] - a[j]) * t / (n - 1) for j in range(3)] for t in range(n)]
+        cart = P._cartesian_kpoints(frac, [list(r) for r in self.CELL])
+        text = f"sc\n{n}\nLine-mode\nReciprocal\n" + "".join(
+            f"{a} {b} {c} {name}\n" for (a, b, c), name in self.CORNERS
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "KPOINTS")
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(text)
+            read = BANDS.klabels.read_input_path(path, len(cart))
+        jumps = BANDS.path_jumps(cart, 5e-8, True, read["jumps"], read["exact"])
+        self.assertEqual(jumps, {4})
+        xs = BANDS.path_distances(cart, jumps)
+        # Simple cubic, alat = a: G-X and M-R are half a reciprocal vector each.
+        self.assertAlmostEqual(xs[n - 1], xs[n])
+        self.assertAlmostEqual(xs[-1], 1.0)
+
+    def test_qe_style_jumps_still_filtered(self):
+        kpoints = [[0.0, 0.0, 0.0], [0.1, 0.0, 0.0], [0.2, 0.0, 0.0], [0.3, 0.0, 0.0]]
+        self.assertEqual(BANDS.path_jumps(kpoints, 5e-8, True, {1}, False), set())
+
+
 if __name__ == "__main__":
     unittest.main()
