@@ -1,10 +1,13 @@
 """Bands window: the eigenvalues in vasprun.xml at each k point.
 
-For a ``bands`` run the k points follow the path given in the input, and the
+For a ``bands`` run (line-mode KPOINTS) the k points follow the path, and the
 plot is a band structure along the path length. For an SCF run they are the
 irreducible k points of the grid, and the plot is a per-k-point listing.
-Energies can be shifted so that the Fermi level (or the highest occupied
-level) is zero.
+Energies can be shifted so that the Fermi level is zero. A non-SCF run
+(ICHARG >= 10) has no Fermi level of its own: VASP's E-fermi there was
+bisected again on that run's k points. An insulator is then measured from its
+valence band maximum, and a metal from that E-fermi, which the window says is
+not the Fermi level along a band path.
 """
 
 import csv
@@ -74,12 +77,20 @@ def split_at_jumps(xs, ys, jumps):
     return [piece for piece in pieces if piece[0]]
 
 
+#: The name of a non-SCF run's E-fermi wherever it serves as a reference level.
+NSCF_FERMI_NAME = "E-fermi of this non-SCF run"
+
+
 def reference_level(data):
-    """(energy in eV, name) of the level to put at zero, or (None, "")."""
+    """(energy in eV, name) of the level to put at zero, or (None, "").
+
+    The Fermi energy of an SCF run; else the E-fermi of a non-SCF run, named
+    so that it is not taken for the Fermi level.
+    """
     if data.get("fermi_energy_ev") is not None:
         return data["fermi_energy_ev"], "Fermi energy"
-    if data.get("homo_ev") is not None:
-        return data["homo_ev"], "highest occupied level"
+    if data.get("nscf_fermi_energy_ev") is not None:
+        return data["nscf_fermi_energy_ev"], NSCF_FERMI_NAME
     return None, ""
 
 
@@ -90,13 +101,39 @@ def reference_levels(data):
     magnetization has a Fermi energy of its own for each spin, and each
     channel is then measured from its own. ({}, "") when there is none.
     """
+    if data.get("fermi_energy_ev") is None:
+        both = data.get("fermi_energies_ev") or []
+        if len(both) == 2 and all(v is not None and math.isfinite(v) for v in both):
+            return {"up": both[0], "down": both[1]}, "Fermi energy of each spin"
     level, name = reference_level(data)
     if level is not None:
         return {"none": level, "up": level, "down": level}, name
-    both = data.get("fermi_energies_ev") or []
-    if len(both) == 2 and all(v is not None and math.isfinite(v) for v in both):
-        return {"up": both[0], "down": both[1]}, "Fermi energy of each spin"
     return {}, ""
+
+
+def bands_reference(data, gap):
+    """({channel: energy}, name, note) of the Bands window's zero.
+
+    An insulator with no Fermi energy of its own (a non-SCF run) is measured
+    from its valence band maximum; a non-SCF metal from that run's E-fermi,
+    with a *note* saying that it is not the Fermi level.
+    """
+    references, name = reference_levels(data)
+    if name and name != NSCF_FERMI_NAME:
+        return references, name, ""
+    insulator = gap and not gap.get("metal") and gap.get("gap") is not None
+    if gap and gap.get("vbm") and (insulator or not references):
+        vbm = gap["vbm"]["energy"]
+        return {"none": vbm, "up": vbm, "down": vbm}, "valence band maximum", ""
+    if name == NSCF_FERMI_NAME:
+        note = (
+            "Zero: the E-fermi of this non-SCF run (ICHARG >= 10), which VASP "
+            "bisected again on this run's own k points. Along a band path it is "
+            "not the Fermi level: take E-fermi from the SCF run (its OUTCAR or "
+            "vasprun.xml)."
+        )
+        return references, name, note
+    return references, name, ""
 
 
 def band_series(bands, use_distance=True, shift=0.0, kpoints=None, jumps=None):
@@ -132,7 +169,7 @@ def gap_text(gap):
     if not gap:
         return "Band gap: occupations not known"
     if gap.get("metal"):
-        return "Band gap: none, bands cross the Fermi energy (metal)"
+        return f"Band gap: {bandgap.metal_text(gap)}"
     if gap.get("gap") is None:
         return "Band gap: no empty band computed"
     kind = "direct" if gap["direct"] else "indirect"
@@ -159,13 +196,10 @@ class BandsDialog(QDialog):
         self.setWindowTitle("Bands")
         self.resize(760, 560)
         is_path = data.get("calculation") == "bands"
-        self.references, self.reference_name = reference_levels(data)
         self.gap = bandgap.band_gap(data)
-        if not self.references and self.gap and self.gap.get("vbm"):
-            # A bands run prints no Fermi energy; its top valence band can serve.
-            vbm = self.gap["vbm"]["energy"]
-            self.references = {"none": vbm, "up": vbm, "down": vbm}
-            self.reference_name = "valence band maximum"
+        self.references, self.reference_name, reference_note = bands_reference(
+            data, self.gap
+        )
         self.reference = next(iter(self.references.values()), None)
         if is_path and input_jumps is None:
             # No input to say where the path jumps: two adjacent corners with
@@ -194,6 +228,8 @@ class BandsDialog(QDialog):
         )
         self.chk_shift.setEnabled(self.reference is not None)
         self.chk_shift.setChecked(self.reference is not None)
+        if reference_note:
+            self.chk_shift.setToolTip(reference_note)
         self.chk_shift.toggled.connect(self.update_plot)
         controls.addWidget(self.chk_shift)
         controls.addStretch()
@@ -245,6 +281,10 @@ class BandsDialog(QDialog):
             "From the k points computed: a path or grid can miss the true edges"
         )
         layout.addWidget(self.lbl_gap)
+        if reference_note:
+            self.lbl_reference = QLabel(reference_note)
+            self.lbl_reference.setWordWrap(True)
+            layout.addWidget(self.lbl_reference)
 
         self.figure = Figure(figsize=(6, 4), dpi=100)
         self.canvas = FigureCanvas(self.figure)

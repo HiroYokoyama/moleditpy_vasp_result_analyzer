@@ -61,6 +61,47 @@ def bands_dialog(data, output_path):
         return BANDS.BandsDialog(None, data, output_path)
 
 
+@unittest.skipUnless(HAVE_SAMPLES, "no sample outputs")
+class TestNonSCFReference(unittest.TestCase):
+    """E1: a non-SCF band structure is not zeroed at its E-fermi as the Fermi level."""
+
+    def test_insulator_band_path_zero_is_the_vbm(self):
+        data = parsed("si_bands")
+        gap = BANDS.bandgap.band_gap(data)
+        refs, name, note = BANDS.bands_reference(data, gap)
+        self.assertEqual(name, "valence band maximum")
+        self.assertEqual(refs["none"], gap["vbm"]["energy"])
+        self.assertEqual(note, "")
+
+    def test_metal_band_path_says_its_zero_is_not_the_fermi_level(self):
+        data = parsed("au_soc_bands")
+        refs, name, note = BANDS.bands_reference(data, BANDS.bandgap.band_gap(data))
+        self.assertAlmostEqual(refs["none"], outcar_efermi("au_soc_bands"), places=4)
+        self.assertEqual(name, BANDS.NSCF_FERMI_NAME)
+        self.assertNotEqual(name, "Fermi energy")
+        self.assertIn("not the Fermi level", note)
+        dlg = bands_dialog(data, sample_path("au_soc_bands"))
+        self.assertEqual(dlg.chk_shift.text(), "Zero at the E-fermi of this non-SCF run")
+        self.assertIn("not the Fermi level", dlg.lbl_reference.text())
+
+    def test_scf_run_still_zeroed_at_its_fermi_energy(self):
+        data = parsed("au_soc_scf")
+        refs, name, _note = BANDS.bands_reference(data, BANDS.bandgap.band_gap(data))
+        self.assertEqual(name, "Fermi energy")
+        self.assertAlmostEqual(refs["none"], outcar_efermi("au_soc_scf"), places=4)
+
+    def test_properties_and_cli_label_the_nscf_efermi(self):
+        data = parsed("au_soc_bands")
+        rows = dict(PROPS.property_rows(data))
+        self.assertNotIn("Fermi energy", rows)
+        self.assertTrue(rows["E-fermi of this non-SCF run"].startswith("10.3670 eV"))
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            CLI.main(["parse", sample_path("au_soc_bands")])
+        self.assertIn("E-fermi:     10.3670 eV (non-SCF run", out.getvalue())
+        self.assertNotIn("Fermi:       10.3670", out.getvalue())
+
+
 class TestKpointTable(unittest.TestCase):
     """E6: the Properties k-point table shows VASP's weights, summing to 1."""
 

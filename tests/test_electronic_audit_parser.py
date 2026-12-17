@@ -94,6 +94,39 @@ def hse_text():
     )
 
 
+@unittest.skipUnless(HAVE_SAMPLES, "no sample outputs")
+class TestNonSCFFermi(unittest.TestCase):
+    """E1: an ICHARG=11 run's E-fermi is bisected on its own k points."""
+
+    def test_bands_run_efermi_is_not_the_fermi_level(self):
+        data = parsed("au_soc_bands")
+        self.assertIsNone(data["fermi_energy_ev"])
+        self.assertAlmostEqual(
+            data["nscf_fermi_energy_ev"], outcar_efermi("au_soc_bands"), places=4
+        )
+
+    def test_scf_run_keeps_its_fermi_energy(self):
+        data = parsed("au_soc_scf")
+        self.assertAlmostEqual(data["fermi_energy_ev"], outcar_efermi("au_soc_scf"), places=4)
+        self.assertIsNone(data["nscf_fermi_energy_ev"])
+
+    def test_metal_band_path_is_still_a_metal(self):
+        gap = bandgap.band_gap(parsed("au_soc_bands"))
+        self.assertTrue(gap["metal"])
+
+    def test_insulator_band_path_edges_from_the_electron_count(self):
+        gap = bandgap.band_gap(parsed("si_bands"))
+        self.assertEqual(gap["method"], "electron count")
+        # 8 electrons: band 4 is the top valence band (EIGENVAL beside the file).
+        self.assertAlmostEqual(gap["vbm"]["energy"], eigenval_band_max("si_bands", 4), places=4)
+
+    def test_spin_polarized_nscf_falls_back_to_its_efermi(self):
+        gap = bandgap.band_gap(parsed("fe_dos"))
+        self.assertEqual(gap["method"], bandgap.NSCF_FERMI)
+        self.assertTrue(gap["metal"])
+        self.assertIn("E-fermi of this non-SCF run", bandgap.gap_rows(parsed("fe_dos"))[0][1])
+
+
 class TestWeights(unittest.TestCase):
     """E6: VASP's weight is kept beside the one with the spin factor."""
 

@@ -47,6 +47,12 @@ def property_rows(data):
     fermi = data.get("fermi_energy_ev")
     if fermi is not None:
         rows.append(["Fermi energy", f"{fermi:.4f} eV"])
+    if data.get("nscf_fermi_energy_ev") is not None:
+        text = (
+            f"{data['nscf_fermi_energy_ev']:.4f} eV (bisected again on this run's k points;"
+            " along a band path not the Fermi level, which the SCF run gives)"
+        )
+        rows.append(["E-fermi of this non-SCF run", text])
     for spin, value in zip(("up", "down"), data.get("fermi_energies_ev") or []):
         rows.append([f"Fermi energy (spin {spin})", f"{value:.4f} eV"])
     if data.get("homo_ev") is not None:

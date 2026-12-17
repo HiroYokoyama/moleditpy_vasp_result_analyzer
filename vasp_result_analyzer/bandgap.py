@@ -2,12 +2,14 @@
 
 Which bands are occupied comes from, in order:
 
-1. the Fermi energy (a smeared run): below it is occupied, and a band with
-   eigenvalues on both sides of it makes the run metallic;
-2. the number of electrons (fixed occupations, or a ``bands`` run, which
-   prints no Fermi energy): the lowest N/2 bands, or N bands in a
-   noncollinear run;
-3. the highest occupied level of the eigenvalues.
+1. the Fermi energy of a self-consistent run: below it is occupied, and a
+   band with eigenvalues on both sides of it makes the run metallic;
+2. the number of electrons (a spin-unpolarized run with no Fermi energy, as
+   a non-SCF run with ICHARG >= 10 has: its E-fermi was bisected again on its
+   own k points, a path's spacing in line mode, and is not the Fermi level):
+   the lowest N/2 bands, or N bands in a noncollinear run;
+3. the E-fermi of such a non-SCF run, which still lies in the gap of an
+   insulator and inside the bands of a metal.
 
 The gap is only as good as the k points: a ``bands`` path or an SCF grid may
 miss the true band edges, which is why the k point of each edge is given.
@@ -17,6 +19,10 @@ import math
 
 #: Eigenvalues within this of the reference level count as at it (eV).
 _TOLERANCE = 1e-4
+
+
+def _finite(value):
+    return value is not None and math.isfinite(value)
 
 
 def _channels(data):
@@ -47,6 +53,10 @@ def _references(data, channels):
     if len(both) == 2 and all(v is not None and math.isfinite(v) for v in both):
         return {"up": both[0], "down": both[1], "none": max(both)}
     return {}
+
+
+#: The method name of a gap found with the E-fermi of a non-SCF run.
+NSCF_FERMI = "E-fermi of this non-SCF run"
 
 
 def _occupied_count(data, channels):
@@ -132,14 +142,14 @@ def band_gap(data):
 
     Returns a dict:
 
-    - ``metal``: True when a band crosses the Fermi energy;
+    - ``metal``: True when a band crosses the occupation level;
     - ``gap``: CBM - VBM in eV over every channel (None for a metal or with
       no empty band computed);
     - ``direct``: whether the VBM and CBM are at the same k point;
     - ``vbm`` / ``cbm``: {"energy", "k_index", "band", "channel"};
     - ``direct_gap``: {"gap", "k_index"}, the smallest gap at one k point;
     - ``channels``: per spin channel, the same keys without ``channels``;
-    - ``method``: "Fermi energy", "electron count" or "highest occupied level".
+    - ``method``: "Fermi energy", "electron count" or NSCF_FERMI.
     """
     channels = _channels(data)
     if not channels:
@@ -152,9 +162,9 @@ def band_gap(data):
         occupied = _occupied_count(data, channels)
         if occupied is not None:
             method = "electron count"
-        elif data.get("homo_ev") is not None:
-            references = {channel: data["homo_ev"] for channel in channels}
-            method = "highest occupied level"
+        elif _finite(data.get("nscf_fermi_energy_ev")):
+            references = dict.fromkeys(channels, data["nscf_fermi_energy_ev"])
+            method = NSCF_FERMI
         else:
             return None
     result = {"method": method, "channels": {}}
@@ -220,6 +230,15 @@ def _overall(result):
         result["direct_gap"] = directs[0]
 
 
+def metal_text(result):
+    """Why the run counts as a metal, for the gap rows and the Bands window."""
+    if result.get("method") == "electron count":
+        return "none: the occupied and empty bands overlap (metal)"
+    if result.get("method") == NSCF_FERMI:
+        return f"none: bands cross the {NSCF_FERMI} (metal)"
+    return "none: bands cross the Fermi energy (metal)"
+
+
 def kpoint_text(data, k_index):
     """The k point's coordinates in 2pi/alat, as text."""
     kpoints = (data.get("bands") or {}).get("kpoints") or []
@@ -234,7 +253,7 @@ def gap_rows(data):
     if not result:
         return []
     if result["metal"]:
-        return [["Band gap", "none: bands cross the Fermi energy (metal)"]]
+        return [["Band gap", metal_text(result)]]
     rows = []
     if result["gap"] is None:
         if result["vbm"] and not result["cbm"]:

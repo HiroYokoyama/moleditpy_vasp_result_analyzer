@@ -130,6 +130,11 @@ def _append_electronic_lines(lines, data):
         )
     elif fermi is not None:
         lines.append(f"Fermi:       {fermi:.4f} eV")
+    elif data.get("nscf_fermi_energy_ev") is not None:
+        lines.append(
+            f"E-fermi:     {data['nscf_fermi_energy_ev']:.4f} eV"
+            " (non-SCF run; along a band path not the Fermi level)"
+        )
 
     homo = data.get("homo_ev")
     lumo = data.get("lumo_ev")

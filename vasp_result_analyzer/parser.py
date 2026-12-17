@@ -579,7 +579,7 @@ class VASPParser:
         self.data["unconverged_scf"] = missed
 
     def parse_bands(self):
-        """K points, eigenvalues, Fermi energy and the magnetization they give."""
+        """K points, eigenvalues and the Fermi energy (E-fermi of a non-SCF run kept apart)."""
         root = self.root
         if root is None:
             return
@@ -610,10 +610,16 @@ class VASPParser:
         if calc is None:
             return
         dos = calc.find("dos")
+        self.data["nscf_fermi_energy_ev"] = None
         if dos is not None:
             fermi = _named(dos).get("efermi")
             if fermi is not None and math.isfinite(fermi):
-                self.data["fermi_energy_ev"] = fermi
+                if (self.data["parameters"].get("ICHARG") or 0) >= 10:
+                    # Re-bisected on this run's own k points (a path's spacing
+                    # in line mode): not the Fermi level of the SCF run.
+                    self.data["nscf_fermi_energy_ev"] = fermi
+                else:
+                    self.data["fermi_energy_ev"] = fermi
         channels = _eigenvalues(calc.find("eigenvalues"))
         if not channels:
             return
