@@ -76,4 +76,4 @@ jobs:
           echo
           echo "Open a 'Request Plugin Registration / Update' issue with the release URL:"
           echo "  https://github.com/HiroYokoyama/moleditpy-plugins/issues/new/choose"
-          echo "  asset: my_plugin_$VERSION.zip"
+          echo "  asset: vasp_result_analyzer_$VERSION.zip"
