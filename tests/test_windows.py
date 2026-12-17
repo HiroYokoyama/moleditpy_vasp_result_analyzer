@@ -56,7 +56,8 @@ class TestProperties(unittest.TestCase):
 
     def test_kpoint_rows(self):
         rows = PROPS.kpoint_rows(parsed("si_scf.xml").data)
-        self.assertEqual(rows[0], [1, "0.0000000", "0.0000000", "0.0000000", "0.5000000"])
+        # vasprun.xml's weight 0.25, not the doubled one the DOS uses.
+        self.assertEqual(rows[0], [1, "0.0000000", "0.0000000", "0.0000000", "0.2500000"])
 
 
 class TestBands(unittest.TestCase):

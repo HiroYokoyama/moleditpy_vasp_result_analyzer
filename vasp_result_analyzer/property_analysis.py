@@ -113,9 +113,13 @@ def property_rows(data):
 
 
 def kpoint_rows(data):
-    """[n, kx, ky, kz, weight] rows of the k-point list (cartesian, 2pi/alat)."""
+    """[n, kx, ky, kz, weight] rows of the k-point list (cartesian, 2pi/alat).
+
+    The weight is VASP's (summing to 1), not the one with the spin factor
+    that the DOS uses.
+    """
     return [
-        [n, *(f"{v:.7f}" for v in p["k"]), f"{p['weight']:.7f}"]
+        [n, *(f"{v:.7f}" for v in p["k"]), f"{p.get('vasp_weight', p['weight']):.7f}"]
         for n, p in enumerate(data.get("kpoint_list") or [], start=1)
     ]
 
