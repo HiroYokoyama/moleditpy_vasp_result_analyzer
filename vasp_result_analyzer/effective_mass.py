@@ -30,6 +30,7 @@ def _kdist(a, b, scale):
     return math.dist(a, b) * scale
 
 
+# pylint: disable-next=too-many-arguments,too-many-positional-arguments
 def _side(kpoints, values, edge, step, jumps, scale):
     """[(d, E)] from the edge point along the path in direction *step* (+1 / -1)."""
     out = [(0.0, values[edge])]

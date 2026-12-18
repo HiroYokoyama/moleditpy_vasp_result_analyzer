@@ -50,6 +50,7 @@ from .gif_export import (
 )
 from .md_analysis import MDPanel
 from .md_structure import structure_available
+from .md_structure_panel import StructurePanel
 from .results import cell_changes, md_available
 from .utils import (
     attach_cell_to,
@@ -180,9 +181,6 @@ class TrajectoryResultDialog(QDialog):
             self.tabs.addTab(self.md_panel, "MD")
         self.structure_panel = None
         if md_available(self.all_steps) and structure_available(self.all_steps):
-            # pylint: disable-next=import-outside-toplevel
-            from .md_structure_panel import StructurePanel
-
             self.structure_panel = StructurePanel(
                 self.all_steps, output_path=self.output_path
             )

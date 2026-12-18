@@ -14,9 +14,9 @@ from PySide6.QtWidgets import (
 )
 
 from .bandgap import gap_rows
+from .constants import RY_TO_EV
 from .energy_analysis import energy_rows, sigma0_energy_ry
 from .symmetry import space_group
-from .constants import RY_TO_EV
 from .tables import _make_table
 
 
@@ -58,8 +58,10 @@ def property_rows(data):
         rows.append(
             [
                 "Space group",
-                f"{group['symbol']} (No. {group['number']}, {group['crystal_system']});"
-                " spglib, by element",
+                (
+                    f"{group['symbol']} (No. {group['number']}, {group['crystal_system']});"
+                    " spglib, by element"
+                ),
             ]
         )
     for label, energy in (

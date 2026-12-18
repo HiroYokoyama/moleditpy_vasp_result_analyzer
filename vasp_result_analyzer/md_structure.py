@@ -101,7 +101,7 @@ def rdf(steps, species_a="All", species_b="All", r_max=None, dr=0.02, skip=0):
     frames = md_frames(steps)[skip:]
     if not frames:
         return None
-    atoms0, _coords0, lattice0, _t = frames[0]
+    atoms0 = frames[0][0]
     if r_max is None:
         r_max = DEFAULT_RDF_RADIUS
     mask_a = _species_mask(atoms0, species_a)
@@ -109,7 +109,7 @@ def rdf(steps, species_a="All", species_b="All", r_max=None, dr=0.02, skip=0):
     n_a, n_b = int(mask_a.sum()), int(mask_b.sum())
     if not n_a or not n_b or r_max <= 0 or dr <= 0:
         return None
-    n_bins = max(1, int(math.ceil(r_max / dr)))
+    n_bins = max(1, math.ceil(r_max / dr))
     edges = np.arange(n_bins + 1) * dr
     counts = np.zeros(n_bins)
     density_b = 0.0
@@ -120,7 +120,9 @@ def rdf(steps, species_a="All", species_b="All", r_max=None, dr=0.02, skip=0):
         # (A, B, images, 3): every image of every B atom around every A atom.
         diff = b[None, :, None, :] + shifts[None, None, :, :] - a[:, None, None, :]
         dist = np.linalg.norm(diff, axis=-1).ravel()
-        dist = dist[(dist > 1e-8) & (dist < edges[-1])]  # an atom is not its own neighbour
+        dist = dist[
+            (dist > 1e-8) & (dist < edges[-1])
+        ]  # an atom is not its own neighbour
         counts += np.histogram(dist, bins=edges)[0]
         density_b += n_b / abs(np.linalg.det(lattice))
     n_frames = len(frames)
@@ -140,7 +142,8 @@ def rdf(steps, species_a="All", species_b="All", r_max=None, dr=0.02, skip=0):
 def unwrapped(frames):
     """(T, N, 3) Cartesian positions with the jumps across the cell faces removed."""
     out = [frames[0][1]]
-    for (_a0, prev, _l0, _t0), (_a1, cur, lattice, _t1) in zip(frames, frames[1:]):
+    # itertools.pairwise needs Python 3.10; the plugin still supports 3.9.
+    for (_a0, prev, _l0, _t0), (_a1, cur, lattice, _t1) in zip(frames, frames[1:]):  # noqa: RUF007
         inv = np.linalg.inv(lattice)
         step = (cur - prev) @ inv
         step -= np.round(step)

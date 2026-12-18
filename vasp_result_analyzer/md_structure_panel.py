@@ -26,14 +26,16 @@ from PySide6.QtWidgets import (
 from . import md_structure
 from .utils import get_default_export_path, notify
 
+logger = logging.getLogger(__name__)
+
 RDF = "Radial distribution g(r)"
 MSD = "Mean squared displacement"
 
 
-class StructurePanel(QWidget):
+class StructurePanel(QWidget):  # pylint: disable=too-many-instance-attributes
     """g(r) of a pair of species, or the MSD and diffusion coefficient, of an MD run."""
 
-    def __init__(self, steps, output_path=None, parent=None):
+    def __init__(self, steps, output_path=None, parent=None):  # pylint: disable=too-many-statements
         super().__init__(parent)
         self.steps = steps
         self.output_path = output_path
@@ -67,7 +69,9 @@ class StructurePanel(QWidget):
         row2.addWidget(QLabel("Skip first steps:"))
         self.spin_skip = QSpinBox()
         self.spin_skip.setRange(0, max(0, len(self.frames) - 2))
-        self.spin_skip.setToolTip("Leave out the equilibration at the start of the run.")
+        self.spin_skip.setToolTip(
+            "Leave out the equilibration at the start of the run."
+        )
         row2.addWidget(self.spin_skip)
         row2.addWidget(QLabel("r max (Å):"))
         self.spin_rmax = QDoubleSpinBox()
@@ -163,7 +167,10 @@ class StructurePanel(QWidget):
             d, slope, (t0, t1), intercept = fit
             xs = [t0, t1]
             self.ax.plot(
-                xs, [intercept + slope * x for x in xs], color="#c0392b", linewidth=2,
+                xs,
+                [intercept + slope * x for x in xs],
+                color="#c0392b",
+                linewidth=2,
                 label="fit",
             )
             self.lbl_summary.setText(
@@ -193,16 +200,20 @@ class StructurePanel(QWidget):
                 writer = csv.writer(f)
                 if rdf:
                     writer.writerow(["r (Angstrom)", "g(r)", "n(r)"])
-                    for row in zip(self.result["r"], self.result["g"], self.result["n"]):
+                    for row in zip(
+                        self.result["r"], self.result["g"], self.result["n"]
+                    ):
                         writer.writerow([float(v) for v in row])
                 else:
                     keys = list(self.result["msd"])
-                    writer.writerow(["t (ps)"] + [f"MSD {k} (Angstrom^2)" for k in keys])
+                    writer.writerow(
+                        ["t (ps)"] + [f"MSD {k} (Angstrom^2)" for k in keys]
+                    )
                     for i, t in enumerate(self.result["t"]):
                         writer.writerow(
                             [float(t)] + [float(self.result["msd"][k][i]) for k in keys]
                         )
             notify(self.window(), f"Saved {path}")
         except OSError as e:
-            logging.error("Writing the CSV failed: %s", e)
+            logger.error("Writing the CSV failed: %s", e)
             QMessageBox.critical(self, "Export Error", str(e))

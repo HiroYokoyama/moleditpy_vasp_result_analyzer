@@ -17,8 +17,8 @@ import pytest
 pytest.importorskip("numpy")
 
 sys.path.insert(0, os.path.dirname(__file__))
-import gui_harness  # noqa: E402
-from _parser_loader import load_standalone_parser  # noqa: E402
+import gui_harness
+from _parser_loader import load_standalone_parser
 
 P = load_standalone_parser("vasp_structure_windows")
 T = gui_harness.load_isolated("traj_analysis")
@@ -102,8 +102,12 @@ class TestStructurePanel(unittest.TestCase):
     def test_export_both(self):
         with tempfile.TemporaryDirectory() as tmp:
             out = os.path.join(tmp, "rdf.csv")
-            with patch.object(PANEL.QFileDialog, "getSaveFileName", return_value=(out, "")), \
-                    patch.object(PANEL, "notify"):
+            with (
+                patch.object(
+                    PANEL.QFileDialog, "getSaveFileName", return_value=(out, "")
+                ),
+                patch.object(PANEL, "notify"),
+            ):
                 self.p.export_csv()
                 with open(out, encoding="utf-8") as f:
                     rows = list(csv.reader(f))
@@ -122,8 +126,12 @@ class TestStructurePanel(unittest.TestCase):
             self.p.export_csv()
         with tempfile.TemporaryDirectory() as tmp:
             bad = os.path.join(tmp, "missing", "x.csv")
-            with patch.object(PANEL.QFileDialog, "getSaveFileName", return_value=(bad, "")), \
-                    patch.object(PANEL.QMessageBox, "critical") as critical:
+            with (
+                patch.object(
+                    PANEL.QFileDialog, "getSaveFileName", return_value=(bad, "")
+                ),
+                patch.object(PANEL.QMessageBox, "critical") as critical,
+            ):
                 self.p.export_csv()
             critical.assert_called_once()
         self.p.result = None
@@ -138,7 +146,7 @@ class TestEffectiveMassText(unittest.TestCase):
         text = dlg.lbl_masses.text()
         self.assertTrue(text.startswith("Effective mass (m_e) along the path: CBM "))
         # The CBM lies on Gamma-X; the VBM at Gamma, between L and X.
-        self.assertIn("toward G", text)
+        self.assertIn("toward Γ", text)
         self.assertIn("toward X", text)
         self.assertIn("toward L", text)
         self.assertNotIn("(", text.split("CBM", 1)[1].split(";")[0])
@@ -149,13 +157,19 @@ class TestEffectiveMassText(unittest.TestCase):
             "vbm": [{"direction": 1, "mass": 0.3, "reliable": False}],
             "cbm": [{"direction": -1, "mass": float("inf"), "reliable": False}],
         }
-        text = BANDS.effective_mass_text(result, {}, [[0, 0, 0], [0.1, 0, 0], [0.2, 0, 0]])
+        text = BANDS.effective_mass_text(
+            result, {}, [[0, 0, 0], [0.1, 0, 0], [0.2, 0, 0]]
+        )
         self.assertIn("CBM (inf) backward", text)
         self.assertIn("VBM (0.30) forward", text)
 
     def test_nothing(self):
         self.assertEqual(BANDS.effective_mass_text(None), "")
-        empty = {"gap": {"vbm": {"k_index": 0}, "cbm": {"k_index": 0}}, "vbm": [], "cbm": []}
+        empty = {
+            "gap": {"vbm": {"k_index": 0}, "cbm": {"k_index": 0}},
+            "vbm": [],
+            "cbm": [],
+        }
         self.assertEqual(BANDS.effective_mass_text(empty), "")
 
     def test_scf_grid_has_no_masses(self):
@@ -171,7 +185,9 @@ class TestSpaceGroupRow(unittest.TestCase):
         pytest.importorskip("spglib")
         data, _path = sample("si_scf")
         rows = dict(PROPS.property_rows(data))
-        self.assertEqual(rows["Space group"], "Fd-3m (No. 227, cubic); spglib, by element")
+        self.assertEqual(
+            rows["Space group"], "Fd-3m (No. 227, cubic); spglib, by element"
+        )
 
     def test_molecule_in_a_box_has_none(self):
         data, _path = sample("h2o_relax")

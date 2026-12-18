@@ -18,7 +18,7 @@ import pytest
 np = pytest.importorskip("numpy")
 
 sys.path.insert(0, os.path.dirname(__file__))
-from _parser_loader import load_standalone_parser  # noqa: E402
+from _parser_loader import load_standalone_parser
 
 P = load_standalone_parser("vasp_structure_analyses")
 _PKG = P.__name__.rsplit(".", 1)[0]
@@ -55,7 +55,10 @@ class TestRdf(unittest.TestCase):
         steps = _steps([(["Ar"], [[0.1, 0.2, 0.3]], cell)] * 3)
         r = MD.rdf(steps, r_max=5.3, dr=0.01)
         n = r["n"]
-        at = lambda x: n[np.searchsorted(r["r"], x)]  # noqa: E731
+
+        def at(x):
+            return n[np.searchsorted(r["r"], x)]
+
         self.assertEqual(at(2.9), 0)
         self.assertEqual(at(3.1), 6)
         self.assertEqual(at(4.3), 18)
@@ -205,14 +208,14 @@ class TestEffectiveMass(unittest.TestCase):
     def test_edge_not_at_the_extremum_is_flagged(self):
         kpts, energies = _parabola_path(0.5)
         out = EM.edge_masses(kpts, energies, 12, 1.0)  # off the minimum
-        slope_side = [o for o in out if o["direction"] == -1][0]
+        slope_side = next(o for o in out if o["direction"] == -1)
         self.assertAlmostEqual(slope_side["mass"], 0.5, places=9)
 
     def test_negative_curvature_on_a_minimum_is_unreliable(self):
         kpts = [[0.1 * i, 0, 0] for i in range(5)]
         energies = [0.0, 0.05, 0.0, -0.1, -0.3]
         out = EM.edge_masses(kpts, energies, 1, 1.0)
-        right = [o for o in out if o["direction"] == 1][0]
+        right = next(o for o in out if o["direction"] == 1)
         self.assertLess(right["mass"], 0)
         self.assertFalse(right["reliable"])
 
@@ -236,7 +239,9 @@ class TestEffectiveMass(unittest.TestCase):
         b = data["bands"]
         view = {
             "kpoints": [b["kpoints"][i] for i in idx],
-            "eigenvalues": {c: [v[i] for i in idx] for c, v in b["eigenvalues"].items()},
+            "eigenvalues": {
+                c: [v[i] for i in idx] for c, v in b["eigenvalues"].items()
+            },
         }
         m = EM.masses(data, view)
         self.assertTrue(m["cbm"])
@@ -247,8 +252,10 @@ class TestEffectiveMass(unittest.TestCase):
         self.assertIsNone(EM.masses(data, data["bands"]))
         si = parsed("si_bands")
         self.assertIsNone(EM.masses(dict(si, alat_bohr=None), si["bands"]))
-        short = {"kpoints": si["bands"]["kpoints"][:2], "eigenvalues": {
-            c: v[:2] for c, v in si["bands"]["eigenvalues"].items()}}
+        short = {
+            "kpoints": si["bands"]["kpoints"][:2],
+            "eigenvalues": {c: v[:2] for c, v in si["bands"]["eigenvalues"].items()},
+        }
         self.assertIsNone(EM.masses(si, short))
 
     def test_fit_needs_three_points(self):
@@ -257,7 +264,7 @@ class TestEffectiveMass(unittest.TestCase):
 
 
 class TestSpaceGroup(unittest.TestCase):
-    EXPECTED = {
+    EXPECTED = {  # noqa: RUF012
         "si_scf": ("Fd-3m", 227, "cubic"),
         "au_soc_scf": ("Fm-3m", 225, "cubic"),
         "fe_scf": ("Im-3m", 229, "cubic"),
@@ -276,8 +283,11 @@ class TestSpaceGroup(unittest.TestCase):
         for case, (symbol, number, system) in self.EXPECTED.items():
             d = parsed(case)
             sg = SYM.space_group(d["atoms"], d["coords"], d["lattice"])
-            self.assertEqual((sg["symbol"], sg["number"], sg["crystal_system"]),
-                             (symbol, number, system), case)
+            self.assertEqual(
+                (sg["symbol"], sg["number"], sg["crystal_system"]),
+                (symbol, number, system),
+                case,
+            )
 
     def test_without_spglib(self):
         with mock.patch.object(SYM, "_spglib", return_value=None):
@@ -295,7 +305,16 @@ class TestSpaceGroup(unittest.TestCase):
     def test_crystal_systems(self):
         self.assertEqual(
             [SYM.crystal_system(n) for n in (1, 3, 16, 75, 143, 168, 195, 230, 231)],
-            ["triclinic", "monoclinic", "orthorhombic", "tetragonal", "trigonal",
-             "hexagonal", "cubic", "cubic", ""],
+            [
+                "triclinic",
+                "monoclinic",
+                "orthorhombic",
+                "tetragonal",
+                "trigonal",
+                "hexagonal",
+                "cubic",
+                "cubic",
+                "",
+            ],
         )
         self.assertTrue(math.isfinite(SYM.SYMPREC))
