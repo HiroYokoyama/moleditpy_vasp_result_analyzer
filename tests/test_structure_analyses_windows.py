@@ -37,9 +37,12 @@ def sample(case):
     return parser.data, path
 
 
-def panel(steps):
+def panel(steps, show=True):
     with patch.object(PANEL, "Figure", MagicMock()):
-        return PANEL.StructurePanel(steps)
+        p = PANEL.StructurePanel(steps)
+    if show:
+        p.update_plot()  # what showing the tab does
+    return p
 
 
 def _figure():
@@ -64,6 +67,22 @@ class TestTrajectoryTab(unittest.TestCase):
         data, _path = sample("si_relax")
         dlg = T.TrajectoryResultDialog(MagicMock(), data["scan_steps"], context=None)
         self.assertIsNone(dlg.structure_panel)
+
+
+class TestComputedOnDemand(unittest.TestCase):
+    def test_nothing_until_shown(self):
+        data, _path = sample("si_md")
+        p = panel(data["scan_steps"], show=False)
+        self.assertFalse(p.computed)
+        self.assertIsNone(p.result)
+
+    def test_failure_is_reported_not_raised(self):
+        data, _path = sample("si_md")
+        p = panel(data["scan_steps"], show=False)
+        with patch.object(PANEL.md_structure, "rdf", side_effect=MemoryError("too big")):
+            p.update_plot()
+        self.assertIn("Could not compute", p.lbl_summary.text())
+        self.assertIsNone(p.result)
 
 
 class TestStructurePanel(unittest.TestCase):

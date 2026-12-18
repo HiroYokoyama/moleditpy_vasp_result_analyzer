@@ -107,7 +107,7 @@ class TestRdf(unittest.TestCase):
             ],
             axis=0,
         )
-        ours = MD.rdf(steps, r_max=2.7, dr=0.02)["g"]
+        ours = MD.rdf(steps, r_max=2.7, dr=0.02, max_frames=None)["g"]
         np.testing.assert_allclose(ours, ref, atol=1e-10)
 
     def test_nothing_to_average(self):
@@ -117,11 +117,45 @@ class TestRdf(unittest.TestCase):
         self.assertIsNone(MD.rdf(steps, "Kr", "Ar"))
         self.assertIsNone(MD.rdf(steps, skip=5))
 
+    def test_long_runs_average_evenly_spread_steps(self):
+        steps = parsed("si_md_long")["scan_steps"]
+        n = len(MD.md_frames(steps))
+        self.assertGreater(n, 10)
+        r = MD.rdf(steps, max_frames=10)
+        self.assertEqual(r["frames"], 10)
+        self.assertEqual(MD.rdf(steps, max_frames=None)["frames"], n)
+
+    def test_triclinic_and_unfolded_positions_match_ase(self):
+        ase = pytest.importorskip("ase")
+        from ase.neighborlist import neighbor_list
+
+        cell = np.array([[5.0, 0, 0], [2.5, 4.33, 0], [1.0, 1.2, 6.0]])
+        rng = np.random.default_rng(1)
+        frames = []
+        for _ in range(3):
+            frac = rng.random((9, 3)) + rng.integers(-2, 3, (9, 3))  # not folded
+            frames.append((["Si"] * 9, frac @ cell, cell))
+        r = MD.rdf(_steps(frames), r_max=8.0, dr=0.1)
+        counts = np.zeros(80)
+        for _a, c, l in frames:
+            atoms = ase.Atoms("Si9", positions=c, cell=l, pbc=True)
+            counts += np.histogram(neighbor_list("d", atoms, 8.0), bins=np.arange(81) * 0.1)[0]
+        np.testing.assert_allclose(r["n"], np.cumsum(counts / (3 * 9)), atol=1e-12)
+
     def test_max_radius_is_half_the_thinnest_cell(self):
         self.assertAlmostEqual(MD.max_rdf_radius(np.diag([4.0, 6.0, 8.0])), 2.0)
 
 
 class TestMsd(unittest.TestCase):
+    def test_equals_the_direct_sum(self):
+        rng = np.random.default_rng(0)
+        pos = np.cumsum(rng.normal(size=(60, 4, 3)), axis=0) + 50.0
+        direct = np.zeros((60, 4))
+        for lag in range(1, 60):
+            d = pos[lag:] - pos[:-lag]
+            direct[lag] = (d * d).sum(-1).mean(0)
+        np.testing.assert_allclose(MD._msd_per_atom(pos), direct, atol=1e-9)
+
     def test_crossing_the_cell_face_is_unwrapped(self):
         # An atom walking +0.4 A per step in a 1 A cell: VASP folds it back each time.
         cell = np.eye(3)
