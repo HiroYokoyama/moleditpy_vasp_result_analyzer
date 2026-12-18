@@ -257,12 +257,10 @@ class TestNEBWindow(unittest.TestCase):
             "forward_ev": 0.1,
             "reverse_ev": 0.1,
             "reaction_ev": 0.0,
-            "from_curve": True,
-            "top_coordinate": 0.5,
             "top_image": "00",
         }
         text = X.barrier_text(result)
-        self.assertIn("curve's maximum at 0.500 Å", text)
+        self.assertIn("Forward barrier 0.1000 eV (image 00)", text)
         self.assertIn("No energy for image(s) 01", text)
         self.assertIn("Not converged: image(s) 01", text)
         self.assertEqual(

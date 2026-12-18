@@ -12,11 +12,9 @@ the cell faces by the shortest image), added up from image 00.
 
 OUTCAR of each moving image prints the force along the tangent of the band
 ("tangential force", or VTST's "projections on to tangent"); the end points
-are minima, with none. The profile between the images is then a cubic
-through each pair with slopes dE/ds = -F (as VTST's nebbarrier.pl and
-pymatgen's NEBAnalysis do), and the barrier is its maximum. Without the
-forces the images are joined by straight lines and the barrier is that of
-the highest image.
+are minima, with none; it is shown per image. The barrier is that of the
+highest image: only the images are computed, so nothing between them is
+drawn or estimated (a climbing image gives the saddle point itself).
 """
 
 import math
@@ -176,76 +174,23 @@ def read_neb(directory):
     return {"directory": directory, "images": images, **barrier(images)}
 
 
-# pylint: disable-next=too-many-arguments,too-many-positional-arguments
-def _hermite(x0, x1, e0, e1, s0, s1, points=20):
-    """Points of the cubic through (x0, e0) and (x1, e1) with slopes s0 and s1."""
-    h = x1 - x0
-    out = []
-    for i in range(points + 1):
-        t = i / points
-        h00 = 2 * t**3 - 3 * t**2 + 1
-        h10 = t**3 - 2 * t**2 + t
-        h01 = -2 * t**3 + 3 * t**2
-        h11 = t**3 - t**2
-        out.append((x0 + t * h, h00 * e0 + h10 * h * s0 + h01 * e1 + h11 * h * s1))
-    return out
-
-
-def profile(images):
-    """[(coordinate, relative energy)] of the curve to draw between the images.
-
-    A cubic with the tangent forces as slopes (dE/ds = -F) when every image
-    has one; otherwise the images themselves.
-    """
-    usable = [i for i in images if i.get("relative_ev") is not None]
-    if len(usable) < 2:
-        return []
-    forces = [i.get("tangent_force") for i in usable]
-    if any(f is None for f in forces):
-        return [(i["coordinate"], i["relative_ev"]) for i in usable]
-    curve = []
-    for a, b in zip(usable, usable[1:]):  # noqa: RUF007 (Python 3.9)
-        if b["coordinate"] <= a["coordinate"]:
-            continue
-        piece = _hermite(
-            a["coordinate"],
-            b["coordinate"],
-            a["relative_ev"],
-            b["relative_ev"],
-            -a["tangent_force"],
-            -b["tangent_force"],
-        )
-        curve.extend(piece if not curve else piece[1:])
-    return curve
-
-
 def barrier(images):
-    """{"forward_ev", "reverse_ev", "reaction_ev", "top_coordinate", "top_image", "from_curve"}."""
+    """{"forward_ev", "reverse_ev", "reaction_ev", "top_image"} from the image energies."""
     usable = [i for i in images if i.get("relative_ev") is not None]
     out = {
         "forward_ev": None,
         "reverse_ev": None,
         "reaction_ev": None,
-        "top_coordinate": None,
         "top_image": None,
-        "from_curve": False,
     }
     if len(usable) < 2 or images[0].get("relative_ev") is None:
         return out
     top = max(usable, key=lambda i: i["relative_ev"])
-    top_e, top_x = top["relative_ev"], top["coordinate"]
     out["top_image"] = top["folder"]
-    curve = profile(images)
-    if curve and all(i.get("tangent_force") is not None for i in usable):
-        x, e = max(curve, key=lambda p: p[1])
-        if e > top_e:
-            top_e, top_x = e, x
-            out["from_curve"] = True
+    out["forward_ev"] = top["relative_ev"]
     end = images[-1].get("relative_ev")
-    out["forward_ev"] = top_e
-    out["top_coordinate"] = top_x
     if end is not None:
-        out["reverse_ev"] = top_e - end
+        out["reverse_ev"] = top["relative_ev"] - end
         out["reaction_ev"] = end
     return out
 

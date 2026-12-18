@@ -32,9 +32,10 @@ Dates are those of the releases. Bugs that gave wrong results are marked
   in kBar), the Voigt / Reuss / Hill bulk and shear moduli, Young's
   modulus, Poisson's ratio, the anisotropy index and Born stability;
   identical to pymatgen's ElasticTensor.
-- **NEB**: the energy of each image along the reaction coordinate, a cubic
-  through the images with the tangent forces as slopes, the forward and
-  reverse barriers, and each image in the 3D view. Opens from a NEB run's
+- **NEB**: the energy of each image along the reaction coordinate (joined
+  by straight lines: nothing between the images is computed), the tangent
+  force of each image, the forward and reverse barriers from the highest
+  image, and each image in the 3D view. Opens from a NEB run's
   folder (Select from Directory, or dropping it) or from a file in an image
   folder; matches pymatgen's NEBAnalysis.
 

@@ -397,7 +397,6 @@ class TestNEB(unittest.TestCase):
         self.assertAlmostEqual(self.neb["reverse_ev"], 0.212422, places=6)
         self.assertAlmostEqual(self.neb["reaction_ev"], 0.0, places=6)
         self.assertEqual(self.neb["top_image"], "03")
-        self.assertFalse(self.neb["from_curve"])
 
     def test_coordinate_and_forces_as_pymatgen(self):
         # pymatgen NEBAnalysis.from_outcars on the same OUTCARs and CONTCARs.
@@ -406,20 +405,6 @@ class TestNEB(unittest.TestCase):
         for image, x, f in zip(self.neb["images"], coords, forces):
             self.assertAlmostEqual(image["coordinate"], x, places=4)
             self.assertAlmostEqual(image["tangent_force"], f, places=6)
-
-    def test_profile_passes_through_the_images_with_their_slopes(self):
-        curve = N.profile(self.neb["images"])
-        self.assertGreater(len(curve), 7)
-        for image in self.neb["images"]:
-            self.assertTrue(
-                any(
-                    abs(x - image["coordinate"]) < 1e-12
-                    and abs(e - image["relative_ev"]) < 1e-12
-                    for x, e in curve
-                )
-            )
-        # pymatgen's spline peaks at 0.21239 eV, below image 03: no higher point.
-        self.assertLessEqual(max(e for _x, e in curve), 0.212422 + 1e-9)
 
     def test_finding_the_run(self):
         root = os.path.join(SAMPLES, "nh3_neb")
@@ -446,34 +431,7 @@ class TestNEB(unittest.TestCase):
             os.mkdir(os.path.join(tmp, "02"))
             result = N.read_neb(tmp)
             self.assertIsNone(result["forward_ev"])
-            self.assertEqual(N.profile(result["images"]), [])
             self.assertIsNone(N.distance(None, None))
-
-    def test_hermite_maximum_above_the_images(self):
-        images = [
-            {
-                "folder": "00",
-                "coordinate": 0.0,
-                "relative_ev": 0.0,
-                "tangent_force": 0.0,
-            },
-            {
-                "folder": "01",
-                "coordinate": 1.0,
-                "relative_ev": 0.5,
-                "tangent_force": -1.0,
-            },
-            {
-                "folder": "02",
-                "coordinate": 2.0,
-                "relative_ev": 0.0,
-                "tangent_force": 0.0,
-            },
-        ]
-        b = N.barrier(images)
-        self.assertTrue(b["from_curve"])
-        self.assertGreater(b["forward_ev"], 0.5)
-        self.assertGreater(b["top_coordinate"], 1.0)
 
     def test_oszicar_missing_uses_outcar(self):
         with tempfile.TemporaryDirectory() as tmp:

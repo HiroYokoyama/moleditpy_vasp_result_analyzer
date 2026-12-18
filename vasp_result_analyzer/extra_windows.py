@@ -479,15 +479,14 @@ class NEBDialog(PlotDialog):
         self.update_plot()
 
     def update_plot(self, *_args):
-        """Draw the energies of the images and the curve between them."""
+        """Draw the energies of the images, joined by straight lines."""
         self.figure.clear()
         ax = self.figure.add_subplot(111)
         images = [i for i in self.neb["images"] if i["relative_ev"] is not None]
         xs = [i["coordinate"] for i in images]
         ys = [i["relative_ev"] for i in images]
-        curve = neb.profile(self.neb["images"])
-        if curve:
-            ax.plot([p[0] for p in curve], [p[1] for p in curve], color="#1f4e9c")
+        # Only the images are computed: straight lines between them, no curve.
+        ax.plot(xs, ys, "-", color="#1f4e9c", linewidth=1)
         ax.plot(xs, ys, "o", color="#c0392b")
         for image in images:
             ax.annotate(
@@ -554,15 +553,13 @@ def image_rows(neb_result):
 
 
 def barrier_text(neb_result):
-    """One line: forward and reverse barriers and the reaction energy."""
+    """One line: forward and reverse barriers (from the images) and the reaction energy."""
     if neb_result.get("forward_ev") is None:
         return "No energies to give a barrier."
-    where = (
-        f"the curve's maximum at {neb_result['top_coordinate']:.3f} Å"
-        if neb_result["from_curve"]
-        else f"image {neb_result['top_image']}"
+    text = (
+        f"Forward barrier {neb_result['forward_ev']:.4f} eV "
+        f"(image {neb_result['top_image']})"
     )
-    text = f"Forward barrier {neb_result['forward_ev']:.4f} eV ({where})"
     if neb_result.get("reverse_ev") is not None:
         text += (
             f", reverse {neb_result['reverse_ev']:.4f} eV, "
