@@ -36,7 +36,7 @@ from PySide6.QtWidgets import (
     QVBoxLayout,
 )
 
-from . import bandgap, klabels
+from . import bandgap, effective_mass, klabels
 from .utils import get_default_export_path, notify
 
 _SPIN_STYLE = {
@@ -249,6 +249,49 @@ def band_series(bands, use_distance=True, shift=0.0, kpoints=None, jumps=None):
     return series
 
 
+def _toward(edge_index, direction, labels, kpoints):
+    """The name of the next labelled point from *edge_index* along *direction*.
+
+    A label on the edge's own k point (the end of one segment and the start
+    of the next) is not a direction.
+    """
+    names = sorted(labels.items(), reverse=direction < 0)
+    here = kpoints[edge_index] if edge_index < len(kpoints) else None
+    for index, name in names:
+        if (index - edge_index) * direction <= 0 or not name:
+            continue
+        if here is not None and index < len(kpoints) and math.dist(kpoints[index], here) < 1e-6:
+            continue
+        return f"toward {name}"
+    return "forward" if direction > 0 else "backward"
+
+
+def effective_mass_text(result, labels=None, kpoints=()):
+    """One line of the masses at the VBM and CBM, or "" when there are none.
+
+    A mass in brackets is unreliable: the path is too coarse there, or the
+    edge is not the extremum along that direction.
+    """
+    if not result:
+        return ""
+    labels = labels or {}
+    parts = []
+    for key in ("cbm", "vbm"):
+        edge = result["gap"][key]["k_index"]
+        values = []
+        for entry in result.get(key) or []:
+            mass = entry["mass"]
+            text = "inf" if math.isinf(mass) else f"{mass:.2f}"
+            if not entry["reliable"]:
+                text = f"({text})"
+            values.append(f"{text} {_toward(edge, entry['direction'], labels, kpoints)}")
+        if values:
+            parts.append(f"{key.upper()} " + ", ".join(values))
+    if not parts:
+        return ""
+    return "Effective mass (m_e) along the path: " + "; ".join(parts)
+
+
 def gap_text(gap):
     """One line on the band gap for the Bands window."""
     if not gap:
@@ -376,6 +419,22 @@ class BandsDialog(QDialog):
             "From the k points computed: a path or grid can miss the true edges"
         )
         layout.addWidget(self.lbl_gap)
+        self.masses = (
+            effective_mass.masses(data, self.bands, self.jumps) if is_path else None
+        )
+        self.lbl_masses = QLabel(
+            effective_mass_text(self.masses, self.input_labels, self.bands["kpoints"])
+        )
+        self.lbl_masses.setWordWrap(True)
+        self.lbl_masses.setToolTip(
+            "Curvature of the band through the edge point and the next two points "
+            "of the path on each side (hbar^2 / (d2E/dk2)). The result depends on "
+            "the spacing of the path; a value in brackets is unreliable (the "
+            "points leave the parabolic part, or the edge lies between points). "
+            "Holes are given positive."
+        )
+        self.lbl_masses.setVisible(bool(self.lbl_masses.text()))
+        layout.addWidget(self.lbl_masses)
         if self.kpoints_opt:
             self.lbl_kpoints_opt = QLabel(kpoints_opt_text(data, self.edge_gap))
             self.lbl_kpoints_opt.setWordWrap(True)

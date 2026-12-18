@@ -49,6 +49,7 @@ from .gif_export import (
     gif_stride,
 )
 from .md_analysis import MDPanel
+from .md_structure import structure_available
 from .results import cell_changes, md_available
 from .utils import (
     attach_cell_to,
@@ -177,6 +178,15 @@ class TrajectoryResultDialog(QDialog):
         if md_available(self.all_steps):
             self.md_panel = MDPanel(self.all_steps, output_path=self.output_path)
             self.tabs.addTab(self.md_panel, "MD")
+        self.structure_panel = None
+        if md_available(self.all_steps) and structure_available(self.all_steps):
+            # pylint: disable-next=import-outside-toplevel
+            from .md_structure_panel import StructurePanel
+
+            self.structure_panel = StructurePanel(
+                self.all_steps, output_path=self.output_path
+            )
+            self.tabs.addTab(self.structure_panel, "RDF / MSD")
         layout.addWidget(self.tabs)
 
         # Connect events
