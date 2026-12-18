@@ -47,16 +47,20 @@ Post-processing, from what VASP wrote into the same vasprun.xml:
   and the exact magnetization. An improved dimer run (IBRION 44) is a
   transition-state search, converged only when OUTCAR says so; an IRC run
   (IBRION 40) is shown as a path.
-- **Properties**: run settings, energies, energy terms, k points, and the
-  per-site charge and magnetic moment from OUTCAR.
+- **Properties**: run settings, energies, energy terms, k points, the
+  per-site charge and magnetic moment from OUTCAR, and the space group (with
+  the optional spglib).
 - **SCF Trace**: the energy of each electronic step, per ionic step.
 - **Optimization / MD**: energy, forces and the cell per ionic step;
-  temperature and the conserved energy of an MD run; playback and GIF.
+  temperature and the conserved energy of an MD run; playback and GIF. For
+  MD, an RDF / MSD tab: g(r) of any pair of species with the coordination
+  number, and the mean squared displacement with a diffusion coefficient.
 - **Forces**: per atom, with the fixed components of selective dynamics.
 - **Bands** and **DOS**: from the eigenvalues and k-point weights, with the
   band gap. Path names (L, Γ, X, ...) come from a line-mode KPOINTS beside
   the vasprun.xml; the zero-weight path points of a hybrid (HSE) run and the
-  KPOINTS_OPT path of VASP 6 are drawn as the band structure.
+  KPOINTS_OPT path of VASP 6 are drawn as the band structure. Effective
+  masses at the VBM and CBM come from the band curvature along the path.
 - **Post-processing** (the button is enabled when the file has the data):
   - **Projected DOS** (LORBIT): by atom, element or orbital, per spin.
   - **Fat bands** (LORBIT): the weight of each orbital as the marker size,
@@ -69,6 +73,17 @@ Post-processing, from what VASP wrote into the same vasprun.xml:
   - **Dielectric function** (LOPTICS, LEPSILON, ALGO=CHI): ε1, ε2 and the
     loss function per Cartesian direction; the ionic ε(ω) of IBRION 7/8
     against cm⁻¹; the screened Coulomb block of ALGO=CHI as ε⁻¹ - 1.
+  - **Volumetric data** (CHGCAR, AECCAR0/2, PARCHG, LOCPOT, ELFCAR beside
+    the vasprun.xml): the planar average along any cell vector and the
+    integral; for LOCPOT the vacuum levels of a slab and the work function;
+    charge differences and AECCAR0 + AECCAR2 for Bader analysis; export as
+    Gaussian cube or VASP format.
+  - **Elastic constants** (IBRION 6, ISIF 3): the tensors from OUTCAR in
+    GPa (Voigt order), the Voigt / Reuss / Hill moduli, Young's modulus,
+    Poisson's ratio, the anisotropy index and Born stability.
+  - **NEB**: open the run's folder (image folders 00, 01, ...) for the
+    energy of each image along the reaction coordinate, the barriers and
+    each image in the 3D view.
 - **Command line**: `moleditpy -r vasp_result_analyzer parse vasprun.xml`
   prints a summary (`--json` the parsed data); `xyz` writes the structure.
 
@@ -130,7 +145,8 @@ this project's LGPL-3.0-or-later license**: they are not source code of this
 project and carry no additional redistribution grant beyond what the general
 scientific community norm considers acceptable for test data. No POTCAR file
 is included, and the POTCAR header VASP repeats in each OUTCAR has been
-removed (only the potential's name is left). See [tests/sample_outputs/NOTICE](tests/sample_outputs/NOTICE).
+removed (only the potential's name is left). The volumetric files (CHGCAR,
+LOCPOT, ...) are stored gzipped; the tests uncompress them. See [tests/sample_outputs/NOTICE](tests/sample_outputs/NOTICE).
 
 If you need to regenerate these files, you will need your own VASP
 installation, license and POTCAR files.
