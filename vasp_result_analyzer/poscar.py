@@ -24,7 +24,15 @@ def _det(m):
     )
 
 
-def parse_lines(lines):
+def _is_number(text):
+    try:
+        float(text)
+    except ValueError:
+        return False
+    return True
+
+
+def parse_lines(lines):  # pylint: disable=too-many-branches
     """({"title", "atoms", "coords" (Cartesian, Angstrom), "lattice"}, lines used).
 
     Raises ValueError for a header that cannot be read.
@@ -32,11 +40,19 @@ def parse_lines(lines):
     if len(lines) < 8:
         raise ValueError("too short for a POSCAR")
     title = lines[0].strip()
-    scale = _floats(lines[1], 1)[0]
+    factors = lines[1].split()
     lattice = [_floats(lines[i], 3) for i in (2, 3, 4)]
-    if scale < 0:  # a negative scale is the volume of the cell
-        scale = (-scale / abs(_det(lattice))) ** (1.0 / 3.0)
-    lattice = [[v * scale for v in row] for row in lattice]
+    if len(factors) >= 3 and _is_number(factors[2]):
+        # VASP 6: one factor per Cartesian axis (all positive)
+        scales = _floats(lines[1], 3)
+        if min(scales) <= 0:
+            raise ValueError(f"scaling factors must be positive: {lines[1]!r}")
+    else:
+        scale = _floats(lines[1], 1)[0]
+        if scale < 0:  # a negative scale is the volume of the cell
+            scale = (-scale / abs(_det(lattice))) ** (1.0 / 3.0)
+        scales = [scale] * 3
+    lattice = [[v * f for v, f in zip(row, scales)] for row in lattice]
     n = 5
     names = lines[n].split()
     if names and all(not p.lstrip("-").replace(".", "").isdigit() for p in names):
@@ -60,7 +76,7 @@ def parse_lines(lines):
     for i in range(len(atoms)):
         row = _floats(lines[n + i], 3)
         if cartesian:
-            coords.append([v * scale for v in row])
+            coords.append([v * f for v, f in zip(row, scales)])
         else:
             coords.append(
                 [sum(row[k] * lattice[k][c] for k in range(3)) for c in range(3)]

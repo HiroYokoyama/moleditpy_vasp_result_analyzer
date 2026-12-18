@@ -25,7 +25,9 @@ from . import poscar
 
 _FOLDER = re.compile(r"^\d{2,}$")
 _OSZICAR_F = re.compile(r"^\s*\d+\s+.*?F=\s*([-+.0-9Ee]+)", re.MULTILINE)
-_TOTEN = re.compile(r"free\s+energy\s+TOTEN\s*=\s*([-+.0-9Ee]+)")
+# The ionic step's line ("free  energy   TOTEN", two spaces); the electronic
+# steps print "free energy    TOTEN" with one, which an interrupted run ends on.
+_TOTEN = re.compile(r"free  energy\s+TOTEN\s*=\s*([-+.0-9Ee]+)")
 #: The force along the band: VTST's line, or plain VASP's "tangential force".
 _TANGENT = re.compile(
     r"(?:NEB: projections on to tangent \(spring, REAL\)\s*:\s*\S+|tangential force \(eV/A\))"

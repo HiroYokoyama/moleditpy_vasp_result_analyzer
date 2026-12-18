@@ -78,6 +78,17 @@ class TestPoscar(unittest.TestCase):
         )
         self.assertEqual(s["atoms"], ["Fe", "O"])
 
+    def test_three_scaling_factors(self):
+        # VASP 6: one factor per Cartesian axis (ASE reads it the same way).
+        text = "x\n2.0 3.0 4.0\n1 0 0\n0 1 0\n0 0 1\nH\n2\nCart\n0 0 0\n.5 .5 .5\n"
+        s, _ = POS.parse_lines(text.splitlines())
+        self.assertEqual(s["lattice"], [[2.0, 0, 0], [0, 3.0, 0], [0, 0, 4.0]])
+        self.assertEqual(s["coords"][1], [1.0, 1.5, 2.0])
+        s, _ = POS.parse_lines(text.replace("Cart", "Direct").splitlines())
+        self.assertEqual(s["coords"][1], [1.0, 1.5, 2.0])
+        with self.assertRaises(ValueError):
+            POS.parse_lines(text.replace("2.0 3.0", "-2.0 3.0").splitlines())
+
     def test_unreadable(self):
         self.assertIsNone(
             POS.read(os.path.join(SAMPLES, "si_parchg", "CONTCAR"))
@@ -303,6 +314,19 @@ class TestVolumetricWrite(unittest.TestCase):
             cube.data["total"], v["blocks"][0] * V.BOHR**3, rtol=1e-4, atol=1e-9
         )
 
+    def test_cube_header_is_ascii(self):
+        for case, name in (
+            ("si_aeccar", "CHGCAR"),
+            ("al111_slab_locpot", "LOCPOT"),
+            ("si_elf", "ELFCAR"),
+        ):
+            text = V.to_cube_text(vol(case, name), title="Si \u00c5 run")
+            text.split("\n", 2)[1].encode("ascii")
+            self.assertTrue(text.split("\n", 1)[0].isascii())
+        self.assertIn(
+            "e/Bohr^3", V.to_cube_text(vol("si_aeccar", "CHGCAR")).split("\n")[1]
+        )
+
     def test_summary(self):
         rows = dict(V.summary(vol("si_aeccar", "CHGCAR")))
         self.assertEqual(rows["Grid"], "32 x 32 x 32")
@@ -363,6 +387,13 @@ class TestElastic(unittest.TestCase):
         m = E.moduli(c)
         self.assertIsNone(m["K_R"])
         self.assertIsNone(m["E"])
+
+    def test_has_tensor_reads_line_by_line(self):
+        self.assertTrue(E.has_tensor(os.path.join(SAMPLES, "si_elastic", "OUTCAR")))
+        self.assertFalse(
+            E.has_tensor(os.path.join(SAMPLES, "sic_phonon_gamma", "OUTCAR"))
+        )
+        self.assertFalse(E.has_tensor(os.path.join(SAMPLES, "missing", "OUTCAR")))
 
     def test_broken_block(self):
         text = " TOTAL ELASTIC MODULI (kBar)\n Direction XX\n XX 1 2 3 4 5 x\n"
@@ -432,6 +463,21 @@ class TestNEB(unittest.TestCase):
             result = N.read_neb(tmp)
             self.assertIsNone(result["forward_ev"])
             self.assertIsNone(N.distance(None, None))
+
+    def test_interrupted_outcar_is_not_read_mid_scf(self):
+        # The electronic steps print "free energy    TOTEN" (one space): an OUTCAR
+        # cut off during an SCF must give its last ionic step, not that line.
+        with tempfile.TemporaryDirectory() as tmp:
+            for n in range(3):
+                folder = os.path.join(tmp, f"{n:02d}")
+                os.mkdir(folder)
+                text = "  free  energy   TOTEN  =       -10.00000000 eV\n"
+                if n == 1:
+                    text += "  free energy    TOTEN  =        58.64712652 eV\n"
+                with open(os.path.join(folder, "OUTCAR"), "w", encoding="utf-8") as f:
+                    f.write(text)
+            result = N.read_neb(tmp)
+        self.assertEqual([i["energy_ev"] for i in result["images"]], [-10.0] * 3)
 
     def test_oszicar_missing_uses_outcar(self):
         with tempfile.TemporaryDirectory() as tmp:

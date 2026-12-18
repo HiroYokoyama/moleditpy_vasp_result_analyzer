@@ -62,11 +62,30 @@ def read_outcar_text(text):
     return out
 
 
+def _moduli_lines(path):
+    """The lines of OUTCAR from its first elastic-moduli block on, read line by
+    line (an MD OUTCAR can be gigabytes); [] when there is none."""
+    kept = []
+    with open(path, encoding="latin-1") as f:
+        for line in f:
+            if kept or "ELASTIC MODULI" in line:
+                kept.append(line)
+    return kept
+
+
+def has_tensor(path):
+    """Whether the OUTCAR at *path* holds a total elastic tensor (read line by line)."""
+    try:
+        with open(path, encoding="latin-1") as f:
+            return any(TOTAL_HEADER in line for line in f)
+    except OSError:
+        return False
+
+
 def read_outcar(path):
     """read_outcar_text of the file; {} when it cannot be read."""
     try:
-        with open(path, encoding="latin-1") as f:
-            text = f.read()
+        text = "".join(_moduli_lines(path))
     except OSError:
         return {}
     return read_outcar_text(text) if TOTAL_HEADER in text else {}

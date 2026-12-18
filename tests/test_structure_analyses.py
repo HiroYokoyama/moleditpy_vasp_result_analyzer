@@ -139,7 +139,9 @@ class TestRdf(unittest.TestCase):
         counts = np.zeros(80)
         for _a, c, l in frames:
             atoms = ase.Atoms("Si9", positions=c, cell=l, pbc=True)
-            counts += np.histogram(neighbor_list("d", atoms, 8.0), bins=np.arange(81) * 0.1)[0]
+            counts += np.histogram(
+                neighbor_list("d", atoms, 8.0), bins=np.arange(81) * 0.1
+            )[0]
         np.testing.assert_allclose(r["n"], np.cumsum(counts / (3 * 9)), atol=1e-12)
 
     def test_max_radius_is_half_the_thinnest_cell(self):
@@ -303,11 +305,12 @@ class TestEffectiveMass(unittest.TestCase):
         kpoints = [[(i - 5) * 0.01, 0, 0] for i in range(11)]
         rows = []
         for kx, _y, _z in kpoints:
-            light, heavy = (
-                -HBAR2 * (kx * scale) ** 2 / (2 * m) for m in (0.2, 0.6)
-            )
+            light, heavy = (-HBAR2 * (kx * scale) ** 2 / (2 * m) for m in (0.2, 0.6))
             rows.append([-10.0, min(light, heavy), max(light, heavy), 3.0])
-        rows = [r[:3] + [3.0 + HBAR2 * (k[0] * scale) ** 2 / 2] for r, k in zip(rows, kpoints)]
+        rows = [
+            r[:3] + [3.0 + HBAR2 * (k[0] * scale) ** 2 / 2]
+            for r, k in zip(rows, kpoints)
+        ]
         base = {
             "bands": {"kpoints": kpoints, "eigenvalues": {"none": rows}},
             "alat_bohr": alat / 0.529177210903,
@@ -367,7 +370,10 @@ class TestSpaceGroup(unittest.TestCase):
     def test_old_and_failing_spglib(self):
         d = parsed("si_scf")
         old = mock.MagicMock()  # spglib < 2.5: a dict
-        old.get_symmetry_dataset.return_value = {"number": 227, "international": "Fd-3m"}
+        old.get_symmetry_dataset.return_value = {
+            "number": 227,
+            "international": "Fd-3m",
+        }
         with mock.patch.object(SYM, "_spglib", return_value=old):
             sg = SYM.space_group(d["atoms"], d["coords"], d["lattice"])
         self.assertEqual((sg["symbol"], sg["number"]), ("Fd-3m", 227))

@@ -299,6 +299,10 @@ def to_vasp_text(vol, block=0, title=None):
     return "\n".join(lines) + "\n"
 
 
+def _ascii(text):
+    return text.encode("ascii", "replace").decode("ascii")
+
+
 def to_cube_text(vol, block=0, title=None):  # pylint: disable=too-many-locals
     """The block as a Gaussian cube file (Bohr; charge in e/Bohr^3)."""
     from .elements import atomic_number  # pylint: disable=import-outside-toplevel
@@ -309,9 +313,11 @@ def to_cube_text(vol, block=0, title=None):  # pylint: disable=too-many-locals
     structure = vol["structure"]
     lat = np.array(structure["lattice"], dtype=float) / BOHR
     grid = vol["grid"]
+    # Cube readers take the two comment lines in the locale's encoding: ASCII only.
+    units = {CHARGE: "e/Bohr^3", POTENTIAL: "eV", ELF: "ELF"}[vol["kind"]]
     lines = [
-        title or os.path.basename(vol["path"]),
-        f"{vol['kind']} ({UNITS[vol['kind']] or 'ELF'})",
+        _ascii(title or os.path.basename(vol["path"])),
+        f"{vol['kind']} ({units})",
     ]
     lines.append(f"{len(structure['atoms']):5d}{0.0:12.6f}{0.0:12.6f}{0.0:12.6f}")
     for i in range(3):

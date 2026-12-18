@@ -132,7 +132,7 @@ def _edge_band(per_k, k_index, band, hole):
     return (max(touching) if hole else min(touching)), len(touching)
 
 
-def masses(data, view, jumps=()):
+def masses(data, view, jumps=()):  # pylint: disable=too-many-locals
     """Effective masses at the VBM and CBM found along the band path *view*.
 
     *view* is the bands dict drawn as the path (``path_view`` or the

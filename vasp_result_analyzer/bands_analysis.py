@@ -260,7 +260,11 @@ def _toward(edge_index, direction, labels, kpoints):
     for index, name in names:
         if (index - edge_index) * direction <= 0 or not name:
             continue
-        if here is not None and index < len(kpoints) and math.dist(kpoints[index], here) < 1e-6:
+        if (
+            here is not None
+            and index < len(kpoints)
+            and math.dist(kpoints[index], here) < 1e-6
+        ):
             continue
         return f"toward {name}"
     return "forward" if direction > 0 else "backward"
@@ -284,7 +288,9 @@ def effective_mass_text(result, labels=None, kpoints=()):
             text = "inf" if math.isinf(mass) else f"{mass:.2f}"
             if not entry["reliable"]:
                 text = f"({text})"
-            values.append(f"{text} {_toward(edge, entry['direction'], labels, kpoints)}")
+            values.append(
+                f"{text} {_toward(edge, entry['direction'], labels, kpoints)}"
+            )
         if values:
             touching = (result.get("degenerate") or {}).get(key, 1)
             which = ""
@@ -341,11 +347,15 @@ class BandsDialog(QDialog):
         if self.kpoints_opt:
             is_path = opt_path
         else:
-            is_path = data.get("calculation") == "bands" or self.view_indices is not None
+            is_path = (
+                data.get("calculation") == "bands" or self.view_indices is not None
+            )
         self.gap = bandgap.band_gap(data)
         # The edges marked on the plot: among the k points drawn.
         self.edge_gap = (
-            bandgap.band_gap(dict(data, bands=self.bands)) if self.kpoints_opt else self.gap
+            bandgap.band_gap(dict(data, bands=self.bands))
+            if self.kpoints_opt
+            else self.gap
         )
         self.references, self.reference_name, reference_note = bands_reference(
             data, self.gap

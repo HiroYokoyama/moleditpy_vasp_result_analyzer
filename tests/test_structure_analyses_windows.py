@@ -79,7 +79,9 @@ class TestComputedOnDemand(unittest.TestCase):
     def test_failure_is_reported_not_raised(self):
         data, _path = sample("si_md")
         p = panel(data["scan_steps"], show=False)
-        with patch.object(PANEL.md_structure, "rdf", side_effect=MemoryError("too big")):
+        with patch.object(
+            PANEL.md_structure, "rdf", side_effect=MemoryError("too big")
+        ):
             p.update_plot()
         self.assertIn("Could not compute", p.lbl_summary.text())
         self.assertIsNone(p.result)

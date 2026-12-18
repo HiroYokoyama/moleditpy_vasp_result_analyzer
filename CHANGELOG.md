@@ -11,13 +11,17 @@ Dates are those of the releases. Bugs that gave wrong results are marked
   any pair of species with the running coordination number, and the mean
   squared displacement per species with a diffusion coefficient from its
   slope. Equilibration steps can be skipped; both export to CSV. Positions
-  are unwrapped across the cell faces; g(r) agrees with ASE to 1e-10.
+  are unwrapped across the cell faces; g(r) agrees with ASE to 1e-10, also
+  for triclinic cells. Computed when the tab is first shown; g(r) averages
+  at most 100 steps spread evenly over a long run.
 - **Effective masses** at the VBM and CBM under the band structure, from the
   curvature of the band along the path on each side of the edge, named by
   the KPOINTS labels. Values the path is too coarse for, or where the edge
-  lies between path points, are shown in brackets.
-- **Space group** row in Properties (spglib, optional; left out without it
-  and for a molecule in a box).
+  lies between path points, are shown in brackets. Where bands touch at
+  the edge (a cubic semiconductor's VBM) the outer band is followed (the
+  heavy hole) and the text says so.
+- **Space group** row in Properties (spglib, optional, any version; left out
+  without it and for a molecule in a box).
 - **Volumetric data** (CHGCAR, AECCAR0/2, PARCHG, LOCPOT, ELFCAR beside the
   vasprun.xml), in Post-processing: the planar average along any cell
   vector, the integral (electrons) and range, and for LOCPOT the vacuum

@@ -30,7 +30,7 @@ def available(path):
     if volumetric.np is not None and volumetric.files_beside(path):
         out.append("volumetric")
     outcar = outcar_beside(path)
-    if outcar and elastic.read_outcar(outcar).get("total"):
+    if outcar and elastic.has_tensor(outcar):
         out.append("elastic")
     if neb.neb_directory(path):
         out.append("neb")

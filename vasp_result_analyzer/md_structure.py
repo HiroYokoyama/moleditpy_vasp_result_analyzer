@@ -90,7 +90,7 @@ def _species_mask(atoms, species):
 
 
 # pylint: disable-next=too-many-arguments,too-many-positional-arguments,too-many-locals
-def rdf(  # noqa: PLR0913
+def rdf(
     steps,
     species_a="All",
     species_b="All",
