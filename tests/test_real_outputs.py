@@ -17,8 +17,11 @@ from _parser_loader import load_standalone_parser
 
 P = load_standalone_parser("vasp_real_parser")
 SAMPLES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sample_outputs")
+#: Every run with a vasprun.xml (a NEB keeps its runs in the image folders).
 CASES = sorted(
-    name for name in os.listdir(SAMPLES) if os.path.isdir(os.path.join(SAMPLES, name))
+    name
+    for name in os.listdir(SAMPLES)
+    if os.path.isfile(os.path.join(SAMPLES, name, "vasprun.xml"))
 )
 #: An OSZICAR ionic-step line; "DOF=" of a linear-response run is not one.
 _IONIC = re.compile(r"^\s*\d+\s+(?:T=\s*(\S+).*?)?F=\s*(\S+)", re.MULTILINE)

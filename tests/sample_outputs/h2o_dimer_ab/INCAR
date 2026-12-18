@@ -1,0 +1,12 @@
+SYSTEM = h2o_dimer_ab
+PREC = Normal
+ISMEAR = 0
+SIGMA = 0.05
+EDIFF = 1E-6
+LWAVE = .FALSE.
+ENCUT = 400
+NSW = 0
+LCHARG = .TRUE.
+NGXF = 96
+NGYF = 80
+NGZF = 80

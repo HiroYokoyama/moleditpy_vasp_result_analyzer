@@ -14,8 +14,9 @@ from PySide6.QtWidgets import (
 )
 
 from .bandgap import gap_rows
-from .energy_analysis import energy_rows, sigma0_energy_ry
 from .constants import RY_TO_EV
+from .energy_analysis import energy_rows, sigma0_energy_ry
+from .symmetry import space_group
 from .tables import _make_table
 
 
@@ -34,6 +35,13 @@ def unconverged_text(data, missed):
     )
 
 
+def _space_group(data):
+    """The space group of the structure shown, when spglib is installed; else None."""
+    if data.get("isolated_molecule"):
+        return None  # a molecule in a box: the box's group says nothing
+    return space_group(data.get("atoms"), data.get("coords"), data.get("lattice"))
+
+
 def property_rows(data):
     """[label, value] rows for the Properties table."""
     rows = []
@@ -45,6 +53,17 @@ def property_rows(data):
     rows.extend([label, value] for label, value in data.get("settings") or [])
     if data.get("symmetry"):
         rows.append(["Symmetry", data["symmetry"]])
+    group = _space_group(data)
+    if group:
+        rows.append(
+            [
+                "Space group",
+                (
+                    f"{group['symbol']} (No. {group['number']}, {group['crystal_system']});"
+                    " spglib, by element"
+                ),
+            ]
+        )
     for label, energy in (
         ("Free energy F (TOTEN)", data.get("final_energy_ry")),
         ("Energy (σ→0)", sigma0_energy_ry(data)),

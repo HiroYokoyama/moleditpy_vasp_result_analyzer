@@ -3,6 +3,46 @@
 Dates are those of the releases. Bugs that gave wrong results are marked
 **Wrong results**, with the versions they affected.
 
+## 0.4.0 — 2026-12-18
+
+### Added
+
+- **RDF / MSD** tab in the Optimization / MD window of an MD run: g(r) of
+  any pair of species with the running coordination number, and the mean
+  squared displacement per species with a diffusion coefficient from its
+  slope. Equilibration steps can be skipped; both export to CSV. Positions
+  are unwrapped across the cell faces; g(r) agrees with ASE to 1e-10, also
+  for triclinic cells. Computed when the tab is first shown; g(r) averages
+  at most 100 steps spread evenly over a long run.
+- **Effective masses** at the VBM and CBM under the band structure, from the
+  curvature of the band along the path on each side of the edge, named by
+  the KPOINTS labels. Values the path is too coarse for, or where the edge
+  lies between path points, are shown in brackets. Where bands touch at
+  the edge (a cubic semiconductor's VBM) the outer band is followed (the
+  heavy hole) and the text says so.
+- **Space group** row in Properties (spglib, optional, any version; left out
+  without it and for a molecule in a box).
+- **Volumetric data** (CHGCAR, AECCAR0/2, PARCHG, LOCPOT, ELFCAR beside the
+  vasprun.xml), in Post-processing: the planar average along any cell
+  vector, the integral (electrons) and range, and for LOCPOT the vacuum
+  level on both sides of a slab and the work function with the run's
+  E-fermi, warning when the vacuum has no plateau or the SCF did not
+  converge. Charge differences (whole system minus its parts, same grid)
+  and AECCAR0 + AECCAR2 for Bader's program; export as Gaussian cube or as
+  a VASP file. Checked against pymatgen (CHGCAR, ELFCAR, LOCPOT planar
+  average, work function within 2 meV).
+- **Elastic constants** from OUTCAR (IBRION 6, ISIF 3): the total, clamped
+  and ionic tensors in GPa and Voigt order (OUTCAR prints XX YY ZZ XY YZ ZX
+  in kBar), the Voigt / Reuss / Hill bulk and shear moduli, Young's
+  modulus, Poisson's ratio, the anisotropy index and Born stability;
+  identical to pymatgen's ElasticTensor.
+- **NEB**: the energy of each image along the reaction coordinate (joined
+  by straight lines: nothing between the images is computed), the tangent
+  force of each image, the forward and reverse barriers from the highest
+  image, and each image in the 3D view. Opens from a NEB run's
+  folder (Select from Directory, or dropping it) or from a file in an image
+  folder; matches pymatgen's NEBAnalysis.
+
 ## 0.3.2 — 2026-12-18
 
 ### Other

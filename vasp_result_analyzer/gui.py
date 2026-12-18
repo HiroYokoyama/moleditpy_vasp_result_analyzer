@@ -25,7 +25,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from . import PLUGIN_VERSION, structure_export
+from . import PLUGIN_VERSION, extras, neb, structure_export
 from .detect import is_vasp_output, is_vasprun_name
 from .detect import vasprun_for as _beside
 from .fixed_theme import FixedTheme
@@ -304,7 +304,13 @@ class VASPResultAnalyzerDialog(QDialog):
         event.ignore()
 
     def _open_directory_path(self, directory: str):
-        """Run the Select-from-Directory picker for *directory*."""
+        """Run the Select-from-Directory picker for *directory*.
+
+        The folder of a NEB run (00, 01, ... beneath it) opens the NEB window.
+        """
+        if neb.image_folders(directory):
+            self.show_neb(directory)
+            return
         found = list_vasp_output_files(directory)
         if not found:
             QMessageBox.information(
@@ -805,9 +811,11 @@ class VASPResultAnalyzerDialog(QDialog):
             (self.btn_props, bool(data.get("version")), "No vasprun.xml loaded"),
             (
                 self.btn_postproc,
-                bool(postproc_available(self.parser)),
+                bool(postproc_available(self.parser))
+                or bool(extras.available(self.file_path)),
                 "No projections (LORBIT), phonons (IBRION 5-8) or dielectric "
-                "function (LOPTICS, LEPSILON) in this vasprun.xml",
+                "function (LOPTICS, LEPSILON) in this vasprun.xml, and no "
+                "volumetric files, elastic constants or NEB images beside it",
             ),
         )
         for button, enabled, reason in checks:
@@ -1177,6 +1185,12 @@ class VASPResultAnalyzerDialog(QDialog):
             return PostProcessingDialog(self)
 
         self._show("postproc_dlg", factory, "Post-processing")
+
+    def show_neb(self, directory):
+        """Open the NEB window on the image folders of *directory*."""
+        from .postproc_windows import open_postproc_window
+
+        open_postproc_window(self, "neb", directory=directory)
 
     def show_dos(self):
         """Open the DOS window, built from the eigenvalues and k-point weights."""

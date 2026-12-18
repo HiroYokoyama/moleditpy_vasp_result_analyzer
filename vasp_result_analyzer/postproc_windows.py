@@ -1215,6 +1215,10 @@ class EpsilonDialog(PlotDialog):
 # Opening
 
 
+#: Callables hub -> [(kind, title)] of results found beside the vasprun.xml
+#: (extra_windows.py adds its own, and their windows to WINDOWS).
+EXTRA_SOURCES = []
+
 WINDOWS = {
     "pdos": PDOSDialog,
     "fatbands": FatBandsDialog,
@@ -1223,10 +1227,10 @@ WINDOWS = {
 }
 
 
-def open_postproc_window(hub, kind):
+def open_postproc_window(hub, kind, **options):
     """Open the window for *kind* of the hub's vasprun.xml; True if one opened."""
     try:
-        dialog = WINDOWS[kind](hub)
+        dialog = WINDOWS[kind](hub, **options)
     # Reached from a button: a failing reader or window must not crash the app.
     except Exception as e:  # pylint: disable=broad-exception-caught
         logging.exception("Opening the %s post-processing window failed", kind)
@@ -1260,13 +1264,15 @@ class PostProcessingDialog(QDialog):
         self.setWindowTitle("Post-processing")
         self.resize(520, 300)
         layout = QVBoxLayout(self)
-        layout.addWidget(QLabel("In this vasprun.xml:"))
+        layout.addWidget(QLabel("In this vasprun.xml and its folder:"))
         self.list = QListWidget()
         self.list.itemDoubleClicked.connect(self.open_selected)
         layout.addWidget(self.list, 1)
         self.lbl_empty = QLabel(
             "Nothing here: run VASP with LORBIT (projections), IBRION 5-8 "
-            "(phonons) or LOPTICS / LEPSILON (dielectric function)."
+            "(phonons) or LOPTICS / LEPSILON (dielectric function), or keep "
+            "CHGCAR / LOCPOT / ELFCAR / PARCHG, an OUTCAR with elastic "
+            "constants or NEB image folders beside the vasprun.xml."
         )
         self.lbl_empty.setWordWrap(True)
         layout.addWidget(self.lbl_empty)
@@ -1284,7 +1290,10 @@ class PostProcessingDialog(QDialog):
     def refresh(self):
         self.list.clear()
         parser = getattr(self.hub, "parser", None)
-        for kind, title in postproc.available(parser) if parser else []:
+        found = list(postproc.available(parser)) if parser else []
+        for source in EXTRA_SOURCES:
+            found.extend(source(self.hub))
+        for kind, title in found:
             item = QListWidgetItem(title)
             item.setData(Qt.ItemDataRole.UserRole, kind)
             self.list.addItem(item)
@@ -1298,3 +1307,10 @@ class PostProcessingDialog(QDialog):
         item = self.list.currentItem()
         if item is not None:
             open_postproc_window(self.hub, item.data(Qt.ItemDataRole.UserRole))
+
+
+# Registers the windows for the files beside vasprun.xml (after WINDOWS exists).
+# pylint: disable=wrong-import-position,unused-import,cyclic-import
+from . import extra_windows  # noqa: F401  # isort: skip
+
+# pylint: enable=wrong-import-position,unused-import,cyclic-import
