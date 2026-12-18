@@ -3,7 +3,7 @@
 Dates are those of the releases. Bugs that gave wrong results are marked
 **Wrong results**, with the versions they affected.
 
-## Unreleased
+## 0.4.0 — 2026-12-18
 
 ### Added
 
