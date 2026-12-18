@@ -6,6 +6,7 @@ refuses one that would alter VASP's own output, and removes or reports any
 absolute path and fully qualified host name.
 """
 
+import gzip
 import importlib.util
 import os
 import sys
@@ -154,7 +155,8 @@ class TestPathsAndHostNames(unittest.TestCase):
             self.skipTest("no sample outputs yet")
         for folder, _dirs, names in os.walk(_SAMPLES):
             for name in sorted(names):
-                with open(os.path.join(folder, name), encoding="utf-8") as f:
+                opener = gzip.open if name.endswith(".gz") else open
+                with opener(os.path.join(folder, name), "rt", encoding="utf-8") as f:
                     text = f.read()
                 with self.subTest(
                     file=os.path.relpath(os.path.join(folder, name), _SAMPLES)
