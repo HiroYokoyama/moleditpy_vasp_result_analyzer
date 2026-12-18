@@ -5,6 +5,7 @@ Sample outputs must not carry the machine, the user, a path or POTCAR data,
 and the sanitizer that prepares them must remove what VASP and MPI print.
 """
 
+import gzip
 import importlib.util
 import os
 import tempfile
@@ -27,7 +28,10 @@ class TestSamplesAreClean(unittest.TestCase):
         for folder, _dirs, names in os.walk(_SAMPLES):
             for name in sorted(names):
                 self.assertNotEqual(name.upper(), "POTCAR", folder)
-                with open(os.path.join(folder, name), encoding="utf-8") as f:
+                path = os.path.join(folder, name)
+                # Large volumetric files are kept gzipped; check what they hold.
+                opener = gzip.open if name.endswith(".gz") else open
+                with opener(path, "rt", encoding="utf-8") as f:
                     text = f.read()
                 self.assertEqual(S.problems(text), [], name)
 
