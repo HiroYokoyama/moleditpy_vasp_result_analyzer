@@ -42,7 +42,8 @@ def image_folders(directory):
     """
     try:
         names = sorted(
-            n for n in os.listdir(directory)
+            n
+            for n in os.listdir(directory)
             if _FOLDER.match(n) and os.path.isdir(os.path.join(directory, n))
         )
     except OSError:
@@ -54,7 +55,10 @@ def image_folders(directory):
 
 
 def neb_directory(path):
-    """The NEB folder that *path* (a file, an image folder or the run folder) belongs to, or None."""
+    """The NEB folder that *path* belongs to, or None.
+
+    *path* may be a file in an image folder, an image folder or the run folder.
+    """
     path = os.path.abspath(path)
     folder = path if os.path.isdir(path) else os.path.dirname(path)
     for candidate in (folder, os.path.dirname(folder)):
@@ -109,9 +113,21 @@ def _inverse3(m):
     if abs(det) < 1e-12:
         return None
     cof = [
-        [b[1] * c[2] - b[2] * c[1], a[2] * c[1] - a[1] * c[2], a[1] * b[2] - a[2] * b[1]],
-        [b[2] * c[0] - b[0] * c[2], a[0] * c[2] - a[2] * c[0], a[2] * b[0] - a[0] * b[2]],
-        [b[0] * c[1] - b[1] * c[0], a[1] * c[0] - a[0] * c[1], a[0] * b[1] - a[1] * b[0]],
+        [
+            b[1] * c[2] - b[2] * c[1],
+            a[2] * c[1] - a[1] * c[2],
+            a[1] * b[2] - a[2] * b[1],
+        ],
+        [
+            b[2] * c[0] - b[0] * c[2],
+            a[0] * c[2] - a[2] * c[0],
+            a[2] * b[0] - a[0] * b[2],
+        ],
+        [
+            b[0] * c[1] - b[1] * c[0],
+            a[1] * c[0] - a[0] * c[1],
+            a[0] * b[1] - a[1] * b[0],
+        ],
     ]
     return [[v / det for v in row] for row in cof]
 
@@ -160,6 +176,7 @@ def read_neb(directory):
     return {"directory": directory, "images": images, **barrier(images)}
 
 
+# pylint: disable-next=too-many-arguments,too-many-positional-arguments
 def _hermite(x0, x1, e0, e1, s0, s1, points=20):
     """Points of the cubic through (x0, e0) and (x1, e1) with slopes s0 and s1."""
     h = x1 - x0
@@ -187,12 +204,16 @@ def profile(images):
     if any(f is None for f in forces):
         return [(i["coordinate"], i["relative_ev"]) for i in usable]
     curve = []
-    for a, b in zip(usable, usable[1:]):
+    for a, b in zip(usable, usable[1:]):  # noqa: RUF007 (Python 3.9)
         if b["coordinate"] <= a["coordinate"]:
             continue
         piece = _hermite(
-            a["coordinate"], b["coordinate"], a["relative_ev"], b["relative_ev"],
-            -a["tangent_force"], -b["tangent_force"],
+            a["coordinate"],
+            b["coordinate"],
+            a["relative_ev"],
+            b["relative_ev"],
+            -a["tangent_force"],
+            -b["tangent_force"],
         )
         curve.extend(piece if not curve else piece[1:])
     return curve

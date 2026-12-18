@@ -69,7 +69,9 @@ class TestPoscar(unittest.TestCase):
         self.assertEqual(used, 9)
 
     def test_no_names_and_suffixes(self):
-        s, _ = POS.parse_lines("x\n1\n2 0 0\n0 2 0\n0 0 2\n2\nCart\n0 0 0\n1 1 1\n".splitlines())
+        s, _ = POS.parse_lines(
+            "x\n1\n2 0 0\n0 2 0\n0 0 2\n2\nCart\n0 0 0\n1 1 1\n".splitlines()
+        )
         self.assertEqual(s["atoms"], ["X", "X"])
         s, _ = POS.parse_lines(
             "x\n1\n2 0 0\n0 2 0\n0 0 2\nFe_pv/abc O\n1 1\nD\n0 0 0\n.5 .5 .5\n".splitlines()
@@ -77,7 +79,9 @@ class TestPoscar(unittest.TestCase):
         self.assertEqual(s["atoms"], ["Fe", "O"])
 
     def test_unreadable(self):
-        self.assertIsNone(POS.read(os.path.join(SAMPLES, "si_parchg", "CONTCAR")))  # empty
+        self.assertIsNone(
+            POS.read(os.path.join(SAMPLES, "si_parchg", "CONTCAR"))
+        )  # empty
         self.assertIsNone(POS.read(os.path.join(SAMPLES, "missing", "POSCAR")))
         with self.assertRaises(ValueError):
             POS.parse_lines(["x"] * 3)
@@ -102,7 +106,9 @@ class TestVolumetricRead(unittest.TestCase):
         self.assertEqual(vol("h2o_dimer_ab", "CHGCAR")["grid"], (96, 80, 80))
         self.assertEqual(vol("al111_slab_locpot", "LOCPOT")["grid"], (24, 24, 168))
         v = vol("si_elf", "ELFCAR")
-        self.assertEqual((v["kind"], v["grid"], len(v["blocks"])), (V.ELF, (16, 16, 16), 1))
+        self.assertEqual(
+            (v["kind"], v["grid"], len(v["blocks"])), (V.ELF, (16, 16, 16), 1)
+        )
         self.assertEqual(V.block_names(v), ["total"])
         self.assertIsNone(V.electrons(v))
 
@@ -118,7 +124,9 @@ class TestVolumetricRead(unittest.TestCase):
         ref = vasp.Chgcar.from_file(v["path"]).data["total"]
         np.testing.assert_allclose(v["blocks"][0] * v["volume"], ref, rtol=1e-12)
         e = vol("si_elf", "ELFCAR")
-        np.testing.assert_allclose(e["blocks"][0], vasp.Elfcar.from_file(e["path"]).data["total"])
+        np.testing.assert_allclose(
+            e["blocks"][0], vasp.Elfcar.from_file(e["path"]).data["total"]
+        )
         loc = vol("al111_slab_locpot", "LOCPOT")
         ref = vasp.Locpot.from_file(loc["path"]).get_average_along_axis(2)
         np.testing.assert_allclose(V.planar_average(loc, 2)[1], ref, atol=1e-10)
@@ -132,22 +140,33 @@ class TestVolumetricRead(unittest.TestCase):
     def test_aeccar_sum(self):
         a0, a2 = vol("si_aeccar", "AECCAR0"), vol("si_aeccar", "AECCAR2")
         total = V.total_charge(a0, a2)
-        np.testing.assert_allclose(total["blocks"][0], a0["blocks"][0] + a2["blocks"][0])
+        np.testing.assert_allclose(
+            total["blocks"][0], a0["blocks"][0] + a2["blocks"][0]
+        )
         # AECCAR2 is the valence density on the fine grid: about NELECT.
         self.assertAlmostEqual(V.electrons(a2), nelect("si_aeccar"), delta=0.2)
 
     def test_files_beside(self):
         folder = expanded("si_aeccar")
-        names = [os.path.basename(p) for p in V.files_beside(os.path.join(folder, "vasprun.xml"))]
+        names = [
+            os.path.basename(p)
+            for p in V.files_beside(os.path.join(folder, "vasprun.xml"))
+        ]
         self.assertEqual(names, ["AECCAR0", "AECCAR2", "CHGCAR"])
         # The committed folder holds them gzipped: those are not offered.
-        self.assertEqual(V.files_beside(os.path.join(SAMPLES, "si_aeccar", "vasprun.xml")), [])
+        self.assertEqual(
+            V.files_beside(os.path.join(SAMPLES, "si_aeccar", "vasprun.xml")), []
+        )
         self.assertEqual(V.files_beside(os.path.join(SAMPLES, "missing", "x")), [])
 
     def test_kinds(self):
         for name, kind in (
-            ("LOCPOT", V.POTENTIAL), ("ELFCAR", V.ELF), ("CHGCAR", V.CHARGE),
-            ("AECCAR0", V.CHARGE), ("PARCHG.0004.ALLK", V.CHARGE), ("OUTCAR", None),
+            ("LOCPOT", V.POTENTIAL),
+            ("ELFCAR", V.ELF),
+            ("CHGCAR", V.CHARGE),
+            ("AECCAR0", V.CHARGE),
+            ("PARCHG.0004.ALLK", V.CHARGE),
+            ("OUTCAR", None),
         ):
             self.assertEqual(V.kind_of(name), kind)
 
@@ -199,7 +218,9 @@ class TestWorkFunction(unittest.TestCase):
     def test_no_vacuum_in_a_bulk_cell(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = os.path.join(tmp, "LOCPOT")
-            head = "Si\n1\n3 0 0\n0 3 0\n0 0 3\nSi\n1\nDirect\n0 0 0\n\n  1 1 4\n1 2 3 4\n"
+            head = (
+                "Si\n1\n3 0 0\n0 3 0\n0 0 3\nSi\n1\nDirect\n0 0 0\n\n  1 1 4\n1 2 3 4\n"
+            )
             with open(path, "w", encoding="utf-8") as f:
                 f.write(head)
             self.assertIsNone(V.vacuum_levels(V.read(path)))
@@ -212,13 +233,17 @@ class TestWorkFunction(unittest.TestCase):
         )
         self.assertAlmostEqual(pos[1] * len(pos), height)
         # The plane averages times the height give back the electrons per area.
-        self.assertAlmostEqual(values.mean() * v["volume"], nelect("si_aeccar"), delta=1e-4)
+        self.assertAlmostEqual(
+            values.mean() * v["volume"], nelect("si_aeccar"), delta=1e-4
+        )
 
 
 class TestChargeDifference(unittest.TestCase):
     def test_dimer_minus_monomers(self):
         ab = vol("h2o_dimer_ab", "CHGCAR")
-        diff = V.difference(ab, vol("h2o_dimer_a", "CHGCAR"), vol("h2o_dimer_b", "CHGCAR"))
+        diff = V.difference(
+            ab, vol("h2o_dimer_a", "CHGCAR"), vol("h2o_dimer_b", "CHGCAR")
+        )
         # Nothing is created or lost: the difference integrates to zero...
         self.assertAlmostEqual(V.electrons(diff), 0.0, delta=1e-4)
         # ...but the hydrogen bond moves charge.
@@ -232,7 +257,10 @@ class TestChargeDifference(unittest.TestCase):
         small = dict(a0, grid=(1, 1, 1))
         with self.assertRaises(ValueError):
             V.total_charge(small, a0)
-        moved = dict(a0, structure=dict(a0["structure"], lattice=[[9, 0, 0], [0, 9, 0], [0, 0, 9]]))
+        moved = dict(
+            a0,
+            structure=dict(a0["structure"], lattice=[[9, 0, 0], [0, 9, 0], [0, 0, 9]]),
+        )
         with self.assertRaises(ValueError):
             V.difference(a0, moved)
 
@@ -246,7 +274,9 @@ class TestVolumetricWrite(unittest.TestCase):
                 f.write(V.to_vasp_text(v))
             back = V.read(path)
         np.testing.assert_allclose(back["blocks"][0], v["blocks"][0], rtol=1e-10)
-        np.testing.assert_allclose(back["structure"]["coords"], v["structure"]["coords"], atol=1e-5)
+        np.testing.assert_allclose(
+            back["structure"]["coords"], v["structure"]["coords"], atol=1e-5
+        )
 
     def test_cube_holds_the_same_electrons(self):
         v = vol("si_aeccar", "CHGCAR")
@@ -257,7 +287,9 @@ class TestVolumetricWrite(unittest.TestCase):
         values = np.array(" ".join(lines[8:]).split(), dtype=float)
         self.assertEqual(len(values), 32**3)
         voxel_bohr3 = v["volume"] / V.BOHR**3 / 32**3
-        self.assertAlmostEqual(values.sum() * voxel_bohr3, nelect("si_aeccar"), delta=1e-3)
+        self.assertAlmostEqual(
+            values.sum() * voxel_bohr3, nelect("si_aeccar"), delta=1e-3
+        )
 
     def test_cube_order_is_z_fastest(self):
         pymatgen = pytest.importorskip("pymatgen.io.common")
@@ -267,7 +299,9 @@ class TestVolumetricWrite(unittest.TestCase):
             with open(path, "w", encoding="utf-8") as f:
                 f.write(V.to_cube_text(v))
             cube = pymatgen.VolumetricData.from_cube(path)
-        np.testing.assert_allclose(cube.data["total"], v["blocks"][0] * V.BOHR**3, rtol=1e-4, atol=1e-9)
+        np.testing.assert_allclose(
+            cube.data["total"], v["blocks"][0] * V.BOHR**3, rtol=1e-4, atol=1e-9
+        )
 
     def test_summary(self):
         rows = dict(V.summary(vol("si_aeccar", "CHGCAR")))
@@ -312,7 +346,9 @@ class TestElastic(unittest.TestCase):
         self.assertAlmostEqual(m["G_VRH"], 186.228, places=3)
 
     def test_ionic_only_runs_have_no_total(self):
-        self.assertEqual(E.read_outcar(os.path.join(SAMPLES, "sic_phonon_gamma", "OUTCAR")), {})
+        self.assertEqual(
+            E.read_outcar(os.path.join(SAMPLES, "sic_phonon_gamma", "OUTCAR")), {}
+        )
         self.assertEqual(E.read_outcar(os.path.join(SAMPLES, "missing", "OUTCAR")), {})
         text = outcar("sic_phonon_gamma")
         self.assertEqual(list(E.read_outcar_text(text)), ["ionic"])
@@ -335,13 +371,23 @@ class TestElastic(unittest.TestCase):
 
 
 class TestNEB(unittest.TestCase):
-    OSZICAR_F = (-19.51878, -19.518588, -19.412151, -19.306358, -19.41215, -19.518588, -19.51878)
+    OSZICAR_F = (
+        -19.51878,
+        -19.518588,
+        -19.412151,
+        -19.306358,
+        -19.41215,
+        -19.518588,
+        -19.51878,
+    )
 
     def setUp(self):
         self.neb = N.read_neb(os.path.join(SAMPLES, "nh3_neb"))
 
     def test_energies_from_oszicar(self):
-        self.assertEqual([i["folder"] for i in self.neb["images"]], [f"{n:02d}" for n in range(7)])
+        self.assertEqual(
+            [i["folder"] for i in self.neb["images"]], [f"{n:02d}" for n in range(7)]
+        )
         for image, f in zip(self.neb["images"], self.OSZICAR_F):
             self.assertAlmostEqual(image["energy_ev"], f)
         self.assertTrue(all(i["converged"] for i in self.neb["images"]))
@@ -366,17 +412,24 @@ class TestNEB(unittest.TestCase):
         self.assertGreater(len(curve), 7)
         for image in self.neb["images"]:
             self.assertTrue(
-                any(abs(x - image["coordinate"]) < 1e-12 and abs(e - image["relative_ev"]) < 1e-12
-                    for x, e in curve)
+                any(
+                    abs(x - image["coordinate"]) < 1e-12
+                    and abs(e - image["relative_ev"]) < 1e-12
+                    for x, e in curve
+                )
             )
         # pymatgen's spline peaks at 0.21239 eV, below image 03: no higher point.
         self.assertLessEqual(max(e for _x, e in curve), 0.212422 + 1e-9)
 
     def test_finding_the_run(self):
         root = os.path.join(SAMPLES, "nh3_neb")
-        self.assertEqual(N.neb_directory(os.path.join(root, "03", "OUTCAR")), os.path.abspath(root))
+        self.assertEqual(
+            N.neb_directory(os.path.join(root, "03", "OUTCAR")), os.path.abspath(root)
+        )
         self.assertEqual(N.neb_directory(root), os.path.abspath(root))
-        self.assertIsNone(N.neb_directory(os.path.join(SAMPLES, "si_scf", "vasprun.xml")))
+        self.assertIsNone(
+            N.neb_directory(os.path.join(SAMPLES, "si_scf", "vasprun.xml"))
+        )
         self.assertEqual(len(N.image_folders(root)), 7)
         self.assertEqual(N.image_folders(os.path.join(SAMPLES, "missing")), [])
 
@@ -398,9 +451,24 @@ class TestNEB(unittest.TestCase):
 
     def test_hermite_maximum_above_the_images(self):
         images = [
-            {"folder": "00", "coordinate": 0.0, "relative_ev": 0.0, "tangent_force": 0.0},
-            {"folder": "01", "coordinate": 1.0, "relative_ev": 0.5, "tangent_force": -1.0},
-            {"folder": "02", "coordinate": 2.0, "relative_ev": 0.0, "tangent_force": 0.0},
+            {
+                "folder": "00",
+                "coordinate": 0.0,
+                "relative_ev": 0.0,
+                "tangent_force": 0.0,
+            },
+            {
+                "folder": "01",
+                "coordinate": 1.0,
+                "relative_ev": 0.5,
+                "tangent_force": -1.0,
+            },
+            {
+                "folder": "02",
+                "coordinate": 2.0,
+                "relative_ev": 0.0,
+                "tangent_force": 0.0,
+            },
         ]
         b = N.barrier(images)
         self.assertTrue(b["from_curve"])
@@ -415,16 +483,26 @@ class TestNEB(unittest.TestCase):
                 with open(os.path.join(folder, "OUTCAR"), "w", encoding="utf-8") as f:
                     f.write(f"  free  energy   TOTEN  =       -{10 - n % 2:.8f} eV\n")
             result = N.read_neb(tmp)
-        self.assertEqual([i["energy_ev"] for i in result["images"]], [-10.0, -9.0, -10.0])
+        self.assertEqual(
+            [i["energy_ev"] for i in result["images"]], [-10.0, -9.0, -10.0]
+        )
         self.assertAlmostEqual(result["forward_ev"], 1.0)
         self.assertTrue(math.isclose(result["images"][1]["coordinate"], 0.0))
 
 
 class TestAvailable(unittest.TestCase):
     def test_beside_each_kind(self):
-        kinds = lambda path: [k for k, _t in X.available(path)]  # noqa: E731
-        self.assertEqual(kinds(os.path.join(expanded("si_aeccar"), "vasprun.xml")), ["volumetric"])
-        self.assertEqual(kinds(os.path.join(SAMPLES, "si_elastic", "vasprun.xml")), ["elastic"])
-        self.assertEqual(kinds(os.path.join(SAMPLES, "nh3_neb", "03", "OUTCAR")), ["neb"])
+        def kinds(path):
+            return [k for k, _t in X.available(path)]
+
+        self.assertEqual(
+            kinds(os.path.join(expanded("si_aeccar"), "vasprun.xml")), ["volumetric"]
+        )
+        self.assertEqual(
+            kinds(os.path.join(SAMPLES, "si_elastic", "vasprun.xml")), ["elastic"]
+        )
+        self.assertEqual(
+            kinds(os.path.join(SAMPLES, "nh3_neb", "03", "OUTCAR")), ["neb"]
+        )
         self.assertEqual(kinds(os.path.join(SAMPLES, "si_scf", "vasprun.xml")), [])
         self.assertEqual(kinds(""), [])

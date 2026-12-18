@@ -90,7 +90,7 @@ def _blocks(text, start, grid):
         if len(values) < n:
             break
         data = np.array(values[:n], dtype=float)
-        blocks.append(data.reshape(grid[2], grid[1], grid[0]).transpose(2, 1, 0))
+        blocks.append(data.reshape((grid[2], grid[1], grid[0])).transpose(2, 1, 0))
         # The next block starts after its own grid line; augmentation
         # occupancies and extra numbers (LOCPOT spin) come before it.
         while i < len(lines):
@@ -146,9 +146,11 @@ def block_names(vol):
     """The name of each block of *vol*: total, magnetization (mx, my, mz) or spin channels."""
     n = len(vol["blocks"])
     if vol["kind"] == CHARGE:
-        return {1: ["total"], 2: ["total", "magnetization"], 4: ["total", "mx", "my", "mz"]}.get(
-            n, [f"block {i + 1}" for i in range(n)]
-        )
+        return {
+            1: ["total"],
+            2: ["total", "magnetization"],
+            4: ["total", "mx", "my", "mz"],
+        }.get(n, [f"block {i + 1}" for i in range(n)])
     if n == 2:
         return ["spin up", "spin down"]
     return [f"block {i + 1}" for i in range(n)] if n > 1 else ["total"]
@@ -166,7 +168,8 @@ def _heights(lattice):
     lat = np.array(lattice, dtype=float)
     volume = abs(np.linalg.det(lat))
     return [
-        volume / np.linalg.norm(np.cross(lat[(i + 1) % 3], lat[(i + 2) % 3])) for i in range(3)
+        volume / np.linalg.norm(np.cross(lat[(i + 1) % 3], lat[(i + 2) % 3]))
+        for i in range(3)
     ]
 
 
@@ -212,7 +215,7 @@ UPPER_WINDOW = (0.25, 0.40)
 MIN_VACUUM = 6.0
 
 
-def vacuum_levels(vol, axis=2, block=0):
+def vacuum_levels(vol, axis=2, block=0):  # pylint: disable=too-many-locals
     """The electrostatic potential in the vacuum on both sides of a slab.
 
     The vacuum is the widest gap between atoms along *axis*. Its potential
@@ -251,7 +254,9 @@ def difference(total, *parts):
                 f"grids differ: {os.path.basename(total['path'])} {total['grid']}, "
                 f"{os.path.basename(part['path'])} {part['grid']}"
             )
-        if not np.allclose(part["structure"]["lattice"], total["structure"]["lattice"], atol=1e-4):
+        if not np.allclose(
+            part["structure"]["lattice"], total["structure"]["lattice"], atol=1e-4
+        ):
             raise ValueError(f"cells differ: {os.path.basename(part['path'])}")
     data = total["blocks"][0] - sum(p["blocks"][0] for p in parts)
     return dict(total, blocks=[data], path=total["path"] + " (difference)")
@@ -294,7 +299,7 @@ def to_vasp_text(vol, block=0, title=None):
     return "\n".join(lines) + "\n"
 
 
-def to_cube_text(vol, block=0, title=None):
+def to_cube_text(vol, block=0, title=None):  # pylint: disable=too-many-locals
     """The block as a Gaussian cube file (Bohr; charge in e/Bohr^3)."""
     from .elements import atomic_number  # pylint: disable=import-outside-toplevel
 
@@ -304,14 +309,19 @@ def to_cube_text(vol, block=0, title=None):
     structure = vol["structure"]
     lat = np.array(structure["lattice"], dtype=float) / BOHR
     grid = vol["grid"]
-    lines = [title or os.path.basename(vol["path"]), f"{vol['kind']} ({UNITS[vol['kind']] or 'ELF'})"]
+    lines = [
+        title or os.path.basename(vol["path"]),
+        f"{vol['kind']} ({UNITS[vol['kind']] or 'ELF'})",
+    ]
     lines.append(f"{len(structure['atoms']):5d}{0.0:12.6f}{0.0:12.6f}{0.0:12.6f}")
     for i in range(3):
         step = lat[i] / grid[i]
         lines.append(f"{grid[i]:5d}" + "".join(f"{v:12.6f}" for v in step))
     for atom, xyz in zip(structure["atoms"], structure["coords"]):
         z = atomic_number(atom) or 0
-        lines.append(f"{z:5d}{float(z):12.6f}" + "".join(f"{v / BOHR:12.6f}" for v in xyz))
+        lines.append(
+            f"{z:5d}{float(z):12.6f}" + "".join(f"{v / BOHR:12.6f}" for v in xyz)
+        )
     flat = data.ravel()  # x slowest, z fastest, as cube files want
     nz = grid[2]
     for start in range(0, len(flat), nz):
@@ -334,6 +344,7 @@ def summary(vol, block=0):
     ]
     count = electrons(vol, block)
     if count is not None:
-        rows.append(("Integral", f"{count:.4f} electrons" if block == 0 else f"{count:.4f}"))
+        rows.append(
+            ("Integral", f"{count:.4f} electrons" if block == 0 else f"{count:.4f}")
+        )
     return rows
-

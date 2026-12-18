@@ -19,8 +19,7 @@ from PySide6.QtWidgets import (
     QVBoxLayout,
 )
 
-from . import elastic, extras, neb, volumetric
-from . import postproc_windows
+from . import elastic, extras, neb, postproc_windows, volumetric
 from .postproc_windows import PlotDialog, hub_data
 from .tables import _make_table
 from .utils import get_default_export_path, notify
@@ -37,6 +36,7 @@ def _folder_of(hub):
 
 
 def outcar_beside(hub):
+    """The OUTCAR beside the hub's vasprun.xml, or ""."""
     return extras.outcar_beside(getattr(hub, "file_path", "") or "")
 
 
@@ -52,13 +52,14 @@ def available(hub):
 AXES = (("a (planes of b, c)", 0), ("b (planes of c, a)", 1), ("c (planes of a, b)", 2))
 
 
-class VolumetricDialog(PlotDialog):
+class VolumetricDialog(PlotDialog):  # pylint: disable=too-many-instance-attributes
     """Planar average of a volumetric file, its integral, and the work function of LOCPOT."""
 
     export_suffix = "_planar"
 
     def __init__(self, hub, files=None):
         self._files = files
+        self.files, self.cache, self.derived, self.vol = [], {}, {}, None
         super().__init__(hub, "Volumetric data", None)
 
     def build(self, data):
@@ -70,7 +71,9 @@ class VolumetricDialog(PlotDialog):
             "File:", [(os.path.basename(f), f) for f in self.files], self.load_selected
         )
         self.combo_block = self.combo("Block:", [], self.update_plot)
-        self.combo_axis = self.combo("Average over planes along:", AXES, self.update_plot)
+        self.combo_axis = self.combo(
+            "Average over planes along:", AXES, self.update_plot
+        )
         self.combo_axis.setCurrentIndex(2)
         self.controls.addStretch()
         row = QHBoxLayout()
@@ -108,6 +111,7 @@ class VolumetricDialog(PlotDialog):
         return self.cache[key]
 
     def load_selected(self, *_args):
+        """Read the chosen file (or derived grid) and draw it."""
         self.guarded("reading the file", self._load_selected)
 
     def _load_selected(self):
@@ -133,6 +137,7 @@ class VolumetricDialog(PlotDialog):
     # -- drawing
 
     def update_plot(self, *_args):
+        """Draw the planar average of the chosen block."""
         self.guarded("drawing", self._update_plot)
 
     def _update_plot(self):
@@ -154,7 +159,9 @@ class VolumetricDialog(PlotDialog):
         ax.set_xlabel("Position along the plane normal (Å)")
         ax.set_ylabel(f"Planar average ({unit})" if unit else "Planar average")
         ax.grid(True, linestyle="--", alpha=0.4)
-        lines = [f"{label}: {value}" for label, value in volumetric.summary(self.vol, block)]
+        lines = [
+            f"{label}: {value}" for label, value in volumetric.summary(self.vol, block)
+        ]
         lines.extend(self._potential_lines(ax, axis, block))
         self.lbl_info.setText("; ".join(lines))
         self.table = (
@@ -170,7 +177,9 @@ class VolumetricDialog(PlotDialog):
             return []
         levels = volumetric.vacuum_levels(self.vol, axis, block)
         if levels is None:
-            return [f"No vacuum of {volumetric.MIN_VACUUM:.0f} Å or more along this axis"]
+            return [
+                f"No vacuum of {volumetric.MIN_VACUUM:.0f} Å or more along this axis"
+            ]
         out = []
         data = hub_data(self.hub)
         same_run = os.path.dirname(self.vol["path"]) == _folder_of(self.hub)
@@ -191,7 +200,9 @@ class VolumetricDialog(PlotDialog):
                     f"{levels['lower'] - fermi:.3f} eV (lower side), E-fermi {fermi:.4f} eV"
                 )
             else:
-                out.append(f"work function {levels['upper'] - fermi:.3f} eV (E-fermi {fermi:.4f} eV)")
+                out.append(
+                    f"work function {levels['upper'] - fermi:.3f} eV (E-fermi {fermi:.4f} eV)"
+                )
         else:
             out.append("no E-fermi of this run, so no work function")
         if levels["flat"] > FLAT_EV:
@@ -200,12 +211,15 @@ class VolumetricDialog(PlotDialog):
                 f"{levels['flat']:.2f} eV): widen the vacuum, or check the run"
             )
         if same_run and data.get("unconverged_scf"):
-            out.append("WARNING: the SCF of this run did not converge; the potential is not final")
+            out.append(
+                "WARNING: the SCF of this run did not converge; the potential is not final"
+            )
         return out
 
     # -- derived grids
 
     def make_difference(self, *_args):
+        """Subtract the CHGCARs of the parts, chosen in a file dialog, from this one."""
         self.guarded("the difference", self._make_difference)
 
     def _make_difference(self):
@@ -230,6 +244,7 @@ class VolumetricDialog(PlotDialog):
         self._add_derived(label, diff)
 
     def make_bader_reference(self, *_args):
+        """Add AECCAR0 + AECCAR2 to the list of grids."""
         self.guarded("AECCAR0 + AECCAR2", self._make_bader_reference)
 
     def _make_bader_reference(self):
@@ -246,7 +261,9 @@ class VolumetricDialog(PlotDialog):
             return
         block = self.combo_block.currentData() or 0
         default = get_default_export_path(
-            os.path.join(os.path.dirname(self.vol["path"]), "x"), suffix=suffix, extension=extension
+            os.path.join(os.path.dirname(self.vol["path"]), "x"),
+            suffix=suffix,
+            extension=extension,
         )
         path, _ = QFileDialog.getSaveFileName(self, caption, default, pattern)
         if not path:
@@ -260,6 +277,7 @@ class VolumetricDialog(PlotDialog):
             QMessageBox.critical(self, "Export Error", str(e))
 
     def export_cube(self, *_args):
+        """Save the shown grid as a Gaussian cube file."""
         self.guarded(
             "exporting the cube file",
             self._save,
@@ -271,11 +289,14 @@ class VolumetricDialog(PlotDialog):
         )
 
     def export_vasp(self, *_args):
+        """Save the shown grid as a VASP volumetric file (CHGCAR form)."""
         self.guarded(
             "exporting the VASP file",
             self._save,
             "Export as VASP volumetric file",
-            "_CHGCAR_sum" if self.combo_file.currentText().startswith("AECCAR0 +") else "_grid",
+            "_CHGCAR_sum"
+            if self.combo_file.currentText().startswith("AECCAR0 +")
+            else "_grid",
             ".vasp",
             "All Files (*)",
             volumetric.to_vasp_text,
@@ -301,8 +322,14 @@ def moduli_rows(m):
         return "" if v is None else f"{v:.2f} GPa"
 
     rows = [
-        ["Bulk modulus K (Voigt / Reuss / Hill)", " / ".join(gpa(m[k]) for k in ("K_V", "K_R", "K_VRH"))],
-        ["Shear modulus G (Voigt / Reuss / Hill)", " / ".join(gpa(m[k]) for k in ("G_V", "G_R", "G_VRH"))],
+        [
+            "Bulk modulus K (Voigt / Reuss / Hill)",
+            " / ".join(gpa(m[k]) for k in ("K_V", "K_R", "K_VRH")),
+        ],
+        [
+            "Shear modulus G (Voigt / Reuss / Hill)",
+            " / ".join(gpa(m[k]) for k in ("G_V", "G_R", "G_VRH")),
+        ],
         ["Young's modulus E (Hill)", gpa(m["E"])],
         ["Poisson's ratio (Hill)", "" if m["nu"] is None else f"{m['nu']:.4f}"],
         ["Universal anisotropy A^U", "" if m["A_U"] is None else f"{m['A_U']:.4f}"],
@@ -315,14 +342,16 @@ def moduli_rows(m):
     return rows
 
 
-class ElasticDialog(QDialog):
+class ElasticDialog(QDialog):  # pylint: disable=too-many-instance-attributes
     """The stiffness tensor C_ij (Voigt, GPa) of OUTCAR and the moduli derived from it."""
 
     def __init__(self, hub, tensors=None, path=None):
         super().__init__(hub)
         self.hub = hub
         self.path = path or outcar_beside(hub)
-        self.tensors = tensors if tensors is not None else elastic.read_outcar(self.path)
+        self.tensors = (
+            tensors if tensors is not None else elastic.read_outcar(self.path)
+        )
         if not self.tensors.get("total"):
             raise ValueError("no TOTAL ELASTIC MODULI in OUTCAR")
         self.setWindowTitle("Elastic constants")
@@ -362,10 +391,15 @@ class ElasticDialog(QDialog):
         self.layout_tables.addWidget(self.moduli_table)
 
     def current(self):
+        """The Voigt matrix of the tensor chosen in the combo box."""
         return self.tensors[self.combo.currentData() or "total"]
 
     def update_tables(self, *_args):
-        rows = [[name] + [f"{v:.2f}" for v in row] for name, row in zip(_VOIGT, self.current())]
+        """Show the chosen tensor."""
+        rows = [
+            [name] + [f"{v:.2f}" for v in row]
+            for name, row in zip(_VOIGT, self.current())
+        ]
         table = _make_table(["C (GPa)", *_VOIGT], rows)
         if self.matrix_table is not None:
             self.layout_tables.replaceWidget(self.matrix_table, table)
@@ -375,8 +409,13 @@ class ElasticDialog(QDialog):
         self.matrix_table = table
 
     def export_csv(self, *_args):
-        default = get_default_export_path(self.path or "", suffix="_elastic", extension=".csv")
-        path, _ = QFileDialog.getSaveFileName(self, "Export CSV", default, "CSV Files (*.csv)")
+        """Write every tensor and the moduli to CSV."""
+        default = get_default_export_path(
+            self.path or "", suffix="_elastic", extension=".csv"
+        )
+        path, _ = QFileDialog.getSaveFileName(
+            self, "Export CSV", default, "CSV Files (*.csv)"
+        )
         if not path:
             return
         try:
@@ -427,13 +466,20 @@ class NEBDialog(PlotDialog):
         self.add_control(None, btn_show)
         self.controls.addStretch()
         self.image_table = _make_table(
-            ["Image", "Coordinate (Å)", "E - E(00) (eV)", "Tangent force (eV/Å)", "Converged"],
+            [
+                "Image",
+                "Coordinate (Å)",
+                "E - E(00) (eV)",
+                "Tangent force (eV/Å)",
+                "Converged",
+            ],
             image_rows(self.neb),
         )
         self.layout_main.insertWidget(3, self.image_table)
         self.update_plot()
 
     def update_plot(self, *_args):
+        """Draw the energies of the images and the curve between them."""
         self.figure.clear()
         ax = self.figure.add_subplot(111)
         images = [i for i in self.neb["images"] if i["relative_ev"] is not None]
@@ -444,8 +490,14 @@ class NEBDialog(PlotDialog):
             ax.plot([p[0] for p in curve], [p[1] for p in curve], color="#1f4e9c")
         ax.plot(xs, ys, "o", color="#c0392b")
         for image in images:
-            ax.annotate(image["folder"], (image["coordinate"], image["relative_ev"]),
-                        textcoords="offset points", xytext=(0, 6), ha="center", fontsize=8)
+            ax.annotate(
+                image["folder"],
+                (image["coordinate"], image["relative_ev"]),
+                textcoords="offset points",
+                xytext=(0, 6),
+                ha="center",
+                fontsize=8,
+            )
         ax.set_xlabel("Reaction coordinate (Å)")
         ax.set_ylabel("E - E(00) (eV)")
         ax.grid(True, linestyle="--", alpha=0.4)
@@ -463,6 +515,7 @@ class NEBDialog(PlotDialog):
         self.canvas.draw()
 
     def show_image(self, *_args):
+        """Draw the chosen image in the 3D view."""
         self.guarded("showing the image", self._show_image)
 
     def _show_image(self):
@@ -473,10 +526,17 @@ class NEBDialog(PlotDialog):
             return
         drawer = getattr(self.hub, "load_structure_3d", None)
         if drawer is not None:
-            drawer(structure=(structure["atoms"], structure["coords"], structure["lattice"]))
+            drawer(
+                structure=(
+                    structure["atoms"],
+                    structure["coords"],
+                    structure["lattice"],
+                )
+            )
 
 
 def image_rows(neb_result):
+    """[folder, coordinate, relative energy, tangent force, converged] per image."""
     rows = []
     for image in neb_result["images"]:
         rel = image["relative_ev"]

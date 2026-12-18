@@ -14,3 +14,13 @@ The VASP outputs in this folder were kindly provided by
   (`POTCAR_HEADER_REMOVED`).
 - See `NOTICE` for the licensing position on these files: they are VASP
   input and output, excluded from this project's LGPL-3.0-or-later license.
+- The volumetric files (CHGCAR, LOCPOT, ELFCAR, AECCAR0/2, PARCHG) are
+  stored gzipped to keep the repository small. The plugin reads them as VASP
+  writes them, so the tests expand them into a temporary folder first
+  (`tests/_samples.py`).
+- `al111_slab_locpot_dipole` did not converge (its SCF reached NELM while
+  oscillating, as a dipole correction switched on from the start can); it is
+  kept to check that the windows say so. `si_parchg` is the second step of a
+  partial-charge run, which stops after writing PARCHG: its vasprun.xml is
+  unfinished and its OSZICAR and CONTCAR are empty. `nh3_neb` keeps the image
+  folders 00-06 without a vasprun.xml.

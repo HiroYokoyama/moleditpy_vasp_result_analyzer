@@ -75,9 +75,12 @@ def read_outcar(path):
 def _inverse(c):
     """Inverse of a 6x6 matrix (Gauss-Jordan); None if singular."""
     n = 6
-    a = [list(row) + [1.0 if i == j else 0.0 for j in range(n)] for i, row in enumerate(c)]
+    a = [
+        list(row) + [1.0 if i == j else 0.0 for j in range(n)]
+        for i, row in enumerate(c)
+    ]
     for col in range(n):
-        pivot = max(range(col, n), key=lambda r: abs(a[r][col]))
+        pivot = max(range(col, n), key=lambda r, c=col: abs(a[r][c]))
         if abs(a[pivot][col]) < 1e-12:
             return None
         a[col], a[pivot] = a[pivot], a[col]
@@ -106,7 +109,9 @@ def _eigenvalues(c):
                 if abs(a[p][q]) < 1e-30:
                     continue
                 theta = (a[q][q] - a[p][p]) / (2 * a[p][q])
-                t = (1 if theta >= 0 else -1) / (abs(theta) + (theta * theta + 1) ** 0.5)
+                t = (1 if theta >= 0 else -1) / (
+                    abs(theta) + (theta * theta + 1) ** 0.5
+                )
                 cos = 1 / (t * t + 1) ** 0.5
                 sin = t * cos
                 for k in range(6):
@@ -127,7 +132,10 @@ def moduli(c):
     """
     k_v = (c[0][0] + c[1][1] + c[2][2] + 2 * (c[0][1] + c[1][2] + c[0][2])) / 9.0
     g_v = (
-        c[0][0] + c[1][1] + c[2][2] - (c[0][1] + c[1][2] + c[0][2])
+        c[0][0]
+        + c[1][1]
+        + c[2][2]
+        - (c[0][1] + c[1][2] + c[0][2])
         + 3 * (c[3][3] + c[4][4] + c[5][5])
     ) / 15.0
     eigen = _eigenvalues(c)
@@ -169,7 +177,4 @@ def moduli(c):
 def matrix_text(c, digits=1):
     """The Voigt matrix as aligned text lines, one row per line."""
     width = 9 + digits
-    return [
-        "".join(f"{v:{width}.{digits}f}" for v in row) for row in c
-    ]
-
+    return ["".join(f"{v:{width}.{digits}f}" for v in row) for row in c]

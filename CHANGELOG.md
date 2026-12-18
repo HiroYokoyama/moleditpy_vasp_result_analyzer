@@ -18,6 +18,25 @@ Dates are those of the releases. Bugs that gave wrong results are marked
   lies between path points, are shown in brackets.
 - **Space group** row in Properties (spglib, optional; left out without it
   and for a molecule in a box).
+- **Volumetric data** (CHGCAR, AECCAR0/2, PARCHG, LOCPOT, ELFCAR beside the
+  vasprun.xml), in Post-processing: the planar average along any cell
+  vector, the integral (electrons) and range, and for LOCPOT the vacuum
+  level on both sides of a slab and the work function with the run's
+  E-fermi, warning when the vacuum has no plateau or the SCF did not
+  converge. Charge differences (whole system minus its parts, same grid)
+  and AECCAR0 + AECCAR2 for Bader's program; export as Gaussian cube or as
+  a VASP file. Checked against pymatgen (CHGCAR, ELFCAR, LOCPOT planar
+  average, work function within 2 meV).
+- **Elastic constants** from OUTCAR (IBRION 6, ISIF 3): the total, clamped
+  and ionic tensors in GPa and Voigt order (OUTCAR prints XX YY ZZ XY YZ ZX
+  in kBar), the Voigt / Reuss / Hill bulk and shear moduli, Young's
+  modulus, Poisson's ratio, the anisotropy index and Born stability;
+  identical to pymatgen's ElasticTensor.
+- **NEB**: the energy of each image along the reaction coordinate, a cubic
+  through the images with the tangent forces as slopes, the forward and
+  reverse barriers, and each image in the 3D view. Opens from a NEB run's
+  folder (Select from Directory, or dropping it) or from a file in an image
+  folder; matches pymatgen's NEBAnalysis.
 
 ## 0.3.2 — 2026-12-18
 

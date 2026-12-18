@@ -25,12 +25,11 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from . import PLUGIN_VERSION, structure_export
+from . import PLUGIN_VERSION, extras, neb, structure_export
 from .detect import is_vasp_output, is_vasprun_name
 from .detect import vasprun_for as _beside
 from .fixed_theme import FixedTheme
 from .loading import load_vasp_parser, loading_in_progress
-from . import extras, neb
 from .postproc import available as postproc_available
 from .results import dos_available
 from .settings import load_section, save_section

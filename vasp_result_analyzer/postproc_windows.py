@@ -1310,4 +1310,7 @@ class PostProcessingDialog(QDialog):
 
 
 # Registers the windows for the files beside vasprun.xml (after WINDOWS exists).
-from . import extra_windows  # noqa: E402,F401  # pylint: disable=wrong-import-position,unused-import,cyclic-import
+# pylint: disable=wrong-import-position,unused-import,cyclic-import
+from . import extra_windows  # noqa: F401  # isort: skip
+
+# pylint: enable=wrong-import-position,unused-import,cyclic-import

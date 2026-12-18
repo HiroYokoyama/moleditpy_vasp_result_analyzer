@@ -62,7 +62,9 @@ def parse_lines(lines):
         if cartesian:
             coords.append([v * scale for v in row])
         else:
-            coords.append([sum(row[k] * lattice[k][c] for k in range(3)) for c in range(3)])
+            coords.append(
+                [sum(row[k] * lattice[k][c] for k in range(3)) for c in range(3)]
+            )
     n += len(atoms)
     if not all(math.isfinite(v) for row in lattice + coords for v in row):
         raise ValueError("non-finite number in the structure")
