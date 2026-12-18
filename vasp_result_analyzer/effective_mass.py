@@ -113,6 +113,25 @@ def edge_masses(kpoints, band_values, edge, scale, jumps=(), hole=False):
     return out
 
 
+#: Bands within this of the edge energy at the edge k point touch there (eV);
+#: vasprun.xml prints eigenvalues to 0.1 meV.
+DEGENERATE_EV = 1e-3
+
+
+def _edge_band(per_k, k_index, band, hole):
+    """The band followed at an edge, and how many bands touch there.
+
+    Where bands touch at the edge (the VBM of a cubic semiconductor at Gamma)
+    the band that stays outermost is followed: the highest valence band (the
+    heavy hole) at the VBM, the lowest conduction band at the CBM. The gap
+    search returns either of the touching bands, depending on its method.
+    """
+    row = per_k[k_index]
+    energy = row[band]
+    touching = [i for i, e in enumerate(row) if abs(e - energy) <= DEGENERATE_EV]
+    return (max(touching) if hole else min(touching)), len(touching)
+
+
 def masses(data, view, jumps=()):
     """Effective masses at the VBM and CBM found along the band path *view*.
 
@@ -120,7 +139,9 @@ def masses(data, view, jumps=()):
     KPOINTS_OPT set), with k points in 2 pi / alat; the edges are those of
     the path itself, which for a path through the true extrema are the
     run's. Returns {"vbm": [...], "cbm": [...], "gap": band_gap of the
-    path} (see ``edge_masses``), or None for a metal, no path or no lattice.
+    path, "degenerate": {"vbm": n, "cbm": n} bands touching at the edge}
+    (see ``edge_masses`` and ``_edge_band``), or None for a metal, no path
+    or no lattice.
     """
     from .bandgap import band_gap  # pylint: disable=import-outside-toplevel
 
@@ -135,12 +156,15 @@ def masses(data, view, jumps=()):
     kpoints = view["kpoints"]
     if len(kpoints) < 3:
         return None
-    out = {"gap": gap}
+    out = {"gap": gap, "degenerate": {}}
     for key, hole in (("vbm", True), ("cbm", False)):
         edge = gap[key]
         per_k = view["eigenvalues"].get(edge["channel"])
         if not per_k or edge["k_index"] >= len(per_k):
             return None
-        band = [row[edge["band"]] for row in per_k]
+        index, out["degenerate"][key] = _edge_band(
+            per_k, edge["k_index"], edge["band"], hole
+        )
+        band = [row[index] for row in per_k]
         out[key] = edge_masses(kpoints, band, edge["k_index"], scale, jumps, hole)
     return out

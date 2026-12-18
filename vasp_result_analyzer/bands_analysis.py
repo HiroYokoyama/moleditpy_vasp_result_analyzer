@@ -286,7 +286,12 @@ def effective_mass_text(result, labels=None, kpoints=()):
                 text = f"({text})"
             values.append(f"{text} {_toward(edge, entry['direction'], labels, kpoints)}")
         if values:
-            parts.append(f"{key.upper()} " + ", ".join(values))
+            touching = (result.get("degenerate") or {}).get(key, 1)
+            which = ""
+            if touching > 1:
+                outer = "upper" if key == "vbm" else "lower"
+                which = f" ({touching} bands touch; the {outer} one)"
+            parts.append(f"{key.upper()}{which} " + ", ".join(values))
     if not parts:
         return ""
     return "Effective mass (m_e) along the path: " + "; ".join(parts)

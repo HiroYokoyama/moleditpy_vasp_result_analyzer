@@ -213,6 +213,9 @@ def _parabola_path(mass, n=21, kmax=0.3):
     return [[k, 0, 0] for k in ks], list(EM.HBAR2_OVER_ME * ks**2 / (2 * mass))
 
 
+HBAR2 = 7.6199682  # eV Angstrom^2, hbar^2 / m_e
+
+
 class TestEffectiveMass(unittest.TestCase):
     def test_exact_parabola_both_sides(self):
         kpts, energies = _parabola_path(0.42)
@@ -292,6 +295,38 @@ class TestEffectiveMass(unittest.TestCase):
         }
         self.assertIsNone(EM.masses(si, short))
 
+    def test_degenerate_edge_follows_the_outer_band(self):
+        # Heavy (0.6) and light (0.2) holes touch at Gamma: whichever band the
+        # gap search names, the upper one (heavy hole) is followed.
+        alat = 5.0
+        scale = 2 * math.pi / alat
+        kpoints = [[(i - 5) * 0.01, 0, 0] for i in range(11)]
+        rows = []
+        for kx, _y, _z in kpoints:
+            light, heavy = (
+                -HBAR2 * (kx * scale) ** 2 / (2 * m) for m in (0.2, 0.6)
+            )
+            rows.append([-10.0, min(light, heavy), max(light, heavy), 3.0])
+        rows = [r[:3] + [3.0 + HBAR2 * (k[0] * scale) ** 2 / 2] for r, k in zip(rows, kpoints)]
+        base = {
+            "bands": {"kpoints": kpoints, "eigenvalues": {"none": rows}},
+            "alat_bohr": alat / 0.529177210903,
+            "nelect": 6,
+            "noncollinear": False,
+            "parameters": {"ISPIN": 1},
+        }
+        d = dict(base, fermi_energy_ev=1.0)
+        m = EM.masses(d, d["bands"])
+        self.assertEqual(m["degenerate"], {"vbm": 2, "cbm": 1})
+        for o in m["vbm"]:
+            self.assertAlmostEqual(o["mass"], 0.6, places=6)
+        for o in m["cbm"]:
+            self.assertAlmostEqual(o["mass"], 1.0, places=6)
+        # Whichever touching band the gap search names, the same one is followed.
+        self.assertEqual(EM._edge_band(rows, 5, 1, hole=True), (2, 2))
+        self.assertEqual(EM._edge_band(rows, 5, 2, hole=True), (2, 2))
+        self.assertEqual(EM._edge_band(rows, 5, 3, hole=False), (3, 1))
+
     def test_fit_needs_three_points(self):
         self.assertIsNone(EM._fit([(0, 0), (1, 1)]))
         self.assertIsNone(EM._fit([(0, 0), (0, 0), (0, 0)]))
@@ -327,6 +362,22 @@ class TestSpaceGroup(unittest.TestCase):
         with mock.patch.object(SYM, "_spglib", return_value=None):
             self.assertFalse(SYM.available())
             d = parsed("si_scf")
+            self.assertIsNone(SYM.space_group(d["atoms"], d["coords"], d["lattice"]))
+
+    def test_old_and_failing_spglib(self):
+        d = parsed("si_scf")
+        old = mock.MagicMock()  # spglib < 2.5: a dict
+        old.get_symmetry_dataset.return_value = {"number": 227, "international": "Fd-3m"}
+        with mock.patch.object(SYM, "_spglib", return_value=old):
+            sg = SYM.space_group(d["atoms"], d["coords"], d["lattice"])
+        self.assertEqual((sg["symbol"], sg["number"]), ("Fd-3m", 227))
+
+        class SpglibError(Exception):
+            pass
+
+        new = mock.MagicMock()  # spglib 3: raises
+        new.get_symmetry_dataset.side_effect = SpglibError("no symmetry")
+        with mock.patch.object(SYM, "_spglib", return_value=new):
             self.assertIsNone(SYM.space_group(d["atoms"], d["coords"], d["lattice"]))
 
     def test_bad_input(self):
