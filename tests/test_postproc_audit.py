@@ -399,5 +399,51 @@ class TestWindowErrors(unittest.TestCase):
         box.information.assert_called_once()
 
 
+@unittest.skipUnless(HAVE_SAMPLES, "no sample outputs")
+class TestFermiWindowRegressions(unittest.TestCase):
+    """Two spin Fermi energies and E_F = 0.0 eV axis labels in PDOS and Fat bands."""
+
+    def test_pdos_two_fermi_energies_marks_both_channels(self):
+        hub = hub_for("fe_scf")
+        hub.parser.data["fermi_energy_ev"] = None
+        hub.parser.data["fermi_energies_ev"] = [6.0, 5.5]
+        with gui_harness.qt_available():
+            dialog = W.PDOSDialog(hub)
+        vlines = [
+            l.get_xdata()[0]
+            for l in dialog.ax.get_lines()
+            if l.get_linestyle() == ":" and len(set(l.get_xdata())) == 1
+        ]
+        self.assertEqual(len(vlines), 2)
+        self.assertAlmostEqual(max(vlines), 0.0, places=6)
+        self.assertAlmostEqual(min(vlines), -0.5, places=6)
+        self.assertEqual(dialog.ax.get_xlabel(), "E - E_F (eV)")
+
+    def test_pdos_zero_fermi_keeps_shifted_axis_label(self):
+        hub = hub_for("fe_scf")
+        hub.parser.data["fermi_energy_ev"] = 0.0
+        hub.parser.data["fermi_energies_ev"] = None
+        with gui_harness.qt_available():
+            dialog = W.PDOSDialog(hub)
+        self.assertEqual(dialog.ax.get_xlabel(), "E - E_F (eV)")
+
+    def test_fat_bands_two_fermi_shifts_selected_spin_channel(self):
+        hub = hub_for("fe_scf")
+        hub.parser.data["fermi_energy_ev"] = None
+        hub.parser.data["fermi_energies_ev"] = [6.0, 5.5]
+        with gui_harness.qt_available():
+            dialog = W.FatBandsDialog(hub)
+            self.assertEqual(dialog.ax.get_ylabel(), "E - E_F (eV)")
+            dialog.combo_spin.setCurrentIndex(1)
+            dialog.update_plot()
+        # Spin down uses its own Fermi energy (5.5 eV) so its line stays at 0.0.
+        hlines = [
+            l.get_ydata()[0]
+            for l in dialog.ax.get_lines()
+            if l.get_linestyle() == ":" and len(set(l.get_ydata())) == 1
+        ]
+        self.assertEqual(hlines, [0.0])
+
+
 if __name__ == "__main__":
     unittest.main()

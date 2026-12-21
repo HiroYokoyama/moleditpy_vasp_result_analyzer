@@ -3,6 +3,18 @@
 Dates are those of the releases. Bugs that gave wrong results are marked
 **Wrong results**, with the versions they affected.
 
+## 0.4.1 — 2026-12-21
+
+### Fixed
+
+- **PDOS and Fat bands with two spin Fermi energies**: `PDOSDialog` now uses
+  `fermi_energies_ev` when present and marks both spin Fermi levels in their
+  channel colours; `FatBandsDialog` shifts by the selected spin channel's own
+  Fermi energy.
+- **Axis labels when E_F = 0.0 eV**: `PDOSDialog` and `FatBandsDialog` now
+  show `E - E_F (eV)` whenever "Zero at E_F" is checked, even when the Fermi
+  energy is 0.0 eV.
+
 ## 0.4.0 — 2026-12-18
 
 ### Added
