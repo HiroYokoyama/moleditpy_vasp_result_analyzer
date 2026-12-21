@@ -89,10 +89,25 @@ def hub_data(hub):
 
 def hub_fermi(hub):
     """(energy eV, source text) of the hub's run, or (None, "")."""
-    level, name = reference_level(hub_data(hub))
-    if level is None:
-        return None, ""
-    return level, f"({name} of vasprun.xml)"
+    data = hub_data(hub)
+    level, name = reference_level(data)
+    if level is not None:
+        return level, f"({name} of vasprun.xml)"
+    both = hub_fermi_spin(hub)
+    if both:
+        return (
+            max(both.values()),
+            f"(higher of spin up {both['up']:.3f} / down {both['down']:.3f} eV of vasprun.xml)",
+        )
+    return None, ""
+
+
+def hub_fermi_spin(hub):
+    """{"up", "down"} Fermi energies in eV of the hub's run, or None."""
+    both = hub_data(hub).get("fermi_energies_ev") or []
+    if len(both) == 2 and all(v is not None and math.isfinite(v) for v in both):
+        return {"up": both[0], "down": both[1]}
+    return None
 
 
 def path_ticks(
@@ -309,6 +324,7 @@ class PDOSDialog(PlotDialog):
     def build(self, data):
         self.pdos = data
         self.fermi, self.fermi_source = hub_fermi(self.hub)
+        self.fermi_spin = hub_fermi_spin(self.hub)
         self.combo_group = self.combo("Group by:", GROUPINGS, self.regroup)
         self.chk_total = self.check("Total DOS", True, self.update_plot)
         self.chk_fill = self.check("Fill", True, self.update_plot)
@@ -334,9 +350,8 @@ class PDOSDialog(PlotDialog):
         self.guarded("redrawing the plot", self._redraw)
 
     def _redraw(self):
-        shift = (
-            self.fermi if self.fermi is not None and self.chk_shift.isChecked() else 0.0
-        )
+        shifting = self.fermi is not None and self.chk_shift.isChecked()
+        shift = self.fermi if shifting else 0.0
         xs = [e - shift for e in self.pdos["energies"]]
         ax = self.ax
         ax.clear()
@@ -374,11 +389,20 @@ class PDOSDialog(PlotDialog):
         if self.pdos["spin"]:
             ax.axhline(0, color="#444444", linewidth=0.8)
         if self.fermi is not None:
-            ax.axvline(self.fermi - shift, color="#888888", linestyle=":")
+            if getattr(self, "fermi_spin", None) and self.pdos["spin"]:
+                spin_colours = {"up": "#1f4e9c", "down": "#c0392b"}
+                for channel in ("up", "down"):
+                    ax.axvline(
+                        self.fermi_spin[channel] - shift,
+                        color=spin_colours[channel],
+                        linestyle=":",
+                    )
+            else:
+                ax.axvline(self.fermi - shift, color="#888888", linestyle=":")
             # VASP's DOS grid runs far above E_F; the toolbar pans out to it.
             low = self.fermi - shift - 15
             ax.set_xlim(max(xs[0], low) if xs else low, self.fermi - shift + 10)
-        ax.set_xlabel("E - E_F (eV)" if shift else "Energy (eV)")
+        ax.set_xlabel("E - E_F (eV)" if shifting else "Energy (eV)")
         ax.set_ylabel(
             "PDOS (states/eV)" + (" (spin down below 0)" if self.pdos["spin"] else "")
         )
@@ -417,6 +441,7 @@ class FatBandsDialog(PlotDialog):
         self.proj = data
         parent = self.hub
         self.fermi, self.fermi_source = hub_fermi(parent)
+        self.fermi_spin = hub_fermi_spin(parent)
         data = hub_data(parent)
         self.ibrav = klabels.bravais_index(data)
         self.axes = klabels.axes_in_alat(data)
@@ -536,9 +561,17 @@ class FatBandsDialog(PlotDialog):
             xs = path_distances(kpoints, self.jumps)
         else:
             xs = [float(k + 1) for k in range(len(kpoints))]
-        shift = (
-            self.fermi if self.fermi is not None and self.chk_shift.isChecked() else 0.0
+        channel = (
+            "down"
+            if self.proj["spin"] and self.combo_spin.currentData() == 1
+            else "up"
         )
+        fermi_spin = getattr(self, "fermi_spin", None)
+        fermi = (
+            fermi_spin[channel] if fermi_spin and self.proj["spin"] else self.fermi
+        )
+        shifting = fermi is not None and self.chk_shift.isChecked()
+        shift = fermi if shifting else 0.0
         ax = self.ax
         ax.clear()
         n_bands = min(len(e) for e in energies) if energies else 0
@@ -595,10 +628,10 @@ class FatBandsDialog(PlotDialog):
         )
         draw_ticks(ax, ticks)
         self.combo_labels.setEnabled(self.is_path)
-        if self.fermi is not None:
-            ax.axhline(self.fermi - shift, color="#888888", linestyle=":")
-            ax.set_ylim(self.fermi - shift - 15, self.fermi - shift + 10)
-        ax.set_ylabel("E - E_F (eV)" if shift else "Energy (eV)")
+        if fermi is not None:
+            ax.axhline(fermi - shift, color="#888888", linestyle=":")
+            ax.set_ylim(fermi - shift - 15, fermi - shift + 10)
+        ax.set_ylabel("E - E_F (eV)" if shifting else "Energy (eV)")
         if not self.is_path:
             ax.set_xlabel("k point of the mesh (not a path: no lines between them)")
         elif not ticks:
