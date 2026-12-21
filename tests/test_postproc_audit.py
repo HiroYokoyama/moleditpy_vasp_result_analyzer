@@ -407,7 +407,8 @@ class TestFermiWindowRegressions(unittest.TestCase):
         hub = hub_for("fe_scf")
         hub.parser.data["fermi_energy_ev"] = None
         hub.parser.data["fermi_energies_ev"] = [6.0, 5.5]
-        dialog = W.PDOSDialog(hub)
+        with gui_harness.qt_available():
+            dialog = W.PDOSDialog(hub)
         vlines = [
             l.get_xdata()[0]
             for l in dialog.ax.get_lines()
@@ -422,17 +423,19 @@ class TestFermiWindowRegressions(unittest.TestCase):
         hub = hub_for("fe_scf")
         hub.parser.data["fermi_energy_ev"] = 0.0
         hub.parser.data["fermi_energies_ev"] = None
-        dialog = W.PDOSDialog(hub)
+        with gui_harness.qt_available():
+            dialog = W.PDOSDialog(hub)
         self.assertEqual(dialog.ax.get_xlabel(), "E - E_F (eV)")
 
     def test_fat_bands_two_fermi_shifts_selected_spin_channel(self):
         hub = hub_for("fe_scf")
         hub.parser.data["fermi_energy_ev"] = None
         hub.parser.data["fermi_energies_ev"] = [6.0, 5.5]
-        dialog = W.FatBandsDialog(hub)
-        self.assertEqual(dialog.ax.get_ylabel(), "E - E_F (eV)")
-        dialog.combo_spin.setCurrentIndex(1)
-        dialog.update_plot()
+        with gui_harness.qt_available():
+            dialog = W.FatBandsDialog(hub)
+            self.assertEqual(dialog.ax.get_ylabel(), "E - E_F (eV)")
+            dialog.combo_spin.setCurrentIndex(1)
+            dialog.update_plot()
         # Spin down uses its own Fermi energy (5.5 eV) so its line stays at 0.0.
         hlines = [
             l.get_ydata()[0]
