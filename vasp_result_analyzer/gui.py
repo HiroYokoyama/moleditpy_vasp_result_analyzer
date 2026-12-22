@@ -952,6 +952,11 @@ class VASPResultAnalyzerDialog(QDialog):
         elif self.traj_dlg is not None:
             self.traj_dlg.on_step_changed(self.traj_dlg.slider.value())
         else:
+            # So does a modes or NEB window with something in the 3D view.
+            for window in reversed(self.postproc_windows):
+                redraw = getattr(window, "redraw_3d", None)
+                if redraw is not None and redraw():
+                    return
             self.redraw_structure()
 
     @staticmethod

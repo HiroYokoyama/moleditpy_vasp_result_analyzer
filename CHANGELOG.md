@@ -39,7 +39,8 @@ The findings of a scan of the whole plugin (issue #15).
   back; closing the NEB window puts the run's structure back.
 - A cancelled or failed load keeps the open file's windows; loading a file no
   longer draws the old one once more.
-- **Attach Unit Cell** keeps the step the Optimization / MD or Forces window shows.
+- **Attach Unit Cell** keeps the step the Optimization / MD or Forces window shows,
+  the arrows or animation of the modes window, and the image of the NEB window.
 - **Forces**: opens on the final entry of MD and SCF runs; Reload from File
   closes the windows of the old data and follows the final step; the table says
   that it shows the forces on the free directions and marks fixed cell vectors;

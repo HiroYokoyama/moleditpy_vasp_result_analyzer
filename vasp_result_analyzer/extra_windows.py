@@ -462,7 +462,7 @@ class NEBDialog(PlotDialog):
 
     def __init__(self, hub, directory=None):
         self._directory = directory
-        self._shown = False  # an image is in the main 3D view
+        self._shown = None  # number of the image in the main 3D view
         super().__init__(hub, "Nudged elastic band", None)
 
     def build(self, data):
@@ -529,15 +529,22 @@ class NEBDialog(PlotDialog):
 
     def show_image(self, *_args):
         """Draw the chosen image in the 3D view."""
-        self.guarded("showing the image", self._show_image)
+        self.guarded("showing the image", self._show_image, self.spin.value())
 
-    def _show_image(self):
-        image = self.neb["images"][self.spin.value()]
+    def redraw_3d(self):
+        """Draw the image in the 3D view again; False when none is."""
+        if self._shown is None:
+            return False
+        self.guarded("showing the image", self._show_image, self._shown)
+        return True
+
+    def _show_image(self, number):
+        image = self.neb["images"][number]
         structure = image["structure"]
         if not structure:
             notify(self.hub, f"Image {image['folder']} has no POSCAR or CONTCAR")
             return
-        self._shown = True
+        self._shown = number
         if not self.hub.load_structure_3d(
             structure=(structure["atoms"], structure["coords"], structure["lattice"])
         ):
@@ -550,7 +557,7 @@ class NEBDialog(PlotDialog):
     def closeEvent(self, event):  # pylint: disable=invalid-name
         """Put the run's own structure back in the main window."""
         suppressed = getattr(self.hub, "_suppress_restore", False) is True
-        if self._shown and not suppressed:
+        if self._shown is not None and not suppressed:
             self.hub.redraw_structure()
         # accept() not super().closeEvent(): QDialog.closeEvent calls reject(),
         # which is routed back through close() and would recurse.

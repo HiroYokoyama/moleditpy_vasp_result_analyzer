@@ -991,6 +991,13 @@ class ModesDialog(PlotDialog):
             "drawing the mode in 3D", self._draw, None, self.chk_arrows.isChecked()
         )
 
+    def redraw_3d(self):
+        """Draw the mode again, unless playing (the next frame does); False when not in 3D."""
+        if not self.can_3d or not self._fitted:
+            return False
+        self.show_static()
+        return True
+
     def toggle_animation(self, on):
         if on:
             self.phase = 0

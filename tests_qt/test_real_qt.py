@@ -333,7 +333,7 @@ def test_file_new_does_not_draw_the_old_structure(host, window):
     hub = open_case(host, "sic_phonon_gamma" if window == "modes" else "si_relax")
     if window == "neb":
         assert PW.open_postproc_window(hub, "neb", directory=os.path.join(SAMPLES, "nh3_neb"))
-        hub.postproc_windows[-1]._show_image()
+        hub.postproc_windows[-1].show_image()
     elif window == "modes":
         assert PW.open_postproc_window(hub, "modes")
     else:
@@ -350,7 +350,7 @@ def test_closing_the_neb_window_puts_the_structure_back(host):
     hub = open_case(host, "si_relax")
     assert PW.open_postproc_window(hub, "neb", directory=os.path.join(SAMPLES, "nh3_neb"))
     window = hub.postproc_windows[-1]
-    window._show_image()
+    window.show_image()
     assert len(drawn(host)[1]) == 4
     window.close()
     flush()
@@ -480,7 +480,7 @@ def test_a_reload_draws_the_structure_once(host, window):
     hub = open_case(host, "si_relax")
     if window == "neb":
         assert PW.open_postproc_window(hub, "neb", directory=os.path.join(SAMPLES, "nh3_neb"))
-        hub.postproc_windows[-1]._show_image()
+        hub.postproc_windows[-1].show_image()
     else:
         getattr(hub, window)()
     flush()
@@ -489,3 +489,70 @@ def test_a_reload_draws_the_structure_once(host, window):
     flush()
     assert drawn(host) == (before + 1, xs(hub.parser.data["coords"]))
     assert hub.traj_dlg is None and hub.forces_dlg is None and not hub.postproc_windows
+
+
+@pytest.fixture
+def cell_option(host):
+    """Toggle Attach Unit Cell and put it back at the end."""
+    hubs = []
+
+    def toggle(hub):
+        hubs.append((hub, hub.attach_cell))
+        hub._toggle_attach_cell(not hub.attach_cell)
+        flush()
+
+    yield toggle
+    for hub, old in reversed(hubs):
+        hub._toggle_attach_cell(old)
+    flush()
+
+
+def test_attach_cell_keeps_the_arrows_of_the_mode(host, cell_option, monkeypatch):
+    hub = open_case(host, "sic_phonon_gamma")
+    assert PW.open_postproc_window(hub, "modes")
+    modes = hub.postproc_windows[-1]
+    flush()
+    plotter = MagicMock()
+    monkeypatch.setattr(modes, "_plotter", lambda: plotter)
+    count = drawn(host)[0]
+    cell_option(hub)
+    # The molecule is drawn once, and the arrows after it.
+    assert drawn(host)[0] == count + 1
+    assert plotter.add_mesh.call_count == len(modes.arrow_names) > 0
+    modes.close()
+    flush()
+
+
+def test_attach_cell_does_not_interrupt_a_playing_mode(host, cell_option):
+    hub = open_case(host, "sic_phonon_gamma")
+    assert PW.open_postproc_window(hub, "modes")
+    modes = hub.postproc_windows[-1]
+    modes.btn_play.setChecked(True)
+    modes.phase = modes.FRAMES // 6
+    modes._frame()
+    moved = drawn(host)[1]
+    assert moved != xs(hub.parser.data["coords"])
+    modes.timer.setInterval(60_000)  # no frame of its own during the toggle
+    cell_option(hub)
+    assert modes.timer.isActive() and drawn(host)[1] == moved
+    count = drawn(host)[0]
+    modes._frame()
+    mol = host[2].draw_molecule_3d.call_args[0][0]
+    assert drawn(host)[0] == count + 1
+    assert bool(mol.HasProp("moleditpy_cell")) == hub.attach_cell
+    modes.close()
+    flush()
+
+
+def test_attach_cell_keeps_the_neb_image(host, cell_option):
+    hub = open_case(host, "si_relax")
+    assert PW.open_postproc_window(hub, "neb", directory=os.path.join(SAMPLES, "nh3_neb"))
+    window = hub.postproc_windows[-1]
+    window.spin.setValue(3)
+    window.show_image()
+    shown = drawn(host)[1]
+    window.spin.setValue(5)  # chosen, not shown
+    cell_option(hub)
+    assert drawn(host)[1] == shown and len(shown) == 4
+    window.close()
+    flush()
