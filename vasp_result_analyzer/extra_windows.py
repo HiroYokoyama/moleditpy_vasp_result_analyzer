@@ -116,12 +116,24 @@ class VolumetricDialog(PlotDialog):  # pylint: disable=too-many-instance-attribu
 
     def _load_selected(self):
         key = self.combo_file.currentData()
+        # Nothing of the previous file stays: a file that cannot be read must
+        # not leave its grid under the new name.
+        self.vol = None
+        self.table = ([], [])
+        self.lbl_info.setText("")
+        self.combo_block.blockSignals(True)
+        self.combo_block.clear()
+        self.combo_block.blockSignals(False)
         if not key:
             self.lbl_info.setText("No volumetric file beside the vasprun.xml.")
             return
-        self.vol = self._read(key)
+        try:
+            self.vol = self._read(key)
+        except Exception as e:
+            self.lbl_info.setText(f"{self.combo_file.currentText()} could not be read: {e}")
+            self._update_plot()
+            raise
         self.combo_block.blockSignals(True)
-        self.combo_block.clear()
         for i, name in enumerate(volumetric.block_names(self.vol)):
             self.combo_block.addItem(name, i)
         self.combo_block.setCurrentIndex(0)
@@ -278,11 +290,12 @@ class VolumetricDialog(PlotDialog):  # pylint: disable=too-many-instance-attribu
 
     def export_cube(self, *_args):
         """Save the shown grid as a Gaussian cube file."""
+        name = (self.combo_file.currentText().split() or ["grid"])[0]
         self.guarded(
             "exporting the cube file",
             self._save,
             "Export cube",
-            "_" + self.combo_file.currentText().split()[0].lower(),
+            "_" + name.lower(),
             ".cube",
             "Gaussian cube (*.cube)",
             volumetric.to_cube_text,
@@ -449,6 +462,7 @@ class NEBDialog(PlotDialog):
 
     def __init__(self, hub, directory=None):
         self._directory = directory
+        self._shown = False  # an image is in the main 3D view
         super().__init__(hub, "Nudged elastic band", None)
 
     def build(self, data):
@@ -523,15 +537,24 @@ class NEBDialog(PlotDialog):
         if not structure:
             notify(self.hub, f"Image {image['folder']} has no POSCAR or CONTCAR")
             return
-        drawer = getattr(self.hub, "load_structure_3d", None)
-        if drawer is not None:
-            drawer(
-                structure=(
-                    structure["atoms"],
-                    structure["coords"],
-                    structure["lattice"],
-                )
-            )
+        self._shown = True
+        if not self.hub.load_structure_3d(
+            structure=(structure["atoms"], structure["coords"], structure["lattice"])
+        ):
+            self.hub.warn_not_drawn()
+
+    def reject(self):
+        """Route Esc through close() so closeEvent cleanup always runs."""
+        self.close()
+
+    def closeEvent(self, event):  # pylint: disable=invalid-name
+        """Put the run's own structure back in the main window."""
+        suppressed = getattr(self.hub, "_suppress_restore", False) is True
+        if self._shown and not suppressed:
+            self.hub.redraw_structure()
+        # accept() not super().closeEvent(): QDialog.closeEvent calls reject(),
+        # which is routed back through close() and would recurse.
+        event.accept()
 
 
 def image_rows(neb_result):

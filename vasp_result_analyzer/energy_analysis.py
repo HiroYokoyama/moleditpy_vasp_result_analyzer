@@ -32,14 +32,32 @@ def term_label(key):
     return f"{name} [{key}]" if name else key
 
 
+#: Terms VASP adds to the ionic step's energy, after the electronic steps.
+_IONIC_TERMS = ("Edisp", "Ionic-step energy not in the SCF terms")
+_TOTALS = ("e_fr_energy", "e_wo_entrp", "e_0_energy")
+
+
+def _ionic_part(data):
+    """What the ionic step's energy has beyond the electronic steps' (Ry), or None."""
+    for c in data.get("energy_components") or []:
+        if c["label"] in _IONIC_TERMS:
+            return c["value"]
+    return None
+
+
 def energy_rows(data):
     """[term, Ry, eV] rows; F of the ionic step is added when the terms lack it."""
     rows = []
     keys = set()
+    beyond = _ionic_part(data)
     for c in data.get("energy_components") or []:
         value = c["value"]
-        keys.add(c["label"])
-        rows.append([term_label(c["label"]), f"{value:.8f}", f"{value * RY_TO_EV:.6f}"])
+        label = term_label(c["label"])
+        if beyond is not None and c["label"] in _TOTALS:
+            label += ", SCF only"
+        else:
+            keys.add(c["label"])
+        rows.append([label, f"{value:.8f}", f"{value * RY_TO_EV:.6f}"])
     total = data.get("final_energy_ry")
     if rows and total is not None and "e_fr_energy" not in keys:
         rows.append(
@@ -49,8 +67,12 @@ def energy_rows(data):
 
 
 def sigma0_energy_ry(data):
-    """Energy(σ→0) of the last electronic step, Ry, or None when not printed."""
+    """Energy(σ→0) of the last ionic step, Ry, or None when not printed.
+
+    The electronic steps' value, with what VASP adds after them (a van der
+    Waals correction), as OUTCAR's last "energy(sigma->0)" has it.
+    """
     for c in data.get("energy_components") or []:
         if c["label"] == "e_0_energy":
-            return c["value"]
+            return c["value"] + (_ionic_part(data) or 0.0)
     return None

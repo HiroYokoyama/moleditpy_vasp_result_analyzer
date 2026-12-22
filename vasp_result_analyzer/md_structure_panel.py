@@ -102,6 +102,8 @@ class StructurePanel(QWidget):  # pylint: disable=too-many-instance-attributes
         for widget in (self.combo_kind, self.combo_a, self.combo_b):
             widget.currentIndexChanged.connect(self.update_plot)
         for widget in (self.spin_skip, self.spin_rmax, self.spin_dr):
+            # One computation per value entered, not one per key pressed.
+            widget.setKeyboardTracking(False)
             widget.valueChanged.connect(self.update_plot)
         # Computed when the tab is first shown, not when the window opens.
         self.computed = False

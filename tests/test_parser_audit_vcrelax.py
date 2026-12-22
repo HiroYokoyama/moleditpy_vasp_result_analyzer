@@ -54,11 +54,13 @@ class TestConvergenceWithoutOutcar(unittest.TestCase):
         self.assertIsNone(data["converged"])
         self.assertEqual(data["termination_status"], "Terminated normally")
 
-    def test_all_nsw_steps_under_stress_is_not_converged(self):
+    def test_all_nsw_steps_used_is_unknown_too(self):
+        """It may have converged on the very last step: the status must not deny it."""
         data = parse(cut_to_two_steps())
-        self.assertIsNot(data["converged"], True)
+        self.assertIsNone(data["converged"])
         self.assertEqual(
-            data["termination_status"], "Terminated (geometry not converged)"
+            data["termination_status"],
+            "Terminated (all NSW steps used; convergence unknown)",
         )
 
     def test_outcar_decides_when_present(self):

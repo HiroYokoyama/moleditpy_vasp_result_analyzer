@@ -19,6 +19,9 @@ import math
 
 #: Eigenvalues within this of the reference level count as at it (eV).
 _TOLERANCE = 1e-4
+#: Gaps of two spin channels closer than this are the same one (eV): the
+#: eigenvalues are printed with four decimals.
+_SPIN_TIE = 1e-3
 
 
 def _finite(value):
@@ -75,7 +78,8 @@ def _occupied_count(data, channels):
 
 def _highest(edges):
     """The edge (energy, k index, band index) of highest energy, or None."""
-    return max(edges, key=lambda e: e[0]) if edges else None
+    # Of touching bands the top one: "band 4" of silicon, not 2.
+    return max(edges, key=lambda e: (e[0], e[2])) if edges else None
 
 
 def _lowest(edges):
@@ -209,6 +213,22 @@ def _summary(channel, per_k, vbm, cbm, crossing, level):
     return out
 
 
+def _settle_spin_tie(result):
+    """Take both edges from one spin channel when the other is no better.
+
+    The channels of a non-magnetic or antiferromagnetic run are degenerate,
+    and the last printed digit alone would put the VBM in one and the CBM in
+    the other: a "spin-flip" gap that is only rounding.
+    """
+    if result["vbm"]["channel"] == result["cbm"]["channel"]:
+        return
+    own = [p for p in result["channels"].values() if p["gap"] is not None]
+    best = min(own, key=lambda p: p["gap"], default=None)
+    if best is not None and best["gap"] <= result["gap"] + _SPIN_TIE:
+        for key in ("vbm", "cbm", "gap"):
+            result[key] = best[key]
+
+
 def _overall(result):
     """The run's edges: the highest VBM and lowest CBM over every channel."""
     parts = list(result["channels"].values())
@@ -227,6 +247,7 @@ def _overall(result):
         result["metal"] = True
         return
     result["gap"] = max(0.0, result["cbm"]["energy"] - result["vbm"]["energy"])
+    _settle_spin_tie(result)
     result["spin_flip"] = result["vbm"]["channel"] != result["cbm"]["channel"]
     result["direct"] = (
         not result["spin_flip"]

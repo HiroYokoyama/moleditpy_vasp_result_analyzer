@@ -1,7 +1,7 @@
 """Plugin entry points and metadata for the VASP Result Analyzer plugin."""
 
 PLUGIN_NAME = "VASP Result Analyzer"
-PLUGIN_VERSION = "0.4.1"
+PLUGIN_VERSION = "0.4.2"
 PLUGIN_AUTHOR = "HiroYokoyama"
 PLUGIN_DESCRIPTION = (
     "Analyzer for VASP results (vasprun.xml): structure and cell, "
@@ -61,7 +61,10 @@ def _open_vasp_file(path, context):
     existing = context.get_window("analyzer")
     if existing is not None:
         try:
+            # The new file's structure is drawn next: not the old one once more.
+            existing._suppress_restore = True
             if existing.close() is False:
+                existing._suppress_restore = False
                 return False
         except (RuntimeError, AttributeError) as e:
             logging.warning("Could not close the previous analyzer window: %s", e)

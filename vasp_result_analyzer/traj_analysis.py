@@ -62,6 +62,9 @@ from .utils import (
     notify,
 )
 
+#: Hartree, in which the steps carry their energy, in eV.
+EH_TO_EV = 27.211386246
+
 try:
     from rdkit import Chem
     from rdkit.Geometry import Point3D
@@ -103,7 +106,8 @@ class TrajectoryResultDialog(QDialog):
         parent_dlg=None,
         atom_types=None,
     ):
-        super().__init__()
+        # Parented to the hub, like the other windows, for its light theme.
+        super().__init__(parent_dlg if isinstance(parent_dlg, QWidget) else None)
         self.setWindowTitle(title)
         self.resize(800, 600)
         self.base_dir = base_dir
@@ -120,7 +124,7 @@ class TrajectoryResultDialog(QDialog):
         self.output_path = output_path
         # Called on close to put the hub's final structure back in the main window.
         self.restore_structure = restore_structure
-        # The hub: parentless here, so its File > New flag is read through this.
+        # The hub: its File > New flag is read through this.
         self.parent_dlg = parent_dlg
         # Per atom, which of x, y, z may move: Selective dynamics in a POSCAR.
         self.free_axes = free_axes
@@ -528,7 +532,7 @@ class TrajectoryResultDialog(QDialog):
         elif self.current_unit == "kcal/mol":
             factor = 627.50947406
         elif self.current_unit == "eV":
-            factor = 27.211386246
+            factor = EH_TO_EV
 
         if self.show_relative:
             self.display_energies = [(e - self.min_e) * factor for e in self.energies]
@@ -701,7 +705,7 @@ class TrajectoryResultDialog(QDialog):
 
         if self.show_relative:
             self.lbl_info.setText(
-                f"Step {idx + 1}/{len(self.steps)}{coord_info} | {val:.8f} {self.current_unit} (Abs: {abs_h:.10f} Eh)"
+                f"Step {idx + 1}/{len(self.steps)}{coord_info} | {val:.8f} {self.current_unit} (Abs: {abs_h * EH_TO_EV:.8f} eV)"
             )
         else:
             self.lbl_info.setText(
@@ -816,7 +820,7 @@ class TrajectoryResultDialog(QDialog):
                 coord_txt = f"Coord: {cv:.6f}\n" if cv is not None else ""
 
                 if self.show_relative:
-                    text = f"Step {idx + 1}\n{coord_txt}{val:.8f} {self.current_unit}\n(Abs: {abs_h:.10f} Eh)"
+                    text = f"Step {idx + 1}\n{coord_txt}{val:.8f} {self.current_unit}\n(Abs: {abs_h * EH_TO_EV:.8f} eV)"
                 else:
                     text = f"Step {idx + 1}\n{coord_txt}{val:.8f} {self.current_unit}"
                 self.annot.set_text(text)

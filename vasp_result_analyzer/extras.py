@@ -17,9 +17,10 @@ KIND_TITLES = {
 
 def outcar_beside(path):
     """The OUTCAR in the folder of *path*, or ""."""
-    folder = os.path.dirname(path) if path else ""
-    outcar = os.path.join(folder, "OUTCAR") if folder else ""
-    return outcar if outcar and os.path.isfile(outcar) else ""
+    if not path:
+        return ""
+    outcar = os.path.join(os.path.dirname(os.path.abspath(path)), "OUTCAR")
+    return outcar if os.path.isfile(outcar) else ""
 
 
 def available(path):

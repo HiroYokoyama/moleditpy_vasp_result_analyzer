@@ -907,8 +907,13 @@ class VASPParser:
             and steps >= nsw
             and not data["converged"]
         ):
-            # All NSW ionic steps used without reaching EDIFFG.
-            data["termination_status"] = "Terminated (geometry not converged)"
+            # All NSW ionic steps used without reaching EDIFFG, or without a
+            # way to tell (a cell relaxation with no OUTCAR beside it).
+            data["termination_status"] = (
+                "Terminated (geometry not converged)"
+                if data["converged"] is False
+                else "Terminated (all NSW steps used; convergence unknown)"
+            )
 
     def _ediffg_reached(self):
         """VASP's own test of EDIFFG on the last ionic step: True, False or None (unknown).
@@ -947,8 +952,12 @@ class VASPParser:
         self._outcar_reached = False
         if self.root is None or not self.filename:
             return
-        folder = os.path.dirname(os.path.abspath(self.filename))
-        outcar = _read_beside(folder, "OUTCAR", head_and_tail=True)
+        folder, name = os.path.split(os.path.abspath(self.filename))
+        # custodian's copies go together: vasprun.xml.relax1 with OUTCAR.relax1.
+        suffix = name.partition(".xml")[2]
+        outcar = (suffix and _read_beside(folder, "OUTCAR" + suffix, head_and_tail=True)) or (
+            _read_beside(folder, "OUTCAR", head_and_tail=True)
+        )
         if outcar and self._same_run(outcar):
             self.data["outcar_read"] = True
             self._outcar_reached = "reached required accuracy" in outcar
@@ -957,7 +966,9 @@ class VASPParser:
             if message:
                 self.data["error"] = {"routine": "VASP", "code": None, "message": message}
             self._site_moments(outcar)
-        oszicar = _read_beside(folder, "OSZICAR")
+        oszicar = (suffix and _read_beside(folder, "OSZICAR" + suffix)) or (
+            _read_beside(folder, "OSZICAR")
+        )
         if oszicar:
             self._read_oszicar(oszicar)
 

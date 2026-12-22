@@ -16,6 +16,7 @@ from collections import Counter
 from . import PLUGIN_VERSION
 from .bandgap import band_gap, gap_kind
 from .detect import read_vasp_text, vasprun_for
+from .geometry import _inverse, _matmul_row
 from .parser import VASPParser
 from .results import cell_parameters
 
@@ -196,17 +197,13 @@ def summary_lines(path, data):
         if e_ev is None:
             e_ev = e_ry * _RY_TO_EV
         note = " non-self-consistent, not a total energy" if data.get("non_self_consistent") else ""
-        lines.append(f"Energy:      {e_ev:.6f} eV ({e_ry:.8f} Ry){note}")
-
-    opt_e = data.get("optimized_energy_ry")
-    if opt_e is not None:
-        qty = data.get("optimized_quantity") or "energy"
-        lines.append(f"Final {qty}: {opt_e:.8f} Ry")
+        lines.append(f"Energy:      {e_ev:.6f} eV{note}")
 
     _append_electronic_lines(lines, data)
 
     if data.get("total_force_ev_a") is not None:
-        lines.append(f"Total force: {data['total_force_ev_a']:.6f} eV/A")
+        # Every atom's full force, the fixed ones' too: no measure of convergence.
+        lines.append(f"Force norm:  {data['total_force_ev_a']:.6f} eV/A (all atoms)")
     if data.get("pressure_kbar") is not None:
         lines.append(f"Pressure:    {data['pressure_kbar']:.2f} kbar")
 
@@ -378,6 +375,36 @@ def _step_comment(step, index):
     return "  ".join(parts)
 
 
+def _fractional(coords, lattice):
+    """*coords* as fractions of the cell vectors; unchanged without a cell."""
+    inverse = _inverse(lattice) if lattice and len(lattice) == 3 else None
+    return [_matmul_row(xyz, inverse) for xyz in coords] if inverse else coords
+
+
+def _same_positions(a, b):
+    """Whether two lists of fractional coordinates differ by whole cells only."""
+    shifts = [p - q for u, v in zip(a, b) for p, q in zip(u, v)]
+    return len(a) == len(b) and all(abs(d - round(d)) < 1e-6 for d in shifts)
+
+
+def _energy_is_of(data):
+    """Whether the run's energy is that of the final structure *data* shows.
+
+    An MD run, or a relaxation out of steps, ends with positions moved once
+    more, which VASP never computed. Positions folded back into the cell are
+    the same structure.
+    """
+    steps = [s for s in data.get("scan_steps") or [] if s.get("coords")]
+    if not steps:
+        return True
+    final = _fractional(data["coords"], data.get("lattice"))
+    return any(
+        step.get("energy_ry") == data["final_energy_ry"]
+        and _same_positions(final, _fractional(step["coords"], step.get("lattice")))
+        for step in steps
+    )
+
+
 def _xyz_command(args):
     data, status, read = _load(args.file)
     if data is None:
@@ -398,7 +425,10 @@ def _xyz_command(args):
             return 1
         comment = name
         if data.get("final_energy_ry") is not None:
-            comment += f"  E = {data['final_energy_ry'] * _RY_TO_EV:.6f} eV"
+            if _energy_is_of(data):
+                comment += f"  E = {data['final_energy_ry'] * _RY_TO_EV:.6f} eV"
+            else:
+                comment += "  final positions, after the last computed step (no energy)"
         frames = [xyz_frame(data["atoms"], data["coords"], comment)]
     return _write(args, "\n".join(frames))
 

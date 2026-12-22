@@ -3,6 +3,52 @@
 Dates are those of the releases. Bugs that gave wrong results are marked
 **Wrong results**, with the versions they affected.
 
+## 0.4.2 — 2026-12-23
+
+The findings of a scan of the whole plugin (issue #15).
+
+### Wrong results
+
+- **Projected DOS of a run with KPOINTS_OPT** (0.4.1 and earlier): the DOS of
+  the KPOINTS_OPT points, often a band path, was shown instead of the SCF
+  mesh's.
+- **Energy (σ→0) with a van der Waals correction** (IVDW; 0.4.1 and earlier):
+  the dispersion energy was missing. The Energy Terms tab marks the electronic
+  steps' totals "SCF only" beside the ionic step's TOTEN.
+- **Fat bands of a non-SCF band run** (ICHARG >= 10; 0.4.1 and earlier): zeroed
+  at that run's own E-fermi and labelled E - E_F. They now have the zero of
+  the Bands window, named on the axis.
+- **Volumetric data** (0.4.1 and 0.4.0): after a file that could not be read,
+  the previous grid was drawn and exported under its name.
+- **Band gap of a run with degenerate spin channels** (0.4.1 and earlier): the
+  last printed digit could make it "spin-flip".
+- **`xyz` on the command line** (0.4.1 and earlier): the last step's energy was
+  written on an MD run's final positions, which VASP never computed.
+
+### Fixed
+
+- A cell relaxation that used all NSW steps, with no OUTCAR to tell, is
+  "convergence unknown" and no longer "geometry not converged".
+- The VBM row names the top one of touching bands (band 4 of silicon, not 2).
+- `vasprun.xml.relax1` is read with its own `OUTCAR.relax1` and
+  `OSZICAR.relax1`, and listed by Select from Directory and the Open dialog.
+- The OUTCAR beside a `vasprun.xml` given without a folder is found.
+- **File > New** with a modes window open no longer brings the old structure
+  back; closing the NEB window puts the run's structure back.
+- A cancelled or failed load keeps the open file's windows; loading a file no
+  longer draws the old one once more.
+- **Attach Unit Cell** keeps the step the Optimization / MD or Forces window shows.
+- **Forces**: opens on the final entry of MD and SCF runs; Reload from File
+  closes the windows of the old data and follows the final step; the table says
+  that it shows the forces on the free directions and marks fixed cell vectors;
+  the threshold is labelled on the axis of the graph, and a closed graph stays
+  closed.
+- **Optimization / MD**: the absolute energy is in eV, the window has the light
+  theme of the others, and the RDF / MSD tab computes once per value entered.
+- "Export cube..." without a file does nothing instead of raising an error.
+- Command line: energies in eV only, and "Force norm (all atoms)" instead of
+  "Total force".
+
 ## 0.4.1 — 2026-12-21
 
 ### Fixed
