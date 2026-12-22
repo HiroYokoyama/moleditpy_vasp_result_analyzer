@@ -32,7 +32,9 @@ The findings of a scan of the whole plugin (issue #15).
 - The VBM row names the top one of touching bands (band 4 of silicon, not 2).
 - `vasprun.xml.relax1` is read with its own `OUTCAR.relax1` and
   `OSZICAR.relax1`, and listed by Select from Directory and the Open dialog.
-- The OUTCAR beside a `vasprun.xml` given without a folder is found.
+- The OUTCAR beside a `vasprun.xml` given without a folder is found. The
+  elastic constants offered for `vasprun.xml.relax1` are those of
+  `OUTCAR.relax1`, not of the later run's `OUTCAR`.
 - **File > New** with a modes window open no longer brings the old structure
   back; closing the NEB window puts the run's structure back.
 - A cancelled or failed load keeps the open file's windows; loading a file no
@@ -48,6 +50,9 @@ The findings of a scan of the whole plugin (issue #15).
 - "Export cube..." without a file does nothing instead of raising an error.
 - Command line: energies in eV only, and "Force norm (all atoms)" instead of
   "Total force".
+- Windows: a folder named like an `.xml` file is passed on without an error
+  message, and piping the command line's output into a program that stops
+  reading early gives no traceback.
 
 ## 0.4.1 — 2026-12-21
 

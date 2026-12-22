@@ -7,6 +7,7 @@ No QApplication is created.
 """
 
 import argparse
+import errno
 import json
 import math
 import os
@@ -473,7 +474,13 @@ def main(argv=None):
         return 2
     try:
         return commands[args.command](args)
-    except BrokenPipeError:
+    except OSError as error:
+        # Windows reports a closed pipe as EINVAL.
+        closed_pipe = isinstance(error, BrokenPipeError) or (
+            os.name == "nt" and error.errno == errno.EINVAL
+        )
+        if not closed_pipe:
+            raise
         # The reader (head, less) quit early; keep the exit-time flush from failing too.
         try:
             stdout = sys.stdout.fileno()

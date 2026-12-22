@@ -17,6 +17,7 @@ PLUGIN_OPTIONAL_DEPENDENCIES = []
 PLUGIN_LICENSE = "LGPL-3.0-or-later"
 
 import logging
+import os
 
 try:
     from PySide6.QtWidgets import QApplication, QMessageBox
@@ -164,10 +165,11 @@ def initialize(context):
         raise ValueError(f"{path} was not opened: {reason}")
 
     def open_vasp_file(path):
+        # Windows raises PermissionError, not IsADirectoryError, for one.
+        if os.path.isdir(path):
+            return not_opened(path, "it is a directory")
         try:
             ours = is_vasp_output(path)
-        except IsADirectoryError:
-            return not_opened(path, "it is a directory")
         except OSError as e:
             logging.error("Reading %s failed: %s", path, e)
             QMessageBox.critical(
