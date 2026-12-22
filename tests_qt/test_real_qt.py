@@ -40,6 +40,7 @@ pytest.importorskip("PIL")
 
 import shiboken6
 from PySide6.QtCore import QEvent, Qt, QTimer
+from PySide6.QtGui import QColor, QPalette
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import (
     QApplication,
@@ -309,3 +310,182 @@ def test_file_new_closes_the_analyzer(host):
     V._on_document_reset(host[2])
     flush()
     assert not shiboken6.isValid(hub) or not hub.isVisible()
+
+
+def drawn(host):
+    """How often the 3D view was drawn, and the x of the last structure's atoms."""
+    calls = host[2].draw_molecule_3d.call_args_list
+    mol = calls[-1][0][0] if calls else None
+    if mol is None:
+        return len(calls), None
+    conf = mol.GetConformer()
+    return len(calls), [
+        round(conf.GetAtomPosition(i).x, 6) for i in range(mol.GetNumAtoms())
+    ]
+
+
+def xs(structure_coords):
+    return [round(row[0], 6) for row in structure_coords]
+
+
+@pytest.mark.parametrize("window", ["modes", "neb", "show_trajectory", "show_forces"])
+def test_file_new_does_not_draw_the_old_structure(host, window):
+    hub = open_case(host, "sic_phonon_gamma" if window == "modes" else "si_relax")
+    if window == "neb":
+        assert PW.open_postproc_window(hub, "neb", directory=os.path.join(SAMPLES, "nh3_neb"))
+        hub.postproc_windows[-1]._show_image()
+    elif window == "modes":
+        assert PW.open_postproc_window(hub, "modes")
+    else:
+        getattr(hub, window)()
+    flush()
+    before = drawn(host)[0]
+    V._on_document_reset(host[2])
+    flush()
+    assert drawn(host)[0] == before
+    assert host[3].get("analyzer") is None
+
+
+def test_closing_the_neb_window_puts_the_structure_back(host):
+    hub = open_case(host, "si_relax")
+    assert PW.open_postproc_window(hub, "neb", directory=os.path.join(SAMPLES, "nh3_neb"))
+    window = hub.postproc_windows[-1]
+    window._show_image()
+    assert len(drawn(host)[1]) == 4
+    window.close()
+    flush()
+    assert drawn(host)[1] == xs(hub.parser.data["coords"])
+
+
+def test_the_threshold_graph_stays_closed_on_reload(host):
+    hub = open_case(host, "si_relax")
+    hub.show_scf_trace()
+    hub.show_forces()
+    flush()
+    forces = hub.forces_dlg
+    forces.show_convergence_graph()
+    graph = forces.graph_dlg
+    flush()
+    forces.reload_data()
+    flush()
+    assert shiboken6.isValid(forces) and forces.isVisible()
+    assert hub.scf_dlg is None
+    assert not shiboken6.isValid(graph) and forces.graph_dlg.isVisible()
+    forces.graph_dlg.close()
+    flush()
+    assert forces.graph_dlg is None
+    forces.reload_data()
+    flush()
+    assert forces.graph_dlg is None
+    assert forces.traj_slider.value() == len(hub.parser.data["scan_steps"])
+
+
+@pytest.mark.parametrize("window", ["show_trajectory", "show_forces"])
+def test_attach_cell_keeps_the_step_shown(host, window):
+    hub = open_case(host, "si_md")
+    getattr(hub, window)()
+    flush()
+    dlg = hub.traj_dlg or hub.forces_dlg
+    slider = dlg.slider if hub.traj_dlg else dlg.traj_slider
+    slider.setValue(5)
+    flush()
+    step = drawn(host)[1]
+    assert step != xs(hub.parser.data["coords"])
+    old = hub.attach_cell
+    try:
+        for state in (not old, old):
+            count = drawn(host)[0]
+            hub._toggle_attach_cell(state)
+            flush()
+            assert drawn(host)[0] > count and drawn(host)[1] == step
+            assert slider.value() == 5
+    finally:
+        hub._toggle_attach_cell(old)
+    dlg.close()
+    flush()
+    hub._toggle_attach_cell(old)
+    assert drawn(host)[1] == xs(hub.parser.data["coords"])
+
+
+def test_an_unreadable_grid_shows_nothing(host, tmp_path):
+    import gzip
+    import shutil
+
+    folder = tmp_path / "run"
+    shutil.copytree(os.path.join(SAMPLES, "si_scf"), folder)
+    with gzip.open(os.path.join(SAMPLES, "si_elf", "CHGCAR.gz")) as f:
+        (folder / "CHGCAR").write_bytes(f.read())
+    (folder / "LOCPOT").write_text("cut short\n")
+    boxes = host[4]
+    assert V._open_vasp_file(str(folder / "vasprun.xml"), host[2])
+    hub = host[3]["analyzer"]
+    boxes.clear()
+    assert PW.open_postproc_window(hub, "volumetric")
+    window = hub.postproc_windows[-1]
+    assert window.vol is not None and window.figure.axes and not boxes
+    window.combo_file.setCurrentIndex(window.combo_file.findText("LOCPOT"))
+    flush()
+    assert window.vol is None and window.combo_block.count() == 0
+    assert "could not be read" in window.lbl_info.text()
+    assert not any(ax.lines for ax in window.figure.axes)
+    window.combo_file.setCurrentIndex(window.combo_file.findText("CHGCAR"))
+    flush()
+    assert window.vol is not None and any(ax.lines for ax in window.figure.axes)
+    window.close()
+    flush()
+
+
+def test_the_md_window_has_the_light_theme_of_the_others(host):
+    app = host[0]
+    old = app.palette()
+    app.setPalette(QPalette(QColor("#202020")))
+    try:
+        hub = open_case(host, "si_md")
+        hub.show_trajectory()
+        hub.show_scf_trace()
+        flush()
+        colours = [
+            w.grab().toImage().pixelColor(3, 3).lightness()
+            for w in (hub, hub.scf_dlg, hub.traj_dlg)
+        ]
+        assert min(colours) > 200, colours
+    finally:
+        app.setPalette(old)
+
+
+def test_a_load_that_fails_keeps_the_windows(host, monkeypatch):
+    from vasp_result_analyzer import gui
+
+    hub = open_case(host, "si_md")
+    hub.show_trajectory()
+    flush()
+    before = drawn(host)[0]
+    monkeypatch.setattr(gui, "load_vasp_parser", lambda *_a: None)
+    hub.load_file(sample("si_scf"))
+    flush()
+    assert hub.traj_dlg.isVisible() and hub.file_path == sample("si_md")
+
+    def broken(*_args):
+        raise ValueError("broken")
+
+    monkeypatch.setattr(gui, "load_vasp_parser", broken)
+    hub.load_file(sample("si_scf"))
+    flush()
+    assert hub.traj_dlg.isVisible() and hub.file_path == sample("si_md")
+    assert drawn(host)[0] == before
+
+
+@pytest.mark.parametrize("window", ["show_trajectory", "show_forces", "neb"])
+def test_a_reload_draws_the_structure_once(host, window):
+    hub = open_case(host, "si_relax")
+    if window == "neb":
+        assert PW.open_postproc_window(hub, "neb", directory=os.path.join(SAMPLES, "nh3_neb"))
+        hub.postproc_windows[-1]._show_image()
+    else:
+        getattr(hub, window)()
+    flush()
+    before = drawn(host)[0]
+    hub.reload_file()
+    flush()
+    assert drawn(host) == (before + 1, xs(hub.parser.data["coords"]))
+    assert hub.traj_dlg is None and hub.forces_dlg is None and not hub.postproc_windows
