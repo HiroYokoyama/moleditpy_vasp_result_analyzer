@@ -1,0 +1,1890 @@
+ vasp.6.5.1 10Mar25 (build Jul 17 2026 19:19:58) complex                        
+  
+ executed on             LinuxIFC date 2026.12.23  06:22:40
+ running    4 mpi-ranks, on    1 nodes
+ distrk:  each k-point on    4 cores,    1 groups
+ distr:  one band on NCORE=   1 cores,    4 groups
+
+
+--------------------------------------------------------------------------------------------------------
+
+
+ INCAR:
+   SYSTEM = Si8 MLFF run, ML_OUTBLOCK 5
+   PREC = Normal
+   ENCUT = 300
+   ISMEAR = 0
+   SIGMA = 0.05
+   EDIFF = 1E-5
+   ISYM = 0
+   IBRION = 0
+   NSW = 100
+   POTIM = 2
+   TEBEG = 300
+   MDALGO = 2
+   SMASS = 0
+   RANDOM_SEED = 12345 0 0
+   LWAVE = .FALSE.
+   LCHARG = .FALSE.
+   ML_LMLFF = .TRUE.
+   ML_MODE = run
+   ML_OUTBLOCK = 5
+   ISIF = 2
+
+ POTCAR:    PAW_PBE Si 05Jan2001                  
+ POTCAR:    PAW_PBE Si 05Jan2001                  
+   POTCAR_HEADER_REMOVED
+ 
+   number of l-projection  operators is LMAX  =           4
+   number of lm-projection operators is LMMAX =           8
+ 
+  PAW_PBE Si 05Jan2001                  :
+ energy of atom  1       EATOM= -103.0669
+ kinetic energy error for atom=-1285.4608 (will be added to EATOM!!)
+ 
+ 
+ POSCAR: Si diamond conventional
+  positions in direct lattice
+  No initial velocities read in
+
+
+
+  MD-specific parameters
+                MDALGO =   2
+                 CNEXP =     9.000   14.000
+ exchange-correlation table for PE
+   RHO(1)=    0.500       N(1)  =     2000
+   RHO(2)=  100.500       N(2)  =     4000
+ 
+
+
+--------------------------------------------------------------------------------------------------------
+
+
+ ion  position               nearest neighbor table
+   1  0.000  0.000  0.000-   2 2.35   4 2.35   6 2.35   8 2.35
+   2  0.250  0.250  0.250-   1 2.35   3 2.35   5 2.35   7 2.35
+   3  0.000  0.500  0.500-   2 2.35   4 2.35   6 2.35   8 2.35
+   4  0.250  0.750  0.750-   1 2.35   3 2.35   5 2.35   7 2.35
+   5  0.500  0.000  0.500-   2 2.35   4 2.35   6 2.35   8 2.35
+   6  0.750  0.250  0.750-   1 2.35   3 2.35   5 2.35   7 2.35
+   7  0.500  0.500  0.000-   2 2.35   4 2.35   6 2.35   8 2.35
+   8  0.750  0.750  0.250-   1 2.35   3 2.35   5 2.35   7 2.35
+ 
+
+IMPORTANT INFORMATION: All symmetrisations will be switched off!
+NOSYMM: (Re-)initialisation of all symmetry stuff for point group C_1.
+
+
+----------------------------------------------------------------------------------------
+
+                                     Primitive cell                                     
+
+  volume of cell :     160.1030
+
+  direct lattice vectors                    reciprocal lattice vectors
+     5.430000000  0.000000000  0.000000000     0.184162063  0.000000000  0.000000000
+     0.000000000  5.430000000  0.000000000     0.000000000  0.184162063  0.000000000
+     0.000000000  0.000000000  5.430000000     0.000000000  0.000000000  0.184162063
+
+  length of vectors
+     5.430000000  5.430000000  5.430000000     0.184162063  0.184162063  0.184162063
+
+  position of ions in fractional coordinates (direct lattice)
+     0.000000000  0.000000000  0.000000000
+     0.250000000  0.250000000  0.250000000
+     0.000000000  0.500000000  0.500000000
+     0.250000000  0.750000000  0.750000000
+     0.500000000  0.000000000  0.500000000
+     0.750000000  0.250000000  0.750000000
+     0.500000000  0.500000000  0.000000000
+     0.750000000  0.750000000  0.250000000
+
+  ion indices of the primitive-cell ions
+   primitive index   ion index
+                 1           1
+                 2           2
+                 3           3
+                 4           4
+                 5           5
+                 6           6
+                 7           7
+                 8           8
+
+----------------------------------------------------------------------------------------
+
+ 
+ 
+ KPOINTS: Gamma mesh                              
+
+Automatic generation of k-mesh.
+ Grid dimensions read from file:
+ generate k-points for:    2    2    2
+
+ Generating k-lattice:
+
+  Cartesian coordinates                     Fractional coordinates (reciprocal lattice)
+     0.092081031  0.000000000  0.000000000     0.500000000  0.000000000  0.000000000
+     0.000000000  0.092081031  0.000000000     0.000000000  0.500000000  0.000000000
+     0.000000000  0.000000000  0.092081031     0.000000000  0.000000000  0.500000000
+
+  Length of vectors
+     0.092081031  0.092081031  0.092081031
+
+  Shift w.r.t. Gamma in fractional coordinates (k-lattice)
+     0.000000000  0.000000000  0.000000000
+
+ 
+ Subroutine IBZKPT returns following result:
+ ===========================================
+ 
+ Found      8 irreducible k-points:
+ 
+ Following reciprocal coordinates:
+            Coordinates               Weight
+  0.000000  0.000000  0.000000      1.000000
+  0.500000  0.000000  0.000000      1.000000
+  0.000000  0.500000  0.000000      1.000000
+  0.000000  0.000000  0.500000      1.000000
+  0.500000  0.500000  0.000000      1.000000
+  0.000000  0.500000  0.500000      1.000000
+  0.500000  0.000000  0.500000      1.000000
+  0.500000  0.500000  0.500000      1.000000
+ 
+ Following cartesian coordinates:
+            Coordinates               Weight
+  0.000000  0.000000  0.000000      1.000000
+  0.500000  0.000000  0.000000      1.000000
+  0.000000  0.500000  0.000000      1.000000
+  0.000000  0.000000  0.500000      1.000000
+  0.500000  0.500000  0.000000      1.000000
+  0.000000  0.500000  0.500000      1.000000
+  0.500000  0.000000  0.500000      1.000000
+  0.500000  0.500000  0.500000      1.000000
+ 
+
+
+--------------------------------------------------------------------------------------------------------
+
+
+
+
+ Dimension of arrays:
+   k-points           NKPTS =      8   k-points in BZ     NKDIM =      8   number of bands    NBANDS=     24
+   number of dos      NEDOS =    301   number of ions     NIONS =      8
+   non local maximal  LDIM  =      4   non local SUM 2l+1 LMDIM =      8
+   total plane-waves  NPLWV =      8
+   max r-space proj   IRMAX =      1   max aug-charges    IRDMAX=    200
+   dimension x,y,z NGX =     2 NGY =    2 NGZ =    2
+   dimension x,y,z NGXF=     2 NGYF=    2 NGZF=    2
+   support grid    NGXF=     2 NGYF=    2 NGZF=    2
+   ions per type =               8
+   NGX,Y,Z   is equivalent  to a cutoff of   0.61,  0.61,  0.61 a.u.
+   NGXF,Y,Z  is equivalent  to a cutoff of   0.61,  0.61,  0.61 a.u.
+
+ SYSTEM =  Si8 MLFF run, ML_OUTBLOCK 5             
+ POSCAR =  Si diamond conventional                 
+
+ Startparameter for this run:
+   NWRITE =      2    write-flag & timer
+   PREC   = normal    normal or accurate (medium, high low for compatibility)
+   ISTART =      0    job   : 0-new  1-cont  2-samecut
+   ICHARG =      2    charge: 1-file 2-atom 10-const
+   ISPIN  =      1    spin polarized calculation?
+   LNONCOLLINEAR =      F non collinear calculations
+   LSORBIT =      F    spin-orbit coupling
+   INIWAV =      1    electr: 0-lowe 1-rand  2-diag
+   LASPH  =      F    aspherical Exc in radial PAW
+ Electronic Relaxation 1
+   ENCUT  =    1.0 eV   0.07 Ry    0.27 a.u.   0.44  0.44  0.44*2*pi/ulx,y,z
+   ENINI  =    1.0     initial cutoff
+   ENAUG  =  322.1 eV  augmentation charge cutoff
+   NELM   =     60;   NELMIN=  2; NELMDL= -5     # of ELM steps 
+   EDIFF  = 0.1E-04   stopping-criterion for ELM
+   LREAL  =      F    real-space projection
+   NLSPLINE    = F    spline interpolate recip. space projectors
+   LCOMPAT=      F    compatible to vasp.4.4
+   GGA_COMPAT  = T    GGA compatible to vasp.4.4-vasp.4.6
+   LMAXPAW     = -100 max onsite density
+   LMAXMIX     =    2 max onsite mixed and CHGCAR
+   VOSKOWN=      0    Vosko Wilk Nusair interpolation
+   ROPT   =    0.00000
+ Ionic relaxation
+   EDIFFG = 0.1E-03   stopping-criterion for IOM
+   NSW    =    100    number of steps for IOM
+   NBLOCK =      5;   KBLOCK =      1    inner block; outer block 
+   IBRION =      0    ionic relax: 0-MD 1-quasi-New 2-CG
+   NFREE  =      0    steps in history (QN), initial steepest desc. (CG)
+   ISIF   =      2    stress and relaxation
+   IWAVPR =     11    prediction:  0-non 1-charg 2-wave 3-comb
+   ISYM   =      0    0-nonsym 1-usesym 2-fastsym
+   LCORR  =      T    Harris-Foulkes like correction to forces
+
+   POTIM  = 2.0000    time-step for ionic-motion
+   TEIN   =  300.0    initial temperature
+   TEBEG  =  300.0;   TEEND  = 300.0 temperature during run
+   SMASS  =   0.06    Nose mass-parameter (am)
+   estimated Nose-frequenzy (Omega)   =  0.79E+14 period in steps = 0.40E+02 mass=   0.129E-28a.u.
+   SCALEE = 1.0000    scale energy and forces
+   NPACO  =    256;   APACO  = 10.0  distance and # of slots for P.C.
+   PSTRESS=    0.0 pullay stress
+
+  Mass of Ions in am
+   POMASS =  28.09
+  Ionic Valenz
+   ZVAL   =   4.00
+  Atomic Wigner-Seitz radii
+   RWIGS  =  -1.00
+  virtual crystal weights 
+   VCA    =   1.00
+   NELECT =      32.0000    total number of electrons
+   NUPDOWN=      -1.0000    fix difference up-down
+
+ DOS related values:
+   EMIN   =  10.00;   EMAX   =-10.00  energy-range for DOS
+   EFERMI =   0.00;   METHOD = LEGACY      
+   ISMEAR =     0;   SIGMA  =   0.05  broadening in eV -4-tet -1-fermi 0-gaus
+   EFERMI_NEDOS =   21; number of points for ismear=-14 and -15
+
+ Electronic relaxation 2 (details)
+   IALGO  =     38    algorithm
+   LDIAG  =      T    sub-space diagonalisation (order eigenvalues)
+   LSUBROT=      F    optimize rotation matrix (better conditioning)
+   LROBUST=      F    robust break criterion during scf (extrapolated energy error)
+   ISEARCH=      0    line search for conjugate gradient (0, 1=use gradient)
+   TURBO    =      0    0=normal 1=particle mesh
+   IRESTART =      0    0=no restart 2=restart with 2 vectors
+   NREBOOT  =      0    no. of reboots
+   NMIN     =      0    reboot dimension
+   EREF     =   0.00    reference energy to select bands
+   IMIX   =      4    mixing-type and parameters
+     AMIX     =   0.40;   BMIX     =  1.00
+     AMIX_MAG =   1.60;   BMIX_MAG =  1.00
+     AMIN     =   0.10
+     WC   =   100.;   INIMIX=   1;  MIXPRE=   1;  MAXMIX= -45
+
+ Intra band minimization:
+   WEIMIN = 0.0010     energy-eigenvalue tresh-hold
+   EBREAK =  0.10E-06  absolut break condition
+   DEPER  =   0.30     relativ break condition  
+
+   TIME   =   0.40     timestep for ELM
+
+  volume/ion in A,a.u.               =      20.01       135.05
+  Fermi-wavevector in a.u.,A,eV,Ry     =   0.957176  1.808800 12.465458  0.916185
+  Thomas-Fermi vector in A             =   2.086170
+ 
+ Write flags
+   LWAVE        =      F    write WAVECAR
+   LDOWNSAMPLE  =      F    k-point downsampling of WAVECAR
+   LCHARG       =      F    write CHGCAR
+   LVTOT        =      F    write LOCPOT, total local potential
+   LVHAR        =      F    write LOCPOT, Hartree potential only
+   WRT_POTENTIAL= false  ! write potential to hdf5 file
+   LELF         =      F    write electronic localiz. function (ELF)
+   LORBIT       =      0    0 simple, 1 ext, 2 COOP (PROOUT), +10 PAW based schemes
+
+
+ Python interface
+   PLUGINS active      =      F    recompile with -DPLUGINS to activate
+ 
+ Dipole corrections
+   LMONO      =      F    monopole corrections only (constant potential shift)
+   LDIPOL     =      F    correct potential (dipole corrections)
+   IDIPOL     =      0    1-x, 2-y, 3-z, 4-all directions 
+   EPSILON    =  1.0000000 bulk dielectric constant
+   LVACPOTAV  =      F  vacuum potentials using an averaging scheme for the charge density
+   VACPOTFLAT =  0.1000000 required flatness to determine vacuum potential
+ 
+Coulomb truncation method
+  LTRUNCATE          =      F  Coulomb kernel truncation to be used
+
+ 
+ Exchange correlation treatment:
+   GGA     = PE    functional components
+   XC_C    = 1    coefficients multiplying the functional components
+   LIBXC   =     F    Libxc                    
+   VOSKOWN =     0    Vosko Wilk Nusair interpolation
+   LHFCALC =     F    Hartree Fock is set to
+   LHFONE  =     F    Hartree Fock one center treatment
+   AEXX    =    0.0000 exact exchange contribution
+
+ Parameters of functionals:
+   PE:
+     No parameter
+ 
+ Van der Waals corrections
+   IVDW    =     0    specifies the selected vdW correction
+
+ Linear response parameters
+   LEPSILON=     F    determine dielectric tensor
+   LRPA    =     F    only Hartree local field effects (RPA)
+   LNABLA  =     F    use nabla operator in PAW spheres
+   LVEL    =     F    velocity operator in full k-point grid
+   CSHIFT  =0.1000    complex shift for real part using Kramers Kronig
+   OMEGAMAX=  -1.0    maximum frequency
+   DEG_THRESHOLD= 0.2000000E-02 threshold for treating states as degnerate
+   RTIME   =   -0.100 relaxation time in fs
+  (WPLASMAI=    0.000 imaginary part of plasma frequency in eV, 0.658/RTIME)
+   DFIELD  = 0.0000000 0.0000000 0.0000000 field for delta impulse in time
+ 
+  Optional k-point grid parameters
+   LKPOINTS_OPT  =     F    use optional k-point grid
+   KPOINTS_OPT_MODE=     1    mode for optional k-point grid
+ 
+ Orbital magnetization related:
+   ORBITALMAG=     F  switch on orbital magnetization
+   LCHIMAG   =     F  perturbation theory with respect to B field
+   DQ        =  0.001000  dq finite difference perturbation B field
+   LLRAUG    =     F  two centre corrections for induced B field
+   LBONE     =     F  B-component reconstruction in AE one-centre
+   LVGVCALC  =     T  calculate vGv susceptibility
+   LVGVAPPL  =     F  apply vGv susceptibility instead of pGv for G=0
+
+ Random number generation:
+   RANDOM_GENERATOR = DEFAULT
+   PCG_SEED         = not used
+
+
+--------------------------------------------------------------------------------------------------------
+
+
+ molecular dynamics for ions
+   using nose mass (canonical ensemble)
+ charge density and potential will be updated during run
+ non-spin polarized calculation
+ Variant of blocked Davidson
+ Davidson routine will perform the subspace rotation
+ perform sub-space diagonalisation
+    after iterative eigenvector-optimisation
+ modified Broyden-mixing scheme, WC =      100.0
+ initial mixing is a Kerker type mixing with AMIX =  0.4000 and BMIX =      1.0000
+ Hartree-type preconditioning will be used
+ using additional bands            8
+ reciprocal scheme for non local part
+ use partial core corrections
+ calculate Harris-corrections to forces 
+   (improved forces if not selfconsistent)
+ use gradient corrections 
+ use of overlap-Matrix (Vanderbilt PP)
+ Gauss-broadening in eV      SIGMA  =   0.05
+
+
+--------------------------------------------------------------------------------------------------------
+
+
+  energy-cutoff  :        1.00
+  volume of cell :      160.10
+      direct lattice vectors                 reciprocal lattice vectors
+     5.430000000  0.000000000  0.000000000     0.184162063  0.000000000  0.000000000
+     0.000000000  5.430000000  0.000000000     0.000000000  0.184162063  0.000000000
+     0.000000000  0.000000000  5.430000000     0.000000000  0.000000000  0.184162063
+
+  length of vectors
+     5.430000000  5.430000000  5.430000000     0.184162063  0.184162063  0.184162063
+
+
+ 
+ k-points in units of 2pi/SCALE and weight: Gamma mesh                              
+   0.00000000  0.00000000  0.00000000       0.125
+   0.50000000  0.00000000  0.00000000       0.125
+   0.00000000  0.50000000  0.00000000       0.125
+   0.00000000  0.00000000  0.50000000       0.125
+   0.50000000  0.50000000  0.00000000       0.125
+   0.00000000  0.50000000  0.50000000       0.125
+   0.50000000  0.00000000  0.50000000       0.125
+   0.50000000  0.50000000  0.50000000       0.125
+ 
+ k-points in reciprocal lattice and weights: Gamma mesh                              
+   0.00000000  0.00000000  0.00000000       0.125
+   0.50000000  0.00000000  0.00000000       0.125
+   0.00000000  0.50000000  0.00000000       0.125
+   0.00000000  0.00000000  0.50000000       0.125
+   0.50000000  0.50000000  0.00000000       0.125
+   0.00000000  0.50000000  0.50000000       0.125
+   0.50000000  0.00000000  0.50000000       0.125
+   0.50000000  0.50000000  0.50000000       0.125
+ 
+ position of ions in fractional coordinates (direct lattice) 
+   0.00000000  0.00000000  0.00000000
+   0.25000000  0.25000000  0.25000000
+   0.00000000  0.50000000  0.50000000
+   0.25000000  0.75000000  0.75000000
+   0.50000000  0.00000000  0.50000000
+   0.75000000  0.25000000  0.75000000
+   0.50000000  0.50000000  0.00000000
+   0.75000000  0.75000000  0.25000000
+ 
+ position of ions in cartesian coordinates  (Angst):
+   0.00000000  0.00000000  0.00000000
+   1.35750000  1.35750000  1.35750000
+   0.00000000  2.71500000  2.71500000
+   1.35750000  4.07250000  4.07250000
+   2.71500000  0.00000000  2.71500000
+   4.07250000  1.35750000  4.07250000
+   2.71500000  2.71500000  0.00000000
+   4.07250000  4.07250000  1.35750000
+ 
+
+
+--------------------------------------------------------------------------------------------------------
+
+
+ k-point     1 :   0.0000 0.0000 0.0000  plane waves:       1
+ k-point     2 :   0.5000 0.0000 0.0000  plane waves:       0
+ k-point     3 :   0.0000 0.5000 0.0000  plane waves:       0
+ k-point     4 :   0.0000 0.0000 0.5000  plane waves:       0
+ k-point     5 :   0.5000 0.5000 0.0000  plane waves:       0
+ k-point     6 :   0.0000 0.5000 0.5000  plane waves:       0
+ k-point     7 :   0.5000 0.0000 0.5000  plane waves:       0
+ k-point     8 :   0.5000 0.5000 0.5000  plane waves:       0
+
+ maximum and minimum number of plane-waves per node :         1        0
+
+ maximum number of plane-waves:         1
+ maximum index in each direction: 
+   IXMAX=    0   IYMAX=    0   IZMAX=    0
+   IXMIN=    0   IYMIN=    0   IZMIN=    0
+
+
+
+--------------------------------------- Ionic step        5  -------------------------------------------
+
+
+      MLFF:  cpu time      0.0001: real time      0.0001
+
+  ML FORCE on cell =-STRESS in cart. coord. units (eV/cell)
+  Direction    XX          YY          ZZ          XY          YZ          ZX
+  --------------------------------------------------------------------------------------
+  Total:      2.92084     2.99064     2.89207    -0.24801    -0.51499     0.58601
+  in kB      29.22932    29.92783    28.94138    -2.48186    -5.15362     5.86434
+  external pressure =       29.37 kB  Pullay stress =        0.00 kB
+
+  kinetic pressure (ideal gas correction) =      1.29 kB
+  total pressure  =     30.66 kB
+  Total+kin.    30.589      30.495      30.892      -2.077      -5.778       5.817
+  volume of cell :      160.10
+      direct lattice vectors                 reciprocal lattice vectors
+     5.430000000  0.000000000  0.000000000     0.184162063  0.000000000  0.000000000
+     0.000000000  5.430000000  0.000000000     0.000000000  0.184162063  0.000000000
+     0.000000000  0.000000000  5.430000000     0.000000000  0.000000000  0.184162063
+
+  length of vectors
+     5.430000000  5.430000000  5.430000000     0.184162063  0.184162063  0.184162063
+
+
+  POSITION                                       TOTAL-FORCE (eV/Angst) (ML)
+ -----------------------------------------------------------------------------------
+      0.00910      5.42426      0.03557        -0.005499      0.013363     -0.656470
+      1.34944      1.34050      1.37387         0.184524      0.259503     -0.194905
+      0.00865      2.73949      2.66225        -0.068123     -0.495578      0.959931
+      1.38221      4.07593      4.05854        -0.585907      0.033273      0.084724
+      2.70792      0.01275      2.73244         0.293860     -0.277352     -0.321021
+      4.04650      1.33756      4.07780         0.606225      0.484521      0.020243
+      2.68135      2.71221      5.41420         0.484710     -0.050117      0.393353
+      4.10482      4.07730      1.36534        -0.909789      0.032388     -0.285855
+ -----------------------------------------------------------------------------------
+    total drift:                                0.000000     -0.000000     -0.000000
+
+
+--------------------------------------------------------------------------------------------------------
+
+
+
+  ML FREE ENERGIE OF THE ION-ELECTRON SYSTEM (eV)
+  ---------------------------------------------------
+  free  energy ML TOTEN  =       -42.39891966 eV
+
+  ML energy  without entropy=      -42.39891966  ML energy(sigma->0) =      -42.39891966
+
+ d Force =-0.4022596E-01[-0.452E-01,-0.353E-01]  d Energy =-0.4023623E-01 0.103E-04
+ d Force = 0.0000000E+00[ 0.000E+00, 0.000E+00]  d Ewald  = 0.0000000E+00 0.000E+00
+           RANDOM_SEED =             12345               48                0
+   IONSTEP:  cpu time      0.0002: real time      0.0003
+
+  ENERGY OF THE ELECTRON-ION-THERMOSTAT SYSTEM (eV)
+  ---------------------------------------------------
+% ion-electron   TOTEN  =       -42.398920  see above
+  kinetic energy EKIN   =         0.172885
+  kin. lattice  EKIN_LAT=         0.000000  (temperature  191.07 K)
+  nose potential ES     =        -0.003413
+  nose kinetic   EPS    =         0.000819
+  ---------------------------------------------------
+  total energy   ETOTAL =       -42.228628 eV
+
+
+ mean value of Nose-termostat <S>:    -0.005 mean value of <T> :   256.977
+ mean temperature <T/S>/<1/S>  :   300.000
+
+     LOOP+:  cpu time      0.0019: real time      0.0033
+
+
+--------------------------------------- Ionic step       10  -------------------------------------------
+
+
+      MLFF:  cpu time      0.0001: real time      0.0001
+
+  ML FORCE on cell =-STRESS in cart. coord. units (eV/cell)
+  Direction    XX          YY          ZZ          XY          YZ          ZX
+  --------------------------------------------------------------------------------------
+  Total:      3.19387     3.35648     3.08750    -0.27585    -0.74850     0.82854
+  in kB      31.96163    33.58889    30.89715    -2.76051    -7.49038     8.29137
+  external pressure =       32.15 kB  Pullay stress =        0.00 kB
+
+  kinetic pressure (ideal gas correction) =      0.20 kB
+  total pressure  =     32.35 kB
+  Total+kin.    32.162      33.688      31.208      -2.727      -7.623       8.288
+  volume of cell :      160.10
+      direct lattice vectors                 reciprocal lattice vectors
+     5.430000000  0.000000000  0.000000000     0.184162063  0.000000000  0.000000000
+     0.000000000  5.430000000  0.000000000     0.000000000  0.184162063  0.000000000
+     0.000000000  0.000000000  5.430000000     0.000000000  0.000000000  0.184162063
+
+  length of vectors
+     5.430000000  5.430000000  5.430000000     0.184162063  0.184162063  0.184162063
+
+
+  POSITION                                       TOTAL-FORCE (eV/Angst) (ML)
+ -----------------------------------------------------------------------------------
+      0.02065      5.41730      0.06051        -0.073177      0.059491     -1.099721
+      1.34501      1.32672      1.38893         0.318226      0.408441     -0.321637
+      0.01779      2.75556      2.62451        -0.141725     -0.729086      1.520081
+      1.39552      4.08128      4.04318        -0.894237     -0.020890      0.193899
+      2.70825      0.02053      2.74477         0.464187     -0.391999     -0.504215
+      4.03225      1.32717      4.08564         0.969473      0.742606      0.080524
+      2.65309      2.70690      5.40615         0.767753     -0.063194      0.563756
+      4.11744      4.08455      1.36631        -1.410502     -0.005368     -0.432686
+ -----------------------------------------------------------------------------------
+    total drift:                                0.000000      0.000000      0.000000
+
+
+--------------------------------------------------------------------------------------------------------
+
+
+
+  ML FREE ENERGIE OF THE ION-ELECTRON SYSTEM (eV)
+  ---------------------------------------------------
+  free  energy ML TOTEN  =       -42.23579411 eV
+
+  ML energy  without entropy=      -42.23579411  ML energy(sigma->0) =      -42.23579411
+
+ d Force =-0.1492552E-01[-0.153E-01,-0.146E-01]  d Energy =-0.1492630E-01 0.779E-06
+ d Force = 0.0000000E+00[ 0.000E+00, 0.000E+00]  d Ewald  = 0.0000000E+00 0.000E+00
+           RANDOM_SEED =             12345               48                0
+   IONSTEP:  cpu time      0.0002: real time      0.0002
+
+  ENERGY OF THE ELECTRON-ION-THERMOSTAT SYSTEM (eV)
+  ---------------------------------------------------
+% ion-electron   TOTEN  =       -42.235794  see above
+  kinetic energy EKIN   =         0.025958
+  kin. lattice  EKIN_LAT=         0.000000  (temperature   28.69 K)
+  nose potential ES     =        -0.069933
+  nose kinetic   EPS    =         0.051860
+  ---------------------------------------------------
+  total energy   ETOTAL =       -42.227909 eV
+
+
+ mean value of Nose-termostat <S>:    -0.096 mean value of <T> :    77.877
+ mean temperature <T/S>/<1/S>  :   105.258
+
+     LOOP+:  cpu time      0.0009: real time      0.0016
+
+
+--------------------------------------- Ionic step       15  -------------------------------------------
+
+
+      MLFF:  cpu time      0.0001: real time      0.0001
+
+  ML FORCE on cell =-STRESS in cart. coord. units (eV/cell)
+  Direction    XX          YY          ZZ          XY          YZ          ZX
+  --------------------------------------------------------------------------------------
+  Total:      2.94970     2.97550     2.83708    -0.13542    -0.10289     0.25659
+  in kB      29.51814    29.77631    28.39113    -1.35515    -1.02966     2.56774
+  external pressure =       29.23 kB  Pullay stress =        0.00 kB
+
+  kinetic pressure (ideal gas correction) =      1.09 kB
+  total pressure  =     30.32 kB
+  Total+kin.    31.503      30.175      29.280      -1.342      -1.104       3.088
+  volume of cell :      160.10
+      direct lattice vectors                 reciprocal lattice vectors
+     5.430000000  0.000000000  0.000000000     0.184162063  0.000000000  0.000000000
+     0.000000000  5.430000000  0.000000000     0.000000000  0.184162063  0.000000000
+     0.000000000  0.000000000  5.430000000     0.000000000  0.000000000  0.184162063
+
+  length of vectors
+     5.430000000  5.430000000  5.430000000     0.184162063  0.184162063  0.184162063
+
+
+  POSITION                                       TOTAL-FORCE (eV/Angst) (ML)
+ -----------------------------------------------------------------------------------
+      0.03227      5.41080      0.05017        -0.236806      0.123435     -0.836648
+      1.35160      1.32463      1.39572         0.253347      0.254217     -0.284215
+      0.02284      2.74831      2.63463        -0.504315     -0.421153      1.098530
+      1.37852      4.08706      4.03130        -0.497019     -0.166081      0.303958
+      2.72655      0.01569      2.74153         0.325606     -0.156319     -0.241357
+      4.05161      1.34253      4.09838         0.800358      0.543677     -0.032904
+      2.64647      2.69815      5.41726         0.582636      0.120864      0.258703
+      4.08014      4.09284      1.35101        -0.723805     -0.298641     -0.266067
+ -----------------------------------------------------------------------------------
+    total drift:                               -0.000000      0.000000      0.000000
+
+
+--------------------------------------------------------------------------------------------------------
+
+
+
+  ML FREE ENERGIE OF THE ION-ELECTRON SYSTEM (eV)
+  ---------------------------------------------------
+  free  energy ML TOTEN  =       -42.34713631 eV
+
+  ML energy  without entropy=      -42.34713631  ML energy(sigma->0) =      -42.34713631
+
+ d Force = 0.4085532E-01[ 0.365E-01, 0.452E-01]  d Energy = 0.4084602E-01 0.930E-05
+ d Force = 0.0000000E+00[ 0.000E+00, 0.000E+00]  d Ewald  = 0.0000000E+00 0.000E+00
+           RANDOM_SEED =             12345               48                0
+   IONSTEP:  cpu time      0.0002: real time      0.0002
+
+  ENERGY OF THE ELECTRON-ION-THERMOSTAT SYSTEM (eV)
+  ---------------------------------------------------
+% ion-electron   TOTEN  =       -42.347136  see above
+  kinetic energy EKIN   =         0.200874
+  kin. lattice  EKIN_LAT=         0.000000  (temperature  222.00 K)
+  nose potential ES     =        -0.270365
+  nose kinetic   EPS    =         0.189670
+  ---------------------------------------------------
+  total energy   ETOTAL =       -42.226957 eV
+
+
+ mean value of Nose-termostat <S>:    -0.414 mean value of <T> :   106.295
+ mean temperature <T/S>/<1/S>  :    86.579
+
+     LOOP+:  cpu time      0.0009: real time      0.0016
+
+
+--------------------------------------- Ionic step       20  -------------------------------------------
+
+
+      MLFF:  cpu time      0.0001: real time      0.0001
+
+  ML FORCE on cell =-STRESS in cart. coord. units (eV/cell)
+  Direction    XX          YY          ZZ          XY          YZ          ZX
+  --------------------------------------------------------------------------------------
+  Total:      2.68326     2.71379     2.77298     0.10808     0.97250    -0.74041
+  in kB      26.85185    27.15733    27.74966     1.08158     9.73201    -7.40937
+  external pressure =       27.25 kB  Pullay stress =        0.00 kB
+
+  kinetic pressure (ideal gas correction) =      3.96 kB
+  total pressure  =     31.21 kB
+  Total+kin.    33.505      28.557      31.564       2.630       9.396      -6.386
+  volume of cell :      160.10
+      direct lattice vectors                 reciprocal lattice vectors
+     5.430000000  0.000000000  0.000000000     0.184162063  0.000000000  0.000000000
+     0.000000000  5.430000000  0.000000000     0.000000000  0.184162063  0.000000000
+     0.000000000  0.000000000  5.430000000     0.000000000  0.000000000  0.184162063
+
+  length of vectors
+     5.430000000  5.430000000  5.430000000     0.184162063  0.184162063  0.184162063
+
+
+  POSITION                                       TOTAL-FORCE (eV/Angst) (ML)
+ -----------------------------------------------------------------------------------
+      0.04001      5.40610      5.42977        -0.449185      0.207778      0.224382
+      1.37201      1.33201      1.39445        -0.099252     -0.148282     -0.020580
+      0.00995      2.71915      2.69586        -0.647496      0.212101     -0.313247
+      1.33199      4.08908      4.02543         0.561044     -0.293352      0.219145
+      2.76794      0.00188      2.72688        -0.206342      0.371423      0.445322
+      4.11450      1.38877      4.11676        -0.070992     -0.144946     -0.121087
+      2.66070      2.68951      0.01481        -0.033995      0.259783     -0.508506
+      3.99291      4.09350      1.31604         0.946218     -0.464504      0.074571
+ -----------------------------------------------------------------------------------
+    total drift:                                0.000000     -0.000000      0.000000
+
+
+--------------------------------------------------------------------------------------------------------
+
+
+
+  ML FREE ENERGIE OF THE ION-ELECTRON SYSTEM (eV)
+  ---------------------------------------------------
+  free  energy ML TOTEN  =       -42.41444563 eV
+
+  ML energy  without entropy=      -42.41444563  ML energy(sigma->0) =      -42.41444563
+
+ d Force =-0.2801295E-01[-0.432E-01,-0.129E-01]  d Energy =-0.2798520E-01-0.277E-04
+ d Force = 0.0000000E+00[ 0.000E+00, 0.000E+00]  d Ewald  = 0.0000000E+00 0.000E+00
+           RANDOM_SEED =             12345               48                0
+   IONSTEP:  cpu time      0.0002: real time      0.0002
+
+  ENERGY OF THE ELECTRON-ION-THERMOSTAT SYSTEM (eV)
+  ---------------------------------------------------
+% ion-electron   TOTEN  =       -42.414446  see above
+  kinetic energy EKIN   =         0.606358
+  kin. lattice  EKIN_LAT=         0.000000  (temperature  670.14 K)
+  nose potential ES     =        -0.496520
+  nose kinetic   EPS    =         0.073004
+  ---------------------------------------------------
+  total energy   ETOTAL =       -42.231603 eV
+
+
+ mean value of Nose-termostat <S>:    -0.837 mean value of <T> :   511.688
+ mean temperature <T/S>/<1/S>  :   495.743
+
+     LOOP+:  cpu time      0.0009: real time      0.0015
+
+
+--------------------------------------- Ionic step       25  -------------------------------------------
+
+
+      MLFF:  cpu time      0.0001: real time      0.0001
+
+  ML FORCE on cell =-STRESS in cart. coord. units (eV/cell)
+  Direction    XX          YY          ZZ          XY          YZ          ZX
+  --------------------------------------------------------------------------------------
+  Total:      2.90545     3.69303     3.62507     0.83784     1.20957    -1.34548
+  in kB      29.07536    36.95675    36.27665     8.38441    12.10432   -13.46441
+  external pressure =       34.10 kB  Pullay stress =        0.00 kB
+
+  kinetic pressure (ideal gas correction) =      2.26 kB
+  total pressure  =     36.37 kB
+  Total+kin.    32.886      37.900      38.317      10.035      12.244     -12.710
+  volume of cell :      160.10
+      direct lattice vectors                 reciprocal lattice vectors
+     5.430000000  0.000000000  0.000000000     0.184162063  0.000000000  0.000000000
+     0.000000000  5.430000000  0.000000000     0.000000000  0.184162063  0.000000000
+     0.000000000  0.000000000  5.430000000     0.000000000  0.000000000  0.184162063
+
+  length of vectors
+     5.430000000  5.430000000  5.430000000     0.184162063  0.184162063  0.184162063
+
+
+  POSITION                                       TOTAL-FORCE (eV/Angst) (ML)
+ -----------------------------------------------------------------------------------
+      0.03415      5.40741      5.37141        -0.412929      0.179708      1.369504
+      1.39513      1.33677      1.39192        -0.532311     -0.452303      0.287036
+      5.40165      2.68878      2.76446         0.092122      0.970178     -2.088116
+      1.29066      4.08107      4.02544         1.456297     -0.317603     -0.066855
+      2.81506      5.42668      2.72305        -0.690707      0.692344      0.888869
+      4.19344      1.44385      4.13805        -1.453642     -1.039640      0.278449
+      2.67829      2.68642      0.03252        -0.746016     -0.034295     -1.242851
+      3.91163      4.07903      1.27315         2.287186      0.001610      0.573963
+ -----------------------------------------------------------------------------------
+    total drift:                                0.000000      0.000000      0.000000
+
+
+--------------------------------------------------------------------------------------------------------
+
+
+
+  ML FREE ENERGIE OF THE ION-ELECTRON SYSTEM (eV)
+  ---------------------------------------------------
+  free  energy ML TOTEN  =       -41.95499694 eV
+
+  ML energy  without entropy=      -41.95499694  ML energy(sigma->0) =      -41.95499694
+
+ d Force =-0.1056238E+00[-0.114E+00,-0.974E-01]  d Energy =-0.1056112E+00-0.126E-04
+ d Force = 0.0000000E+00[ 0.000E+00, 0.000E+00]  d Ewald  = 0.0000000E+00 0.000E+00
+           RANDOM_SEED =             12345               48                0
+   IONSTEP:  cpu time      0.0002: real time      0.0002
+
+  ENERGY OF THE ELECTRON-ION-THERMOSTAT SYSTEM (eV)
+  ---------------------------------------------------
+% ion-electron   TOTEN  =       -41.954997  see above
+  kinetic energy EKIN   =         0.287591
+  kin. lattice  EKIN_LAT=         0.000000  (temperature  317.84 K)
+  nose potential ES     =        -0.562019
+  nose kinetic   EPS    =         0.000307
+  ---------------------------------------------------
+  total energy   ETOTAL =       -42.229118 eV
+
+
+ mean value of Nose-termostat <S>:    -1.024 mean value of <T> :   517.989
+ mean temperature <T/S>/<1/S>  :   519.660
+
+     LOOP+:  cpu time      0.0009: real time      0.0015
+
+
+--------------------------------------- Ionic step       30  -------------------------------------------
+
+
+      MLFF:  cpu time      0.0001: real time      0.0001
+
+  ML FORCE on cell =-STRESS in cart. coord. units (eV/cell)
+  Direction    XX          YY          ZZ          XY          YZ          ZX
+  --------------------------------------------------------------------------------------
+  Total:      2.47342     3.51069     3.49268     0.88464     0.32214    -0.91797
+  in kB      24.75192    35.13205    34.95187     8.85269     3.22374    -9.18633
+  external pressure =       31.61 kB  Pullay stress =        0.00 kB
+
+  kinetic pressure (ideal gas correction) =      1.06 kB
+  total pressure  =     32.68 kB
+  Total+kin.    25.734      35.697      36.596       8.639       3.546      -8.540
+  volume of cell :      160.10
+      direct lattice vectors                 reciprocal lattice vectors
+     5.430000000  0.000000000  0.000000000     0.184162063  0.000000000  0.000000000
+     0.000000000  5.430000000  0.000000000     0.000000000  0.184162063  0.000000000
+     0.000000000  0.000000000  5.430000000     0.000000000  0.000000000  0.184162063
+
+  length of vectors
+     5.430000000  5.430000000  5.430000000     0.184162063  0.184162063  0.184162063
+
+
+  POSITION                                       TOTAL-FORCE (eV/Angst) (ML)
+ -----------------------------------------------------------------------------------
+      0.01499      5.41392      5.35503         0.139768     -0.226866      1.643346
+      1.40179      1.32705      1.39835        -0.682643     -0.380691      0.284012
+      5.36360      2.68888      2.76792         0.664952      1.115182     -2.487962
+      1.29470      4.06236      4.02358         1.250804     -0.023224     -0.221840
+      2.84238      0.01357      2.74802        -0.644816      0.379679      0.606628
+      4.22876      1.46824      4.16886        -1.943783     -1.102662      0.185398
+      2.67248      2.68236      0.01067        -0.881750     -0.212679     -0.953053
+      3.90131      4.06364      1.24757         2.097469      0.451260      0.943472
+ -----------------------------------------------------------------------------------
+    total drift:                               -0.000000     -0.000000     -0.000000
+
+
+--------------------------------------------------------------------------------------------------------
+
+
+
+  ML FREE ENERGIE OF THE ION-ELECTRON SYSTEM (eV)
+  ---------------------------------------------------
+  free  energy ML TOTEN  =       -41.83517518 eV
+
+  ML energy  without entropy=      -41.83517518  ML energy(sigma->0) =      -41.83517518
+
+ d Force = 0.4463996E-01[ 0.409E-01, 0.483E-01]  d Energy = 0.4464043E-01-0.472E-06
+ d Force = 0.0000000E+00[ 0.000E+00, 0.000E+00]  d Ewald  = 0.0000000E+00 0.000E+00
+           RANDOM_SEED =             12345               48                0
+   IONSTEP:  cpu time      0.0002: real time      0.0002
+
+  ENERGY OF THE ELECTRON-ION-THERMOSTAT SYSTEM (eV)
+  ---------------------------------------------------
+% ion-electron   TOTEN  =       -41.835175  see above
+  kinetic energy EKIN   =         0.189632
+  kin. lattice  EKIN_LAT=         0.000000  (temperature  209.58 K)
+  nose potential ES     =        -0.599638
+  nose kinetic   EPS    =         0.017066
+  ---------------------------------------------------
+  total energy   ETOTAL =       -42.228116 eV
+
+
+ mean value of Nose-termostat <S>:    -1.085 mean value of <T> :   175.797
+ mean temperature <T/S>/<1/S>  :   175.822
+
+     LOOP+:  cpu time      0.0009: real time      0.0015
+
+
+--------------------------------------- Ionic step       35  -------------------------------------------
+
+
+      MLFF:  cpu time      0.0001: real time      0.0001
+
+  ML FORCE on cell =-STRESS in cart. coord. units (eV/cell)
+  Direction    XX          YY          ZZ          XY          YZ          ZX
+  --------------------------------------------------------------------------------------
+  Total:      2.02733     2.09363     2.16201    -0.42800    -0.75800     0.23254
+  in kB      20.28782    20.95127    21.63561    -4.28305    -7.58547     2.32706
+  external pressure =       20.96 kB  Pullay stress =        0.00 kB
+
+  kinetic pressure (ideal gas correction) =      4.20 kB
+  total pressure  =     25.16 kB
+  Total+kin.    24.666      22.428      28.393      -3.976      -8.723       2.839
+  volume of cell :      160.10
+      direct lattice vectors                 reciprocal lattice vectors
+     5.430000000  0.000000000  0.000000000     0.184162063  0.000000000  0.000000000
+     0.000000000  5.430000000  0.000000000     0.000000000  0.184162063  0.000000000
+     0.000000000  0.000000000  5.430000000     0.000000000  0.000000000  0.184162063
+
+  length of vectors
+     5.430000000  5.430000000  5.430000000     0.184162063  0.184162063  0.184162063
+
+
+  POSITION                                       TOTAL-FORCE (eV/Angst) (ML)
+ -----------------------------------------------------------------------------------
+      5.42890      5.41316      5.39405         0.819675     -0.577557      0.942400
+      1.38537      1.30301      1.41524        -0.454312     -0.032810      0.047506
+      5.34355      2.72665      2.68701         0.710775      0.228955     -0.817132
+      1.34245      4.04138      4.01347         0.128031      0.559547     -0.358872
+      2.84979      0.04553      2.79711        -0.397457     -0.257735     -0.082432
+      4.20162      1.45780      4.20713        -0.955030     -0.295515     -0.826210
+      2.63584      2.67133      5.38463        -0.315231     -0.016145      0.450265
+      3.96248      4.06114      1.25136         0.463551      0.391259      0.644475
+ -----------------------------------------------------------------------------------
+    total drift:                                0.000000     -0.000000      0.000000
+
+
+--------------------------------------------------------------------------------------------------------
+
+
+
+  ML FREE ENERGIE OF THE ION-ELECTRON SYSTEM (eV)
+  ---------------------------------------------------
+  free  energy ML TOTEN  =       -42.23111210 eV
+
+  ML energy  without entropy=      -42.23111210  ML energy(sigma->0) =      -42.23111210
+
+ d Force = 0.5985648E-01[ 0.410E-01, 0.787E-01]  d Energy = 0.5980689E-01 0.496E-04
+ d Force = 0.0000000E+00[ 0.000E+00, 0.000E+00]  d Ewald  = 0.0000000E+00 0.000E+00
+           RANDOM_SEED =             12345               48                0
+   IONSTEP:  cpu time      0.0002: real time      0.0002
+
+  ENERGY OF THE ELECTRON-ION-THERMOSTAT SYSTEM (eV)
+  ---------------------------------------------------
+% ion-electron   TOTEN  =       -42.231112  see above
+  kinetic energy EKIN   =         0.645638
+  kin. lattice  EKIN_LAT=         0.000000  (temperature  713.55 K)
+  nose potential ES     =        -0.649689
+  nose kinetic   EPS    =         0.002012
+  ---------------------------------------------------
+  total energy   ETOTAL =       -42.233151 eV
+
+
+ mean value of Nose-termostat <S>:    -1.184 mean value of <T> :   526.833
+ mean temperature <T/S>/<1/S>  :   525.873
+
+     LOOP+:  cpu time      0.0009: real time      0.0017
+
+
+--------------------------------------- Ionic step       40  -------------------------------------------
+
+
+      MLFF:  cpu time      0.0001: real time      0.0001
+
+  ML FORCE on cell =-STRESS in cart. coord. units (eV/cell)
+  Direction    XX          YY          ZZ          XY          YZ          ZX
+  --------------------------------------------------------------------------------------
+  Total:      2.60702     2.05793     1.80755    -1.17092    -1.47234     0.96802
+  in kB      26.08887    20.59401    18.08845   -11.71755   -14.73395     9.68712
+  external pressure =       21.59 kB  Pullay stress =        0.00 kB
+
+  kinetic pressure (ideal gas correction) =      2.50 kB
+  total pressure  =     24.09 kB
+  Total+kin.    28.928      21.367      21.975     -10.922     -15.726       9.870
+  volume of cell :      160.10
+      direct lattice vectors                 reciprocal lattice vectors
+     5.430000000  0.000000000  0.000000000     0.184162063  0.000000000  0.000000000
+     0.000000000  5.430000000  0.000000000     0.000000000  0.184162063  0.000000000
+     0.000000000  0.000000000  5.430000000     0.000000000  0.000000000  0.184162063
+
+  length of vectors
+     5.430000000  5.430000000  5.430000000     0.184162063  0.184162063  0.184162063
+
+
+  POSITION                                       TOTAL-FORCE (eV/Angst) (ML)
+ -----------------------------------------------------------------------------------
+      0.00778      5.39618      0.02883         0.854268     -0.280877     -0.329505
+      1.35635      1.27932      1.43297         0.045583      0.301832     -0.088096
+      5.34777      2.76917      2.58602         0.888530     -0.748360      1.194255
+      1.39168      4.03833      3.99281        -0.892407      0.780207     -0.380044
+      2.84398      0.06820      2.84072        -0.235292     -0.640508     -0.770484
+      4.14690      1.43749      4.21939         0.388923      0.168169     -1.098858
+      2.59147      2.65989      5.34500         0.290847      0.056993      1.465452
+      4.03407      4.07142      1.27424        -1.340451      0.362545      0.007279
+ -----------------------------------------------------------------------------------
+    total drift:                                0.000000      0.000000      0.000000
+
+
+--------------------------------------------------------------------------------------------------------
+
+
+
+  ML FREE ENERGIE OF THE ION-ELECTRON SYSTEM (eV)
+  ---------------------------------------------------
+  free  energy ML TOTEN  =       -42.14554425 eV
+
+  ML energy  without entropy=      -42.14554425  ML energy(sigma->0) =      -42.14554425
+
+ d Force =-0.4843873E-01[-0.582E-01,-0.386E-01]  d Energy =-0.4845305E-01 0.143E-04
+ d Force = 0.0000000E+00[ 0.000E+00, 0.000E+00]  d Ewald  = 0.0000000E+00 0.000E+00
+           RANDOM_SEED =             12345               48                0
+   IONSTEP:  cpu time      0.0002: real time      0.0002
+
+  ENERGY OF THE ELECTRON-ION-THERMOSTAT SYSTEM (eV)
+  ---------------------------------------------------
+% ion-electron   TOTEN  =       -42.145544  see above
+  kinetic energy EKIN   =         0.323808
+  kin. lattice  EKIN_LAT=         0.000000  (temperature  357.87 K)
+  nose potential ES     =        -0.520552
+  nose kinetic   EPS    =         0.114429
+  ---------------------------------------------------
+  total energy   ETOTAL =       -42.227860 eV
+
+
+ mean value of Nose-termostat <S>:    -1.022 mean value of <T> :   559.389
+ mean temperature <T/S>/<1/S>  :   547.300
+
+     LOOP+:  cpu time      0.0009: real time      0.0016
+
+
+--------------------------------------- Ionic step       45  -------------------------------------------
+
+
+      MLFF:  cpu time      0.0001: real time      0.0001
+
+  ML FORCE on cell =-STRESS in cart. coord. units (eV/cell)
+  Direction    XX          YY          ZZ          XY          YZ          ZX
+  --------------------------------------------------------------------------------------
+  Total:      2.87623     2.33045     1.81989    -0.56334    -1.06466     0.71301
+  in kB      28.78292    23.32122    18.21191    -5.63747   -10.65426     7.13517
+  external pressure =       23.44 kB  Pullay stress =        0.00 kB
+
+  kinetic pressure (ideal gas correction) =      0.76 kB
+  total pressure  =     24.19 kB
+  Total+kin.    29.718      23.737      19.129      -5.844     -10.824       7.184
+  volume of cell :      160.10
+      direct lattice vectors                 reciprocal lattice vectors
+     5.430000000  0.000000000  0.000000000     0.184162063  0.000000000  0.000000000
+     0.000000000  5.430000000  0.000000000     0.000000000  0.184162063  0.000000000
+     0.000000000  0.000000000  5.430000000     0.000000000  0.000000000  0.184162063
+
+  length of vectors
+     5.430000000  5.430000000  5.430000000     0.184162063  0.184162063  0.184162063
+
+
+  POSITION                                       TOTAL-FORCE (eV/Angst) (ML)
+ -----------------------------------------------------------------------------------
+      0.03758      5.37598      0.06667         0.355639      0.060224     -1.115882
+      1.33679      1.27034      1.44359         0.468090      0.353052     -0.089936
+      5.37534      2.78006      2.54482         0.563318     -0.847172      1.777074
+      1.40321      4.05700      3.96816        -1.036747      0.342825      0.062646
+      2.83295      0.06709      2.85051        -0.115982     -0.548869     -1.068880
+      4.11746      1.42702      4.19838         1.001985      0.269865     -0.601413
+      2.56705      2.65358      5.35599         0.518036      0.203656      1.233606
+      4.04963      4.08892      1.29189        -1.754339      0.166419     -0.197214
+ -----------------------------------------------------------------------------------
+    total drift:                               -0.000000      0.000000      0.000000
+
+
+--------------------------------------------------------------------------------------------------------
+
+
+
+  ML FREE ENERGIE OF THE ION-ELECTRON SYSTEM (eV)
+  ---------------------------------------------------
+  free  energy ML TOTEN  =       -42.05370416 eV
+
+  ML energy  without entropy=      -42.05370416  ML energy(sigma->0) =      -42.05370416
+
+ d Force = 0.1219511E-01[ 0.927E-02, 0.151E-01]  d Energy = 0.1219120E-01 0.391E-05
+ d Force = 0.0000000E+00[ 0.000E+00, 0.000E+00]  d Ewald  = 0.0000000E+00 0.000E+00
+           RANDOM_SEED =             12345               48                0
+   IONSTEP:  cpu time      0.0002: real time      0.0002
+
+  ENERGY OF THE ELECTRON-ION-THERMOSTAT SYSTEM (eV)
+  ---------------------------------------------------
+% ion-electron   TOTEN  =       -42.053704  see above
+  kinetic energy EKIN   =         0.114767
+  kin. lattice  EKIN_LAT=         0.000000  (temperature  126.84 K)
+  nose potential ES     =        -0.344591
+  nose kinetic   EPS    =         0.055005
+  ---------------------------------------------------
+  total energy   ETOTAL =       -42.228523 eV
+
+
+ mean value of Nose-termostat <S>:    -0.695 mean value of <T> :   171.569
+ mean temperature <T/S>/<1/S>  :   166.107
+
+     LOOP+:  cpu time      0.0009: real time      0.0016
+
+
+--------------------------------------- Ionic step       50  -------------------------------------------
+
+
+      MLFF:  cpu time      0.0001: real time      0.0001
+
+  ML FORCE on cell =-STRESS in cart. coord. units (eV/cell)
+  Direction    XX          YY          ZZ          XY          YZ          ZX
+  --------------------------------------------------------------------------------------
+  Total:      2.41244     1.96898     1.72077     0.25258     0.14719    -0.09936
+  in kB      24.14173    19.70391    17.22002     2.52762     1.47293    -0.99435
+  external pressure =       20.36 kB  Pullay stress =        0.00 kB
+
+  kinetic pressure (ideal gas correction) =      1.50 kB
+  total pressure  =     21.85 kB
+  Total+kin.    26.011      20.235      19.309       1.885       1.502      -0.762
+  volume of cell :      160.10
+      direct lattice vectors                 reciprocal lattice vectors
+     5.430000000  0.000000000  0.000000000     0.184162063  0.000000000  0.000000000
+     0.000000000  5.430000000  0.000000000     0.000000000  0.184162063  0.000000000
+     0.000000000  0.000000000  5.430000000     0.000000000  0.000000000  0.184162063
+
+  length of vectors
+     5.430000000  5.430000000  5.430000000     0.184162063  0.184162063  0.184162063
+
+
+  POSITION                                       TOTAL-FORCE (eV/Angst) (ML)
+ -----------------------------------------------------------------------------------
+      0.07084      5.36190      0.06330        -0.339616      0.237004     -1.031219
+      1.33557      1.27365      1.44887         0.572307      0.155502     -0.138341
+      5.41217      2.76408      2.56510        -0.341727     -0.285298      1.171895
+      1.38178      4.08145      3.95157        -0.495817     -0.230959      0.589228
+      2.82085      0.05021      2.82654        -0.013781     -0.121185     -0.717892
+      4.12389      1.42688      4.16381         0.813431      0.186178     -0.048972
+      2.56385      2.65519      5.40074         0.549061      0.365242      0.315975
+      4.01105      4.10664      1.30007        -0.743856     -0.306483     -0.140675
+ -----------------------------------------------------------------------------------
+    total drift:                                0.000000     -0.000000      0.000000
+
+
+--------------------------------------------------------------------------------------------------------
+
+
+
+  ML FREE ENERGIE OF THE ION-ELECTRON SYSTEM (eV)
+  ---------------------------------------------------
+  free  energy ML TOTEN  =       -42.23331624 eV
+
+  ML energy  without entropy=      -42.23331624  ML energy(sigma->0) =      -42.23331624
+
+ d Force = 0.3783344E-01[ 0.310E-01, 0.446E-01]  d Energy = 0.3781972E-01 0.137E-04
+ d Force = 0.0000000E+00[ 0.000E+00, 0.000E+00]  d Ewald  = 0.0000000E+00 0.000E+00
+           RANDOM_SEED =             12345               48                0
+   IONSTEP:  cpu time      0.0002: real time      0.0002
+
+  ENERGY OF THE ELECTRON-ION-THERMOSTAT SYSTEM (eV)
+  ---------------------------------------------------
+% ion-electron   TOTEN  =       -42.233316  see above
+  kinetic energy EKIN   =         0.234549
+  kin. lattice  EKIN_LAT=         0.000000  (temperature  259.22 K)
+  nose potential ES     =        -0.246653
+  nose kinetic   EPS    =         0.015966
+  ---------------------------------------------------
+  total energy   ETOTAL =       -42.229454 eV
+
+
+ mean value of Nose-termostat <S>:    -0.485 mean value of <T> :   200.148
+ mean temperature <T/S>/<1/S>  :   203.798
+
+     LOOP+:  cpu time      0.0009: real time      0.0016
+
+
+--------------------------------------- Ionic step       55  -------------------------------------------
+
+
+      MLFF:  cpu time      0.0001: real time      0.0001
+
+  ML FORCE on cell =-STRESS in cart. coord. units (eV/cell)
+  Direction    XX          YY          ZZ          XY          YZ          ZX
+  --------------------------------------------------------------------------------------
+  Total:      2.15364     1.98250     2.15823     0.49876     1.04243    -0.77336
+  in kB      21.55184    19.83925    21.59774     4.99118    10.43180    -7.73909
+  external pressure =       21.00 kB  Pullay stress =        0.00 kB
+
+  kinetic pressure (ideal gas correction) =      1.65 kB
+  total pressure  =     22.65 kB
+  Total+kin.    23.306      20.169      24.464       5.118      10.433      -7.667
+  volume of cell :      160.10
+      direct lattice vectors                 reciprocal lattice vectors
+     5.430000000  0.000000000  0.000000000     0.184162063  0.000000000  0.000000000
+     0.000000000  5.430000000  0.000000000     0.000000000  0.184162063  0.000000000
+     0.000000000  0.000000000  5.430000000     0.000000000  0.000000000  0.184162063
+
+  length of vectors
+     5.430000000  5.430000000  5.430000000     0.184162063  0.184162063  0.184162063
+
+
+  POSITION                                       TOTAL-FORCE (eV/Angst) (ML)
+ -----------------------------------------------------------------------------------
+      0.08879      5.35750      0.02894        -0.894093      0.418511     -0.321198
+      1.35178      1.28152      1.44876         0.247903     -0.018317     -0.253993
+      0.00382      2.74088      2.61917        -0.870762      0.183937      0.166316
+      1.34818      4.09586      3.95511         0.304707     -0.505836      0.680085
+      2.80964      0.03186      2.78412        -0.016084      0.306977      0.088503
+      4.15423      1.43210      4.13219         0.121180     -0.108488      0.391332
+      2.57841      2.66769      0.01938         0.434595      0.277009     -0.599020
+      3.95515      4.11258      1.30233         0.672555     -0.553794     -0.152026
+ -----------------------------------------------------------------------------------
+    total drift:                                0.000000      0.000000     -0.000000
+
+
+--------------------------------------------------------------------------------------------------------
+
+
+
+  ML FREE ENERGIE OF THE ION-ELECTRON SYSTEM (eV)
+  ---------------------------------------------------
+  free  energy ML TOTEN  =       -42.29960401 eV
+
+  ML energy  without entropy=      -42.29960401  ML energy(sigma->0) =      -42.29960401
+
+ d Force =-0.4677579E-02[-0.114E-01, 0.203E-02]  d Energy =-0.4667678E-02-0.990E-05
+ d Force = 0.0000000E+00[ 0.000E+00, 0.000E+00]  d Ewald  = 0.0000000E+00 0.000E+00
+           RANDOM_SEED =             12345               48                0
+   IONSTEP:  cpu time      0.0002: real time      0.0002
+
+  ENERGY OF THE ELECTRON-ION-THERMOSTAT SYSTEM (eV)
+  ---------------------------------------------------
+% ion-electron   TOTEN  =       -42.299604  see above
+  kinetic energy EKIN   =         0.236790
+  kin. lattice  EKIN_LAT=         0.000000  (temperature  261.70 K)
+  nose potential ES     =        -0.178303
+  nose kinetic   EPS    =         0.012094
+  ---------------------------------------------------
+  total energy   ETOTAL =       -42.229023 eV
+
+
+ mean value of Nose-termostat <S>:    -0.353 mean value of <T> :   280.153
+ mean temperature <T/S>/<1/S>  :   279.479
+
+     LOOP+:  cpu time      0.0009: real time      0.0015
+
+
+--------------------------------------- Ionic step       60  -------------------------------------------
+
+
+      MLFF:  cpu time      0.0001: real time      0.0001
+
+  ML FORCE on cell =-STRESS in cart. coord. units (eV/cell)
+  Direction    XX          YY          ZZ          XY          YZ          ZX
+  --------------------------------------------------------------------------------------
+  Total:      2.31632     2.49877     2.77168     0.45955     1.03485    -0.81827
+  in kB      23.17983    25.00561    27.73669     4.59877    10.35594    -8.18860
+  external pressure =       25.31 kB  Pullay stress =        0.00 kB
+
+  kinetic pressure (ideal gas correction) =      0.98 kB
+  total pressure  =     26.29 kB
+  Total+kin.    24.106      25.362      29.388       4.823      10.035      -8.183
+  volume of cell :      160.10
+      direct lattice vectors                 reciprocal lattice vectors
+     5.430000000  0.000000000  0.000000000     0.184162063  0.000000000  0.000000000
+     0.000000000  5.430000000  0.000000000     0.000000000  0.184162063  0.000000000
+     0.000000000  0.000000000  5.430000000     0.000000000  0.000000000  0.184162063
+
+  length of vectors
+     5.430000000  5.430000000  5.430000000     0.184162063  0.184162063  0.184162063
+
+
+  POSITION                                       TOTAL-FORCE (eV/Angst) (ML)
+ -----------------------------------------------------------------------------------
+      0.07689      5.36696      5.41801        -0.916580      0.455537      0.450950
+      1.37366      1.28864      1.44035        -0.303843      0.045643     -0.351052
+      5.42692      2.72556      2.67307        -0.585565      0.406480     -0.716542
+      1.32751      4.09294      3.97947         0.816641     -0.474000      0.382200
+      2.79906      0.02456      2.74871        -0.021542      0.371481      0.703779
+      4.18479      1.43315      4.11626        -0.700342     -0.384351      0.610956
+      2.60524      2.68716      0.04426         0.184220     -0.078061     -1.076502
+      3.92594      4.10102      1.29986         1.527011     -0.342729     -0.003789
+ -----------------------------------------------------------------------------------
+    total drift:                                0.000000      0.000000      0.000000
+
+
+--------------------------------------------------------------------------------------------------------
+
+
+
+  ML FREE ENERGIE OF THE ION-ELECTRON SYSTEM (eV)
+  ---------------------------------------------------
+  free  energy ML TOTEN  =       -42.23317646 eV
+
+  ML energy  without entropy=      -42.23317646  ML energy(sigma->0) =      -42.23317646
+
+ d Force =-0.1025380E-01[-0.135E-01,-0.698E-02]  d Energy =-0.1024367E-01-0.101E-04
+ d Force = 0.0000000E+00[ 0.000E+00, 0.000E+00]  d Ewald  = 0.0000000E+00 0.000E+00
+           RANDOM_SEED =             12345               48                0
+   IONSTEP:  cpu time      0.0002: real time      0.0002
+
+  ENERGY OF THE ELECTRON-ION-THERMOSTAT SYSTEM (eV)
+  ---------------------------------------------------
+% ion-electron   TOTEN  =       -42.233176  see above
+  kinetic energy EKIN   =         0.140779
+  kin. lattice  EKIN_LAT=         0.000000  (temperature  155.59 K)
+  nose potential ES     =        -0.136268
+  nose kinetic   EPS    =         0.000314
+  ---------------------------------------------------
+  total energy   ETOTAL =       -42.228351 eV
+
+
+ mean value of Nose-termostat <S>:    -0.263 mean value of <T> :   192.990
+ mean temperature <T/S>/<1/S>  :   191.539
+
+     LOOP+:  cpu time      0.0009: real time      0.0016
+
+
+--------------------------------------- Ionic step       65  -------------------------------------------
+
+
+      MLFF:  cpu time      0.0001: real time      0.0001
+
+  ML FORCE on cell =-STRESS in cart. coord. units (eV/cell)
+  Direction    XX          YY          ZZ          XY          YZ          ZX
+  --------------------------------------------------------------------------------------
+  Total:      2.43299     2.73825     2.84213     0.18688     0.08406    -0.09816
+  in kB      24.34738    27.40217    28.44168     1.87012     0.84118    -0.98227
+  external pressure =       26.73 kB  Pullay stress =        0.00 kB
+
+  kinetic pressure (ideal gas correction) =      1.28 kB
+  total pressure  =     28.01 kB
+  Total+kin.    26.394      28.151      29.496       1.150       0.218      -0.993
+  volume of cell :      160.10
+      direct lattice vectors                 reciprocal lattice vectors
+     5.430000000  0.000000000  0.000000000     0.184162063  0.000000000  0.000000000
+     0.000000000  5.430000000  0.000000000     0.000000000  0.184162063  0.000000000
+     0.000000000  0.000000000  5.430000000     0.000000000  0.000000000  0.184162063
+
+  length of vectors
+     5.430000000  5.430000000  5.430000000     0.184162063  0.184162063  0.184162063
+
+
+  POSITION                                       TOTAL-FORCE (eV/Angst) (ML)
+ -----------------------------------------------------------------------------------
+      0.03528      5.39088      5.39238        -0.241751      0.070438      0.854669
+      1.38511      1.29756      1.42014        -0.670807      0.214660     -0.334472
+      5.40084      2.72400      2.70284         0.096780      0.377764     -0.997023
+      1.33363      4.07444      4.01658         0.641962     -0.127707     -0.001332
+      2.78816      0.02917      2.73662         0.046382      0.050737      0.713048
+      4.19127      1.42190      4.12039        -1.218063     -0.281898      0.315882
+      2.63828      2.70362      0.03322         0.003913     -0.418448     -0.851484
+      3.94744      4.07843      1.29783         1.341584      0.114454      0.300711
+ -----------------------------------------------------------------------------------
+    total drift:                                0.000000     -0.000000     -0.000000
+
+
+--------------------------------------------------------------------------------------------------------
+
+
+
+  ML FREE ENERGIE OF THE ION-ELECTRON SYSTEM (eV)
+  ---------------------------------------------------
+  free  energy ML TOTEN  =       -42.28222882 eV
+
+  ML energy  without entropy=      -42.28222882  ML energy(sigma->0) =      -42.28222882
+
+ d Force = 0.2260403E-01[ 0.187E-01, 0.265E-01]  d Energy = 0.2261562E-01-0.116E-04
+ d Force = 0.0000000E+00[ 0.000E+00, 0.000E+00]  d Ewald  = 0.0000000E+00 0.000E+00
+           RANDOM_SEED =             12345               48                0
+   IONSTEP:  cpu time      0.0002: real time      0.0002
+
+  ENERGY OF THE ELECTRON-ION-THERMOSTAT SYSTEM (eV)
+  ---------------------------------------------------
+% ion-electron   TOTEN  =       -42.282229  see above
+  kinetic energy EKIN   =         0.207721
+  kin. lattice  EKIN_LAT=         0.000000  (temperature  229.57 K)
+  nose potential ES     =        -0.164939
+  nose kinetic   EPS    =         0.011066
+  ---------------------------------------------------
+  total energy   ETOTAL =       -42.228381 eV
+
+
+ mean value of Nose-termostat <S>:    -0.287 mean value of <T> :   180.528
+ mean temperature <T/S>/<1/S>  :   178.031
+
+     LOOP+:  cpu time      0.0009: real time      0.0015
+
+
+--------------------------------------- Ionic step       70  -------------------------------------------
+
+
+      MLFF:  cpu time      0.0001: real time      0.0001
+
+  ML FORCE on cell =-STRESS in cart. coord. units (eV/cell)
+  Direction    XX          YY          ZZ          XY          YZ          ZX
+  --------------------------------------------------------------------------------------
+  Total:      2.61873     2.74850     2.69682    -0.46793    -1.06704     0.83433
+  in kB      26.20602    27.50474    26.98755    -4.68265   -10.67802     8.34931
+  external pressure =       26.90 kB  Pullay stress =        0.00 kB
+
+  kinetic pressure (ideal gas correction) =      2.41 kB
+  total pressure  =     29.31 kB
+  Total+kin.    30.820      28.298      28.809      -5.598     -11.221       8.337
+  volume of cell :      160.10
+      direct lattice vectors                 reciprocal lattice vectors
+     5.430000000  0.000000000  0.000000000     0.184162063  0.000000000  0.000000000
+     0.000000000  5.430000000  0.000000000     0.000000000  0.184162063  0.000000000
+     0.000000000  0.000000000  5.430000000     0.000000000  0.000000000  0.184162063
+
+  length of vectors
+     5.430000000  5.430000000  5.430000000     0.184162063  0.184162063  0.184162063
+
+
+  POSITION                                       TOTAL-FORCE (eV/Angst) (ML)
+ -----------------------------------------------------------------------------------
+      5.41129      5.41949      5.39377         0.750245     -0.453714      0.760843
+      1.37485      1.31472      1.38633        -0.536528      0.241313     -0.086771
+      5.37521      2.73488      2.70191         0.738184     -0.050734     -0.418460
+      1.36221      4.04996      4.05749        -0.099277      0.444163     -0.410954
+      2.77735      0.03613      2.74776        -0.034801     -0.315347      0.179934
+      4.15628      1.40008      4.13505        -0.991049      0.104451     -0.478992
+      2.67542      2.70758      5.42205        -0.020991     -0.431666      0.107946
+      4.01738      4.05716      1.30565         0.194217      0.461535      0.346452
+ -----------------------------------------------------------------------------------
+    total drift:                               -0.000000     -0.000000     -0.000000
+
+
+--------------------------------------------------------------------------------------------------------
+
+
+
+  ML FREE ENERGIE OF THE ION-ELECTRON SYSTEM (eV)
+  ---------------------------------------------------
+  free  energy ML TOTEN  =       -42.37653611 eV
+
+  ML energy  without entropy=      -42.37653611  ML energy(sigma->0) =      -42.37653611
+
+ d Force = 0.6486040E-02[-0.162E-02, 0.146E-01]  d Energy = 0.6490555E-02-0.452E-05
+ d Force = 0.0000000E+00[ 0.000E+00, 0.000E+00]  d Ewald  = 0.0000000E+00 0.000E+00
+           RANDOM_SEED =             12345               48                0
+   IONSTEP:  cpu time      0.0002: real time      0.0002
+
+  ENERGY OF THE ELECTRON-ION-THERMOSTAT SYSTEM (eV)
+  ---------------------------------------------------
+% ion-electron   TOTEN  =       -42.376536  see above
+  kinetic energy EKIN   =         0.367202
+  kin. lattice  EKIN_LAT=         0.000000  (temperature  405.83 K)
+  nose potential ES     =        -0.226127
+  nose kinetic   EPS    =         0.005947
+  ---------------------------------------------------
+  total energy   ETOTAL =       -42.229514 eV
+
+
+ mean value of Nose-termostat <S>:    -0.395 mean value of <T> :   344.340
+ mean temperature <T/S>/<1/S>  :   340.753
+
+     LOOP+:  cpu time      0.0009: real time      0.0016
+
+
+--------------------------------------- Ionic step       75  -------------------------------------------
+
+
+      MLFF:  cpu time      0.0001: real time      0.0001
+
+  ML FORCE on cell =-STRESS in cart. coord. units (eV/cell)
+  Direction    XX          YY          ZZ          XY          YZ          ZX
+  --------------------------------------------------------------------------------------
+  Total:      2.99229     3.11669     2.92988    -0.91131    -1.27132     1.05498
+  in kB      29.94431    31.18920    29.31981    -9.11959   -12.72231    10.55736
+  external pressure =       30.15 kB  Pullay stress =        0.00 kB
+
+  kinetic pressure (ideal gas correction) =      2.09 kB
+  total pressure  =     32.24 kB
+  Total+kin.    34.306      31.646      30.759      -9.125     -12.840      11.171
+  volume of cell :      160.10
+      direct lattice vectors                 reciprocal lattice vectors
+     5.430000000  0.000000000  0.000000000     0.184162063  0.000000000  0.000000000
+     0.000000000  5.430000000  0.000000000     0.000000000  0.184162063  0.000000000
+     0.000000000  0.000000000  5.430000000     0.000000000  0.000000000  0.184162063
+
+  length of vectors
+     5.430000000  5.430000000  5.430000000     0.184162063  0.184162063  0.184162063
+
+
+  POSITION                                       TOTAL-FORCE (eV/Angst) (ML)
+ -----------------------------------------------------------------------------------
+      5.37751      0.00618      5.42053         1.170645     -0.439703      0.127344
+      1.34608      1.34127      1.34710         0.027594      0.106404      0.289247
+      5.37251      2.74460      2.68705         1.042518     -0.580789      0.506424
+      1.39006      4.03822      4.08778        -0.731154      0.731197     -0.618472
+      2.76392      0.03325      2.76569        -0.303415     -0.470614     -0.554499
+      4.08601      1.37892      4.13505         0.062065      0.115894     -0.992473
+      2.71435      2.69792      5.38140        -0.177244     -0.002200      1.132749
+      4.09955      4.04965      1.32539        -1.091009      0.539810      0.109680
+ -----------------------------------------------------------------------------------
+    total drift:                                0.000000     -0.000000     -0.000000
+
+
+--------------------------------------------------------------------------------------------------------
+
+
+
+  ML FREE ENERGIE OF THE ION-ELECTRON SYSTEM (eV)
+  ---------------------------------------------------
+  free  energy ML TOTEN  =       -42.28360302 eV
+
+  ML energy  without entropy=      -42.28360302  ML energy(sigma->0) =      -42.28360302
+
+ d Force =-0.2865406E-01[-0.347E-01,-0.226E-01]  d Energy =-0.2865429E-01 0.234E-06
+ d Force = 0.0000000E+00[ 0.000E+00, 0.000E+00]  d Ewald  = 0.0000000E+00 0.000E+00
+           RANDOM_SEED =             12345               48                0
+   IONSTEP:  cpu time      0.0002: real time      0.0002
+
+  ENERGY OF THE ELECTRON-ION-THERMOSTAT SYSTEM (eV)
+  ---------------------------------------------------
+% ion-electron   TOTEN  =       -42.283603  see above
+  kinetic energy EKIN   =         0.296211
+  kin. lattice  EKIN_LAT=         0.000000  (temperature  327.37 K)
+  nose potential ES     =        -0.241560
+  nose kinetic   EPS    =         0.000104
+  ---------------------------------------------------
+  total energy   ETOTAL =       -42.228848 eV
+
+
+ mean value of Nose-termostat <S>:    -0.444 mean value of <T> :   379.084
+ mean temperature <T/S>/<1/S>  :   379.101
+
+     LOOP+:  cpu time      0.0009: real time      0.0015
+
+
+--------------------------------------- Ionic step       80  -------------------------------------------
+
+
+      MLFF:  cpu time      0.0001: real time      0.0001
+
+  ML FORCE on cell =-STRESS in cart. coord. units (eV/cell)
+  Direction    XX          YY          ZZ          XY          YZ          ZX
+  --------------------------------------------------------------------------------------
+  Total:      3.02842     3.39636     3.17309    -0.36354    -0.29982     0.35673
+  in kB      30.30594    33.98797    31.75364    -3.63805    -3.00033     3.56988
+  external pressure =       32.02 kB  Pullay stress =        0.00 kB
+
+  kinetic pressure (ideal gas correction) =      1.50 kB
+  total pressure  =     33.52 kB
+  Total+kin.    32.743      34.798      33.010      -3.478      -2.819       5.161
+  volume of cell :      160.10
+      direct lattice vectors                 reciprocal lattice vectors
+     5.430000000  0.000000000  0.000000000     0.184162063  0.000000000  0.000000000
+     0.000000000  5.430000000  0.000000000     0.000000000  0.184162063  0.000000000
+     0.000000000  0.000000000  5.430000000     0.000000000  0.000000000  0.184162063
+
+  length of vectors
+     5.430000000  5.430000000  5.430000000     0.184162063  0.184162063  0.184162063
+
+
+  POSITION                                       TOTAL-FORCE (eV/Angst) (ML)
+ -----------------------------------------------------------------------------------
+      5.38133      0.00888      0.02113         0.755403     -0.069820     -0.673865
+      1.31833      1.37127      1.31736         0.622069     -0.109814      0.534080
+      5.40341      2.73601      2.68785         0.638967     -0.584786      0.876831
+      1.39481      4.04974      4.09842        -0.719980      0.430770     -0.334081
+      2.74030      0.01492      2.76524        -0.499662     -0.380973     -1.075692
+      4.01795      1.36095      4.10333         1.150334     -0.113599     -0.736756
+      2.74684      2.68868      5.37708        -0.447772      0.573518      1.325973
+      4.14702      4.05955      1.34960        -1.499359      0.254704      0.083509
+ -----------------------------------------------------------------------------------
+    total drift:                                0.000000      0.000000     -0.000000
+
+
+--------------------------------------------------------------------------------------------------------
+
+
+
+  ML FREE ENERGIE OF THE ION-ELECTRON SYSTEM (eV)
+  ---------------------------------------------------
+  free  energy ML TOTEN  =       -42.21675822 eV
+
+  ML energy  without entropy=      -42.21675822  ML energy(sigma->0) =      -42.21675822
+
+ d Force = 0.3906732E-02[ 0.442E-03, 0.737E-02]  d Energy = 0.3901283E-02 0.545E-05
+ d Force = 0.0000000E+00[ 0.000E+00, 0.000E+00]  d Ewald  = 0.0000000E+00 0.000E+00
+           RANDOM_SEED =             12345               48                0
+   IONSTEP:  cpu time      0.0002: real time      0.0002
+
+  ENERGY OF THE ELECTRON-ION-THERMOSTAT SYSTEM (eV)
+  ---------------------------------------------------
+% ion-electron   TOTEN  =       -42.216758  see above
+  kinetic energy EKIN   =         0.228217
+  kin. lattice  EKIN_LAT=         0.000000  (temperature  252.22 K)
+  nose potential ES     =        -0.240121
+  nose kinetic   EPS    =         0.000316
+  ---------------------------------------------------
+  total energy   ETOTAL =       -42.228347 eV
+
+
+ mean value of Nose-termostat <S>:    -0.442 mean value of <T> :   263.523
+ mean temperature <T/S>/<1/S>  :   263.575
+
+     LOOP+:  cpu time      0.0009: real time      0.0016
+
+
+--------------------------------------- Ionic step       85  -------------------------------------------
+
+
+      MLFF:  cpu time      0.0001: real time      0.0001
+
+  ML FORCE on cell =-STRESS in cart. coord. units (eV/cell)
+  Direction    XX          YY          ZZ          XY          YZ          ZX
+  --------------------------------------------------------------------------------------
+  Total:      2.80462     3.02175     3.03222     0.63876     0.82063    -0.51380
+  in kB      28.06632    30.23913    30.34388     6.39215     8.21217    -5.14170
+  external pressure =       29.55 kB  Pullay stress =        0.00 kB
+
+  kinetic pressure (ideal gas correction) =      2.31 kB
+  total pressure  =     31.86 kB
+  Total+kin.    30.276      31.595      33.719       6.259       9.160      -3.551
+  volume of cell :      160.10
+      direct lattice vectors                 reciprocal lattice vectors
+     5.430000000  0.000000000  0.000000000     0.184162063  0.000000000  0.000000000
+     0.000000000  5.430000000  0.000000000     0.000000000  0.184162063  0.000000000
+     0.000000000  0.000000000  5.430000000     0.000000000  0.000000000  0.184162063
+
+  length of vectors
+     5.430000000  5.430000000  5.430000000     0.184162063  0.184162063  0.184162063
+
+
+  POSITION                                       TOTAL-FORCE (eV/Angst) (ML)
+ -----------------------------------------------------------------------------------
+      5.41041      0.00868      0.03034        -0.064077      0.164844     -0.936808
+      1.31076      1.39773      1.30496         0.854974     -0.378012      0.502883
+      0.02553      2.70847      2.71713        -0.263512     -0.078145      0.552894
+      1.37603      4.07575      4.09819        -0.195458     -0.122136      0.161165
+      2.69970      5.41390      2.72907        -0.438078     -0.001649     -0.996251
+      3.98608      1.33979      4.04699         1.299971     -0.043321      0.040136
+      2.76534      2.69772      5.41587        -0.365554      0.652405      0.503456
+      4.14615      4.07797      1.37745        -0.828267     -0.193987      0.172523
+ -----------------------------------------------------------------------------------
+    total drift:                                0.000000     -0.000000     -0.000000
+
+
+--------------------------------------------------------------------------------------------------------
+
+
+
+  ML FREE ENERGIE OF THE ION-ELECTRON SYSTEM (eV)
+  ---------------------------------------------------
+  free  energy ML TOTEN  =       -42.33563493 eV
+
+  ML energy  without entropy=      -42.33563493  ML energy(sigma->0) =      -42.33563493
+
+ d Force = 0.2812917E-01[ 0.215E-01, 0.348E-01]  d Energy = 0.2811201E-01 0.172E-04
+ d Force = 0.0000000E+00[ 0.000E+00, 0.000E+00]  d Ewald  = 0.0000000E+00 0.000E+00
+           RANDOM_SEED =             12345               48                0
+   IONSTEP:  cpu time      0.0002: real time      0.0002
+
+  ENERGY OF THE ELECTRON-ION-THERMOSTAT SYSTEM (eV)
+  ---------------------------------------------------
+% ion-electron   TOTEN  =       -42.335635  see above
+  kinetic energy EKIN   =         0.358796
+  kin. lattice  EKIN_LAT=         0.000000  (temperature  396.54 K)
+  nose potential ES     =        -0.252439
+  nose kinetic   EPS    =         0.000001
+  ---------------------------------------------------
+  total energy   ETOTAL =       -42.229277 eV
+
+
+ mean value of Nose-termostat <S>:    -0.460 mean value of <T> :   331.050
+ mean temperature <T/S>/<1/S>  :   330.679
+
+     LOOP+:  cpu time      0.0009: real time      0.0016
+
+
+--------------------------------------- Ionic step       90  -------------------------------------------
+
+
+      MLFF:  cpu time      0.0001: real time      0.0001
+
+  ML FORCE on cell =-STRESS in cart. coord. units (eV/cell)
+  Direction    XX          YY          ZZ          XY          YZ          ZX
+  --------------------------------------------------------------------------------------
+  Total:      2.67314     2.51594     2.63949     0.87546     1.21837    -0.94925
+  in kB      26.75056    25.17738    26.41382     8.76084    12.19241    -9.49934
+  external pressure =       26.11 kB  Pullay stress =        0.00 kB
+
+  kinetic pressure (ideal gas correction) =      2.43 kB
+  total pressure  =     28.54 kB
+  Total+kin.    28.841      26.175      30.614       8.776      13.203      -8.491
+  volume of cell :      160.10
+      direct lattice vectors                 reciprocal lattice vectors
+     5.430000000  0.000000000  0.000000000     0.184162063  0.000000000  0.000000000
+     0.000000000  5.430000000  0.000000000     0.000000000  0.184162063  0.000000000
+     0.000000000  0.000000000  5.430000000     0.000000000  0.000000000  0.184162063
+
+  length of vectors
+     5.430000000  5.430000000  5.430000000     0.184162063  0.184162063  0.184162063
+
+
+  POSITION                                       TOTAL-FORCE (eV/Angst) (ML)
+ -----------------------------------------------------------------------------------
+      0.00733      0.01378      0.01006        -0.770875      0.294081     -0.448486
+      1.33035      1.41168      1.30886         0.477080     -0.462231      0.195498
+      0.06924      2.67820      2.76420        -0.841919      0.328575      0.002833
+      1.35110      4.09789      4.10252         0.423823     -0.499822      0.365467
+      2.64551      5.38336      2.66179        -0.100476      0.434220     -0.186284
+      3.99581      1.31748      3.99220         0.562541      0.082932      0.704252
+      2.77205      2.72723      0.04039        -0.036616      0.230779     -0.622494
+      4.11861      4.09038      1.40997         0.286442     -0.408533     -0.010786
+ -----------------------------------------------------------------------------------
+    total drift:                                0.000000      0.000000      0.000000
+
+
+--------------------------------------------------------------------------------------------------------
+
+
+
+  ML FREE ENERGIE OF THE ION-ELECTRON SYSTEM (eV)
+  ---------------------------------------------------
+  free  energy ML TOTEN  =       -42.37188932 eV
+
+  ML energy  without entropy=      -42.37188932  ML energy(sigma->0) =      -42.37188932
+
+ d Force =-0.1022335E-01[-0.174E-01,-0.304E-02]  d Energy =-0.1025435E-01 0.310E-04
+ d Force = 0.0000000E+00[ 0.000E+00, 0.000E+00]  d Ewald  = 0.0000000E+00 0.000E+00
+           RANDOM_SEED =             12345               48                0
+   IONSTEP:  cpu time      0.0002: real time      0.0002
+
+  ENERGY OF THE ELECTRON-ION-THERMOSTAT SYSTEM (eV)
+  ---------------------------------------------------
+% ion-electron   TOTEN  =       -42.371889  see above
+  kinetic energy EKIN   =         0.347521
+  kin. lattice  EKIN_LAT=         0.000000  (temperature  384.08 K)
+  nose potential ES     =        -0.218349
+  nose kinetic   EPS    =         0.013607
+  ---------------------------------------------------
+  total energy   ETOTAL =       -42.229111 eV
+
+
+ mean value of Nose-termostat <S>:    -0.420 mean value of <T> :   416.285
+ mean temperature <T/S>/<1/S>  :   415.235
+
+     LOOP+:  cpu time      0.0009: real time      0.0015
+
+
+--------------------------------------- Ionic step       95  -------------------------------------------
+
+
+      MLFF:  cpu time      0.0001: real time      0.0001
+
+  ML FORCE on cell =-STRESS in cart. coord. units (eV/cell)
+  Direction    XX          YY          ZZ          XY          YZ          ZX
+  --------------------------------------------------------------------------------------
+  Total:      2.70627     2.46163     2.26751     0.32292     0.73515    -0.68492
+  in kB      27.08205    24.63391    22.69137     3.23150     7.35680    -6.85406
+  external pressure =       24.80 kB  Pullay stress =        0.00 kB
+
+  kinetic pressure (ideal gas correction) =      1.20 kB
+  total pressure  =     26.01 kB
+  Total+kin.    28.204      25.139      24.673       3.178       7.349      -6.038
+  volume of cell :      160.10
+      direct lattice vectors                 reciprocal lattice vectors
+     5.430000000  0.000000000  0.000000000     0.184162063  0.000000000  0.000000000
+     0.000000000  5.430000000  0.000000000     0.000000000  0.184162063  0.000000000
+     0.000000000  0.000000000  5.430000000     0.000000000  0.000000000  0.184162063
+
+  length of vectors
+     5.430000000  5.430000000  5.430000000     0.184162063  0.184162063  0.184162063
+
+
+  POSITION                                       TOTAL-FORCE (eV/Angst) (ML)
+ -----------------------------------------------------------------------------------
+      0.00819      0.02745      5.40826        -0.862923      0.266992      0.263341
+      1.36204      1.41059      1.31820        -0.260574     -0.102239     -0.229670
+      0.08313      2.66085      2.80649        -0.731801      0.411509     -0.461789
+      1.34153      4.10263      4.11719         0.660179     -0.487904      0.216336
+      2.59432      5.36861      2.59632         0.403438      0.363654      0.794944
+      4.02201      1.29984      3.96443        -0.323751      0.098799      0.826749
+      2.77658      2.76082      0.07059         0.174411     -0.251797     -1.153770
+      4.10220      4.08921      1.43854         0.941020     -0.299014     -0.256142
+ -----------------------------------------------------------------------------------
+    total drift:                                0.000000      0.000000     -0.000000
+
+
+--------------------------------------------------------------------------------------------------------
+
+
+
+  ML FREE ENERGIE OF THE ION-ELECTRON SYSTEM (eV)
+  ---------------------------------------------------
+  free  energy ML TOTEN  =       -42.25597323 eV
+
+  ML energy  without entropy=      -42.25597323  ML energy(sigma->0) =      -42.25597323
+
+ d Force =-0.2462091E-01[-0.283E-01,-0.209E-01]  d Energy =-0.2462250E-01 0.159E-05
+ d Force = 0.0000000E+00[ 0.000E+00, 0.000E+00]  d Ewald  = 0.0000000E+00 0.000E+00
+           RANDOM_SEED =             12345               48                0
+   IONSTEP:  cpu time      0.0002: real time      0.0002
+
+  ENERGY OF THE ELECTRON-ION-THERMOSTAT SYSTEM (eV)
+  ---------------------------------------------------
+% ion-electron   TOTEN  =       -42.255973  see above
+  kinetic energy EKIN   =         0.163812
+  kin. lattice  EKIN_LAT=         0.000000  (temperature  181.04 K)
+  nose potential ES     =        -0.146197
+  nose kinetic   EPS    =         0.009995
+  ---------------------------------------------------
+  total energy   ETOTAL =       -42.228362 eV
+
+
+ mean value of Nose-termostat <S>:    -0.296 mean value of <T> :   261.193
+ mean temperature <T/S>/<1/S>  :   254.397
+
+     LOOP+:  cpu time      0.0009: real time      0.0016
+
+
+--------------------------------------- Ionic step      100  -------------------------------------------
+
+
+      MLFF:  cpu time      0.0001: real time      0.0001
+
+  ML FORCE on cell =-STRESS in cart. coord. units (eV/cell)
+  Direction    XX          YY          ZZ          XY          YZ          ZX
+  --------------------------------------------------------------------------------------
+  Total:      2.61170     2.35460     1.96791    -0.37676    -0.44454     0.15765
+  in kB      26.13569    23.56286    19.69317    -3.77033    -4.44860     1.57758
+  external pressure =       23.13 kB  Pullay stress =        0.00 kB
+
+  kinetic pressure (ideal gas correction) =      0.64 kB
+  total pressure  =     23.78 kB
+  Total+kin.    27.126      23.913      20.286      -4.122      -4.791       1.862
+  volume of cell :      160.10
+      direct lattice vectors                 reciprocal lattice vectors
+     5.430000000  0.000000000  0.000000000     0.184162063  0.000000000  0.000000000
+     0.000000000  5.430000000  0.000000000     0.000000000  0.184162063  0.000000000
+     0.000000000  0.000000000  5.430000000     0.000000000  0.000000000  0.184162063
+
+  length of vectors
+     5.430000000  5.430000000  5.430000000     0.184162063  0.184162063  0.184162063
+
+
+  POSITION                                       TOTAL-FORCE (eV/Angst) (ML)
+ -----------------------------------------------------------------------------------
+      5.41201      0.04787      5.38754        -0.312413     -0.064743      0.718597
+      1.38256      1.40680      1.31923        -0.793766      0.408242     -0.524294
+      0.07233      2.65826      2.83022        -0.279900      0.286353     -0.651656
+      1.35326      4.09167      4.13750         0.325114     -0.130475     -0.021819
+      2.56134      5.36615      2.56219         0.886270     -0.071961      1.303909
+      4.03560      1.28741      3.96557        -0.922333      0.211895      0.519943
+      2.78642      2.78317      0.06156         0.321989     -0.616354     -0.932768
+      4.11647      4.07867      1.45620         0.775038     -0.022957     -0.411911
+ -----------------------------------------------------------------------------------
+    total drift:                                0.000000     -0.000000     -0.000000
+
+
+--------------------------------------------------------------------------------------------------------
+
+
+
+  ML FREE ENERGIE OF THE ION-ELECTRON SYSTEM (eV)
+  ---------------------------------------------------
+  free  energy ML TOTEN  =       -42.19766970 eV
+
+  ML energy  without entropy=      -42.19766970  ML energy(sigma->0) =      -42.19766970
+
+ d Force =-0.3369966E-03[-0.281E-02, 0.214E-02]  d Energy =-0.3329651E-03-0.403E-05
+ d Force = 0.0000000E+00[ 0.000E+00, 0.000E+00]  d Ewald  = 0.0000000E+00 0.000E+00
+           RANDOM_SEED =             12345               48                0
+   IONSTEP:  cpu time      0.0003: real time      0.0004
+
+  ENERGY OF THE ELECTRON-ION-THERMOSTAT SYSTEM (eV)
+  ---------------------------------------------------
+% ion-electron   TOTEN  =       -42.197670  see above
+  kinetic energy EKIN   =         0.097974
+  kin. lattice  EKIN_LAT=         0.000000  (temperature  108.28 K)
+  nose potential ES     =        -0.132984
+  nose kinetic   EPS    =         0.004318
+  ---------------------------------------------------
+  total energy   ETOTAL =       -42.228361 eV
+
+
+ mean value of Nose-termostat <S>:    -0.243 mean value of <T> :   121.411
+ mean temperature <T/S>/<1/S>  :   121.752
+
+     LOOP+:  cpu time      0.0010: real time      0.0019
+
+ total amount of memory used by VASP MPI-rank0    30000. kBytes
+=======================================================================
+
+   base                                    :      30000. kBytes
+ 
+  
+  
+ General timing and accounting informations for this job:
+ ========================================================
+  
+                  Total CPU time used (sec):        0.876
+                            User time (sec):        0.288
+                          System time (sec):        0.588
+                         Elapsed time (sec):        1.514
+  
+                   Maximum memory used (kb):      441280.
+                   Average memory used (kb):          N/A
+  
+                          Minor page faults:        20898
+                          Major page faults:           18
+                 Voluntary context switches:         3750

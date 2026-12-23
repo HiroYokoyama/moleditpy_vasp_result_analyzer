@@ -409,3 +409,15 @@ class TestSpaceGroup(unittest.TestCase):
             ],
         )
         self.assertTrue(math.isfinite(SYM.SYMPREC))
+
+
+class TestForceFieldTrajectory(unittest.TestCase):
+    """The same ML force-field run with every step written, and with every fifth."""
+
+    def test_rdf_and_msd_agree_at_the_common_steps(self):
+        common = parsed("si_mlff_run")["scan_steps"][4::5]
+        fifth = parsed("si_mlff_run_outblock5")["scan_steps"]
+        self.assertAlmostEqual(MD.msd(fifth)["t"][1], 0.01)  # 5 steps of 2 fs
+        np.testing.assert_allclose(MD.msd(common)["msd"]["All"], MD.msd(fifth)["msd"]["All"])
+        np.testing.assert_allclose(MD.rdf(common)["g"], MD.rdf(fifth)["g"])
+        self.assertGreater(MD.msd(fifth)["msd"]["All"][-1], 0)

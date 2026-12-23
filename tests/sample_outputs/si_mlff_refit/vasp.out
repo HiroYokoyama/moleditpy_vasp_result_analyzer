@@ -1,0 +1,15 @@
+ running    4 mpi-ranks, on    1 nodes
+ distrk:  each k-point on    4 cores,    1 groups
+ distr:  one band on    1 cores,    4 groups
+ vasp.6.5.1 10Mar25 (build Jul 17 2026 19:19:58) complex                        
+  
+ POSCAR found type information on POSCAR Si
+ POSCAR found :  1 types and       8 ions
+ scaLAPACK will be used
+ LDA part: xc-table for (Slater+PW92), standard interpolation
+ Machine learning selected
+ Setting communicators for machine learning
+ Initializing machine learning
+ POSCAR, INCAR and KPOINTS ok, starting setup
+ entering main loop
+      1 T=   300. E= -.42229285E+02 F= -.42500733E+02 E0= -.42500733E+02  EK= 0.27145E+00 SP= 0.00E+00 SK= 0.00E+00

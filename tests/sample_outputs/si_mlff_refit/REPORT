@@ -1,0 +1,29 @@
+                MDALGO =   2
+               SCALING =       0
+                 CNEXP =     9.000   14.000
+           RANDOM_SEED =             12345                0                0
+
+   original number of atomic DOF:         21
+   number of independent constraints:      0
+   number of active DOF:                  21
+
+========================================
+         MD step No.       1
+========================================
+
+  Atomic velocities initialized by STEP_tb
+
+  >Energies
+                    E_tot             E_pot             E_kin               EPS                ES
+   e_b>   -0.42229285E+02   -0.42500733E+02    0.27144765E+00    0.00000000E+00    0.00000000E+00
+
+  >Temperature
+               T_sim     T_inst
+   tmprt>    300.000    300.000
+
+  >Thermostat:
+           s(n+1) sdot(n+1)      s(n)   sdot(n)        Qs
+   s_b>   0.00000   0.00000   0.00000   0.00000   0.05760
+
+           RANDOM_SEED =             12345               48                0
+

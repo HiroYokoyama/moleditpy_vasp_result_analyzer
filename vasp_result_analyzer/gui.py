@@ -107,6 +107,7 @@ def status_kind(status):
             "Stopped by STOPCAR",
             "SCF not converged",
             "Terminated (geometry not converged)",
+            "Terminated (all NSW steps used",
             "Terminated (SCF not converged",
         )
     ):
@@ -228,6 +229,8 @@ class VASPResultAnalyzerDialog(QDialog):
         self.postproc_dlg = None
         self.postproc_windows = []
         self.draw_error = None
+        # True while windows are closed without redrawing the structure behind them.
+        self._suppress_restore = False
         self.settings_file = os.path.join(os.path.dirname(__file__), "settings.json")
         structure_settings = load_section(self.settings_file, "structure_settings")
         self.attach_cell = bool(structure_settings.get("attach_cell", True))
@@ -603,11 +606,23 @@ class VASPResultAnalyzerDialog(QDialog):
         self.update_file_info_labels()
         self.update_button_states()
 
-    def close_all_sub_dialogs(self):
-        """Close every open analysis window; False if one refused."""
+    def close_for_new_data(self, keep=None):
+        """Close the analysis windows of data being replaced; False if one refused.
+
+        None of them puts the old structure back first: the caller draws the
+        new one. *keep* is a window to leave open.
+        """
+        self._suppress_restore = True
+        try:
+            return self.close_all_sub_dialogs(keep)
+        finally:
+            self._suppress_restore = False
+
+    def close_all_sub_dialogs(self, keep=None):
+        """Close every open analysis window but *keep*; False if one refused."""
         for attr in self.SUB_DIALOGS:
             dlg = getattr(self, attr, None)
-            if dlg is not None:
+            if dlg is not None and dlg is not keep:
                 try:
                     if dlg.close() is False:
                         return False
@@ -668,7 +683,7 @@ class VASPResultAnalyzerDialog(QDialog):
             self,
             "Open vasprun.xml",
             start_dir,
-            "VASP XML Output (vasprun*.xml *.xml);;All Files (*)",
+            "VASP XML Output (vasprun*.xml *.xml vasprun.xml.*);;All Files (*)",
         )
         if path:
             self.load_file(path)
@@ -699,12 +714,14 @@ class VASPResultAnalyzerDialog(QDialog):
                 "again when it has finished.",
             )
             return
-        if not self.close_all_sub_dialogs():
-            return
         try:
             new_parser = load_vasp_parser(path, self)
             if new_parser is None:  # cancelled by the user
                 notify(self, "Loading cancelled", 3000)
+                return
+            # Only now: a cancelled or failed load keeps the open file's windows.
+            if not self.close_for_new_data():
+                self.redraw_structure()  # the file stays: so does its structure
                 return
             self.parser = new_parser
             self.file_path = path
@@ -899,7 +916,7 @@ class VASPResultAnalyzerDialog(QDialog):
         if not self.load_structure_3d(fit_camera=True, structure=structure):
             self.warn_not_drawn()
 
-    def redraw_structure(self):
+    def redraw_structure(self, fit_camera=False):
         """Draw the final structure again as the supercell boxes show it.
 
         Used where the view is redrawn for another reason (the unit-cell
@@ -918,7 +935,7 @@ class VASPResultAnalyzerDialog(QDialog):
                 QMessageBox.warning(self, "Supercell", f"Showing one cell instead:\n{e}")
                 for spin in self.supercell_spins:
                     spin.setValue(1)
-        if not self.load_structure_3d(structure=structure):
+        if not self.load_structure_3d(structure=structure, fit_camera=fit_camera):
             self.warn_not_drawn()
 
     def _toggle_attach_cell(self, checked):
@@ -927,7 +944,20 @@ class VASPResultAnalyzerDialog(QDialog):
         save_section(
             self.settings_file, "structure_settings", {"attach_cell": self.attach_cell}
         )
-        self.redraw_structure()
+        if self.traj_dlg is not None:
+            self.traj_dlg.attach_cell = self.attach_cell
+        # A window that steps through the run keeps the step it shows.
+        if self.forces_dlg is not None:
+            self.forces_dlg.on_trajectory_change(self.forces_dlg.current_step_idx)
+        elif self.traj_dlg is not None:
+            self.traj_dlg.on_step_changed(self.traj_dlg.slider.value())
+        else:
+            # So does a modes or NEB window with something in the 3D view.
+            for window in reversed(self.postproc_windows):
+                redraw = getattr(window, "redraw_3d", None)
+                if redraw is not None and redraw():
+                    return
+            self.redraw_structure()
 
     @staticmethod
     def _box_label(whole):
@@ -1131,6 +1161,7 @@ class VASPResultAnalyzerDialog(QDialog):
                 free_axes=self.parser.data.get("free_axes"),
                 parent_dlg=self,
                 atom_types=self.parser.data.get("atom_types"),
+                note=self.parser.data.get("positions_note") or "",
             )
 
         self._show("traj_dlg", factory, "Optimization / MD")

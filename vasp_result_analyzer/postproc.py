@@ -136,7 +136,7 @@ def _channel_names(parser, n_sets):
     the density of states.
     """
     spin = (parser.data.get("parameters") or {}).get("ISPIN") or 1
-    if spin == 2 and n_sets >= 2:
+    if spin == 2 and n_sets >= 2 and not parser.data.get("noncollinear"):
         return ["up", "down"]
     return ["none"]
 
@@ -145,13 +145,25 @@ def _atoms(parser):
     return list(getattr(parser, "_atoms", None) or parser.data.get("atoms") or [])
 
 
+def _scf_dos(calc):
+    """The <dos> of the run's own k points, or None.
+
+    With KPOINTS_OPT, VASP 6 writes the DOS of those k points (often a band
+    path) first, marked by its comment.
+    """
+    for dos in calc.findall("dos"):
+        if dos.get("comment") != "kpoints_opt":
+            return dos
+    return None
+
+
 def available(parser):
     """[(kind, title)] of what the loaded vasprun.xml holds."""
     calc = _last_calculation(parser)
     if calc is None:
         return []
     out = []
-    dos = calc.find("dos")
+    dos = _scf_dos(calc)
     if dos is not None and dos.find("partial") is not None:
         out.append("pdos")
     if calc.find("projected") is not None:
@@ -176,7 +188,7 @@ def read_pdos(parser):
     components summed).
     """
     calc = _last_calculation(parser)
-    dos = calc.find("dos") if calc is not None else None
+    dos = _scf_dos(calc) if calc is not None else None
     if dos is None or dos.find("partial") is None:
         raise ValueError("This vasprun.xml has no projected DOS (set LORBIT)")
     total_sets = dos.find("total/array/set").findall("set")

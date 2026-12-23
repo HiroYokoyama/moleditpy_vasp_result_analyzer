@@ -1,0 +1,945 @@
+ML_LOGFILE 0.2.4
+ 
+ 
+* MEMORY INFORMATION ***********************************************************************************************************************
+ 
+Estimated memory consumption for ML force field generation (MB):
+ 
+Persistent allocations for force field        :     14.5
+|
+|-- CMAT for basis                            :      3.8
+|-- SINV for basis                            :      2.7
+|-- FMAT for basis                            :      2.0
+|-- DESC for basis                            :      0.8
+|-- DESC product matrix                       :      0.6
+ 
+Persistent allocations for ab initio data     :      0.1
+|
+|-- Ab initio data                            :      0.1
+|-- Ab initio data (new)                      :      0.0
+ 
+Temporary allocations for sparsification      :      3.4
+|
+|-- SVD matrices                              :      3.3
+ 
+Other temporary allocations                   :      7.0
+|
+|-- Descriptors                               :      2.6
+|-- Regression                                :      1.7
+|-- Prediction                                :      2.7
+ 
+Total memory consumption                      :     27.1
+ 
+********************************************************************************************************************************************
+ 
+ 
+* MACHINE LEARNING SETTINGS ****************************************************************************************************************
+ 
+This section lists the available machine-learning related settings with a short description, their
+selected values and the INCAR tags. The column between the value and the INCAR tag may contain a
+"state indicator" highlighting the origin of the value. Here is a list of possible indicators:
+ 
+ *     : (empty) Tag was not provided in the INCAR file, a default value was chosen automatically.
+ * (I) : Value was provided in the INCAR file.
+ * (i) : Value was provided in the INCAR file, deprecated tag.
+ * (!) : A value found in the INCAR file was overwritten by the contents of the ML_FF or ML_AB file.
+ * (?) : The value for this tag was never set (please report this to the VASP developers).
+ 
+Tag values with associated units are given here in Angstrom/eV, if not specified otherwise.
+ 
+Please refer to the VASP online manual for a detailed description of available INCAR tags.
+ 
+ 
+General settings
+--------------------------------------------------------------------------------------------------------------------------------------------
+Machine learning operation mode in strings (supertag)                                                 :         train (I) ML_MODE                 
+Machine learning operation mode                                                                       :             0     ML_ISTART               
+Precontraction of weights on Kernel for fast execution (ML_ISTART=2 only), but no error estimation    :             F     ML_LFAST                
+Controls the verbosity of the output at each MD step when machine learning is used                    :             1     ML_OUTPUT_MODE          
+Sets the output frequency at various places for ML_ISTART=2                                           :             1     ML_OUTBLOCK             
+Enable experimental VASPml C++ library, requires build with -Dlibvaspml                               :             F     ML_LIB                  
+Number of MPI tasks sharing memory segments when using MPI shared memory (-Duse_shmem)                :            -1     ML_NCSHMEM              
+ 
+ 
+Descriptor settings
+--------------------------------------------------------------------------------------------------------------------------------------------
+Radial descriptors:
+-------------------
+Cutoff radius of radial descriptors                                                                   :   8.00000E+00     ML_RCUT1                
+Gaussian width for broadening the atomic distribution for radial descriptors                          :   5.00000E-01     ML_SION1                
+Number of radial basis functions for atomic distribution for radial descriptors                       :            12     ML_MRB1                 
+ 
+Angular descriptors:
+--------------------
+Descriptor type (standard, linear-scaling with element types, ...)                                    :             0     ML_DESC_TYPE            
+Cutoff radius of angular descriptors                                                                  :   5.00000E+00     ML_RCUT2                
+Gaussian width for broadening the atomic distribution for angular descriptors                         :   5.00000E-01     ML_SION2                
+Number of radial basis functions for atomic distribution for angular descriptors                      :             8     ML_MRB2                 
+Maximum angular momentum quantum number of spherical harmonics used to expand atomic distributions    :             3     ML_LMAX2                
+Angular filtering enabled                                                                             :             T     ML_LAFILT2              
+Angular filtering parameter a_FILT                                                                    :   2.00000E-03     ML_AFILT2               
+Angular filtering function type                                                                       :             2     ML_IAFILT2              
+Enable sparsification of angular descriptors                                                          :             F     ML_LSPARSDES            
+Number of highest eigenvalues relevant in the sparsification algorithm of the angular descriptors     :             5     ML_NRANK_SPARSDES       
+Desired ratio of selected to all descriptors resulting from the angular descriptor sparsification     :   5.00000E-01     ML_RDES_SPARSDES        
+Specifies whether self-interactions are substracted or not                                            :             T     ML_LSIC                 
+Basis set type for angular descriptor                                                                 :             0     ML_BASIS_TYPE2          
+ 
+ 
+Kernel settings
+--------------------------------------------------------------------------------------------------------------------------------------------
+Weight of radial descriptors in the kernel (the angular counterpart is chosen so that the sum is 1.0) :   1.00000E-01     ML_W1                   
+Power of the polynomial kernel                                                                        :             4     ML_NHYP                 
+Specifies whether super-vector is used for kernel or not                                              :             T     ML_LSUPERVEC            
+ 
+ 
+Error estimation
+--------------------------------------------------------------------------------------------------------------------------------------------
+Enable automatic updating of the Bayesian error estimation threshold during on-the-fly training       :             1     ML_ICRITERIA            
+Decides whether update of threshold is done in the same MD step or the next MD step                   :             1     ML_IUPDATE_CRITERIA     
+Bayesian error estimation threshold (initial or static value depending on other settings)             :   2.00000E-03     ML_CTIFOR               
+Scaling factor for ML_CTIFOR. The interval 0<ML_SCLC_CTIFOR<1 increases num. of local configurations  :   6.00000E-01     ML_SCLC_CTIFOR          
+Standard error parameter required for the automatic update of the Bayesian error estimation threshold :   4.00000E-01     ML_CSIG                 
+Slope parameter required for the automatic update of the Bayesian error estimation threshold          :   2.00000E-01     ML_CSLOPE               
+Additional parameter controlling the update of the Bayesian error estimation threshold                :   0.00000E+00     ML_CX                   
+Factor controlling the occurence of enforced first principle calculations                             :   2.00000E+00     ML_CDOUB                
+Decides what to use for learning criterion. 0: BEE; 1: Spilling factor                                :             0     ML_CALGO                
+Time steps between error estimations (prediction modes only)                                          :             1     ML_ESTBLOCK             
+ 
+ 
+Sparsification and regression
+--------------------------------------------------------------------------------------------------------------------------------------------
+Threshold for the CUR algorithm used in the sparsification of local reference configurations          :   1.00000E-09     ML_EPS_LOW              
+Convergence criterion for the optimization of parameters within the Bayesian linear regression        :   1.00000E-15     ML_EPS_REG              
+If ML_MB is exceeded do not stop but instead discard older local reference configurations             :             T     ML_LBASIS_DISCARD       
+Linear regression algorithm                                                                           :             1     ML_IALGO_LINREG         
+Leverage scoring calculation mode (for sparsification of local configurations)                        :             1     ML_ISVD                 
+Time dependency of regularization parameters                                                          :             2     ML_IREG                 
+Initial regularization parameter (noise, reversed and squared)                                        :   1.00000E+00     ML_SIGV0                
+Initial regularization parameter (precision, reversed and squared)                                    :   1.00000E+00     ML_SIGW0                
+ 
+ 
+Weighting and sampling
+--------------------------------------------------------------------------------------------------------------------------------------------
+Scaling weight for total energies in the training data                                                :   1.00000E+00     ML_WTOTEN               
+Scaling weight for forces in the training data                                                        :   1.00000E+00     ML_WTIFOR               
+Scaling weight for stresses in the training data                                                      :   1.00000E+00     ML_WTSIF                
+Number of estimated errors stored to determine the threshold for the Bayesian error                   :            10     ML_MHIS                 
+Minimum number of MD steps between potential training samples                                         :            10     ML_NMDINT               
+Weighting method for energies, forces and stresses                                                    :             3     ML_IWEIGHT              
+Use also structure names for distinction into groups for weighting                                    :             F     ML_LUSE_NAMES           
+ 
+ 
+Static array sizes
+--------------------------------------------------------------------------------------------------------------------------------------------
+Maximum number of local reference configurations of the ML force field                                :           480     ML_MB                   
+Maximum number of local reference configurations in memory (max. buffer size before sparsification)   :           520
+Minimum number of local reference configurations required (otherwise training is blocked)             :             3     ML_MB_MIN               
+Maximum number of structures stored for training                                                      :            60     ML_MCONF                
+Maximum number of configurations stored temporarily as training candidates                            :             5     ML_MCONF_NEW            
+ 
+ 
+Special features
+--------------------------------------------------------------------------------------------------------------------------------------------
+Enable heat flux calculation (output written to ML_HEAT)                                              :             F     ML_LHEAT                
+Enable thermodynamic integration (t.i.)                                                               :             F     ML_LCOUPLE              
+Number of atoms whose interaction is controlled by the t.i. coupling parameter                        :             0     ML_NATOM_COUPLED        
+List of atoms whose interaction is controlled by the t.i. coupling parameter                          :             0     SIZE( ML_ICOUPLE )
+Thermodynamic integration coupling parameter                                                          :   1.00000E+00     ML_RCOUPLE              
+ 
+ 
+Reference energies
+--------------------------------------------------------------------------------------------------------------------------------------------
+Scaling mode of energies                                                                              :             2     ML_ISCALE_TOTEN         
+List of reference energies of isolated atoms for each species in the system                           :             1     SIZE( ML_EATOM_REF )
+                                                                                           Element Si :   0.00000E+00     ML_EATOM_REF(1)
+ 
+ 
+Output options
+--------------------------------------------------------------------------------------------------------------------------------------------
+Enable output of kin. and pot. energy for each atom at each MD time step (written to ML_EATOM)        :             F     ML_LEATOM               
+ 
+********************************************************************************************************************************************
+ 
+ 
+* AVAILABLE AB INITIO DATA *****************************************************************************************************************
+ 
+Bayesian error threshold (CTIFOR) present for all structures:  F
+Number of stored (maximum) ab initio structures:         0 (       55)
+ * System   1 :         0 , Elements: 
+New System: Si 8 
+ 
+********************************************************************************************************************************************
+ 
+ 
+* MAIN LOOP ********************************************************************************************************************************
+ 
+# STATUS ###############################################################
+# STATUS This line describes the overall status of each step.
+# STATUS 
+# STATUS nstep ..... MD time step or input structure counter
+# STATUS state ..... One-word description of step action
+# STATUS             - "accurate"  (1) : Errors are low, force field is used
+# STATUS             - "threshold" (2) : Errors exceeded threshold, structure is sampled from ab initio
+# STATUS             - "learning"  (3) : Stored configurations are used for training force field
+# STATUS             - "critical"  (4) : Errors are high, ab initio sampling and learning is enforced
+# STATUS             - "predict"   (5) : Force field is used in prediction mode only, no error checking
+# STATUS             - "predfast"  (6) : Prediction mode only, no error checking, no error estimates
+# STATUS             - "interval"  (7) : Errors exceeded threshold, but too close to last sampling (ML_NMDINT)
+# STATUS is ........ Integer representation of above one-word description (integer in parenthesis)
+# STATUS doabin .... Perform ab initio calculation (T/F)
+# STATUS iff ....... Force field available (T/F, False after startup hints to possible convergence problems)
+# STATUS nsample ... Number of steps since last reference structure collection (sample = T)
+# STATUS ngenff .... Number of steps since last force field generation (genff = T)
+# STATUS ###############################################################
+# STATUS            nstep     state is doabin    iff   nsample    ngenff
+# STATUS                2         3  4      5      6         7         8
+# STATUS ###############################################################
+ 
+# MSG ######################################################################################################################################
+# MSG This line shows text messages regarding noticeable events in the current step.
+# MSG 
+# MSG nstep ..... MD time step or input structure counter
+# MSG mtype ..... Message type, one of the following:
+# MSG             - "info"    : General information, not necessarily requiring any user action.
+# MSG             - "warning" : Notes about unexpected events, please check log file carefully.
+# MSG message ... Actual message.
+# MSG ######################################################################################################################################
+# MSG               nstep     mtype                                                                                                  message
+# MSG                   2         3                                                                                                        4
+# MSG ######################################################################################################################################
+ 
+# STDAB ####################################################################
+# STDAB This line contains the standard deviation of the collected ab initio reference data.
+# STDAB 
+# STDAB nstep ........ MD time step or input structure counter
+# STDAB std_energy ... Standard deviation in energy (eV atom^-1)
+# STDAB std_force .... Standard deviation in forces (eV Angst^-1)
+# STDAB std_stress ... Standard deviation in stress (kB)
+# STDAB ####################################################################
+# STDAB             nstep       std_energy        std_force       std_stress
+# STDAB                 2                3                4                5
+# STDAB ####################################################################
+ 
+# ERR ######################################################################
+# ERR This line contains the RMSEs of the predictions with respect to ab initio results for the training data.
+# ERR 
+# ERR nstep ......... MD time step or input structure counter
+# ERR rmse_energy ... RMSE of energies (eV atom^-1)
+# ERR rmse_force .... RMSE of forces (eV Angst^-1)
+# ERR rmse_stress ... RMSE of stress (kB)
+# ERR ######################################################################
+# ERR               nstep      rmse_energy       rmse_force      rmse_stress
+# ERR                   2                3                4                5
+# ERR ######################################################################
+ 
+# LASTE ####################################################################
+# LASTE This line contains the RMSEs of the predictions with respect to ab initio results for the last configuration in the training data.
+# LASTE 
+# LASTE nstep ......... MD time step or input structure counter
+# LASTE last_energy ... RMSE of energy for last configuration (eV atom^-1)
+# LASTE last_force .... RMSE of forces for last configuration (eV Angst^-1)
+# LASTE last_stress ... RMSE of stress for last configuration (kB)
+# LASTE ####################################################################
+# LASTE             nstep      last_energy       last_force      last_stress
+# LASTE                 2                3                4                5
+# LASTE ####################################################################
+ 
+# CFE ######################################################################
+# CFE This line contains errors on forces with respect to ab initio results for the current structure.
+# CFE 
+# CFE nstep .......... MD time step or input structure counter
+# CFE cur_for_mae .... Mean absolute error of forces (eV Angst^-1)
+# CFE cur_for_rmse ... Root mean square error of forces (eV Angst^-1)
+# CFE cur_for_maxe ... Maximum error of forces (eV Angst^-1)
+# CFE ######################################################################
+# CFE               nstep      cur_for_mae     cur_for_rmse     cur_for_maxe
+# CFE                   2                3                4                5
+# CFE ######################################################################
+ 
+# THRHIST #####################################
+# THRHIST This line contains the last ML_MHIS entries of the Bayesian errors of the forces for training structures.
+# THRHIST Entries are listed from newest to oldest, i.e. the most recent addition is listed first.
+# THRHIST 
+# THRHIST nstep ... MD time step or input structure counter
+# THRHIST nhis .... Number of the Bayesian error of the force in the history
+# THRHIST behis ... Bayesian error of the force (eV Angst^-1)
+# THRHIST #####################################
+# THRHIST           nstep nhis            behis
+# THRHIST               2    3                4
+# THRHIST #####################################
+ 
+# THRUPD ####################################################################################
+# THRUPD This line contains the new and old threshold for the maximum Bayesian error of forces.
+# THRUPD 
+# THRUPD nstep ......... MD time step or input structure counter
+# THRUPD ctifor_prev ... Previous threshold for the maximum Bayesian error of forces (eV Angst^-1)
+# THRUPD ctifor_new .... New threshold for the maximum Bayesian error of forces (eV Angst^-1)
+# THRUPD std_sig ....... Standard deviation of the collected Bayesion errors of forces (eV Angst^-1)
+# THRUPD slope_sig ..... Slope of the collected Bayesian errors of forces
+# THRUPD ####################################################################################
+# THRUPD            nstep      ctifor_prev       ctifor_new          std_sig        slope_sig
+# THRUPD                2                3                4                5                6
+# THRUPD ####################################################################################
+ 
+# REGR ################################################################################################
+# REGR This line contains results for each step of linear regression before the last step.
+# REGR 
+# REGR nstep ......... MD time step or input structure counter
+# REGR linreg ........ Linear regression method (ML_IALGO_LINREG)
+# REGR ite ........... Number of iteration
+# REGR sigma_w_sqr ... Square of sigma_w (precision parameter) in evidence approximation
+# REGR sigma_v_sqr ... Square of sigma_v (noise parameter) in evidence approximation
+# REGR regratio ...... Ratio between (sigma_v_sqr/sigma_w_sqr) and the highest eigenvalue (wmax)
+# REGR error.......... 0.5 times squared norm of vector containing combined errors of force field
+# REGR ################################################################################################
+# REGR              nstep linr  ite      sigma_w_sqr      sigma_v_sqr         regratio            error
+# REGR                  2    3    4                5                6                7                8
+# REGR ################################################################################################
+ 
+# REGRF #################################################################################################################################
+# REGRF This line contains results of the last step of linear regression.
+# REGRF 
+# REGRF nstep ......... MD time step or input structure counter
+# REGRF linreg ........ Linear regression method (ML_IALGO_LINREG)
+# REGRF ite ........... Number of iteration
+# REGRF sigma_w_sqr ... Square of sigma_w (precision parameter) in evidence approximation
+# REGRF sigma_v_sqr ... Square of sigma_v (noise parameter) in evidence approximation
+# REGRF regratio ...... Ratio between (sigma_v_sqr/sigma_w_sqr) and the highest eigenvalue (wmax)
+# REGRF error.......... 0.5 times squared norm of vector containing combined errors of force field
+# REGRF wratio ........ Ratio between the highest (wmax) and lowest (wmin) eigenvalue/singular value (wmax/wmin)
+# REGRF wmax .......... Highest eigenvalue/singular value (wmax)
+# REGRF #################################################################################################################################
+# REGRF             nstep linr  ite      sigma_w_sqr      sigma_v_sqr         regratio            error           wratio             wmax
+# REGRF                 2    3    4                5                6                7                8                9               10
+# REGRF #################################################################################################################################
+ 
+# BEE #########################################################################################################################
+# BEE This line shows the Bayesian error estimations and the current threshold criterion,
+# BEE immediately before re-training the force field.
+# BEE 
+# BEE nstep ............ MD time step or input structure counter
+# BEE bee_energy ....... BEE of energy per atom (eV atom^-1)
+# BEE bee_max_force .... BEE of forces (max) (eV Angst^-1)
+# BEE bee_ave_force .... BEE of forces (average) (kB)
+# BEE threshold ........ Current value of threshold criterion (eV Angst^-1)
+# BEE bee_max_stress ... BEE of stresses (max) (kB)
+# BEE bee_ave_stress ... BEE of stresses (average) (kB)
+# BEE #########################################################################################################################
+# BEE               nstep       bee_energy    bee_max_force    bee_ave_force        threshold   bee_max_stress   bee_ave_stress
+# BEE                   2                3                4                5                6                7                8
+# BEE #########################################################################################################################
+ 
+# BEEF ########################################################################################################################
+# BEEF This line shows the Bayesian error estimations and the current threshold criterion.
+# BEEF 
+# BEEF nstep ............ MD time step or input structure counter
+# BEEF bee_energy ....... BEE of energy per atom (eV atom^-1)
+# BEEF bee_max_force .... BEE of forces (max) (eV Angst^-1)
+# BEEF bee_ave_force .... BEE of forces (average) (kB)
+# BEEF threshold ........ Current value of threshold criterion (eV Angst^-1)
+# BEEF bee_max_stress ... BEE of stresses (max) (kB)
+# BEEF bee_ave_stress ... BEE of stresses (average) (kB)
+# BEEF ########################################################################################################################
+# BEEF              nstep       bee_energy    bee_max_force    bee_ave_force        threshold   bee_max_stress   bee_ave_stress
+# BEEF                  2                3                4                5                6                7                8
+# BEEF ########################################################################################################################
+ 
+# SF #########################################################################################################
+# SF This line shows the spilling factor,
+# SF immediately before re-training the force field.
+# SF 
+# SF nstep ............ MD time step or input structure counter
+# SF sfmax ............ Maximal spilling factor among atoms
+# SF sfmin ............ Minimal spilling factor among atoms
+# SF sfmean ........... Mean value of spilling factor
+# SF sfvar ............ Variance of spilling factor
+# SF threshold ........ Value of threshold criterion for learning
+# SF #########################################################################################################
+# SF                nstep            sfmax            sfmin           sfmean            sfvar        threshold
+# SF                    2                3                4
+# SF #########################################################################################################
+ 
+# SFF ########################################################################################################
+# SFF This line shows the spilling factor,
+# SFF 
+# SFF nstep ............ MD time step or input structure counter
+# SFF sfmax ............ Maximal spilling factor among atoms
+# SFF sfmin ............ Minimal spilling factor among atoms
+# SFF sfmean ........... Mean value of spilling factor
+# SFF sfvar ............ Variance of spilling factor
+# SFF threshold ........ Value of threshold criterion for learning
+# SFF ########################################################################################################
+# SFF               nstep            sfmax            sfmin           sfmean            sfvar        threshold
+# SFF                   2                3                4
+# SFF ########################################################################################################
+ 
+# DCOUPLE ################################
+# DCOUPLE This line shows the derivative of the Hamiltonian with respect to coupling constant (dH/dlambda).
+# DCOUPLE 
+# DCOUPLE nstep .......... MD time step or input structure counter
+# DCOUPLE der_H_lambda ... dH/dlambda
+# DCOUPLE ################################
+# DCOUPLE           nstep     der_H_lambda
+# DCOUPLE               2                3
+# DCOUPLE ################################
+ 
+# FFOUT #########################################
+# FFOUT This line shows the date and time of creation of the ML_FFN file.
+# FFOUT The same string is written to the header of the ML_FFN file, which
+# FFOUT simplifies the task of identifying later which ML_LOGFILE belongs
+# FFOUT to which ML_FF(N).
+# FFOUT 
+# FFOUT nstep ............... MD time step or input structure counter
+# FFOUT creation_datetime ... Date and time of ML_FFN creation
+# FFOUT #########################################
+# FFOUT             nstep       creation_datetime
+# FFOUT                 2                       3
+# FFOUT #########################################
+ 
+# LCONF ########################################
+# LCONF This line shows the number of local configurations
+# LCONF which were sampled from ab initio reference calculations.
+# LCONF 
+# LCONF nstep ...... MD time step or input structure counter
+# LCONF el ......... Element symbol
+# LCONF nlrc_old ... Previous number of local reference configurations for this element
+# LCONF nlrc_new ... Current number of local reference configurations for this element
+# LCONF ########################################
+# LCONF             nstep el  nlrc_old  nlrc_new
+# LCONF                 2  3         4         5
+# LCONF ########################################
+ 
+# SPRSC ############################################################
+# SPRSC This line shows the results of sparsification regarding the number
+# SPRSC of reference structures and local reference configurations.
+# SPRSC 
+# SPRSC nstep ....... MD time step or input structure counter
+# SPRSC nstr_prev ... Number of reference structures before sparsification
+# SPRSC nstr_spar ... Number of reference structures after sparsification
+# SPRSC el .......... Element symbol
+# SPRSC nlrc_prev ... Number of local reference configurations before sparsification for this element
+# SPRSC nlrc_spar ... Number of local reference configurations after sparsification for this element
+# SPRSC ############################################################
+# SPRSC             nstep nstr_prev nstr_spar el nlrc_prev nlrc_spar
+# SPRSC                 2  3         4         5         6         7
+# SPRSC ############################################################
+ 
+# NDESC ########################################
+# NDESC This line shows the number of radial and angular descriptors for each element.
+# NDESC 
+# NDESC nstep ....... MD time step or input structure counter
+# NDESC descrad ..... Number of radial descriptors
+# NDESC el .......... Element symbol
+# NDESC descang ..... Number of angular descriptors for a given element type
+# NDESC ########################################
+# NDESC             nstep   descrad el   descang
+# NDESC                 2         3  4         5
+# NDESC ########################################
+ 
+# NDESC_SIC ##########################
+# NDESC_SIC This line shows the number of self-interaction  
+# NDESC_SIC correction (SIC) terms for the angular descriptor.
+# NDESC_SIC 
+# NDESC_SIC nstep ....... MD time step or input structure counter
+# NDESC_SIC el .......... Element symbol
+# NDESC_SIC descsic ..... Number of SIC descriptors for a given element type
+# NDESC_SIC ##########################
+# NDESC_SIC         nstep el   descsic
+# NDESC_SIC             2  3         4
+# NDESC_SIC ##########################
+ 
+********************************************************************************************************************************************
+--------------------------------------------------------------------------------
+STATUS                  1  critical  4      T      F         0         1
+LCONF                   1 Si         0         8
+SPRSC                   1         1         1 Si         8         1
+MSG                     1      info Number of local reference configurations after sparsification below ML_MB_MIN, skipping training.
+BEEF                    1   1.00000000E-06   3.46410162E-02   2.00000000E-02   2.00000000E-03   0.00000000E+00   0.00000000E+00
+SFF                     1   1.00000000E+00   1.00000000E+00   1.00000000E+00   0.00000000E+00   2.00000000E-03
+--------------------------------------------------------------------------------
+STATUS                  2  critical  4      T      F         0         2
+LCONF                   2 Si         1         9
+SPRSC                   2         2         2 Si         9         5
+REGR                    2    1    1   2.13094229E-01   1.14390047E+00   1.58608591E-10   3.43159688E+01
+REGR                    2    1    2   1.58956319E-01   1.14692550E+00   2.13190362E-10   3.44075700E+01
+REGRF                   2    1    3   1.58089166E-01   1.14710323E+00   2.14392973E-10   3.44129519E+01    5.21169045E+16   3.38446358E+10
+NDESC                   2        12 Si       113
+NDESC_SIC               2 Si       113
+STDAB                   2   4.67724594E-04   8.18052155E-02   4.46275303E-01
+ERR                     2   4.69520751E-04   8.19307379E-02   5.87400309E-01
+CFE                     2   0.00000000E+00   0.00000000E+00   0.00000000E+00
+LASTE                   2   4.69867363E-04   1.15867559E-01   8.29901377E-01
+BEE                     2   1.00000000E-06   3.46410162E-02   2.00000000E-02   2.00000000E-03   0.00000000E+00   0.00000000E+00
+SF                      2   1.00000000E+00   1.00000000E+00   1.00000000E+00   0.00000000E+00   2.00000000E-03
+FFOUT                   2 2026-12-23T06:22:13.570
+BEEF                    2   4.42739560E-05   6.82493892E-04   2.53963650E-04   2.00000000E-03   2.06291593E-02   1.46808279E-02
+SFF                     2   9.31246857E-09   6.45846931E-10   4.94435079E-09   8.85570191E-18   2.00000000E-03
+--------------------------------------------------------------------------------
+STATUS                  3  accurate  1      F      T         1         1
+BEEF                    3   4.42786688E-05   1.33347066E-03   4.97602239E-04   2.00000000E-03   2.06126354E-02   1.49295467E-02
+SFF                     3   2.03476092E-07   1.14805943E-09   4.03826033E-08   4.07585615E-15   2.00000000E-03
+--------------------------------------------------------------------------------
+STATUS                  4  accurate  1      F      T         2         2
+BEEF                    4   4.43136588E-05   1.97106125E-03   7.38171661E-04   2.00000000E-03   2.06078837E-02   1.53358595E-02
+SFF                     4   1.02606860E-06   9.76609016E-10   2.20750223E-07   9.79331272E-14   2.00000000E-03
+--------------------------------------------------------------------------------
+STATUS                  5  interval  7      F      T         3         3
+BEEF                    5   4.44181369E-05   2.59382154E-03   9.75340392E-04   2.00000000E-03   2.06485549E-02   1.58950548E-02
+SFF                     5   3.24928133E-06   1.95892227E-08   7.21046584E-07   9.60462856E-13   2.00000000E-03
+--------------------------------------------------------------------------------
+STATUS                  6  interval  7      F      T         4         4
+BEEF                    6   4.46451356E-05   3.20027923E-03   1.20876413E-03   2.00000000E-03   2.07808381E-02   1.66014208E-02
+SFF                     6   7.93783389E-06   6.34917043E-08   1.82681051E-06   5.62931664E-12   2.00000000E-03
+--------------------------------------------------------------------------------
+STATUS                  7  interval  7      F      T         5         5
+BEEF                    7   4.50594262E-05   3.78889385E-03   1.43807380E-03   2.00000000E-03   2.10607686E-02   1.74488235E-02
+SFF                     7   1.64833324E-05   2.32216109E-07   3.94017846E-06   2.38634665E-11   2.00000000E-03
+--------------------------------------------------------------------------------
+STATUS                  8  critical  4      T      T         0         6
+LCONF                   8 Si         5        13
+SPRSC                   8         3         3 Si        13        10
+REGR                    8    1    1   2.80568621E+00   1.08550201E-01   6.90622482E-10   4.87225097E+00
+REGR                    8    1    2   7.14279558E+00   7.50355641E-02   1.87520221E-10   3.31377844E+00
+REGR                    8    1    3   2.51211341E+01   5.41027757E-02   3.84440807E-11   2.37193064E+00
+REGR                    8    1    4   6.67547796E+01   3.93183462E-02   1.05138566E-11   1.71135205E+00
+REGR                    8    1    5   1.26251231E+02   3.43910963E-02   4.86249956E-12   1.48882341E+00
+REGR                    8    1    6   2.21505677E+02   3.14479140E-02   2.53428911E-12   1.35629591E+00
+REGR                    8    1    7   4.04643829E+02   2.85371479E-02   1.25888721E-12   1.22648041E+00
+REGR                    8    1    8   8.65051121E+02   2.46529467E-02   5.08716986E-13   1.05536190E+00
+REGR                    8    1    9   2.49462134E+03   1.81954298E-02   1.30198764E-13   7.74806779E-01
+REGR                    8    1   10   9.78772955E+03   7.94905452E-03   1.44971519E-14   3.35877117E-01
+REGR                    8    1   11   1.03888835E+04   2.32798239E-03   4.00000000E-15   9.73510512E-02
+REGR                    8    1   12   8.73583775E+03   1.95756132E-03   4.00000000E-15   8.15024733E-02
+REGRF                   8    1   13   8.73546358E+03   1.95747748E-03   4.00000000E-15   8.14989824E-02    7.87374748E+13   5.60209958E+07
+NDESC                   8        12 Si       113
+NDESC_SIC               8 Si       113
+STDAB                   8   1.98815222E-02   4.49108694E-01   3.62173479E+00
+ERR                     8   2.66247023E-04   1.76727922E-02   1.39978241E-01
+CFE                     8   7.69435709E-01   5.93573943E-01   1.97945130E+00
+LASTE                   8   3.74673246E-04   3.04600342E-02   2.39128721E-01
+BEE                     8   4.57342572E-05   4.35805118E-03   1.66287249E-03   2.00000000E-03   2.15491696E-02   1.84308197E-02
+SF                      8   3.05747108E-05   6.18514989E-07   7.61643146E-06   8.07875128E-11   2.00000000E-03
+FFOUT                   8 2026-12-23T06:22:14.448
+BEEF                    8   6.63945093E-05   1.65451894E-02   8.17121722E-03   2.00000000E-03   1.45075132E-01   1.08631471E-01
+SFF                     8   4.35719438E-09   6.47379927E-11   1.93890820E-09   1.88103386E-18   2.00000000E-03
+--------------------------------------------------------------------------------
+STATUS                  9  critical  4      T      T         0         1
+LCONF                   9 Si        10        18
+SPRSC                   9         4         4 Si        18        11
+REGR                    9    1    1   1.47297267E+04   2.71121328E-03   3.23826134E-15   1.54884531E-01
+REGR                    9    1    2   1.59544608E+04   2.68980809E-03   2.96607456E-15   1.53597958E-01
+REGR                    9    1    3   1.66857690E+04   2.67876349E-03   2.82443147E-15   1.52939896E-01
+REGRF                   9    1    4   1.70876630E+04   2.67311785E-03   2.75218950E-15   1.52602582E-01    7.02356979E+15   5.68403968E+07
+NDESC                   9        12 Si       113
+NDESC_SIC               9 Si       113
+STDAB                   9   2.38818543E-02   5.76985050E-01   4.18001118E+00
+ERR                     9   6.66570533E-04   2.76304784E-02   1.47121202E-01
+CFE                     9   3.88157120E-02   3.30861460E-02   9.03051718E-02
+LASTE                   9   7.06274782E-04   4.28962565E-02   2.48639887E-01
+BEE                     9   6.87411844E-05   1.91643082E-02   9.30820823E-03   2.00000000E-03   1.69455081E-01   1.29694465E-01
+SF                      9   5.98387053E-08   4.74611572E-10   1.29331606E-08   3.52970960E-16   2.00000000E-03
+FFOUT                   9 2026-12-23T06:22:14.918
+BEEF                    9   7.97458196E-05   1.82541832E-02   9.11189700E-03   2.00000000E-03   1.64403458E-01   1.15552772E-01
+SFF                     9   6.82620153E-07   1.67665168E-08   1.33653748E-07   4.36760215E-14   2.00000000E-03
+--------------------------------------------------------------------------------
+STATUS                 10  critical  4      T      T         0         1
+LCONF                  10 Si        11        19
+SPRSC                  10         5         5 Si        19        11
+REGR                   10    1    1   6.22461703E+03   2.65545443E-03   7.06817634E-15   1.91381206E-01
+REGR                   10    1    2   5.87501130E+03   2.66149690E-03   7.50582470E-15   1.92076961E-01
+REGRF                  10    1    3   5.84595545E+03   2.66242204E-03   7.54575251E-15   1.92165761E-01    4.55061870E+13   6.03557764E+07
+NDESC                  10        12 Si       113
+NDESC_SIC              10 Si       113
+STDAB                  10   2.58987012E-02   6.56897443E-01   4.37468883E+00
+ERR                    10   5.57896650E-04   3.03375603E-02   2.20412193E-01
+CFE                    10   5.12426242E-02   4.28337253E-02   1.28907720E-01
+LASTE                  10   5.04451262E-04   4.62769002E-02   3.88999741E-01
+BEE                    10   8.14567380E-05   2.03918858E-02   9.99656114E-03   2.00000000E-03   1.79847519E-01   1.30159488E-01
+SF                     10   9.26108822E-07   2.86704768E-08   1.74823666E-07   8.14612374E-14   2.00000000E-03
+FFOUT                  10 2026-12-23T06:22:15.332
+BEEF                   10   7.71195860E-05   1.78660650E-02   9.02585175E-03   2.00000000E-03   1.50393849E-01   1.14320177E-01
+SFF                    10   6.29371411E-09   3.88483612E-09   5.18176405E-09   6.34980420E-19   2.00000000E-03
+--------------------------------------------------------------------------------
+STATUS                 11  critical  4      T      T         0         1
+LCONF                  11 Si        11        19
+SPRSC                  11         6         6 Si        19        11
+REGR                   11    1    1   3.29179406E+03   3.23130677E-03   1.46059151E-14   2.83054512E-01
+REGR                   11    1    2   3.13811905E+03   3.23697393E-03   1.53480437E-14   2.83837731E-01
+REGRF                  11    1    3   3.12529084E+03   3.23774777E-03   1.54147262E-14   2.83929509E-01    2.38928670E+13   6.72073483E+07
+NDESC                  11        12 Si       113
+NDESC_SIC              11 Si       113
+STDAB                  11   2.68747344E-02   7.11231375E-01   4.40042031E+00
+ERR                    11   6.92833156E-04   3.60795439E-02   2.49931037E-01
+CFE                    11   5.19723135E-02   4.37447251E-02   1.26529963E-01
+LASTE                  11   5.60175536E-04   5.34667574E-02   4.39776438E-01
+BEE                    11   7.80957155E-05   1.91992318E-02   9.62558230E-03   2.00000000E-03   1.60787712E-01   1.24045363E-01
+SF                     11   1.89788004E-08   8.19080026E-09   1.44540319E-08   1.53000580E-17   2.00000000E-03
+FFOUT                  11 2026-12-23T06:22:15.736
+BEEF                   11   8.02974334E-05   1.81807795E-02   9.32993559E-03   2.00000000E-03   1.45911401E-01   1.13581862E-01
+SFF                    11   2.13759466E-09   4.45798287E-10   1.25701098E-09   3.29917580E-19   2.00000000E-03
+--------------------------------------------------------------------------------
+STATUS                 12  critical  4      T      T         0         1
+LCONF                  12 Si        11        19
+SPRSC                  12         7         7 Si        19        12
+REGR                   12    1    1   4.51641308E+03   3.52699543E-03   9.23353588E-15   3.64899275E-01
+REGR                   12    1    2   6.03555352E+03   3.46001077E-03   6.77824319E-15   3.57824144E-01
+REGR                   12    1    3   8.71146712E+03   3.37153797E-03   4.57607943E-15   3.48508087E-01
+REGR                   12    1    4   1.46911968E+04   3.23097925E-03   2.60036190E-15   3.33750976E-01
+REGR                   12    1    5   3.19577045E+04   2.97525858E-03   1.10079371E-15   3.06973892E-01
+REGR                   12    1    6   2.94410118E+04   2.48998041E-03   1.00000000E-15   2.56283593E-01
+REGRF                  12    1    7   2.86751858E+04   2.42521050E-03   1.00000000E-15   2.49532188E-01    1.89161536E+15   8.45752323E+07
+NDESC                  12        12 Si       113
+NDESC_SIC              12 Si       113
+STDAB                  12   2.70300864E-02   7.47841715E-01   4.30891929E+00
+ERR                    12   6.93138105E-04   3.30625472E-02   2.04930085E-01
+CFE                    12   5.65564419E-02   4.79788533E-02   1.42016968E-01
+LASTE                  12   5.25622647E-04   4.61026399E-02   2.94295621E-01
+BEE                    12   8.07801721E-05   1.88600288E-02   9.69952235E-03   2.00000000E-03   1.51577335E-01   1.18480166E-01
+SF                     12   3.25608114E-08   8.33676883E-09   1.95460243E-08   7.66272522E-17   2.00000000E-03
+FFOUT                  12 2026-12-23T06:22:16.058
+BEEF                   12   6.53455109E-05   1.62543567E-02   8.05590869E-03   2.00000000E-03   1.11012149E-01   8.56498557E-02
+SFF                    12   1.10039490E-05   5.67783687E-09   2.29327600E-06   1.64949751E-11   2.00000000E-03
+--------------------------------------------------------------------------------
+STATUS                 13  critical  4      T      T         0         1
+LCONF                  13 Si        12        20
+SPRSC                  13         8         8 Si        20        13
+REGR                   13    1    1   1.45956925E+04   1.59078396E-03   1.00000000E-15   1.87164121E-01
+REGR                   13    1    2   1.53294558E+04   1.67075680E-03   1.00000000E-15   1.96782425E-01
+REGRF                  13    1    3   1.53151684E+04   1.66919961E-03   1.00000000E-15   1.96599019E-01    1.43298038E+15   1.08989961E+08
+NDESC                  13        12 Si       113
+NDESC_SIC              13 Si       113
+STDAB                  13   2.64992395E-02   7.70517523E-01   4.13767544E+00
+ERR                    13   3.56694729E-04   2.98795023E-02   1.84409017E-01
+CFE                    13   4.53294142E-02   3.95634574E-02   1.21152629E-01
+LASTE                  13   2.41986331E-04   3.84549866E-02   2.39911223E-01
+BEE                    13   6.54201347E-05   1.65203403E-02   8.20286906E-03   2.00000000E-03   1.11978643E-01   8.69130938E-02
+SF                     13   1.11679392E-05   2.57421351E-09   2.39688912E-06   1.76575427E-11   2.00000000E-03
+FFOUT                  13 2026-12-23T06:22:16.387
+BEEF                   13   4.88182856E-05   1.32375988E-02   6.42156912E-03   2.00000000E-03   7.96224559E-02   6.54389124E-02
+SFF                    13   2.19530872E-06   4.34930536E-10   2.82331092E-07   5.22807919E-13   2.00000000E-03
+--------------------------------------------------------------------------------
+STATUS                 14  critical  4      T      T         0         1
+LCONF                  14 Si        13        21
+SPRSC                  14         9         9 Si        21        15
+REGR                   14    1    1   7.82595381E+03   1.19655711E-03   1.00000000E-15   1.58589742E-01
+REGRF                  14    1    2   8.04651136E+03   1.23027947E-03   1.00000000E-15   1.63194581E-01    4.11939354E+15   1.52896009E+08
+NDESC                  14        12 Si       113
+NDESC_SIC              14 Si       113
+STDAB                  14   2.54742109E-02   7.81379152E-01   3.92659336E+00
+ERR                    14   3.19277025E-05   2.66253864E-02   1.31381682E-01
+CFE                    14   3.55047263E-02   2.97679946E-02   9.01300962E-02
+LASTE                  14   4.10137926E-06   3.19630499E-02   1.07092302E-01
+BEE                    14   4.88379958E-05   1.31811461E-02   6.37421608E-03   2.00000000E-03   8.13090146E-02   6.67766047E-02
+SF                     14   1.84700186E-06   1.37103395E-09   2.43188419E-07   3.67582302E-13   2.00000000E-03
+FFOUT                  14 2026-12-23T06:22:16.805
+BEEF                   14   3.73728227E-05   1.05259840E-02   5.28439341E-03   2.00000000E-03   6.59795374E-02   5.09417289E-02
+SFF                    14   4.40395858E-06   2.04191816E-08   5.82943898E-07   2.08584935E-12   2.00000000E-03
+--------------------------------------------------------------------------------
+STATUS                 15  critical  4      T      T         0         1
+LCONF                  15 Si        15        23
+SPRSC                  15        10        10 Si        23        16
+REGR                   15    1    1   5.85436113E+03   1.17173740E-03   1.00000000E-15   1.72387580E-01
+REGRF                  15    1    2   5.91817524E+03   1.18450965E-03   1.00000000E-15   1.74480709E-01    1.15762771E+15   2.00147783E+08
+NDESC                  15        12 Si       113
+NDESC_SIC              15 Si       113
+STDAB                  15   2.42388853E-02   7.82316228E-01   3.73740455E+00
+ERR                    15   2.28241093E-05   2.54411768E-02   1.30980709E-01
+CFE                    15   2.94939329E-02   2.46183921E-02   8.82203769E-02
+LASTE                  15   2.89368598E-05   2.72371740E-02   1.59573439E-01
+BEE                    15   3.75195672E-05   1.01150991E-02   5.10495162E-03   2.00000000E-03   6.39829533E-02   5.04647545E-02
+SF                     15   4.15913137E-06   1.47107362E-08   5.59664579E-07   1.85115670E-12   2.00000000E-03
+FFOUT                  15 2026-12-23T06:22:17.227
+BEEF                   15   3.34379859E-05   9.68506175E-03   4.87675129E-03   2.00000000E-03   5.82140352E-02   4.81138391E-02
+SFF                    15   1.25048578E-08   3.39113848E-09   8.12356193E-09   8.66807006E-18   2.00000000E-03
+--------------------------------------------------------------------------------
+STATUS                 16  critical  4      T      T         0         1
+LCONF                  16 Si        16        24
+SPRSC                  16        11        11 Si        24        17
+REGR                   16    1    1   4.49517105E+03   1.15294687E-03   1.00000000E-15   1.87382154E-01
+REGRF                  16    1    2   4.51874124E+03   1.15899229E-03   1.00000000E-15   1.88470480E-01    3.36930694E+15   2.56485650E+08
+NDESC                  16        12 Si       113
+NDESC_SIC              16 Si       113
+STDAB                  16   2.31400846E-02   7.75206937E-01   3.64107458E+00
+ERR                    16   5.44111619E-05   2.40311198E-02   1.32123821E-01
+CFE                    16   2.49886196E-02   1.94295494E-02   7.13681063E-02
+LASTE                  16   2.91695287E-05   2.33779099E-02   1.66643544E-01
+BEE                    16   3.36114972E-05   9.16759264E-03   4.62162335E-03   2.00000000E-03   6.54914038E-02   5.27289688E-02
+SF                     16   8.39908592E-08   9.26623667E-10   1.66475698E-08   6.79344691E-16   2.00000000E-03
+FFOUT                  16 2026-12-23T06:22:17.718
+BEEF                   16   3.01908582E-05   8.64033883E-03   4.28124685E-03   2.00000000E-03   5.32236687E-02   4.45029907E-02
+SFF                    16   1.38273550E-08   1.15508358E-09   8.65135405E-09   1.57991639E-17   2.00000000E-03
+--------------------------------------------------------------------------------
+STATUS                 17  critical  4      T      T         0         1
+LCONF                  17 Si        17        25
+SPRSC                  17        12        12 Si        25        18
+REGR                   17    1    1   4.33674675E+03   1.36029724E-03   1.00000000E-15   2.41800445E-01
+REGR                   17    1    2   4.50473758E+03   1.41299053E-03   1.00000000E-15   2.51423698E-01
+REGRF                  17    1    3   4.49341115E+03   1.40943779E-03   1.00000000E-15   2.50791534E-01    8.59147951E+15   3.13667667E+08
+NDESC                  17        12 Si       113
+NDESC_SIC              17 Si       113
+STDAB                  17   2.24859013E-02   7.61942462E-01   3.69585022E+00
+ERR                    17   8.33920827E-05   2.27829074E-02   2.00805367E-01
+CFE                    17   2.17447207E-02   1.59558501E-02   5.88425142E-02
+LASTE                  17   8.74958492E-05   2.27615685E-02   3.32364304E-01
+BEE                    17   3.07858173E-05   8.02408742E-03   4.00397515E-03   2.00000000E-03   6.41789634E-02   5.04048180E-02
+SF                     17   6.85570051E-08   1.21276900E-09   1.53869306E-08   5.14370762E-16   2.00000000E-03
+FFOUT                  17 2026-12-23T06:22:18.220
+THRHIST                17    1   7.97290295E-03
+THRHIST                17    2   8.64033883E-03
+THRHIST                17    3   9.68506175E-03
+THRHIST                17    4   1.05259840E-02
+THRHIST                17    5   1.32375988E-02
+THRHIST                17    6   1.62543567E-02
+THRHIST                17    7   1.81807795E-02
+THRHIST                17    8   1.78660650E-02
+THRHIST                17    9   1.82541832E-02
+THRHIST                17   10   1.65451894E-02
+THRUPD                 17   2.00000000E-03   1.37162460E-02   2.89428615E-01  -9.33790482E-02
+BEEF                   17   3.15212661E-05   7.97290295E-03   4.03538063E-03   1.37162460E-02   5.27300963E-02   4.48444389E-02
+SFF                    17   3.95426132E-07   2.97350999E-09   5.56926667E-08   1.64954934E-14   1.37162460E-02
+--------------------------------------------------------------------------------
+STATUS                 18  accurate  1      F      T         1         1
+BEEF                   18   3.25505326E-05   7.66318303E-03   3.78690181E-03   1.37162460E-02   6.86060966E-02   5.35550608E-02
+SFF                    18   2.87676893E-07   9.78319126E-09   5.12454433E-08   8.01352625E-15   1.37162460E-02
+--------------------------------------------------------------------------------
+STATUS                 19  accurate  1      F      T         2         2
+BEEF                   19   3.35845073E-05   7.60799655E-03   3.66472826E-03   1.37162460E-02   9.08719773E-02   6.81376068E-02
+SFF                    19   2.09045485E-07   3.65737000E-08   7.67466386E-08   2.76146940E-15   1.37162460E-02
+--------------------------------------------------------------------------------
+STATUS                 20  accurate  1      F      T         3         3
+BEEF                   20   3.48650070E-05   7.84430232E-03   3.70845855E-03   1.37162460E-02   1.19282315E-01   8.68649025E-02
+SFF                    20   2.59153194E-07   1.03533722E-07   1.84090267E-07   3.31173515E-15   1.37162460E-02
+--------------------------------------------------------------------------------
+STATUS                 21  accurate  1      F      T         4         4
+BEEF                   21   3.56530811E-05   8.37956379E-03   3.91753733E-03   1.37162460E-02   1.54982185E-01   1.07449536E-01
+SFF                    21   6.29272155E-07   2.30775498E-07   4.14584728E-07   2.13825355E-14   1.37162460E-02
+--------------------------------------------------------------------------------
+STATUS                 22  accurate  1      F      T         5         5
+BEEF                   22   3.63080786E-05   9.10135373E-03   4.25524320E-03   1.37162460E-02   1.89110336E-01   1.27872678E-01
+SFF                    22   1.26850153E-06   3.93336551E-07   7.99649882E-07   9.20381444E-14   1.37162460E-02
+--------------------------------------------------------------------------------
+STATUS                 23  accurate  1      F      T         6         6
+BEEF                   23   3.67030295E-05   9.86351358E-03   4.67338163E-03   1.37162460E-02   2.18095851E-01   1.46706450E-01
+SFF                    23   2.16779206E-06   5.69278126E-07   1.34587180E-06   2.64659930E-13   1.37162460E-02
+--------------------------------------------------------------------------------
+STATUS                 24  accurate  1      F      T         7         7
+BEEF                   24   3.71742651E-05   1.05615351E-02   5.12990087E-03   1.37162460E-02   2.39769352E-01   1.63001845E-01
+SFF                    24   3.35162313E-06   7.70004874E-07   2.03414435E-06   5.99328545E-13   1.37162460E-02
+--------------------------------------------------------------------------------
+STATUS                 25  accurate  1      F      T         8         8
+BEEF                   25   3.78250095E-05   1.13975789E-02   5.58896966E-03   1.37162460E-02   2.53751688E-01   1.76196163E-01
+SFF                    25   4.77312257E-06   1.01602015E-06   2.79805665E-06   1.21539153E-12   1.37162460E-02
+--------------------------------------------------------------------------------
+STATUS                 26  accurate  1      F      T         9         9
+BEEF                   26   3.89157151E-05   1.22990698E-02   6.01600412E-03   1.37162460E-02   2.61004480E-01   1.86044184E-01
+SFF                    26   6.31537477E-06   1.29011707E-06   3.55432191E-06   2.19754822E-12   1.37162460E-02
+--------------------------------------------------------------------------------
+STATUS                 27  accurate  1      F      T        10        10
+BEEF                   27   4.01823830E-05   1.31010984E-02   6.37715445E-03   1.37162460E-02   2.63170409E-01   1.92580732E-01
+SFF                    27   7.80701632E-06   1.59855436E-06   4.21899469E-06   3.54941465E-12   1.37162460E-02
+--------------------------------------------------------------------------------
+STATUS                 28  critical  4      T      T         0        11
+LCONF                  28 Si        18        26
+SPRSC                  28        13        13 Si        26        23
+REGR                   28    1    1   1.65088686E+03   7.32069841E-04   1.00000000E-15   1.40031582E-01
+REGR                   28    1    2   1.71030718E+03   7.58419205E-04   1.00000000E-15   1.45250893E-01
+REGRF                  28    1    3   1.70744623E+03   7.57150548E-04   1.00000000E-15   1.45007922E-01    8.71832927E+15   4.43440346E+08
+NDESC                  28        12 Si       113
+NDESC_SIC              28 Si       113
+STDAB                  28   2.22643085E-02   7.77361240E-01   4.88730627E+00
+ERR                    28   1.35540554E-04   1.80452312E-02   1.87338920E-01
+CFE                    28   5.02744930E-02   3.78202856E-02   1.21073778E-01
+LASTE                  28   4.12090426E-04   3.65178652E-02   4.77671700E-01
+BEE                    28   4.13558097E-05   1.37637461E-02   6.64337086E-03   1.37162460E-02   2.61980479E-01   1.96127004E-01
+SF                     28   9.04829469E-06   1.92750864E-06   4.73568250E-06   5.07001713E-12   1.37162460E-02
+FFOUT                  28 2026-12-23T06:22:19.121
+THRHIST                28    1   9.61542853E-03
+THRHIST                28    2   7.97290295E-03
+THRHIST                28    3   8.64033883E-03
+THRHIST                28    4   9.68506175E-03
+THRHIST                28    5   1.05259840E-02
+THRHIST                28    6   1.32375988E-02
+THRHIST                28    7   1.62543567E-02
+THRHIST                28    8   1.81807795E-02
+THRHIST                28    9   1.78660650E-02
+THRHIST                28   10   1.82541832E-02
+THRUPD                 28   1.37162460E-02   1.30232699E-02   3.08684567E-01  -1.01041807E-01
+BEEF                   28   2.67966903E-05   9.61542853E-03   4.74553763E-03   1.30232699E-02   1.22553055E-01   8.55118089E-02
+SFF                    28   1.29043065E-08   9.66064773E-09   1.13580580E-08   1.29774040E-18   1.30232699E-02
+--------------------------------------------------------------------------------
+STATUS                 29  accurate  1      F      T         1         1
+BEEF                   29   2.74214564E-05   1.00639167E-02   4.87964812E-03   1.30232699E-02   1.26108510E-01   8.90465028E-02
+SFF                    29   4.77971122E-08   1.30927233E-08   2.72248707E-08   1.36612280E-16   1.30232699E-02
+--------------------------------------------------------------------------------
+STATUS                 30  accurate  1      F      T         2         2
+BEEF                   30   2.77728047E-05   1.02991946E-02   4.91154288E-03   1.30232699E-02   1.26899152E-01   9.33291924E-02
+SFF                    30   1.37236453E-07   2.32279755E-08   7.31672572E-08   1.93785905E-15   1.30232699E-02
+--------------------------------------------------------------------------------
+STATUS                 31  accurate  1      F      T         3         3
+BEEF                   31   2.80759441E-05   1.02951165E-02   4.84685814E-03   1.30232699E-02   1.25303144E-01   9.78733829E-02
+SFF                    31   2.88684424E-07   4.04097229E-08   1.27741009E-07   7.81296026E-15   1.30232699E-02
+--------------------------------------------------------------------------------
+STATUS                 32  accurate  1      F      T         4         4
+BEEF                   32   2.82742841E-05   1.00737960E-02   4.70456092E-03   1.30232699E-02   1.21883606E-01   1.02081259E-01
+SFF                    32   4.75822640E-07   6.20793652E-08   1.85591469E-07   1.91030921E-14   1.30232699E-02
+--------------------------------------------------------------------------------
+STATUS                 33  accurate  1      F      T         5         5
+BEEF                   33   2.85498979E-05   9.69768444E-03   4.51174241E-03   1.30232699E-02   1.21339647E-01   1.05442471E-01
+SFF                    33   6.71545662E-07   8.22233115E-08   2.33127511E-07   3.36708388E-14   1.30232699E-02
+--------------------------------------------------------------------------------
+STATUS                 34  accurate  1      F      T         6         6
+BEEF                   34   2.87617743E-05   9.24816090E-03   4.29724823E-03   1.30232699E-02   1.29278470E-01   1.07760296E-01
+SFF                    34   8.26778983E-07   9.23854231E-08   2.66766133E-07   4.89840682E-14   1.30232699E-02
+--------------------------------------------------------------------------------
+STATUS                 35  accurate  1      F      T         7         7
+BEEF                   35   2.90347705E-05   8.79920385E-03   4.08697648E-03   1.30232699E-02   1.36194650E-01   1.09062389E-01
+SFF                    35   9.22802012E-07   1.14629096E-07   2.97720526E-07   6.12323974E-14   1.30232699E-02
+--------------------------------------------------------------------------------
+STATUS                 36  accurate  1      F      T         8         8
+BEEF                   36   2.94818436E-05   8.39988450E-03   3.90302248E-03   1.30232699E-02   1.41987327E-01   1.09445751E-01
+SFF                    36   9.35455449E-07   1.18324734E-07   3.18178895E-07   6.77253890E-14   1.30232699E-02
+--------------------------------------------------------------------------------
+STATUS                 37  accurate  1      F      T         9         9
+BEEF                   37   2.99556480E-05   8.07385621E-03   3.76363267E-03   1.30232699E-02   1.46312515E-01   1.08932096E-01
+SFF                    37   8.85560080E-07   1.14371245E-07   3.38056532E-07   6.91259437E-14   1.30232699E-02
+--------------------------------------------------------------------------------
+STATUS                 38  accurate  1      F      T        10        10
+BEEF                   38   3.02136860E-05   7.82986225E-03   3.67978822E-03   1.30232699E-02   1.48517347E-01   1.07375403E-01
+SFF                    38   7.74513541E-07   1.06542717E-07   3.49175889E-07   6.46665943E-14   1.30232699E-02
+--------------------------------------------------------------------------------
+STATUS                 39  accurate  1      F      T        11        11
+BEEF                   39   3.02156275E-05   7.69219905E-03   3.65047824E-03   1.30232699E-02   1.47855690E-01   1.04479496E-01
+SFF                    39   8.15187993E-07   1.17639646E-07   3.61674600E-07   5.80972606E-14   1.30232699E-02
+--------------------------------------------------------------------------------
+STATUS                 40  accurate  1      F      T        12        12
+BEEF                   40   3.01071783E-05   7.63774527E-03   3.66316966E-03   1.30232699E-02   1.43866627E-01   1.00090933E-01
+SFF                    40   8.50111347E-07   1.43549230E-07   3.72096518E-07   4.99198476E-14   1.30232699E-02
+--------------------------------------------------------------------------------
+STATUS                 41  accurate  1      F      T        13        13
+BEEF                   41   2.97899139E-05   7.63701729E-03   3.69999511E-03   1.30232699E-02   1.36718439E-01   9.44351804E-02
+SFF                    41   8.58242603E-07   1.93444931E-07   3.93138757E-07   4.19654115E-14   1.30232699E-02
+--------------------------------------------------------------------------------
+STATUS                 42  accurate  1      F      T        14        14
+BEEF                   42   2.93331945E-05   7.66384359E-03   3.74356854E-03   1.30232699E-02   1.27345783E-01   8.81991596E-02
+SFF                    42   8.63757570E-07   2.31792821E-07   4.14150777E-07   3.83525900E-14   1.30232699E-02
+--------------------------------------------------------------------------------
+STATUS                 43  accurate  1      F      T        15        15
+BEEF                   43   2.88529382E-05   7.69152402E-03   3.77849995E-03   1.30232699E-02   1.17330011E-01   8.23529414E-02
+SFF                    43   8.57481210E-07   2.45206325E-07   4.35561799E-07   3.63864433E-14   1.30232699E-02
+--------------------------------------------------------------------------------
+STATUS                 44  accurate  1      F      T        16        16
+BEEF                   44   2.84464029E-05   7.71120409E-03   3.79189466E-03   1.30232699E-02   1.08515626E-01   7.78221333E-02
+SFF                    44   8.36212194E-07   2.51497962E-07   4.40068737E-07   3.52874633E-14   1.30232699E-02
+--------------------------------------------------------------------------------
+STATUS                 45  accurate  1      F      T        17        17
+BEEF                   45   2.80342880E-05   7.72127716E-03   3.77497271E-03   1.30232699E-02   1.02374107E-01   7.51172503E-02
+SFF                    45   7.90261849E-07   2.55884142E-07   4.27715481E-07   3.21706631E-14   1.30232699E-02
+--------------------------------------------------------------------------------
+STATUS                 46  accurate  1      F      T        18        18
+BEEF                   46   2.76677573E-05   7.68388015E-03   3.72576916E-03   1.30232699E-02   9.91122213E-02   7.39933385E-02
+SFF                    46   7.19676219E-07   2.45301146E-07   3.97336282E-07   2.76141137E-14   1.30232699E-02
+--------------------------------------------------------------------------------
+STATUS                 47  accurate  1      F      T        19        19
+BEEF                   47   2.72178511E-05   7.59507378E-03   3.65012248E-03   1.30232699E-02   9.75782529E-02   7.35793108E-02
+SFF                    47   6.19182377E-07   1.95367975E-07   3.48367263E-07   2.10710864E-14   1.30232699E-02
+--------------------------------------------------------------------------------
+STATUS                 48  accurate  1      F      T        20        20
+BEEF                   48   2.67225278E-05   7.46057212E-03   3.55978951E-03   1.30232699E-02   9.60076153E-02   7.28468594E-02
+SFF                    48   5.05954721E-07   1.46278944E-07   2.96907633E-07   1.56255202E-14   1.30232699E-02
+--------------------------------------------------------------------------------
+STATUS                 49  accurate  1      F      T        21        21
+BEEF                   49   2.62962883E-05   7.29342925E-03   3.46841088E-03   1.30232699E-02   9.31064009E-02   7.11729675E-02
+SFF                    49   4.38057934E-07   1.08913376E-07   2.53269991E-07   1.15819267E-14   1.30232699E-02
+--------------------------------------------------------------------------------
+STATUS                 50  accurate  1      F      T        22        22
+BEEF                   50   2.59511835E-05   7.11093241E-03   3.38768209E-03   1.30232699E-02   8.89356319E-02   6.87527696E-02
+SFF                    50   4.29372434E-07   8.28742057E-08   2.11932789E-07   1.02845641E-14   1.30232699E-02
+--------------------------------------------------------------------------------
+STATUS                 51  accurate  1      F      T        23        23
+BEEF                   51   2.55494373E-05   6.93051037E-03   3.32537755E-03   1.30232699E-02   8.51135100E-02   6.67984003E-02
+SFF                    51   4.49068285E-07   8.54942303E-08   1.80656375E-07   1.25699310E-14   1.30232699E-02
+--------------------------------------------------------------------------------
+STATUS                 52  accurate  1      F      T        24        24
+BEEF                   52   2.53597175E-05   6.76617237E-03   3.28544542E-03   1.30232699E-02   8.44134063E-02   6.72520858E-02
+SFF                    52   4.88106364E-07   9.26270963E-08   1.69334436E-07   1.67274842E-14   1.30232699E-02
+--------------------------------------------------------------------------------
+STATUS                 53  accurate  1      F      T        25        25
+BEEF                   53   2.51456166E-05   6.62618018E-03   3.26866672E-03   1.30232699E-02   8.86676332E-02   7.14142511E-02
+SFF                    53   5.34966519E-07   5.67792945E-08   1.64577203E-07   2.24153439E-14   1.30232699E-02
+--------------------------------------------------------------------------------
+STATUS                 54  accurate  1      F      T        26        26
+BEEF                   54   2.49625052E-05   6.51144898E-03   3.27271544E-03   1.30232699E-02   9.67501825E-02   7.86234763E-02
+SFF                    54   5.80663648E-07   5.01860234E-08   1.71546412E-07   2.67154391E-14   1.30232699E-02
+--------------------------------------------------------------------------------
+STATUS                 55  accurate  1      F      T        27        27
+BEEF                   55   2.46068053E-05   6.41588026E-03   3.29166560E-03   1.30232699E-02   1.05089429E-01   8.65023216E-02
+SFF                    55   5.97110357E-07   5.33007436E-08   1.81271544E-07   2.75106273E-14   1.30232699E-02
+--------------------------------------------------------------------------------
+STATUS                 56  accurate  1      F      T        28        28
+BEEF                   56   2.43106273E-05   6.34247808E-03   3.31601012E-03   1.30232699E-02   1.19605497E-01   9.23136058E-02
+SFF                    56   6.08315944E-07   6.63922787E-08   1.94414715E-07   2.69459574E-14   1.30232699E-02
+--------------------------------------------------------------------------------
+STATUS                 57  accurate  1      F      T        29        29
+BEEF                   57   2.38278961E-05   6.39268698E-03   3.33344397E-03   1.30232699E-02   1.27646291E-01   9.39037620E-02
+SFF                    57   5.71050172E-07   6.07156148E-08   1.97469574E-07   2.24320952E-14   1.30232699E-02
+--------------------------------------------------------------------------------
+STATUS                 58  accurate  1      F      T        30        30
+BEEF                   58   2.33400560E-05   6.35590839E-03   3.33034767E-03   1.30232699E-02   1.26108161E-01   9.01604487E-02
+SFF                    58   5.20872438E-07   5.52012402E-08   1.96248914E-07   1.78315439E-14   1.30232699E-02
+--------------------------------------------------------------------------------
+STATUS                 59  accurate  1      F      T        31        31
+BEEF                   59   2.28404923E-05   6.24337522E-03   3.29333675E-03   1.30232699E-02   1.14547303E-01   8.12194262E-02
+SFF                    59   4.46174259E-07   7.19021676E-08   1.88463411E-07   1.16399199E-14   1.30232699E-02
+--------------------------------------------------------------------------------
+STATUS                 60  accurate  1      F      T        32        32
+BEEF                   60   2.22625727E-05   6.08999941E-03   3.21167847E-03   1.30232699E-02   9.45127244E-02   6.85770719E-02
+SFF                    60   3.68738849E-07   8.62716589E-08   1.72474995E-07   7.38686862E-15   1.30232699E-02
+FFOUT                  60 2026-12-23T06:22:19.235
+ 
+ 
+* MEMORY INFORMATION ***********************************************************************************************************************
+ 
+Actual memory consumption for ML force field generation (MB):
+ 
+Persistent allocations for force field        :     14.6
+|
+|-- CMAT for basis                            :      3.8
+|-- SINV for basis                            :      2.7
+|-- FMAT for basis                            :      2.0
+|-- DESC for basis                            :      1.4
+|-- DESC product matrix                       :      0.6
+ 
+Persistent allocations for ab initio data     :      0.1
+|
+|-- Ab initio data                            :      0.1
+|-- Ab initio data (new)                      :      0.0
+ 
+Temporary allocations for sparsification      :      5.6
+|
+|-- SVD matrices                              :      5.6
+ 
+Other temporary allocations                   :      5.7
+|
+|-- Descriptors                               :      1.1
+|-- Regression                                :      0.0
+|-- Prediction                                :      4.6
+ 
+Total memory consumption                      :     28.1
+ 
+********************************************************************************************************************************************
+ 
+ 
+* TIMING INFORMATION ***********************************************************************************************************************
+ 
+Program part                                         system clock (sec)       cpu time (sec)
+---------------------------------------------------|--------------------|-------------------
+Setup (file I/O, parameters,...)                   |              0.032 |              0.029
+Descriptor and design matrix                       |              0.103 |              0.091
+Sparsification of configurations                   |              0.088 |              0.015
+Regression                                         |              0.064 |              0.013
+Prediction                                         |              0.216 |              0.112
+---------------------------------------------------|--------------------|-------------------
+TOTAL                                              |              0.504 |              0.261
+ 
+********************************************************************************************************************************************

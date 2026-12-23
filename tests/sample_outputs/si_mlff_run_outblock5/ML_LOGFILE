@@ -1,0 +1,270 @@
+ML_LOGFILE 0.2.4
+ 
+ 
+* MEMORY INFORMATION ***********************************************************************************************************************
+ 
+Estimated memory consumption for ML force field generation (MB):
+ 
+Persistent allocations for force field        :      3.1
+|
+|-- CMAT for basis                            :      0.0
+|-- SINV for basis                            :      0.0
+|-- FMAT for basis                            :      0.0
+|-- DESC for basis                            :      0.0
+|-- DESC product matrix                       :      0.0
+ 
+Persistent allocations for ab initio data     :      0.1
+|
+|-- Ab initio data                            :      0.0
+|-- Ab initio data (new)                      :      0.1
+ 
+Temporary allocations for sparsification      :      0.0
+|
+|-- SVD matrices                              :      0.0
+ 
+Other temporary allocations                   :      0.5
+|
+|-- Descriptors                               :      0.0
+|-- Regression                                :      0.0
+|-- Prediction                                :      0.5
+ 
+Total memory consumption                      :      3.7
+ 
+********************************************************************************************************************************************
+ 
+ 
+* MACHINE LEARNING SETTINGS ****************************************************************************************************************
+ 
+This section lists the available machine-learning related settings with a short description, their
+selected values and the INCAR tags. The column between the value and the INCAR tag may contain a
+"state indicator" highlighting the origin of the value. Here is a list of possible indicators:
+ 
+ *     : (empty) Tag was not provided in the INCAR file, a default value was chosen automatically.
+ * (I) : Value was provided in the INCAR file.
+ * (i) : Value was provided in the INCAR file, deprecated tag.
+ * (!) : A value found in the INCAR file was overwritten by the contents of the ML_FF or ML_AB file.
+ * (?) : The value for this tag was never set (please report this to the VASP developers).
+ 
+Tag values with associated units are given here in Angstrom/eV, if not specified otherwise.
+ 
+Please refer to the VASP online manual for a detailed description of available INCAR tags.
+ 
+ 
+General settings
+--------------------------------------------------------------------------------------------------------------------------------------------
+Machine learning operation mode in strings (supertag)                                                 :           run (I) ML_MODE                 
+Machine learning operation mode                                                                       :             2     ML_ISTART               
+Precontraction of weights on Kernel for fast execution (ML_ISTART=2 only), but no error estimation    :             T     ML_LFAST                
+Controls the verbosity of the output at each MD step when machine learning is used                    :             0     ML_OUTPUT_MODE          
+Sets the output frequency at various places for ML_ISTART=2                                           :             5 (I) ML_OUTBLOCK             
+Enable experimental VASPml C++ library, requires build with -Dlibvaspml                               :             F     ML_LIB                  
+Number of MPI tasks sharing memory segments when using MPI shared memory (-Duse_shmem)                :            -1     ML_NCSHMEM              
+ 
+ 
+Descriptor settings
+--------------------------------------------------------------------------------------------------------------------------------------------
+Radial descriptors:
+-------------------
+Cutoff radius of radial descriptors                                                                   :   8.00000E+00     ML_RCUT1                
+Gaussian width for broadening the atomic distribution for radial descriptors                          :   5.00000E-01     ML_SION1                
+Number of radial basis functions for atomic distribution for radial descriptors                       :            12     ML_MRB1                 
+ 
+Angular descriptors:
+--------------------
+Descriptor type (standard, linear-scaling with element types, ...)                                    :             0     ML_DESC_TYPE            
+Cutoff radius of angular descriptors                                                                  :   5.00000E+00     ML_RCUT2                
+Gaussian width for broadening the atomic distribution for angular descriptors                         :   5.00000E-01     ML_SION2                
+Number of radial basis functions for atomic distribution for angular descriptors                      :             8     ML_MRB2                 
+Maximum angular momentum quantum number of spherical harmonics used to expand atomic distributions    :             3     ML_LMAX2                
+Angular filtering enabled                                                                             :             T     ML_LAFILT2              
+Angular filtering parameter a_FILT                                                                    :   2.00000E-03     ML_AFILT2               
+Angular filtering function type                                                                       :             2     ML_IAFILT2              
+Enable sparsification of angular descriptors                                                          :             F     ML_LSPARSDES            
+Number of highest eigenvalues relevant in the sparsification algorithm of the angular descriptors     :             5     ML_NRANK_SPARSDES       
+Desired ratio of selected to all descriptors resulting from the angular descriptor sparsification     :   5.00000E-01     ML_RDES_SPARSDES        
+Specifies whether self-interactions are substracted or not                                            :             F     ML_LSIC                 
+Basis set type for angular descriptor                                                                 :             0     ML_BASIS_TYPE2          
+ 
+ 
+Kernel settings
+--------------------------------------------------------------------------------------------------------------------------------------------
+Weight of radial descriptors in the kernel (the angular counterpart is chosen so that the sum is 1.0) :   1.00000E-01     ML_W1                   
+Power of the polynomial kernel                                                                        :             4     ML_NHYP                 
+Specifies whether super-vector is used for kernel or not                                              :             T     ML_LSUPERVEC            
+ 
+ 
+Error estimation
+--------------------------------------------------------------------------------------------------------------------------------------------
+Enable automatic updating of the Bayesian error estimation threshold during on-the-fly training       :             1     ML_ICRITERIA            
+Decides whether update of threshold is done in the same MD step or the next MD step                   :             1     ML_IUPDATE_CRITERIA     
+Bayesian error estimation threshold (initial or static value depending on other settings)             :   2.00000E-03     ML_CTIFOR               
+Scaling factor for ML_CTIFOR. The interval 0<ML_SCLC_CTIFOR<1 increases num. of local configurations  :   6.00000E-01     ML_SCLC_CTIFOR          
+Standard error parameter required for the automatic update of the Bayesian error estimation threshold :   4.00000E-01     ML_CSIG                 
+Slope parameter required for the automatic update of the Bayesian error estimation threshold          :   2.00000E-01     ML_CSLOPE               
+Additional parameter controlling the update of the Bayesian error estimation threshold                :   0.00000E+00     ML_CX                   
+Factor controlling the occurence of enforced first principle calculations                             :   2.00000E+00     ML_CDOUB                
+Decides what to use for learning criterion. 0: BEE; 1: Spilling factor                                :             0     ML_CALGO                
+Time steps between error estimations (prediction modes only)                                          :             0     ML_ESTBLOCK             
+ 
+ 
+Sparsification and regression
+--------------------------------------------------------------------------------------------------------------------------------------------
+Threshold for the CUR algorithm used in the sparsification of local reference configurations          :   1.00000E-09     ML_EPS_LOW              
+Convergence criterion for the optimization of parameters within the Bayesian linear regression        :   1.00000E-15     ML_EPS_REG              
+If ML_MB is exceeded do not stop but instead discard older local reference configurations             :             T     ML_LBASIS_DISCARD       
+Linear regression algorithm                                                                           :             1     ML_IALGO_LINREG         
+Leverage scoring calculation mode (for sparsification of local configurations)                        :             1     ML_ISVD                 
+Time dependency of regularization parameters                                                          :             2     ML_IREG                 
+Initial regularization parameter (noise, reversed and squared)                                        :   1.00000E+00     ML_SIGV0                
+Initial regularization parameter (precision, reversed and squared)                                    :   1.00000E+00     ML_SIGW0                
+ 
+ 
+Weighting and sampling
+--------------------------------------------------------------------------------------------------------------------------------------------
+Scaling weight for total energies in the training data                                                :   1.00000E+00     ML_WTOTEN               
+Scaling weight for forces in the training data                                                        :   1.00000E+00     ML_WTIFOR               
+Scaling weight for stresses in the training data                                                      :   1.00000E+00     ML_WTSIF                
+Number of estimated errors stored to determine the threshold for the Bayesian error                   :            10     ML_MHIS                 
+Minimum number of MD steps between potential training samples                                         :            10     ML_NMDINT               
+Weighting method for energies, forces and stresses                                                    :             3     ML_IWEIGHT              
+Use also structure names for distinction into groups for weighting                                    :             F     ML_LUSE_NAMES           
+ 
+ 
+Static array sizes
+--------------------------------------------------------------------------------------------------------------------------------------------
+Maximum number of local reference configurations of the ML force field                                :            24 (!) ML_MB                   
+Maximum number of local reference configurations in memory (max. buffer size before sparsification)   :            24
+Minimum number of local reference configurations required (otherwise training is blocked)             :             3     ML_MB_MIN               
+Maximum number of structures stored for training                                                      :             1     ML_MCONF                
+Maximum number of configurations stored temporarily as training candidates                            :             5     ML_MCONF_NEW            
+ 
+ 
+Special features
+--------------------------------------------------------------------------------------------------------------------------------------------
+Enable heat flux calculation (output written to ML_HEAT)                                              :             F     ML_LHEAT                
+Enable thermodynamic integration (t.i.)                                                               :             F     ML_LCOUPLE              
+Number of atoms whose interaction is controlled by the t.i. coupling parameter                        :             0     ML_NATOM_COUPLED        
+List of atoms whose interaction is controlled by the t.i. coupling parameter                          :             0     SIZE( ML_ICOUPLE )
+Thermodynamic integration coupling parameter                                                          :   1.00000E+00     ML_RCOUPLE              
+ 
+ 
+Reference energies
+--------------------------------------------------------------------------------------------------------------------------------------------
+Scaling mode of energies                                                                              :             2     ML_ISCALE_TOTEN         
+List of reference energies of isolated atoms for each species in the system                           :             1     SIZE( ML_EATOM_REF )
+                                                                                           Element Si :   0.00000E+00     ML_EATOM_REF(1)
+ 
+ 
+Output options
+--------------------------------------------------------------------------------------------------------------------------------------------
+Enable output of kin. and pot. energy for each atom at each MD time step (written to ML_EATOM)        :             F     ML_LEATOM               
+ 
+********************************************************************************************************************************************
+ 
+ 
+* ML_FF INPUT FILE INFORMATION *************************************************************************************************************
+ 
+ML_FF file version                              : 0.2.4
+ML_FF file mode                                 : binary
+ML_FF header present                            : T
+RMSE energies (eV atom^-1)                      :   8.80015751E-05
+RMSE forces (eV Angst^-1)                       :   1.82331532E-02
+RMSE stresses (kB)                              :   1.76797142E-01
+Number of atom types                            : 1
+Atom types                                      :           Si
+Atomic reference energies                       :   0.0000E+00
+Number of local reference configurations        :           23
+Number of descriptors                           :          125
+ 
+********************************************************************************************************************************************
+ 
+ 
+* MAIN LOOP ********************************************************************************************************************************
+ 
+# STATUS ###############################################################
+# STATUS This line describes the overall status of each step.
+# STATUS 
+# STATUS nstep ..... MD time step or input structure counter
+# STATUS state ..... One-word description of step action
+# STATUS             - "accurate"  (1) : Errors are low, force field is used
+# STATUS             - "threshold" (2) : Errors exceeded threshold, structure is sampled from ab initio
+# STATUS             - "learning"  (3) : Stored configurations are used for training force field
+# STATUS             - "critical"  (4) : Errors are high, ab initio sampling and learning is enforced
+# STATUS             - "predict"   (5) : Force field is used in prediction mode only, no error checking
+# STATUS             - "predfast"  (6) : Prediction mode only, no error checking, no error estimates
+# STATUS             - "interval"  (7) : Errors exceeded threshold, but too close to last sampling (ML_NMDINT)
+# STATUS is ........ Integer representation of above one-word description (integer in parenthesis)
+# STATUS doabin .... Perform ab initio calculation (T/F)
+# STATUS iff ....... Force field available (T/F, False after startup hints to possible convergence problems)
+# STATUS nsample ... Number of steps since last reference structure collection (sample = T)
+# STATUS ngenff .... Number of steps since last force field generation (genff = T)
+# STATUS ###############################################################
+# STATUS            nstep     state is doabin    iff   nsample    ngenff
+# STATUS                2         3  4      5      6         7         8
+# STATUS ###############################################################
+ 
+# MSG ######################################################################################################################################
+# MSG This line shows text messages regarding noticeable events in the current step.
+# MSG 
+# MSG nstep ..... MD time step or input structure counter
+# MSG mtype ..... Message type, one of the following:
+# MSG             - "info"    : General information, not necessarily requiring any user action.
+# MSG             - "warning" : Notes about unexpected events, please check log file carefully.
+# MSG message ... Actual message.
+# MSG ######################################################################################################################################
+# MSG               nstep     mtype                                                                                                  message
+# MSG                   2         3                                                                                                        4
+# MSG ######################################################################################################################################
+ 
+********************************************************************************************************************************************
+--------------------------------------------------------------------------------
+STATUS                  0   predict  5      F      T         0         0
+MSG                     0      info Running fast prediction-only mode, skipping per-step log output.
+--------------------------------------------------------------------------------
+ 
+ 
+* MEMORY INFORMATION ***********************************************************************************************************************
+ 
+Actual memory consumption for ML force field generation (MB):
+ 
+Persistent allocations for force field        :      1.4
+|
+|-- CMAT for basis                            :      0.0
+|-- SINV for basis                            :      0.0
+|-- FMAT for basis                            :      0.0
+|-- DESC for basis                            :      0.1
+|-- DESC product matrix                       :      0.0
+ 
+Persistent allocations for ab initio data     :      0.0
+|
+|-- Ab initio data                            :      0.0
+|-- Ab initio data (new)                      :      0.0
+ 
+Temporary allocations for sparsification      :      0.0
+|
+|-- SVD matrices                              :      0.0
+ 
+Other temporary allocations                   :      0.5
+|
+|-- Descriptors                               :      0.2
+|-- Regression                                :      0.0
+|-- Prediction                                :      0.3
+ 
+Total memory consumption                      :      1.9
+ 
+********************************************************************************************************************************************
+ 
+ 
+* TIMING INFORMATION ***********************************************************************************************************************
+ 
+Program part                                         system clock (sec)       cpu time (sec)
+---------------------------------------------------|--------------------|-------------------
+Setup (file I/O, parameters,...)                   |              0.041 |              0.041
+Descriptor and design matrix                       |              0.000 |              0.000
+Sparsification of configurations                   |              0.000 |              0.000
+Regression                                         |              0.000 |              0.000
+Prediction                                         |              0.013 |              0.013
+---------------------------------------------------|--------------------|-------------------
+TOTAL                                              |              0.054 |              0.054
+ 
+********************************************************************************************************************************************

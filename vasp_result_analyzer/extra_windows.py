@@ -116,12 +116,24 @@ class VolumetricDialog(PlotDialog):  # pylint: disable=too-many-instance-attribu
 
     def _load_selected(self):
         key = self.combo_file.currentData()
+        # Nothing of the previous file stays: a file that cannot be read must
+        # not leave its grid under the new name.
+        self.vol = None
+        self.table = ([], [])
+        self.lbl_info.setText("")
+        self.combo_block.blockSignals(True)
+        self.combo_block.clear()
+        self.combo_block.blockSignals(False)
         if not key:
             self.lbl_info.setText("No volumetric file beside the vasprun.xml.")
             return
-        self.vol = self._read(key)
+        try:
+            self.vol = self._read(key)
+        except Exception as e:
+            self.lbl_info.setText(f"{self.combo_file.currentText()} could not be read: {e}")
+            self._update_plot()
+            raise
         self.combo_block.blockSignals(True)
-        self.combo_block.clear()
         for i, name in enumerate(volumetric.block_names(self.vol)):
             self.combo_block.addItem(name, i)
         self.combo_block.setCurrentIndex(0)
@@ -183,7 +195,11 @@ class VolumetricDialog(PlotDialog):  # pylint: disable=too-many-instance-attribu
         out = []
         data = hub_data(self.hub)
         same_run = os.path.dirname(self.vol["path"]) == _folder_of(self.hub)
-        fermi = data.get("fermi_energy_ev") if same_run else None
+        # With a level for each spin (NUPDOWN), the higher one.
+        fermi = data.get("fermi_energy_ev")
+        if fermi is None:
+            fermi = max(data.get("fermi_energies_ev") or [None])
+        fermi = fermi if same_run else None
         for side in ("upper", "lower"):
             ax.axhline(levels[side], color="#c0392b", linewidth=0.8, linestyle="--")
         if abs(levels["upper"] - levels["lower"]) > FLAT_EV:
@@ -278,11 +294,12 @@ class VolumetricDialog(PlotDialog):  # pylint: disable=too-many-instance-attribu
 
     def export_cube(self, *_args):
         """Save the shown grid as a Gaussian cube file."""
+        name = (self.combo_file.currentText().split() or ["grid"])[0]
         self.guarded(
             "exporting the cube file",
             self._save,
             "Export cube",
-            "_" + self.combo_file.currentText().split()[0].lower(),
+            "_" + name.lower(),
             ".cube",
             "Gaussian cube (*.cube)",
             volumetric.to_cube_text,
@@ -449,6 +466,7 @@ class NEBDialog(PlotDialog):
 
     def __init__(self, hub, directory=None):
         self._directory = directory
+        self._shown = None  # number of the image in the main 3D view
         super().__init__(hub, "Nudged elastic band", None)
 
     def build(self, data):
@@ -515,23 +533,39 @@ class NEBDialog(PlotDialog):
 
     def show_image(self, *_args):
         """Draw the chosen image in the 3D view."""
-        self.guarded("showing the image", self._show_image)
+        self.guarded("showing the image", self._show_image, self.spin.value())
 
-    def _show_image(self):
-        image = self.neb["images"][self.spin.value()]
+    def redraw_3d(self):
+        """Draw the image in the 3D view again; False when none is."""
+        if self._shown is None:
+            return False
+        self.guarded("showing the image", self._show_image, self._shown)
+        return True
+
+    def _show_image(self, number):
+        image = self.neb["images"][number]
         structure = image["structure"]
         if not structure:
             notify(self.hub, f"Image {image['folder']} has no POSCAR or CONTCAR")
             return
-        drawer = getattr(self.hub, "load_structure_3d", None)
-        if drawer is not None:
-            drawer(
-                structure=(
-                    structure["atoms"],
-                    structure["coords"],
-                    structure["lattice"],
-                )
-            )
+        self._shown = number
+        if not self.hub.load_structure_3d(
+            structure=(structure["atoms"], structure["coords"], structure["lattice"])
+        ):
+            self.hub.warn_not_drawn()
+
+    def reject(self):
+        """Route Esc through close() so closeEvent cleanup always runs."""
+        self.close()
+
+    def closeEvent(self, event):  # pylint: disable=invalid-name
+        """Put the run's own structure back in the main window."""
+        suppressed = getattr(self.hub, "_suppress_restore", False) is True
+        if self._shown is not None and not suppressed:
+            self.hub.redraw_structure()
+        # accept() not super().closeEvent(): QDialog.closeEvent calls reject(),
+        # which is routed back through close() and would recurse.
+        event.accept()
 
 
 def image_rows(neb_result):

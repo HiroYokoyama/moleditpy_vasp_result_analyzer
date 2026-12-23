@@ -62,6 +62,9 @@ from .utils import (
     notify,
 )
 
+#: Hartree, in which the steps carry their energy, in eV.
+EH_TO_EV = 27.211386246
+
 try:
     from rdkit import Chem
     from rdkit.Geometry import Point3D
@@ -102,8 +105,10 @@ class TrajectoryResultDialog(QDialog):
         free_axes=None,
         parent_dlg=None,
         atom_types=None,
+        note="",
     ):
-        super().__init__()
+        # Parented to the hub, like the other windows, for its light theme.
+        super().__init__(parent_dlg if isinstance(parent_dlg, QWidget) else None)
         self.setWindowTitle(title)
         self.resize(800, 600)
         self.base_dir = base_dir
@@ -120,7 +125,7 @@ class TrajectoryResultDialog(QDialog):
         self.output_path = output_path
         # Called on close to put the hub's final structure back in the main window.
         self.restore_structure = restore_structure
-        # The hub: parentless here, so its File > New flag is read through this.
+        # The hub: its File > New flag is read through this.
         self.parent_dlg = parent_dlg
         # Per atom, which of x, y, z may move: Selective dynamics in a POSCAR.
         self.free_axes = free_axes
@@ -186,6 +191,10 @@ class TrajectoryResultDialog(QDialog):
             )
             self.tabs.addTab(self.structure_panel, "RDF / MSD")
         layout.addWidget(self.tabs)
+        if note:
+            lbl_note = QLabel(note)
+            lbl_note.setWordWrap(True)
+            layout.addWidget(lbl_note)
 
         # Connect events
         self.canvas.mpl_connect("pick_event", self.on_pick)
@@ -528,12 +537,16 @@ class TrajectoryResultDialog(QDialog):
         elif self.current_unit == "kcal/mol":
             factor = 627.50947406
         elif self.current_unit == "eV":
-            factor = 27.211386246
+            factor = EH_TO_EV
 
         if self.show_relative:
             self.display_energies = [(e - self.min_e) * factor for e in self.energies]
         else:
             self.display_energies = [e * factor for e in self.energies]
+
+    def step_number(self, idx):
+        """The step's number: that of the MD run where not every step was written."""
+        return self.steps[idx].get("md_step") or idx + 1
 
     def plot_data(self):
         """Redraw the whole energy-profile plot from the current steps, axis mode and unit."""
@@ -572,15 +585,18 @@ class TrajectoryResultDialog(QDialog):
             xlabel = "Scan Coordinate"
         else:
             # Numbered from 1, as the step label, the CSV and the Cell tab are.
-            x = list(range(1, len(self.steps) + 1))
+            x = [self.step_number(i) for i in range(len(self.steps))]
             xlabel = "Step"
 
         y = self.display_energies
 
+        quantity = "Energy"
+        if any(s.get("pv_ry") is not None for s in self.steps):
+            quantity = "Enthalpy F + PV"
         if self.show_relative:
-            ylabel = f"Relative Energy ({self.current_unit})"
+            ylabel = f"Relative {quantity} ({self.current_unit})"
         else:
-            ylabel = f"Absolute Energy ({self.current_unit})"
+            ylabel = f"Absolute {quantity} ({self.current_unit})"
 
         # Draw Line and Scatter
         if self.use_log_scale:
@@ -660,7 +676,7 @@ class TrajectoryResultDialog(QDialog):
             if x_val is None:
                 x_val = float(idx + 1)
         else:
-            x_val = idx + 1
+            x_val = self.step_number(idx)
 
         # Red circle
         (self._highlight_marker,) = self.canvas.axes.plot(
@@ -698,10 +714,12 @@ class TrajectoryResultDialog(QDialog):
             cv = step.get("dist", None)
         if cv is not None:
             coord_info = f" | Coord: {cv:.6f}"
+        elif self.step_number(idx) != idx + 1:
+            coord_info = f" | MD step {self.step_number(idx)}"
 
         if self.show_relative:
             self.lbl_info.setText(
-                f"Step {idx + 1}/{len(self.steps)}{coord_info} | {val:.8f} {self.current_unit} (Abs: {abs_h:.10f} Eh)"
+                f"Step {idx + 1}/{len(self.steps)}{coord_info} | {val:.8f} {self.current_unit} (Abs: {abs_h * EH_TO_EV:.8f} eV)"
             )
         else:
             self.lbl_info.setText(
@@ -816,7 +834,7 @@ class TrajectoryResultDialog(QDialog):
                 coord_txt = f"Coord: {cv:.6f}\n" if cv is not None else ""
 
                 if self.show_relative:
-                    text = f"Step {idx + 1}\n{coord_txt}{val:.8f} {self.current_unit}\n(Abs: {abs_h:.10f} Eh)"
+                    text = f"Step {idx + 1}\n{coord_txt}{val:.8f} {self.current_unit}\n(Abs: {abs_h * EH_TO_EV:.8f} eV)"
                 else:
                     text = f"Step {idx + 1}\n{coord_txt}{val:.8f} {self.current_unit}"
                 self.annot.set_text(text)
@@ -992,7 +1010,7 @@ class TrajectoryResultDialog(QDialog):
                     for i, step in enumerate(self.steps):
                         if i >= len(self.display_energies):
                             break
-                        row = [i + 1, self.display_energies[i], mode]
+                        row = [self.step_number(i), self.display_energies[i], mode]
                         if has_coord:
                             cv = step.get("scan_coord")
                             if cv is None:

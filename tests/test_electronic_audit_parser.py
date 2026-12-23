@@ -250,5 +250,74 @@ class TestVaspWording(unittest.TestCase):
         )
 
 
+class TestFixedMoment(unittest.TestCase):
+    """NUPDOWN gives each spin a Fermi energy; vasprun.xml has that of one."""
+
+    def test_both_levels_are_read_from_outcar(self):
+        data = parsed("fe_nupdown")
+        self.assertEqual(data["fermi_energies_ev"], [6.0201463775, 5.5473639965])
+        self.assertIsNone(data["fermi_energy_ev"])
+        gap = bandgap.band_gap(data)
+        up = data["bands"]["eigenvalues"]["up"]
+        highest = max(e for k in up for e in k if e <= 6.0201463775 + 1e-4)
+        self.assertGreater(highest, 5.9)  # "empty" by the other spin's level
+        self.assertEqual(gap["channels"]["up"]["vbm"]["energy"], highest)
+
+    def test_without_the_outcar_one_level_is_told(self):
+        with open(os.path.join(SAMPLES, "fe_nupdown", "vasprun.xml"), encoding="utf-8") as f:
+            data = parse_text(f.read())
+        self.assertTrue(data["fermi_of_one_spin"])
+        self.assertEqual(data["fermi_energy_ev"], 5.547364)
+        self.assertIsNone(bandgap.band_gap(data))  # 5.25 up electrons: not to be told
+
+    def test_the_gap_then_comes_from_each_spins_electrons(self):
+        data = {
+            "bands": {"eigenvalues": {"up": [[-7.0, -5.0, 1.0]], "down": [[-6.5, -4.0, 2.0]]}},
+            "settings": [["Electrons", "3.0"]],
+            "parameters": {"NUPDOWN": 1.0},
+            "fermi_energy_ev": -5.5,  # of spin down: above it, spin up's second band
+            "fermi_of_one_spin": True,
+        }
+        gap = bandgap.band_gap(data)
+        self.assertEqual(gap["vbm"]["energy"], -5.0)
+        self.assertEqual(gap["cbm"]["energy"], -4.0)
+
+    def test_an_ordinary_spin_run_keeps_its_one_level(self):
+        data = parsed("fe_scf")
+        self.assertIsNone(data["fermi_energies_ev"])
+        self.assertFalse(data["fermi_of_one_spin"])
+
+
+class TestRunsWithoutAnScf(unittest.TestCase):
+    def test_gw(self):
+        data = parsed("si_g0w0")
+        self.assertEqual(data["calculation"], "gw")
+        self.assertIsNone(data["final_energy_ry"])
+        rows = dict(bandgap.gap_rows(data))
+        # OUTCAR's QP table, not the Kohn-Sham 0.6986 eV.
+        self.assertEqual(rows["Quasiparticle gap (GW)"], "1.1373 eV (indirect)")
+        self.assertNotIn("Band gap", rows)
+
+    def test_exact_diagonalization(self):
+        data = parsed("si_g0w0_empty_bands")
+        self.assertEqual(data["calculation"], "nscf")
+        self.assertTrue(data["single_diagonalization"])
+        self.assertEqual(data["termination_status"], "Terminated normally")
+        self.assertEqual(data["unconverged_scf"], [])
+        self.assertIsNotNone(data["fermi_energy_ev"])
+
+
+class TestAntiferromagnet(unittest.TestCase):
+    def test_gap_and_moments(self):
+        data = parsed("nio_afm_u")
+        gap = bandgap.band_gap(data)
+        self.assertEqual(bandgap.gap_kind(gap), "indirect")
+        self.assertAlmostEqual(gap["gap"], 3.0232, places=4)
+        self.assertEqual(gap["channels"]["up"]["gap"], gap["channels"]["down"]["gap"])
+        self.assertEqual(data["total_magnetization"], 0.0)
+        moments = [site["magnetization"] for site in data["site_moments"]]
+        self.assertEqual(moments, [1.676, -1.676, 0.0, 0.0])
+
+
 if __name__ == "__main__":
     unittest.main()

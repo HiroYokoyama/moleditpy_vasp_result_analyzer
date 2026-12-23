@@ -1,0 +1,3657 @@
+PROCAR lm decomposed
+# of k-points:   29         # of bands:   12         # of ions:    1
+
+ k-point     1 :    0.00000000 0.00000000 0.00000000     weight = 0.00195312
+
+band     1 # energy   -2.57611814 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.734  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.734
+ 
+band     2 # energy    3.58848831 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.000  0.489  0.000  0.489  0.000  0.978
+ 
+band     3 # energy    3.58848944 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.661  0.159  0.000  0.159  0.000  0.978
+ 
+band     4 # energy    3.58852998 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.317  0.331  0.000  0.331  0.000  0.978
+ 
+band     5 # energy    4.81937104 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.000  0.000  0.970  0.000  0.000  0.970
+ 
+band     6 # energy    4.81937104 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.970  0.970
+ 
+band     7 # energy   30.91523043 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000
+ 
+band     8 # energy   30.91525618 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000
+ 
+band     9 # energy   30.91525640 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000
+ 
+band    10 # energy   36.01639405 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.798  0.798
+ 
+band    11 # energy   36.01639408 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.000  0.000  0.798  0.000  0.000  0.798
+ 
+band    12 # energy   38.34843771 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.514  0.835  0.000  0.482  0.000  1.830
+ 
+
+ k-point     2 :    0.12500000 0.00000000 0.00000000     weight = 0.02343750
+
+band     1 # energy   -1.93985747 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.687  0.022  0.022  0.000  0.000  0.003  0.000  0.000  0.001  0.735
+ 
+band     2 # energy    3.41939370 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.487  0.000  0.000  0.487  0.000  0.974
+ 
+band     3 # energy    3.55850077 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.001  0.003  0.003  0.000  0.000  0.935  0.007  0.000  0.021  0.970
+ 
+band     4 # energy    3.92973240 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.004  0.486  0.000  0.000  0.486  0.000  0.977
+ 
+band     5 # energy    4.68021528 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.000  0.031  0.234  0.000  0.701  0.966
+ 
+band     6 # energy    4.83526538 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.000  0.000  0.728  0.000  0.243  0.971
+ 
+band     7 # energy   27.49620434 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.008  0.047  0.047  0.000  0.000  0.239  0.053  0.000  0.158  0.551
+ 
+band     8 # energy   29.82559162 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.030  0.030  0.000  0.000  0.000  0.130  0.000  0.043  0.232
+ 
+band     9 # energy   30.52430215 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.184  0.000  0.000  0.184  0.000  0.368
+ 
+band    10 # energy   34.04209779 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.478  0.342  0.000  0.000  0.342  0.000  1.163
+ 
+band    11 # energy   34.89336278 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.055  0.203  0.203  0.000  0.000  0.293  0.026  0.000  0.077  0.857
+ 
+band    12 # energy   35.05237398 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.143  0.143  0.000  0.000  0.000  0.080  0.000  0.027  0.394
+ 
+
+ k-point     3 :    0.25000000 0.00000000 0.00000000     weight = 0.02343750
+
+band     1 # energy   -0.31086901 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.531  0.064  0.064  0.000  0.000  0.069  0.006  0.000  0.018  0.753
+ 
+band     2 # energy    3.02571605 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.483  0.000  0.000  0.483  0.000  0.965
+ 
+band     3 # energy    3.44880708 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.028  0.033  0.033  0.000  0.000  0.608  0.055  0.000  0.166  0.923
+ 
+band     4 # energy    4.65561007 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.001  0.001  0.001  0.000  0.000  0.264  0.176  0.000  0.529  0.973
+ 
+band     5 # energy    4.81726924 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.009  0.484  0.000  0.000  0.484  0.000  0.977
+ 
+band     6 # energy    4.89010335 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.000  0.000  0.731  0.000  0.244  0.974
+ 
+band     7 # energy   21.71786756 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.079  0.124  0.124  0.000  0.000  0.317  0.038  0.000  0.114  0.796
+ 
+band     8 # energy   27.13957245 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.098  0.098  0.000  0.000  0.000  0.098  0.000  0.033  0.327
+ 
+band     9 # energy   29.91444122 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.426  0.000  0.000  0.426  0.000  0.852
+ 
+band    10 # energy   30.10269875 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.608  0.180  0.000  0.000  0.180  0.000  0.968
+ 
+band    11 # energy   33.45239001 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.135  0.104  0.104  0.000  0.000  0.032  0.112  0.000  0.335  0.822
+ 
+band    12 # energy   36.88156442 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.129  0.129  0.000  0.000  0.000  0.016  0.000  0.005  0.280
+ 
+
+ k-point     4 :    0.37500000 0.00000000 0.00000000     weight = 0.02343750
+
+band     1 # energy    0.86377688 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.232  0.025  0.025  0.000  0.000  0.372  0.048  0.000  0.143  0.844
+ 
+band     2 # energy    2.65150636 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.480  0.000  0.000  0.480  0.000  0.959
+ 
+band     3 # energy    4.47169095 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.111  0.128  0.128  0.000  0.000  0.007  0.116  0.000  0.349  0.840
+ 
+band     4 # energy    4.95229700 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.014  0.066  0.066  0.000  0.000  0.504  0.071  0.000  0.212  0.933
+ 
+band     5 # energy    4.97093305 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.000  0.000  0.735  0.000  0.245  0.981
+ 
+band     6 # energy    5.82258295 # occ.  0.50296992
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.006  0.490  0.000  0.000  0.490  0.000  0.985
+ 
+band     7 # energy   16.23822003 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.240  0.102  0.102  0.000  0.000  0.318  0.026  0.000  0.077  0.865
+ 
+band     8 # energy   25.01864330 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.130  0.130  0.000  0.000  0.000  0.027  0.000  0.009  0.296
+ 
+band     9 # energy   27.23402483 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.710  0.052  0.000  0.000  0.052  0.000  0.814
+ 
+band    10 # energy   29.52667864 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.565  0.000  0.000  0.565  0.000  1.130
+ 
+band    11 # energy   33.17016494 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.204  0.030  0.030  0.000  0.000  0.005  0.168  0.000  0.504  0.941
+ 
+band    12 # energy   40.54198615 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.045  0.008  0.016  0.000  0.000  0.291  0.002  0.000  0.000  0.362
+ 
+
+ k-point     5 :    0.50000000 0.00000000 0.00000000     weight = 0.01171875
+
+band     1 # energy    0.95507923 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.136  0.000  0.000  0.000  0.000  0.465  0.070  0.000  0.209  0.879
+ 
+band     2 # energy    2.50154011 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.479  0.000  0.000  0.479  0.000  0.957
+ 
+band     3 # energy    4.88304637 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.014  0.000  0.000  0.000  0.000  0.319  0.162  0.000  0.485  0.981
+ 
+band     4 # energy    5.01242013 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.000  0.000  0.738  0.000  0.246  0.984
+ 
+band     5 # energy    6.28549571 # occ. -0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.496  0.000  0.000  0.496  0.000  0.993
+ 
+band     6 # energy    6.38946765 # occ. -0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.355  0.355  0.000  0.000  0.000  0.000  0.000  0.000  0.711
+ 
+band     7 # energy   13.26084107 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.432  0.000  0.000  0.000  0.000  0.389  0.025  0.000  0.074  0.919
+ 
+band     8 # energy   24.24849955 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.139  0.139  0.000  0.000  0.000  0.000  0.000  0.000  0.278
+ 
+band     9 # energy   26.14558162 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.752  0.000  0.000  0.000  0.000  0.000  0.752
+ 
+band    10 # energy   29.40015300 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.609  0.000  0.000  0.609  0.000  1.218
+ 
+band    11 # energy   33.21729538 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.238  0.000  0.000  0.000  0.000  0.030  0.189  0.000  0.566  1.023
+ 
+band    12 # energy   40.42617508 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.035  0.035  0.000  0.000  0.000  0.000  0.000  0.000  0.070
+ 
+
+ k-point     6 :    0.12500000 0.12500000 0.00000000     weight = 0.04687500
+
+band     1 # energy   -0.77617597 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.591  0.019  0.079  0.019  0.001  0.012  0.008  0.012  0.000  0.742
+ 
+band     2 # energy    3.23391136 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.002  0.000  0.007  0.000  0.504  0.217  0.015  0.217  0.000  0.963
+ 
+band     3 # energy    3.27232276 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.006  0.000  0.006  0.000  0.408  0.000  0.408  0.126  0.955
+ 
+band     4 # energy    4.53699059 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.000  0.069  0.000  0.069  0.826  0.964
+ 
+band     5 # energy    4.64046487 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.005  0.007  0.006  0.007  0.451  0.249  0.001  0.249  0.000  0.973
+ 
+band     6 # energy    4.93580753 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.004  0.000  0.001  0.000  0.014  0.003  0.950  0.003  0.000  0.975
+ 
+band     7 # energy   24.44974836 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.088  0.000  0.088  0.000  0.143  0.000  0.143  0.239  0.702
+ 
+band     8 # energy   25.64036696 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.056  0.014  0.212  0.014  0.046  0.144  0.068  0.144  0.000  0.698
+ 
+band     9 # energy   30.01220432 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.060  0.232  0.003  0.232  0.224  0.031  0.048  0.031  0.000  0.861
+ 
+band    10 # energy   31.37265971 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.017  0.000  0.017  0.000  0.112  0.000  0.112  0.091  0.350
+ 
+band    11 # energy   34.86110246 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.035  0.015  0.162  0.015  0.190  0.112  0.003  0.112  0.000  0.645
+ 
+band    12 # energy   36.88637919 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.173  0.000  0.173  0.000  0.060  0.000  0.060  0.199  0.666
+ 
+
+ k-point     7 :    0.25000000 0.12500000 0.00000000     weight = 0.09375000
+
+band     1 # energy    0.84640411 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.352  0.032  0.091  0.016  0.000  0.198  0.055  0.020  0.030  0.795
+ 
+band     2 # energy    2.82554733 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.007  0.001  0.005  0.308  0.021  0.002  0.528  0.079  0.950
+ 
+band     3 # energy    3.26717995 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.043  0.045  0.063  0.000  0.255  0.286  0.000  0.004  0.206  0.902
+ 
+band     4 # energy    4.64574462 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.003  0.002  0.001  0.010  0.258  0.008  0.075  0.616  0.972
+ 
+band     5 # energy    5.06196316 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.011  0.001  0.002  0.000  0.018  0.024  0.863  0.051  0.010  0.980
+ 
+band     6 # energy    5.92543528 # occ. -0.02753214
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.037  0.022  0.035  0.012  0.378  0.138  0.054  0.276  0.001  0.954
+ 
+band     7 # energy   19.12980753 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.121  0.173  0.087  0.017  0.005  0.294  0.009  0.007  0.114  0.826
+ 
+band     8 # energy   22.96957639 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.068  0.024  0.134  0.132  0.041  0.001  0.006  0.233  0.069  0.709
+ 
+band     9 # energy   27.12081976 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.055  0.120  0.013  0.352  0.131  0.005  0.030  0.011  0.000  0.718
+ 
+band    10 # energy   31.26160241 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.020  0.015  0.008  0.006  0.184  0.012  0.004  0.286  0.152  0.688
+ 
+band    11 # energy   35.83028871 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.002  0.131  0.025  0.024  0.251  0.155  0.000  0.046  0.187  0.821
+ 
+band    12 # energy   37.33538961 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.100  0.009  0.038  0.108  0.011  0.052  0.177  0.007  0.124  0.626
+ 
+
+ k-point     8 :    0.37500000 0.12500000 0.00000000     weight = 0.09375000
+
+band     1 # energy    1.26796078 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.130  0.000  0.015  0.015  0.002  0.457  0.079  0.004  0.175  0.876
+ 
+band     2 # energy    2.58682050 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.005  0.002  0.003  0.435  0.000  0.000  0.489  0.017  0.952
+ 
+band     3 # energy    4.11068094 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.019  0.088  0.102  0.000  0.133  0.004  0.227  0.053  0.261  0.886
+ 
+band     4 # energy    4.84511311 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.007  0.003  0.002  0.001  0.001  0.323  0.213  0.022  0.405  0.977
+ 
+band     5 # energy    5.39721400 # occ.  1.00000002
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.010  0.029  0.036  0.000  0.199  0.001  0.403  0.211  0.073  0.963
+ 
+band     6 # energy    7.73231005 # occ. -0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.047  0.134  0.170  0.004  0.204  0.056  0.063  0.188  0.003  0.869
+ 
+band     7 # energy   14.31845101 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.328  0.089  0.025  0.016  0.003  0.329  0.010  0.003  0.081  0.883
+ 
+band     8 # energy   21.66680303 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.073  0.059  0.092  0.187  0.075  0.001  0.002  0.151  0.049  0.689
+ 
+band     9 # energy   25.48118288 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.046  0.077  0.045  0.398  0.043  0.021  0.006  0.002  0.001  0.638
+ 
+band    10 # energy   31.06152866 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.035  0.001  0.002  0.002  0.349  0.000  0.022  0.372  0.125  0.908
+ 
+band    11 # energy   36.33483691 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.076  0.056  0.002  0.095  0.122  0.000  0.080  0.043  0.457  0.931
+ 
+band    12 # energy   38.24789717 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.038  0.042  0.002  0.011  0.008  0.072  0.263  0.000  0.010  0.446
+ 
+
+ k-point     9 :    0.25000000 0.25000000 0.00000000     weight = 0.04687500
+
+band     1 # energy    1.84533692 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.136  0.017  0.041  0.017  0.052  0.252  0.111  0.252  0.000  0.877
+ 
+band     2 # energy    2.55059491 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.032  0.000  0.032  0.000  0.246  0.000  0.246  0.355  0.911
+ 
+band     3 # energy    3.19911043 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.025  0.014  0.106  0.014  0.585  0.022  0.115  0.022  0.000  0.903
+ 
+band     4 # energy    4.77656111 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.003  0.000  0.003  0.000  0.197  0.000  0.197  0.575  0.975
+ 
+band     5 # energy    5.21936318 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.017  0.001  0.010  0.001  0.134  0.069  0.679  0.069  0.000  0.980
+ 
+band     6 # energy    8.22196794 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.100  0.040  0.144  0.040  0.200  0.141  0.089  0.141  0.000  0.895
+ 
+band     7 # energy   16.93656706 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.193  0.000  0.193  0.000  0.150  0.000  0.150  0.148  0.835
+ 
+band     8 # energy   17.87347882 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.359  0.036  0.133  0.036  0.068  0.082  0.000  0.082  0.000  0.797
+ 
+band     9 # energy   25.59130985 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.069  0.190  0.055  0.190  0.142  0.031  0.009  0.031  0.000  0.717
+ 
+band    10 # energy   32.42770564 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.035  0.000  0.035  0.000  0.086  0.000  0.086  0.315  0.557
+ 
+band    11 # energy   35.64431241 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.046  0.026  0.003  0.026  0.254  0.100  0.181  0.100  0.000  0.735
+ 
+band    12 # energy   42.61054324 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.105  0.000  0.105  0.000  0.021  0.000  0.021  0.370  0.621
+ 
+
+ k-point    10 :    0.37500000 0.25000000 0.00000000     weight = 0.04687500
+
+band     1 # energy    1.96329483 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.064  0.002  0.002  0.031  0.070  0.492  0.043  0.070  0.130  0.905
+ 
+band     2 # energy    2.60290592 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.001  0.015  0.015  0.028  0.339  0.013  0.044  0.339  0.131  0.925
+ 
+band     3 # energy    3.22139656 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.082  0.082  0.000  0.154  0.000  0.311  0.154  0.104  0.887
+ 
+band     4 # energy    4.94502998 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.004  0.001  0.001  0.005  0.042  0.308  0.144  0.042  0.431  0.978
+ 
+band     5 # energy    5.28189511 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.013  0.013  0.000  0.227  0.000  0.375  0.227  0.125  0.980
+ 
+band     6 # energy   10.80495189 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.226  0.226  0.000  0.145  0.000  0.069  0.145  0.023  0.836
+ 
+band     7 # energy   13.51896949 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.264  0.036  0.036  0.122  0.001  0.319  0.023  0.001  0.068  0.870
+ 
+band     8 # energy   16.87773013 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.302  0.034  0.034  0.168  0.114  0.000  0.009  0.114  0.026  0.802
+ 
+band     9 # energy   25.06760355 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.071  0.109  0.109  0.210  0.083  0.061  0.000  0.083  0.000  0.726
+ 
+band    10 # energy   32.97177274 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.014  0.003  0.003  0.046  0.117  0.008  0.080  0.117  0.240  0.628
+ 
+band    11 # energy   35.79960235 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.031  0.031  0.000  0.022  0.000  0.279  0.022  0.093  0.479
+ 
+band    12 # energy   41.87494102 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.009  0.095  0.095  0.005  0.297  0.118  0.063  0.297  0.189  1.168
+ 
+
+ k-point    11 :    0.12500000 0.12500000 0.12500000     weight = 0.01562500
+
+band     1 # energy    0.70067944 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.447  0.063  0.063  0.063  0.042  0.042  0.000  0.042  0.000  0.762
+ 
+band     2 # energy    2.81928725 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.010  0.000  0.010  0.000  0.416  0.000  0.416  0.095  0.946
+ 
+band     3 # energy    2.81928817 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.003  0.013  0.003  0.554  0.139  0.095  0.139  0.000  0.946
+ 
+band     4 # energy    4.83805312 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.000  0.054  0.000  0.054  0.869  0.976
+ 
+band     5 # energy    4.83805322 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.072  0.018  0.869  0.018  0.000  0.976
+ 
+band     6 # energy    5.96596818 # occ. -0.03061159
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.035  0.022  0.022  0.022  0.286  0.286  0.000  0.286  0.000  0.958
+ 
+band     7 # energy   22.01898425 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.132  0.000  0.132  0.000  0.183  0.000  0.183  0.115  0.745
+ 
+band     8 # energy   22.01898429 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.044  0.176  0.044  0.243  0.061  0.115  0.061  0.000  0.745
+ 
+band     9 # energy   24.28539012 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.274  0.155  0.155  0.155  0.040  0.040  0.000  0.040  0.000  0.858
+ 
+band    10 # energy   34.42097505 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000
+ 
+band    11 # energy   39.04135688 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.000  0.435  0.000  0.435  0.175  1.046
+ 
+band    12 # energy   39.04135699 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.580  0.145  0.175  0.145  0.000  1.046
+ 
+
+ k-point    12 :    0.25000000 0.12500000 0.12500000     weight = 0.04687500
+
+band     1 # energy    1.78952448 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.152  0.021  0.021  0.061  0.003  0.485  0.029  0.003  0.087  0.862
+ 
+band     2 # energy    2.52427733 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.014  0.014  0.000  0.443  0.000  0.022  0.443  0.007  0.944
+ 
+band     3 # energy    3.13156029 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.061  0.088  0.088  0.000  0.247  0.094  0.014  0.247  0.041  0.879
+ 
+band     4 # energy    4.91275461 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.002  0.000  0.000  0.001  0.009  0.176  0.196  0.009  0.587  0.981
+ 
+band     5 # energy    4.98901530 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.017  0.000  0.711  0.017  0.237  0.983
+ 
+band     6 # energy    7.92623379 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.086  0.078  0.078  0.027  0.238  0.159  0.001  0.238  0.003  0.908
+ 
+band     7 # energy   16.92587875 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.160  0.110  0.110  0.060  0.021  0.277  0.017  0.021  0.050  0.826
+ 
+band     8 # energy   20.41368626 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.154  0.154  0.000  0.198  0.000  0.023  0.198  0.008  0.735
+ 
+band     9 # energy   21.68599928 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.296  0.020  0.020  0.366  0.024  0.021  0.007  0.024  0.022  0.801
+ 
+band    10 # energy   35.36870669 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.001  0.001  0.000  0.185  0.000  0.011  0.185  0.004  0.386
+ 
+band    11 # energy   39.52638305 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.017  0.016  0.016  0.098  0.044  0.099  0.135  0.044  0.404  0.873
+ 
+band    12 # energy   41.34939919 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.031  0.031  0.000  0.233  0.000  0.031  0.233  0.010  0.570
+ 
+
+ k-point    13 :    0.37500000 0.12500000 0.12500000     weight = 0.02343750
+
+band     1 # energy    1.73742992 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.076  0.000  0.000  0.055  0.000  0.575  0.047  0.000  0.140  0.892
+ 
+band     2 # energy    2.42623164 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.015  0.015  0.000  0.456  0.000  0.000  0.456  0.000  0.943
+ 
+band     3 # energy    3.87192002 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.117  0.117  0.000  0.324  0.000  0.000  0.324  0.000  0.884
+ 
+band     4 # energy    4.97594724 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.005  0.000  0.000  0.002  0.000  0.215  0.190  0.000  0.570  0.983
+ 
+band     5 # energy    5.03046338 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.000  0.000  0.739  0.000  0.246  0.985
+ 
+band     6 # energy    9.95266059 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.213  0.213  0.000  0.202  0.000  0.000  0.202  0.000  0.830
+ 
+band     7 # energy   13.50803558 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.377  0.000  0.000  0.078  0.000  0.368  0.015  0.000  0.045  0.882
+ 
+band     8 # energy   19.84943635 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.161  0.161  0.000  0.202  0.000  0.000  0.202  0.000  0.726
+ 
+band     9 # energy   20.91890286 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.296  0.000  0.000  0.413  0.000  0.045  0.008  0.000  0.025  0.788
+ 
+band    10 # energy   35.26283562 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.002  0.002  0.000  0.273  0.000  0.000  0.273  0.000  0.551
+ 
+band    11 # energy   39.76565134 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.061  0.000  0.000  0.151  0.000  0.004  0.181  0.000  0.543  0.939
+ 
+band    12 # energy   41.72704810 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.032  0.032  0.000  0.028  0.000  0.000  0.028  0.000  0.118
+ 
+
+ k-point    14 :   -0.12500000 0.12500000 0.12500000     weight = 0.01171875
+
+band     1 # energy   -1.33418800 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.638  0.000  0.000  0.087  0.000  0.000  0.003  0.000  0.009  0.737
+ 
+band     2 # energy    3.61482438 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.004  0.004  0.000  0.480  0.000  0.000  0.480  0.000  0.970
+ 
+band     3 # energy    3.61485057 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.004  0.004  0.000  0.480  0.000  0.000  0.480  0.000  0.970
+ 
+band     4 # energy    3.93059200 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.000  0.975  0.000  0.000  0.000  0.975
+ 
+band     5 # energy    4.25892386 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.000  0.000  0.711  0.000  0.237  0.948
+ 
+band     6 # energy    5.03954519 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.008  0.000  0.000  0.001  0.000  0.000  0.242  0.000  0.726  0.977
+ 
+band     7 # energy   26.77155798 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.000  0.000  0.350  0.000  0.117  0.467
+ 
+band     8 # energy   28.71501996 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.102  0.102  0.000  0.296  0.000  0.000  0.296  0.000  0.797
+ 
+band     9 # energy   28.71507863 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.102  0.102  0.000  0.296  0.000  0.000  0.296  0.000  0.797
+ 
+band    10 # energy   30.56371113 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.081  0.000  0.000  0.352  0.000  0.000  0.017  0.000  0.051  0.500
+ 
+band    11 # energy   35.70961189 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.194  0.194  0.000  0.024  0.000  0.000  0.024  0.000  0.436
+ 
+band    12 # energy   35.70963268 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.194  0.194  0.000  0.024  0.000  0.000  0.024  0.000  0.436
+ 
+
+ k-point    15 :    0.25000000 0.25000000 0.12500000     weight = 0.04687500
+
+band     1 # energy    2.22393018 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.032  0.025  0.003  0.025  0.210  0.304  0.020  0.304  0.000  0.922
+ 
+band     2 # energy    2.58848176 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.050  0.000  0.050  0.000  0.348  0.000  0.348  0.117  0.913
+ 
+band     3 # energy    3.04263666 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.020  0.026  0.122  0.026  0.567  0.048  0.035  0.048  0.000  0.891
+ 
+band     4 # energy    5.00688765 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.001  0.000  0.001  0.000  0.066  0.000  0.066  0.849  0.984
+ 
+band     5 # energy    5.05557864 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.001  0.001  0.001  0.001  0.012  0.025  0.919  0.025  0.000  0.985
+ 
+band     6 # energy   10.95292739 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.082  0.076  0.177  0.076  0.178  0.124  0.013  0.124  0.000  0.851
+ 
+band     7 # energy   15.14625978 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.203  0.000  0.203  0.000  0.185  0.000  0.185  0.045  0.821
+ 
+band     8 # energy   16.34816521 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.413  0.000  0.153  0.000  0.138  0.053  0.001  0.053  0.000  0.809
+ 
+band     9 # energy   20.02166051 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.233  0.142  0.059  0.142  0.098  0.050  0.005  0.050  0.000  0.778
+ 
+band    10 # energy   38.33413952 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.011  0.000  0.011  0.000  0.071  0.000  0.071  0.146  0.310
+ 
+band    11 # energy   40.46349270 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.004  0.013  0.004  0.013  0.243  0.023  0.101  0.023  0.000  0.425
+ 
+band    12 # energy   44.66965240 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.012  0.010  0.025  0.009  0.197  0.126  0.200  0.127  0.000  0.705
+ 
+
+ k-point    16 :   -0.25000000 0.25000000 0.12500000     weight = 0.04687500
+
+band     1 # energy    0.18629345 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.473  0.012  0.000  0.153  0.042  0.000  0.033  0.000  0.041  0.755
+ 
+band     2 # energy    3.34625352 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.008  0.020  0.000  0.012  0.387  0.000  0.347  0.000  0.151  0.925
+ 
+band     3 # energy    3.36083569 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.009  0.000  0.000  0.317  0.000  0.637  0.000  0.963
+ 
+band     4 # energy    4.20404370 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.001  0.009  0.000  0.005  0.508  0.000  0.363  0.000  0.071  0.958
+ 
+band     5 # energy    4.73976825 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.008  0.000  0.000  0.656  0.000  0.311  0.000  0.975
+ 
+band     6 # energy    5.30196388 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.044  0.002  0.000  0.014  0.000  0.000  0.200  0.000  0.712  0.973
+ 
+band     7 # energy   22.16215464 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.056  0.199  0.000  0.054  0.285  0.000  0.173  0.000  0.035  0.801
+ 
+band     8 # energy   26.04185900 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.069  0.001  0.000  0.134  0.047  0.000  0.184  0.000  0.087  0.522
+ 
+band     9 # energy   26.18189389 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.393  0.000  0.000  0.009  0.000  0.540  0.000  0.941
+ 
+band    10 # energy   30.58734317 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.028  0.221  0.000  0.101  0.194  0.000  0.074  0.000  0.027  0.645
+ 
+band    11 # energy   34.56679867 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.232  0.000  0.000  0.548  0.000  0.054  0.000  0.834
+ 
+band    12 # energy   36.20142489 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.098  0.172  0.000  0.014  0.040  0.000  0.142  0.000  0.039  0.505
+ 
+
+ k-point    17 :   -0.37500000 0.37500000 0.12500000     weight = 0.04687500
+
+band     1 # energy    1.24987124 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.188  0.002  0.000  0.077  0.301  0.000  0.253  0.000  0.025  0.845
+ 
+band     2 # energy    3.03259318 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.009  0.000  0.000  0.415  0.000  0.534  0.000  0.957
+ 
+band     3 # energy    3.30494748 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.032  0.055  0.000  0.073  0.032  0.000  0.190  0.000  0.497  0.879
+ 
+band     4 # energy    4.60607132 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.003  0.013  0.000  0.007  0.484  0.000  0.434  0.000  0.026  0.967
+ 
+band     5 # energy    5.76627224 # occ.  0.90447089
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.006  0.000  0.000  0.560  0.000  0.418  0.000  0.984
+ 
+band     6 # energy    6.41830175 # occ. -0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.117  0.070  0.000  0.146  0.076  0.000  0.053  0.000  0.435  0.897
+ 
+band     7 # energy   16.61228567 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.206  0.205  0.000  0.044  0.284  0.000  0.101  0.000  0.021  0.862
+ 
+band     8 # energy   24.09418245 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.539  0.000  0.000  0.037  0.000  0.326  0.000  0.902
+ 
+band     9 # energy   24.40506602 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.076  0.036  0.000  0.112  0.005  0.000  0.223  0.000  0.026  0.478
+ 
+band    10 # energy   32.51149604 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.241  0.000  0.027  0.057  0.000  0.187  0.000  0.141  0.652
+ 
+band    11 # energy   33.27692565 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.171  0.000  0.000  0.581  0.000  0.261  0.000  1.013
+ 
+band    12 # energy   36.11358350 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.161  0.031  0.000  0.004  0.129  0.000  0.287  0.000  0.140  0.753
+ 
+
+ k-point    18 :   -0.25000000 0.37500000 0.12500000     weight = 0.04687500
+
+band     1 # energy    1.43028863 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.245  0.006  0.006  0.156  0.073  0.002  0.062  0.073  0.186  0.808
+ 
+band     2 # energy    2.71504938 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.012  0.012  0.000  0.119  0.000  0.484  0.119  0.161  0.909
+ 
+band     3 # energy    3.50913299 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.003  0.009  0.009  0.027  0.212  0.404  0.017  0.212  0.052  0.946
+ 
+band     4 # energy    4.33502236 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.008  0.008  0.000  0.340  0.000  0.199  0.340  0.066  0.963
+ 
+band     5 # energy    5.30727739 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.015  0.001  0.001  0.003  0.118  0.467  0.064  0.118  0.192  0.978
+ 
+band     6 # energy    6.50378966 # occ. -0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.127  0.015  0.015  0.106  0.067  0.100  0.107  0.067  0.320  0.924
+ 
+band     7 # energy   19.69508781 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.172  0.172  0.000  0.126  0.000  0.191  0.126  0.064  0.850
+ 
+band     8 # energy   20.42375662 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.208  0.111  0.111  0.100  0.127  0.018  0.001  0.127  0.002  0.803
+ 
+band     9 # energy   27.44750183 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.071  0.071  0.000  0.092  0.000  0.305  0.092  0.102  0.733
+ 
+band    10 # energy   28.65642225 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.038  0.171  0.171  0.093  0.024  0.003  0.008  0.024  0.024  0.559
+ 
+band    11 # energy   34.09195280 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.081  0.036  0.036  0.000  0.115  0.418  0.032  0.115  0.095  0.930
+ 
+band    12 # energy   40.62267262 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.128  0.128  0.000  0.064  0.000  0.086  0.064  0.029  0.500
+ 
+
+ k-point    19 :    0.50000000 0.50000000 0.12500000     weight = 0.02343750
+
+band     1 # energy    1.29453694 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.099  0.010  0.000  0.010  0.382  0.000  0.378  0.000  0.000  0.879
+ 
+band     2 # energy    2.89875308 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.009  0.000  0.000  0.473  0.000  0.473  0.000  0.956
+ 
+band     3 # energy    3.59951071 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.073  0.000  0.073  0.000  0.000  0.000  0.000  0.742  0.889
+ 
+band     4 # energy    4.61844441 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.022  0.000  0.000  0.000  0.417  0.000  0.527  0.000  0.000  0.967
+ 
+band     5 # energy    6.24538815 # occ. -0.00000002
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.000  0.496  0.000  0.496  0.000  0.992
+ 
+band     6 # energy    8.27033607 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.274  0.000  0.274  0.000  0.000  0.000  0.000  0.262  0.810
+ 
+band     7 # energy   13.35404230 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.410  0.022  0.000  0.022  0.348  0.000  0.106  0.000  0.000  0.908
+ 
+band     8 # energy   23.24156370 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.597  0.000  0.000  0.133  0.000  0.133  0.000  0.864
+ 
+band     9 # energy   23.81377043 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.075  0.080  0.000  0.080  0.003  0.000  0.226  0.000  0.000  0.463
+ 
+band    10 # energy   32.85431344 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.153  0.000  0.000  0.458  0.000  0.458  0.000  1.068
+ 
+band    11 # energy   34.79127053 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.098  0.101  0.000  0.101  0.022  0.000  0.578  0.000  0.000  0.899
+ 
+band    12 # energy   34.85708425 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.036  0.000  0.036  0.000  0.000  0.000  0.000  0.435  0.507
+ 
+
+ k-point    20 :   -0.37500000 0.50000000 0.12500000     weight = 0.09375000
+
+band     1 # energy    1.79895976 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.066  0.003  0.012  0.042  0.277  0.003  0.451  0.007  0.017  0.878
+ 
+band     2 # energy    2.66574542 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.013  0.045  0.004  0.045  0.000  0.013  0.086  0.165  0.517  0.888
+ 
+band     3 # energy    3.21367205 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.003  0.008  0.012  0.022  0.059  0.397  0.029  0.265  0.142  0.938
+ 
+band     4 # energy    4.69030223 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.010  0.009  0.006  0.000  0.487  0.020  0.310  0.123  0.000  0.966
+ 
+band     5 # energy    5.77139403 # occ.  0.87843772
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.007  0.006  0.000  0.015  0.006  0.483  0.007  0.333  0.123  0.980
+ 
+band     6 # energy    9.26719532 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.094  0.101  0.009  0.269  0.052  0.055  0.028  0.055  0.199  0.860
+ 
+band     7 # energy   14.86000497 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.232  0.228  0.024  0.004  0.242  0.006  0.097  0.004  0.030  0.866
+ 
+band     8 # energy   18.77309013 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.152  0.007  0.330  0.029  0.001  0.055  0.085  0.149  0.001  0.809
+ 
+band     9 # energy   26.65753755 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.018  0.016  0.225  0.031  0.019  0.003  0.276  0.034  0.005  0.625
+ 
+band    10 # energy   30.62899252 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.211  0.030  0.019  0.005  0.028  0.091  0.054  0.220  0.658
+ 
+band    11 # energy   32.91367892 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.041  0.005  0.032  0.063  0.054  0.249  0.073  0.117  0.221  0.854
+ 
+band    12 # energy   38.67294909 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.076  0.073  0.004  0.192  0.086  0.213  0.154  0.184  0.063  1.045
+ 
+
+ k-point    21 :   -0.37500000-0.37500000 0.12500000     weight = 0.01562500
+
+band     1 # energy    2.33489854 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.044  0.000  0.044  0.000  0.056  0.000  0.056  0.683  0.883
+ 
+band     2 # energy    2.33491285 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.015  0.058  0.015  0.075  0.019  0.683  0.019  0.000  0.883
+ 
+band     3 # energy    2.84627426 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.049  0.002  0.002  0.002  0.295  0.295  0.000  0.295  0.000  0.937
+ 
+band     4 # energy    5.34030505 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.013  0.000  0.013  0.000  0.384  0.000  0.384  0.181  0.975
+ 
+band     5 # energy    5.34032177 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.004  0.018  0.004  0.512  0.128  0.181  0.128  0.000  0.975
+ 
+band     6 # energy   12.98471388 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.245  0.000  0.245  0.000  0.084  0.000  0.084  0.192  0.850
+ 
+band     7 # energy   12.98475635 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.082  0.327  0.082  0.112  0.028  0.192  0.028  0.000  0.850
+ 
+band     8 # energy   15.41689923 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.527  0.023  0.023  0.023  0.078  0.078  0.000  0.078  0.000  0.830
+ 
+band     9 # energy   29.73184769 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.049  0.000  0.049  0.000  0.022  0.000  0.022  0.521  0.664
+ 
+band    10 # energy   29.73189071 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.016  0.066  0.016  0.030  0.007  0.521  0.007  0.000  0.664
+ 
+band    11 # energy   30.29260735 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.171  0.171  0.171  0.060  0.060  0.000  0.060  0.000  0.693
+ 
+band    12 # energy   37.78719095 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.247  0.048  0.048  0.048  0.252  0.252  0.000  0.252  0.000  1.147
+ 
+
+ k-point    22 :    0.25000000 0.25000000 0.25000000     weight = 0.00390625
+
+band     1 # energy    2.65378334 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.058  0.000  0.058  0.000  0.399  0.000  0.399  0.000  0.914
+ 
+band     2 # energy    2.65378415 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.019  0.079  0.019  0.537  0.130  0.000  0.130  0.000  0.914
+ 
+band     3 # energy    2.65382074 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.039  0.038  0.039  0.260  0.269  0.000  0.269  0.000  0.914
+ 
+band     4 # energy    5.04856556 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.000  0.000  0.986  0.000  0.000  0.986
+ 
+band     5 # energy    5.04856556 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.986  0.986
+ 
+band     6 # energy   14.52491277 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.204  0.000  0.204  0.000  0.204  0.000  0.204  0.000  0.816
+ 
+band     7 # energy   14.52491287 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.068  0.272  0.068  0.272  0.068  0.000  0.068  0.000  0.816
+ 
+band     8 # energy   14.52495272 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.136  0.136  0.136  0.136  0.136  0.000  0.136  0.000  0.816
+ 
+band     9 # energy   16.76187357 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.804  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.804
+ 
+band    10 # energy   44.92049676 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000
+ 
+band    11 # energy   44.92051837 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000
+ 
+band    12 # energy   44.92051857 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000
+ 
+
+ k-point    23 :   -0.25000000 0.25000000 0.25000000     weight = 0.01171875
+
+band     1 # energy    1.22095573 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.281  0.000  0.000  0.205  0.000  0.000  0.074  0.000  0.223  0.784
+ 
+band     2 # energy    2.90005421 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.000  0.000  0.680  0.000  0.227  0.906
+ 
+band     3 # energy    4.03388903 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.015  0.015  0.000  0.464  0.000  0.000  0.464  0.000  0.959
+ 
+band     4 # energy    4.03391354 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.015  0.015  0.000  0.464  0.000  0.000  0.464  0.000  0.959
+ 
+band     5 # energy    4.77554901 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.000  0.974  0.000  0.000  0.000  0.974
+ 
+band     6 # energy    6.12524373 # occ. -0.00008203
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.153  0.000  0.000  0.083  0.000  0.000  0.176  0.000  0.528  0.939
+ 
+band     7 # energy   23.00444883 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.249  0.249  0.000  0.212  0.000  0.000  0.212  0.000  0.922
+ 
+band     8 # energy   23.00451078 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.249  0.249  0.000  0.212  0.000  0.000  0.212  0.000  0.922
+ 
+band     9 # energy   23.45395388 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.000  0.000  0.549  0.000  0.183  0.731
+ 
+band    10 # energy   25.84845815 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.250  0.000  0.000  0.195  0.000  0.000  0.015  0.000  0.044  0.503
+ 
+band    11 # energy   39.87231222 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.134  0.135  0.000  0.080  0.000  0.000  0.080  0.000  0.428
+ 
+band    12 # energy   39.87234321 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.135  0.134  0.000  0.080  0.000  0.000  0.080  0.000  0.428
+ 
+
+ k-point    24 :   -0.37500000 0.37500000 0.25000000     weight = 0.04687500
+
+band     1 # energy    1.74560984 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.079  0.000  0.000  0.115  0.062  0.000  0.382  0.000  0.212  0.850
+ 
+band     2 # energy    2.25133717 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.005  0.016  0.000  0.018  0.017  0.000  0.353  0.000  0.477  0.886
+ 
+band     3 # energy    4.04815162 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.026  0.000  0.000  0.300  0.000  0.632  0.000  0.958
+ 
+band     4 # energy    4.47724938 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.011  0.027  0.000  0.000  0.800  0.000  0.110  0.000  0.010  0.958
+ 
+band     5 # energy    5.63984812 # occ.  1.01327365
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.005  0.000  0.000  0.676  0.000  0.300  0.000  0.981
+ 
+band     6 # energy    8.23140554 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.197  0.027  0.000  0.256  0.034  0.000  0.073  0.000  0.285  0.872
+ 
+band     7 # energy   17.71145630 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.112  0.376  0.000  0.013  0.216  0.000  0.080  0.000  0.059  0.855
+ 
+band     8 # energy   20.65696321 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.592  0.000  0.000  0.018  0.000  0.260  0.000  0.869
+ 
+band     9 # energy   23.35489750 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.104  0.003  0.000  0.032  0.015  0.000  0.542  0.000  0.030  0.725
+ 
+band    10 # energy   26.83907610 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.107  0.171  0.000  0.031  0.048  0.000  0.013  0.000  0.295  0.666
+ 
+band    11 # energy   36.58447347 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.072  0.050  0.000  0.299  0.001  0.000  0.164  0.000  0.285  0.872
+ 
+band    12 # energy   38.52068859 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.113  0.000  0.000  0.612  0.000  0.226  0.000  0.951
+ 
+
+ k-point    25 :    0.50000000 0.50000000 0.25000000     weight = 0.02343750
+
+band     1 # energy    1.65892476 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.023  0.015  0.000  0.015  0.109  0.000  0.716  0.000  0.000  0.879
+ 
+band     2 # energy    2.19041954 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.044  0.000  0.044  0.000  0.000  0.000  0.000  0.787  0.876
+ 
+band     3 # energy    3.97551025 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.025  0.000  0.000  0.466  0.000  0.466  0.000  0.956
+ 
+band     4 # energy    4.59193344 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.031  0.009  0.000  0.009  0.744  0.000  0.160  0.000  0.000  0.954
+ 
+band     5 # energy    6.14904049 # occ. -0.00002015
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.000  0.495  0.000  0.495  0.000  0.990
+ 
+band     6 # energy   11.04343151 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.287  0.000  0.287  0.000  0.000  0.000  0.000  0.257  0.830
+ 
+band     7 # energy   13.78698762 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.338  0.094  0.000  0.094  0.235  0.000  0.109  0.000  0.000  0.870
+ 
+band     8 # energy   19.72911857 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.634  0.000  0.000  0.102  0.000  0.102  0.000  0.839
+ 
+band     9 # energy   23.08765561 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.132  0.012  0.000  0.012  0.007  0.000  0.555  0.000  0.000  0.718
+ 
+band    10 # energy   28.81838399 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.050  0.000  0.050  0.000  0.000  0.000  0.000  0.595  0.695
+ 
+band    11 # energy   33.47042542 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.154  0.236  0.000  0.236  0.033  0.000  0.188  0.000  0.000  0.847
+ 
+band    12 # energy   38.00503935 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.112  0.000  0.000  0.421  0.000  0.421  0.000  0.953
+ 
+
+ k-point    26 :   -0.37500000 0.50000000 0.25000000     weight = 0.04687500
+
+band     1 # energy    1.75944994 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.012  0.012  0.000  0.014  0.000  0.623  0.014  0.208  0.882
+ 
+band     2 # energy    1.77037784 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.010  0.004  0.004  0.064  0.009  0.002  0.193  0.009  0.578  0.872
+ 
+band     3 # energy    4.10672410 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.019  0.011  0.011  0.002  0.298  0.299  0.003  0.298  0.009  0.950
+ 
+band     4 # energy    5.22297665 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.015  0.015  0.000  0.449  0.000  0.031  0.449  0.010  0.969
+ 
+band     5 # energy    5.84410405 # occ.  0.32521825
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.004  0.000  0.000  0.009  0.143  0.657  0.007  0.143  0.020  0.982
+ 
+band     6 # energy   11.47980768 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.116  0.026  0.026  0.397  0.025  0.010  0.055  0.025  0.164  0.843
+ 
+band     7 # energy   15.85487421 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.265  0.265  0.000  0.064  0.000  0.146  0.064  0.049  0.852
+ 
+band     8 # energy   16.61344937 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.255  0.184  0.184  0.002  0.063  0.044  0.005  0.063  0.015  0.814
+ 
+band     9 # energy   24.79385366 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.057  0.057  0.000  0.018  0.000  0.492  0.018  0.164  0.805
+ 
+band    10 # energy   26.22376481 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.080  0.071  0.071  0.001  0.001  0.007  0.121  0.001  0.363  0.717
+ 
+band    11 # energy   32.08347716 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.219  0.065  0.065  0.284  0.004  0.001  0.040  0.004  0.119  0.803
+ 
+band    12 # energy   38.82605288 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.090  0.024  0.024  0.001  0.197  0.369  0.000  0.197  0.000  0.902
+ 
+
+ k-point    27 :   -0.37500000 0.37500000 0.37500000     weight = 0.01171875
+
+band     1 # energy    1.49378249 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.014  0.000  0.000  0.067  0.000  0.000  0.196  0.000  0.589  0.867
+ 
+band     2 # energy    1.56899995 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.000  0.000  0.661  0.000  0.220  0.882
+ 
+band     3 # energy    5.15480808 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.016  0.016  0.000  0.467  0.000  0.000  0.468  0.000  0.967
+ 
+band     4 # energy    5.15482867 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.016  0.016  0.000  0.468  0.000  0.000  0.467  0.000  0.967
+ 
+band     5 # energy    5.64633188 # occ.  1.01577116
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.000  0.982  0.000  0.000  0.000  0.982
+ 
+band     6 # energy   10.74536475 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.187  0.000  0.000  0.416  0.000  0.000  0.057  0.000  0.171  0.831
+ 
+band     7 # energy   18.04420758 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.332  0.332  0.000  0.076  0.000  0.000  0.076  0.000  0.816
+ 
+band     8 # energy   18.04427192 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.332  0.332  0.000  0.076  0.000  0.000  0.076  0.000  0.816
+ 
+band     9 # energy   21.96422036 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.000  0.000  0.671  0.000  0.224  0.894
+ 
+band    10 # energy   23.90761992 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.269  0.000  0.000  0.006  0.000  0.000  0.113  0.000  0.338  0.726
+ 
+band    11 # energy   31.49143016 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.292  0.000  0.000  0.281  0.000  0.000  0.065  0.000  0.196  0.833
+ 
+band    12 # energy   42.89198193 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.000  0.699  0.000  0.000  0.000  0.699
+ 
+
+ k-point    28 :    0.50000000 0.50000000 0.37500000     weight = 0.02343750
+
+band     1 # energy    1.28849462 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.001  0.004  0.000  0.004  0.004  0.000  0.863  0.000  0.000  0.877
+ 
+band     2 # energy    1.32317165 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.013  0.000  0.013  0.000  0.000  0.000  0.000  0.850  0.875
+ 
+band     3 # energy    5.31802070 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.020  0.000  0.000  0.476  0.000  0.476  0.000  0.971
+ 
+band     4 # energy    5.49748023 # occ.  1.00002097
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.005  0.011  0.000  0.011  0.937  0.000  0.008  0.000  0.000  0.972
+ 
+band     5 # energy    6.05364404 # occ. -0.00262395
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.000  0.494  0.000  0.494  0.000  0.988
+ 
+band     6 # energy   13.98499900 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.318  0.000  0.318  0.000  0.000  0.000  0.000  0.175  0.811
+ 
+band     7 # energy   14.85681616 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.171  0.240  0.000  0.240  0.083  0.000  0.072  0.000  0.000  0.805
+ 
+band     8 # energy   16.98171606 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.705  0.000  0.000  0.040  0.000  0.040  0.000  0.785
+ 
+band     9 # energy   22.30130281 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.056  0.003  0.000  0.003  0.004  0.000  0.815  0.000  0.000  0.882
+ 
+band    10 # energy   24.01367942 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.047  0.000  0.047  0.000  0.000  0.000  0.000  0.749  0.843
+ 
+band    11 # energy   28.67687675 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.535  0.110  0.000  0.110  0.007  0.000  0.033  0.000  0.000  0.795
+ 
+band    12 # energy   43.16898428 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.036  0.000  0.000  0.269  0.000  0.269  0.000  0.573
+ 
+
+ k-point    29 :    0.50000000 0.50000000 0.50000000     weight = 0.00195312
+
+band     1 # energy    1.03278004 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.876  0.876
+ 
+band     2 # energy    1.03278004 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.000  0.000  0.876  0.000  0.000  0.876
+ 
+band     3 # energy    6.01457739 # occ. -0.01037390
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.000  0.494  0.000  0.494  0.000  0.988
+ 
+band     4 # energy    6.01457850 # occ. -0.01037355
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.672  0.158  0.000  0.158  0.000  0.988
+ 
+band     5 # energy    6.01460495 # occ. -0.01036532
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.315  0.336  0.000  0.336  0.000  0.988
+ 
+band     6 # energy   15.83317095 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.126  0.500  0.126  0.000  0.000  0.000  0.000  0.000  0.752
+ 
+band     7 # energy   15.83317157 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.376  0.000  0.376  0.000  0.000  0.000  0.000  0.000  0.752
+ 
+band     8 # energy   15.83327141 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.250  0.252  0.250  0.000  0.000  0.000  0.000  0.000  0.752
+ 
+band     9 # energy   21.56910597 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.949  0.949
+ 
+band    10 # energy   21.56910597 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.000  0.000  0.949  0.000  0.000  0.949
+ 
+band    11 # energy   26.68890553 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.782  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.782
+ 
+band    12 # energy   45.43827411 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000
+ 
+# of k-points:   29         # of bands:   12         # of ions:    1
+
+ k-point     1 :    0.00000000 0.00000000 0.00000000     weight = 0.00195312
+
+band     1 # energy   -2.45844082 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.733  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.733
+ 
+band     2 # energy    5.37800387 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.329  0.326  0.000  0.326  0.000  0.982
+ 
+band     3 # energy    5.37807093 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.000  0.491  0.000  0.491  0.000  0.982
+ 
+band     4 # energy    5.37807133 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.653  0.165  0.000  0.165  0.000  0.982
+ 
+band     5 # energy    7.43667498 # occ. -0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.967  0.967
+ 
+band     6 # energy    7.43667499 # occ. -0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.000  0.000  0.967  0.000  0.000  0.967
+ 
+band     7 # energy   30.62486132 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000
+ 
+band     8 # energy   30.62486194 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000
+ 
+band     9 # energy   30.62487075 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000
+ 
+band    10 # energy   36.16401602 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.738  0.738
+ 
+band    11 # energy   36.16401604 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.000  0.000  0.738  0.000  0.000  0.738
+ 
+band    12 # energy   38.94676571 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.630  1.017  0.000  0.137  0.000  1.784
+ 
+
+ k-point     2 :    0.12500000 0.00000000 0.00000000     weight = 0.02343750
+
+band     1 # energy   -1.81713854 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.687  0.022  0.022  0.000  0.000  0.002  0.000  0.000  0.000  0.734
+ 
+band     2 # energy    5.17541308 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.488  0.000  0.000  0.488  0.000  0.977
+ 
+band     3 # energy    5.32546882 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.004  0.004  0.000  0.000  0.951  0.004  0.000  0.011  0.973
+ 
+band     4 # energy    5.75039173 # occ.  0.96843578
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.005  0.487  0.000  0.000  0.487  0.000  0.980
+ 
+band     5 # energy    7.24364014 # occ. -0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.000  0.017  0.236  0.000  0.707  0.960
+ 
+band     6 # energy    7.45446215 # occ. -0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.000  0.000  0.726  0.000  0.242  0.968
+ 
+band     7 # energy   27.64275850 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.006  0.039  0.039  0.000  0.000  0.211  0.051  0.000  0.154  0.500
+ 
+band     8 # energy   29.72394632 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.023  0.023  0.000  0.000  0.000  0.114  0.000  0.038  0.198
+ 
+band     9 # energy   30.43563790 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.155  0.000  0.000  0.155  0.000  0.310
+ 
+band    10 # energy   34.81262955 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.463  0.356  0.000  0.000  0.356  0.000  1.174
+ 
+band    11 # energy   35.28904343 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.130  0.130  0.000  0.000  0.000  0.102  0.000  0.034  0.395
+ 
+band    12 # energy   35.54636635 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.055  0.206  0.206  0.000  0.000  0.338  0.019  0.000  0.058  0.882
+ 
+
+ k-point     3 :    0.25000000 0.00000000 0.00000000     weight = 0.02343750
+
+band     1 # energy   -0.10075366 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.548  0.071  0.071  0.000  0.000  0.042  0.003  0.000  0.009  0.743
+ 
+band     2 # energy    4.70792916 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.483  0.000  0.000  0.483  0.000  0.967
+ 
+band     3 # energy    5.07912434 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.009  0.031  0.031  0.000  0.000  0.725  0.033  0.000  0.099  0.928
+ 
+band     4 # energy    6.72781222 # occ. -0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.012  0.483  0.000  0.000  0.483  0.000  0.978
+ 
+band     5 # energy    7.09300949 # occ. -0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.001  0.000  0.000  0.000  0.000  0.168  0.199  0.000  0.596  0.964
+ 
+band     6 # energy    7.52285999 # occ. -0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.000  0.000  0.728  0.000  0.243  0.971
+ 
+band     7 # energy   22.29207667 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.077  0.113  0.113  0.000  0.000  0.314  0.041  0.000  0.122  0.780
+ 
+band     8 # energy   27.19679051 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.089  0.089  0.000  0.000  0.000  0.096  0.000  0.032  0.307
+ 
+band     9 # energy   30.12218775 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.391  0.000  0.000  0.391  0.000  0.781
+ 
+band    10 # energy   30.78285137 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.602  0.185  0.000  0.000  0.185  0.000  0.971
+ 
+band    11 # energy   33.98455633 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.137  0.108  0.108  0.000  0.000  0.046  0.103  0.000  0.309  0.812
+ 
+band    12 # energy   37.04497111 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.123  0.123  0.000  0.000  0.000  0.009  0.000  0.003  0.258
+ 
+
+ k-point     4 :    0.37500000 0.00000000 0.00000000     weight = 0.02343750
+
+band     1 # energy    1.67941684 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.305  0.051  0.051  0.000  0.000  0.287  0.028  0.000  0.085  0.808
+ 
+band     2 # energy    4.26904381 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.480  0.000  0.000  0.480  0.000  0.960
+ 
+band     3 # energy    5.38689573 # occ.  1.00000001
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.050  0.175  0.175  0.000  0.000  0.270  0.035  0.000  0.105  0.810
+ 
+band     4 # energy    7.22314055 # occ. -0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.003  0.002  0.002  0.000  0.000  0.300  0.167  0.000  0.502  0.976
+ 
+band     5 # energy    7.63227455 # occ. -0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.000  0.000  0.735  0.000  0.245  0.980
+ 
+band     6 # energy    7.85580084 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.008  0.489  0.000  0.000  0.489  0.000  0.986
+ 
+band     7 # energy   17.16121703 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.238  0.089  0.089  0.000  0.000  0.342  0.029  0.000  0.087  0.872
+ 
+band     8 # energy   25.06274581 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.123  0.123  0.000  0.000  0.000  0.027  0.000  0.009  0.281
+ 
+band     9 # energy   27.79221972 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.707  0.054  0.000  0.000  0.054  0.000  0.815
+ 
+band    10 # energy   29.91812590 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.536  0.000  0.000  0.536  0.000  1.071
+ 
+band    11 # energy   33.72657821 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.205  0.032  0.032  0.000  0.000  0.002  0.160  0.000  0.479  0.909
+ 
+band    12 # energy   40.64012903 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.043  0.012  0.012  0.000  0.000  0.265  0.000  0.000  0.000  0.333
+ 
+
+ k-point     5 :    0.50000000 0.00000000 0.00000000     weight = 0.01171875
+
+band     1 # energy    2.14407018 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.175  0.000  0.000  0.000  0.000  0.472  0.054  0.000  0.161  0.863
+ 
+band     2 # energy    4.09438831 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.479  0.000  0.000  0.479  0.000  0.958
+ 
+band     3 # energy    6.44996255 # occ. -0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.351  0.351  0.000  0.000  0.000  0.000  0.000  0.000  0.702
+ 
+band     4 # energy    7.29094577 # occ. -0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.010  0.000  0.000  0.000  0.000  0.279  0.172  0.000  0.517  0.979
+ 
+band     5 # energy    7.69062989 # occ. -0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.000  0.000  0.739  0.000  0.246  0.985
+ 
+band     6 # energy    8.38538608 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.497  0.000  0.000  0.497  0.000  0.994
+ 
+band     7 # energy   14.54457037 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.396  0.000  0.000  0.000  0.000  0.422  0.028  0.000  0.085  0.932
+ 
+band     8 # energy   24.27073495 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.132  0.132  0.000  0.000  0.000  0.000  0.000  0.000  0.264
+ 
+band     9 # energy   26.63759063 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.752  0.000  0.000  0.000  0.000  0.000  0.752
+ 
+band    10 # energy   29.85098186 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.582  0.000  0.000  0.582  0.000  1.164
+ 
+band    11 # energy   33.80931640 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.240  0.000  0.000  0.000  0.000  0.023  0.181  0.000  0.542  0.986
+ 
+band    12 # energy   40.40676674 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.036  0.036  0.000  0.000  0.000  0.000  0.000  0.000  0.071
+ 
+
+ k-point     6 :    0.12500000 0.12500000 0.00000000     weight = 0.04687500
+
+band     1 # energy   -0.62227308 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.595  0.020  0.081  0.020  0.001  0.008  0.005  0.008  0.000  0.738
+ 
+band     2 # energy    4.93258670 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.001  0.000  0.007  0.000  0.488  0.229  0.010  0.229  0.000  0.965
+ 
+band     3 # energy    5.00492551 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.007  0.000  0.007  0.000  0.435  0.000  0.435  0.070  0.955
+ 
+band     4 # energy    6.50286001 # occ. -0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.002  0.007  0.005  0.007  0.476  0.239  0.000  0.239  0.000  0.975
+ 
+band     5 # energy    7.01037122 # occ. -0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.000  0.041  0.000  0.041  0.872  0.955
+ 
+band     6 # energy    7.55886738 # occ. -0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.002  0.000  0.001  0.000  0.006  0.004  0.956  0.004  0.000  0.973
+ 
+band     7 # energy   24.81591927 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.079  0.000  0.079  0.000  0.133  0.000  0.133  0.244  0.670
+ 
+band     8 # energy   26.00481519 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.050  0.009  0.194  0.009  0.049  0.135  0.074  0.135  0.000  0.656
+ 
+band     9 # energy   30.62816113 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.067  0.232  0.007  0.232  0.210  0.042  0.042  0.042  0.000  0.874
+ 
+band    10 # energy   31.29487113 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.014  0.000  0.014  0.000  0.101  0.000  0.101  0.067  0.297
+ 
+band    11 # energy   35.16916459 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.034  0.014  0.155  0.014  0.172  0.100  0.005  0.100  0.000  0.591
+ 
+band    12 # energy   37.33769937 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.173  0.000  0.173  0.000  0.089  0.000  0.089  0.193  0.718
+ 
+
+ k-point     7 :    0.25000000 0.12500000 0.00000000     weight = 0.09375000
+
+band     1 # energy    1.28953901 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.405  0.047  0.121  0.018  0.001  0.114  0.031  0.015  0.012  0.765
+ 
+band     2 # energy    4.46368725 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.009  0.001  0.006  0.319  0.023  0.001  0.541  0.048  0.949
+ 
+band     3 # energy    4.74455454 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.013  0.047  0.053  0.002  0.201  0.448  0.003  0.003  0.136  0.906
+ 
+band     4 # energy    7.02107190 # occ. -0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.005  0.181  0.008  0.053  0.716  0.964
+ 
+band     5 # energy    7.58728758 # occ. -0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.003  0.002  0.004  0.173  0.093  0.509  0.192  0.005  0.981
+ 
+band     6 # energy    7.87198336 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.021  0.012  0.021  0.008  0.270  0.053  0.428  0.144  0.009  0.967
+ 
+band     7 # energy   19.83499759 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.120  0.158  0.080  0.016  0.005  0.302  0.010  0.006  0.123  0.821
+ 
+band     8 # energy   23.40091435 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.064  0.026  0.130  0.112  0.042  0.001  0.008  0.222  0.070  0.676
+ 
+band     9 # energy   27.59826008 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.062  0.114  0.008  0.364  0.116  0.004  0.028  0.021  0.000  0.718
+ 
+band    10 # energy   31.41158071 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.020  0.018  0.006  0.003  0.180  0.014  0.004  0.267  0.129  0.641
+ 
+band    11 # energy   36.16564311 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.004  0.121  0.024  0.019  0.237  0.165  0.001  0.043  0.150  0.765
+ 
+band    12 # energy   37.69045666 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.096  0.014  0.035  0.116  0.014  0.026  0.162  0.010  0.148  0.622
+ 
+
+ k-point     8 :    0.37500000 0.12500000 0.00000000     weight = 0.09375000
+
+band     1 # energy    2.40863840 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.177  0.004  0.031  0.019  0.000  0.436  0.063  0.005  0.117  0.852
+ 
+band     2 # energy    4.16584233 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.008  0.003  0.004  0.429  0.000  0.000  0.493  0.013  0.950
+ 
+band     3 # energy    5.30599920 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.018  0.180  0.196  0.000  0.137  0.054  0.048  0.061  0.115  0.808
+ 
+band     4 # energy    7.22010811 # occ. -0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.005  0.001  0.001  0.000  0.001  0.273  0.103  0.020  0.569  0.974
+ 
+band     5 # energy    7.77780709 # occ. -0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.004  0.005  0.007  0.000  0.097  0.002  0.665  0.112  0.091  0.983
+ 
+band     6 # energy    9.21133004 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.020  0.075  0.093  0.004  0.309  0.040  0.103  0.273  0.010  0.927
+ 
+band     7 # energy   15.39874660 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.316  0.073  0.019  0.013  0.003  0.363  0.012  0.002  0.094  0.896
+ 
+band     8 # energy   22.08937933 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.068  0.061  0.092  0.165  0.073  0.000  0.002  0.146  0.050  0.657
+ 
+band     9 # energy   25.86866979 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.051  0.069  0.038  0.416  0.033  0.020  0.006  0.000  0.001  0.636
+ 
+band    10 # energy   31.34762969 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.033  0.002  0.001  0.000  0.344  0.000  0.019  0.362  0.110  0.872
+ 
+band    11 # energy   36.78921949 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.072  0.059  0.001  0.092  0.115  0.000  0.062  0.035  0.444  0.881
+ 
+band    12 # energy   38.34990398 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.042  0.034  0.004  0.014  0.006  0.062  0.260  0.001  0.002  0.425
+ 
+
+ k-point     9 :    0.25000000 0.25000000 0.00000000     weight = 0.04687500
+
+band     1 # energy    2.83034163 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.196  0.031  0.093  0.031  0.007  0.191  0.086  0.191  0.000  0.828
+ 
+band     2 # energy    4.10786375 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.045  0.000  0.045  0.000  0.278  0.000  0.278  0.250  0.896
+ 
+band     3 # energy    4.54689155 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.010  0.012  0.110  0.012  0.596  0.069  0.026  0.069  0.000  0.905
+ 
+band     4 # energy    7.12880742 # occ. -0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.001  0.000  0.001  0.000  0.154  0.000  0.154  0.659  0.969
+ 
+band     5 # energy    7.69458834 # occ. -0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.008  0.000  0.002  0.000  0.103  0.067  0.738  0.067  0.000  0.984
+ 
+band     6 # energy    9.76775784 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.059  0.031  0.102  0.031  0.262  0.150  0.143  0.150  0.000  0.927
+ 
+band     7 # energy   17.73574857 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.178  0.000  0.178  0.000  0.157  0.000  0.157  0.165  0.836
+ 
+band     8 # energy   18.54007422 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.360  0.034  0.121  0.034  0.067  0.090  0.000  0.090  0.000  0.795
+ 
+band     9 # energy   26.04432319 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.075  0.190  0.051  0.190  0.136  0.028  0.008  0.028  0.000  0.705
+ 
+band    10 # energy   32.51085111 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.033  0.000  0.033  0.000  0.087  0.000  0.087  0.277  0.517
+ 
+band    11 # energy   35.87251478 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.042  0.023  0.001  0.023  0.242  0.090  0.172  0.090  0.000  0.682
+ 
+band    12 # energy   42.89309558 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.099  0.000  0.099  0.000  0.011  0.000  0.011  0.356  0.574
+ 
+
+ k-point    10 :    0.37500000 0.25000000 0.00000000     weight = 0.04687500
+
+band     1 # energy    3.29443171 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.085  0.004  0.004  0.045  0.055  0.508  0.033  0.055  0.098  0.888
+ 
+band     2 # energy    4.10777368 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.002  0.021  0.021  0.037  0.355  0.013  0.028  0.355  0.084  0.914
+ 
+band     3 # energy    4.55868591 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.133  0.133  0.000  0.171  0.000  0.176  0.171  0.059  0.842
+ 
+band     4 # energy    7.31567404 # occ. -0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.003  0.000  0.000  0.002  0.032  0.253  0.163  0.032  0.488  0.975
+ 
+band     5 # energy    7.65636430 # occ. -0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.004  0.004  0.000  0.168  0.000  0.478  0.168  0.159  0.982
+ 
+band     6 # energy   11.88919472 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.180  0.180  0.000  0.187  0.000  0.100  0.187  0.033  0.867
+ 
+band     7 # energy   14.59014499 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.244  0.033  0.033  0.106  0.001  0.355  0.028  0.001  0.083  0.883
+ 
+band     8 # energy   17.57526578 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.300  0.030  0.030  0.160  0.120  0.001  0.010  0.120  0.029  0.800
+ 
+band     9 # energy   25.52313549 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.075  0.105  0.105  0.212  0.078  0.060  0.000  0.078  0.000  0.714
+ 
+band    10 # energy   33.09916559 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.013  0.004  0.004  0.042  0.114  0.009  0.072  0.114  0.217  0.589
+ 
+band    11 # energy   35.85005206 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.031  0.031  0.000  0.023  0.000  0.252  0.023  0.084  0.444
+ 
+band    12 # energy   42.45702916 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.002  0.078  0.078  0.012  0.273  0.093  0.068  0.273  0.204  1.080
+ 
+
+ k-point    11 :    0.12500000 0.12500000 0.12500000     weight = 0.01562500
+
+band     1 # energy    0.95036907 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.462  0.068  0.068  0.068  0.028  0.028  0.000  0.028  0.000  0.750
+ 
+band     2 # energy    4.44325160 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.012  0.000  0.012  0.000  0.427  0.000  0.427  0.064  0.943
+ 
+band     3 # energy    4.44325195 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.004  0.016  0.004  0.570  0.142  0.064  0.142  0.000  0.943
+ 
+band     4 # energy    7.40346345 # occ. -0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.000  0.039  0.000  0.039  0.893  0.972
+ 
+band     5 # energy    7.40346348 # occ. -0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.053  0.013  0.893  0.013  0.000  0.972
+ 
+band     6 # energy    7.81400989 # occ. -0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.015  0.018  0.018  0.018  0.299  0.299  0.000  0.299  0.000  0.967
+ 
+band     7 # energy   22.49692705 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.125  0.000  0.125  0.000  0.177  0.000  0.177  0.120  0.723
+ 
+band     8 # energy   22.49692803 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.042  0.166  0.042  0.236  0.059  0.120  0.059  0.000  0.723
+ 
+band     9 # energy   24.97189879 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.280  0.152  0.152  0.152  0.042  0.042  0.000  0.042  0.000  0.864
+ 
+band    10 # energy   34.13522597 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000
+ 
+band    11 # energy   39.30838156 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.000  0.421  0.000  0.421  0.149  0.992
+ 
+band    12 # energy   39.30838657 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.562  0.140  0.149  0.140  0.000  0.992
+ 
+
+ k-point    12 :    0.25000000 0.12500000 0.12500000     weight = 0.04687500
+
+band     1 # energy    2.64861901 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.228  0.059  0.059  0.070  0.019  0.310  0.012  0.019  0.037  0.812
+ 
+band     2 # energy    4.05260860 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.017  0.017  0.000  0.442  0.000  0.016  0.442  0.005  0.939
+ 
+band     3 # energy    4.34365403 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.019  0.080  0.080  0.005  0.177  0.274  0.018  0.177  0.053  0.883
+ 
+band     4 # energy    7.43658654 # occ. -0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.001  0.000  0.000  0.000  0.006  0.143  0.205  0.006  0.616  0.978
+ 
+band     5 # energy    7.63881719 # occ. -0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.013  0.000  0.717  0.013  0.239  0.982
+ 
+band     6 # energy    9.51279330 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.046  0.056  0.056  0.021  0.295  0.164  0.001  0.295  0.003  0.935
+ 
+band     7 # energy   17.70545286 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.162  0.099  0.099  0.055  0.021  0.296  0.019  0.021  0.057  0.827
+ 
+band     8 # energy   20.91522333 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.146  0.146  0.000  0.194  0.000  0.025  0.194  0.008  0.714
+ 
+band     9 # energy   22.28229668 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.305  0.020  0.020  0.358  0.026  0.019  0.007  0.026  0.022  0.803
+ 
+band    10 # energy   35.28440584 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.164  0.000  0.009  0.164  0.003  0.341
+ 
+band    11 # energy   39.85951655 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.013  0.017  0.017  0.087  0.048  0.124  0.115  0.048  0.345  0.814
+ 
+band    12 # energy   41.45707315 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.022  0.022  0.000  0.233  0.000  0.023  0.233  0.008  0.541
+ 
+
+ k-point    13 :    0.37500000 0.12500000 0.12500000     weight = 0.02343750
+
+band     1 # energy    2.97661718 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.100  0.000  0.000  0.071  0.000  0.571  0.033  0.000  0.100  0.875
+ 
+band     2 # energy    3.91831316 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.019  0.019  0.000  0.449  0.000  0.000  0.449  0.000  0.938
+ 
+band     3 # energy    4.92785853 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.169  0.169  0.000  0.249  0.000  0.000  0.249  0.000  0.837
+ 
+band     4 # energy    7.49133601 # occ. -0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.003  0.000  0.000  0.000  0.000  0.180  0.199  0.000  0.598  0.982
+ 
+band     5 # energy    7.71423307 # occ. -0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.000  0.000  0.739  0.000  0.246  0.986
+ 
+band     6 # energy   11.04792020 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.156  0.156  0.000  0.278  0.000  0.000  0.278  0.000  0.868
+ 
+band     7 # energy   14.63365368 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.353  0.000  0.000  0.064  0.000  0.404  0.018  0.000  0.055  0.894
+ 
+band     8 # energy   20.34894615 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.152  0.152  0.000  0.200  0.000  0.000  0.200  0.000  0.704
+ 
+band     9 # energy   21.48468960 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.303  0.000  0.000  0.407  0.000  0.044  0.009  0.000  0.026  0.789
+ 
+band    10 # energy   35.27511889 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.001  0.001  0.000  0.256  0.000  0.000  0.256  0.000  0.514
+ 
+band    11 # energy   40.20688147 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.058  0.000  0.000  0.148  0.000  0.007  0.168  0.000  0.505  0.888
+ 
+band    12 # energy   41.72341155 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.032  0.032  0.000  0.027  0.000  0.000  0.027  0.000  0.118
+ 
+
+ k-point    14 :   -0.12500000 0.12500000 0.12500000     weight = 0.01171875
+
+band     1 # energy   -1.20007478 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.640  0.000  0.000  0.087  0.000  0.000  0.002  0.000  0.006  0.735
+ 
+band     2 # energy    5.36735393 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.005  0.005  0.000  0.480  0.000  0.000  0.480  0.000  0.971
+ 
+band     3 # energy    5.36739802 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.005  0.005  0.000  0.480  0.000  0.000  0.480  0.000  0.971
+ 
+band     4 # energy    5.75592803 # occ.  0.94898263
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.000  0.978  0.000  0.000  0.000  0.978
+ 
+band     5 # energy    6.72001171 # occ. -0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.000  0.000  0.702  0.000  0.234  0.937
+ 
+band     6 # energy    7.68846127 # occ. -0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.005  0.000  0.000  0.001  0.000  0.000  0.243  0.000  0.729  0.977
+ 
+band     7 # energy   26.87371523 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.000  0.000  0.331  0.000  0.110  0.441
+ 
+band     8 # energy   29.00760128 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.084  0.084  0.000  0.274  0.000  0.000  0.274  0.000  0.718
+ 
+band     9 # energy   29.00763909 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.084  0.084  0.000  0.274  0.000  0.000  0.274  0.000  0.718
+ 
+band    10 # energy   30.95708559 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.077  0.000  0.000  0.330  0.000  0.000  0.018  0.000  0.054  0.479
+ 
+band    11 # energy   36.08659095 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.205  0.204  0.000  0.046  0.000  0.000  0.046  0.000  0.500
+ 
+band    12 # energy   36.08662211 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.204  0.205  0.000  0.046  0.000  0.000  0.046  0.000  0.500
+ 
+
+ k-point    15 :    0.25000000 0.25000000 0.12500000     weight = 0.04687500
+
+band     1 # energy    3.53676066 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.054  0.046  0.001  0.046  0.093  0.320  0.019  0.320  0.000  0.897
+ 
+band     2 # energy    3.95617701 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.067  0.000  0.067  0.000  0.343  0.000  0.343  0.076  0.896
+ 
+band     3 # energy    4.20858008 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.014  0.022  0.168  0.022  0.625  0.006  0.011  0.006  0.000  0.873
+ 
+band     4 # energy    7.59597892 # occ. -0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.000  0.051  0.000  0.051  0.880  0.983
+ 
+band     5 # energy    7.70003865 # occ. -0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.001  0.000  0.000  0.000  0.007  0.019  0.939  0.019  0.000  0.986
+ 
+band     6 # energy   12.09173350 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.062  0.061  0.146  0.061  0.230  0.148  0.019  0.148  0.000  0.874
+ 
+band     7 # energy   15.97347825 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.182  0.000  0.182  0.000  0.202  0.000  0.202  0.055  0.824
+ 
+band     8 # energy   17.08005772 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.418  0.000  0.135  0.000  0.141  0.058  0.001  0.058  0.000  0.811
+ 
+band     9 # energy   20.58468368 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.239  0.137  0.056  0.137  0.100  0.050  0.005  0.050  0.000  0.774
+ 
+band    10 # energy   38.24545155 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.011  0.000  0.011  0.000  0.066  0.000  0.066  0.119  0.273
+ 
+band    11 # energy   40.48539555 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.003  0.011  0.006  0.011  0.224  0.019  0.090  0.019  0.000  0.383
+ 
+band    12 # energy   44.78372407 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.038  0.000  0.038  0.000  0.027  0.000  0.026  0.249  0.378
+ 
+
+ k-point    16 :   -0.25000000 0.25000000 0.12500000     weight = 0.04687500
+
+band     1 # energy    0.43754270 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.496  0.015  0.000  0.165  0.025  0.000  0.017  0.000  0.025  0.743
+ 
+band     2 # energy    5.06331969 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.011  0.000  0.000  0.303  0.000  0.648  0.000  0.963
+ 
+band     3 # energy    5.14947257 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.003  0.031  0.000  0.013  0.641  0.000  0.179  0.000  0.060  0.927
+ 
+band     4 # energy    6.38742559 # occ. -0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.003  0.000  0.002  0.264  0.000  0.522  0.000  0.149  0.941
+ 
+band     5 # energy    6.64033847 # occ. -0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.010  0.000  0.000  0.671  0.000  0.295  0.000  0.976
+ 
+band     6 # energy    7.88382926 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.024  0.001  0.000  0.007  0.000  0.000  0.210  0.000  0.737  0.980
+ 
+band     7 # energy   22.72614140 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.055  0.182  0.000  0.049  0.280  0.000  0.182  0.000  0.036  0.784
+ 
+band     8 # energy   26.29727808 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.067  0.001  0.000  0.126  0.053  0.000  0.168  0.000  0.084  0.499
+ 
+band     9 # energy   26.69580716 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.367  0.000  0.000  0.009  0.000  0.539  0.000  0.915
+ 
+band    10 # energy   30.95670828 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.027  0.212  0.000  0.095  0.198  0.000  0.062  0.000  0.024  0.618
+ 
+band    11 # energy   34.94467653 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.251  0.000  0.000  0.508  0.000  0.035  0.000  0.793
+ 
+band    12 # energy   36.52196253 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.097  0.186  0.000  0.015  0.021  0.000  0.140  0.000  0.032  0.490
+ 
+
+ k-point    17 :   -0.37500000 0.37500000 0.12500000     weight = 0.04687500
+
+band     1 # energy    2.13660363 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.260  0.011  0.000  0.131  0.231  0.000  0.140  0.000  0.031  0.803
+ 
+band     2 # energy    4.67864746 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.012  0.000  0.000  0.408  0.000  0.537  0.000  0.957
+ 
+band     3 # energy    4.85738847 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.018  0.099  0.000  0.096  0.179  0.000  0.189  0.000  0.263  0.845
+ 
+band     4 # energy    6.76807213 # occ. -0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.001  0.011  0.000  0.010  0.436  0.000  0.494  0.000  0.004  0.957
+ 
+band     5 # energy    7.79117251 # occ. -0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.008  0.000  0.000  0.567  0.000  0.409  0.000  0.984
+ 
+band     6 # energy    8.38142104 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.060  0.033  0.000  0.069  0.023  0.000  0.086  0.000  0.680  0.951
+ 
+band     7 # energy   17.48989450 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.206  0.183  0.000  0.039  0.308  0.000  0.109  0.000  0.022  0.868
+ 
+band     8 # energy   24.62471842 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.525  0.000  0.000  0.035  0.000  0.330  0.000  0.890
+ 
+band     9 # energy   24.66020690 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.070  0.036  0.000  0.105  0.007  0.000  0.213  0.000  0.026  0.456
+ 
+band    10 # energy   32.82580360 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.230  0.000  0.022  0.063  0.000  0.157  0.000  0.143  0.615
+ 
+band    11 # energy   33.68433374 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.178  0.000  0.000  0.555  0.000  0.238  0.000  0.971
+ 
+band    12 # energy   36.48650665 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.162  0.038  0.000  0.005  0.104  0.000  0.300  0.000  0.119  0.727
+ 
+
+ k-point    18 :   -0.25000000 0.37500000 0.12500000     weight = 0.04687500
+
+band     1 # energy    2.07054125 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.303  0.009  0.009  0.204  0.047  0.000  0.038  0.047  0.113  0.771
+ 
+band     2 # energy    4.53935776 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.021  0.021  0.000  0.184  0.000  0.364  0.184  0.121  0.895
+ 
+band     3 # energy    5.14320746 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.001  0.012  0.012  0.029  0.238  0.393  0.005  0.238  0.016  0.943
+ 
+band     4 # energy    6.37549056 # occ. -0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.006  0.006  0.000  0.269  0.000  0.301  0.269  0.100  0.952
+ 
+band     5 # energy    7.42640579 # occ. -0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.003  0.004  0.004  0.000  0.147  0.520  0.039  0.147  0.116  0.978
+ 
+band     6 # energy    8.50822897 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.080  0.009  0.009  0.061  0.031  0.061  0.168  0.031  0.504  0.956
+ 
+band     7 # energy   20.40320151 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.162  0.162  0.000  0.129  0.000  0.198  0.129  0.066  0.846
+ 
+band     8 # energy   21.01257884 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.208  0.103  0.103  0.093  0.133  0.018  0.001  0.133  0.002  0.793
+ 
+band     9 # energy   27.75596284 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.069  0.069  0.000  0.094  0.000  0.284  0.094  0.095  0.704
+ 
+band    10 # energy   29.03128271 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.034  0.170  0.170  0.083  0.026  0.003  0.008  0.026  0.025  0.544
+ 
+band    11 # energy   34.48078583 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.080  0.040  0.040  0.000  0.103  0.398  0.030  0.103  0.091  0.886
+ 
+band    12 # energy   40.92461428 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.129  0.129  0.000  0.049  0.000  0.087  0.049  0.029  0.470
+ 
+
+ k-point    19 :    0.50000000 0.50000000 0.12500000     weight = 0.02343750
+
+band     1 # energy    2.58471261 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.136  0.013  0.000  0.013  0.410  0.000  0.289  0.000  0.000  0.860
+ 
+band     2 # energy    4.52269210 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.012  0.000  0.000  0.472  0.000  0.472  0.000  0.955
+ 
+band     3 # energy    5.12665139 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.163  0.000  0.163  0.000  0.000  0.000  0.000  0.483  0.808
+ 
+band     4 # energy    6.86384302 # occ. -0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.017  0.000  0.000  0.000  0.352  0.000  0.590  0.000  0.000  0.960
+ 
+band     5 # energy    8.34065944 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.000  0.496  0.000  0.496  0.000  0.993
+ 
+band     6 # energy    9.44076007 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.181  0.000  0.181  0.000  0.000  0.000  0.000  0.519  0.881
+ 
+band     7 # energy   14.57397085 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.378  0.019  0.000  0.019  0.385  0.000  0.119  0.000  0.000  0.920
+ 
+band     8 # energy   23.73894158 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.589  0.000  0.000  0.131  0.000  0.131  0.000  0.852
+ 
+band     9 # energy   24.06330353 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.068  0.077  0.000  0.077  0.005  0.000  0.217  0.000  0.000  0.442
+ 
+band    10 # energy   33.27693176 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.156  0.000  0.000  0.436  0.000  0.436  0.000  1.029
+ 
+band    11 # energy   34.93678211 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.036  0.000  0.036  0.000  0.000  0.000  0.000  0.400  0.471
+ 
+band    12 # energy   35.32580502 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.106  0.095  0.000  0.095  0.019  0.000  0.558  0.000  0.000  0.873
+ 
+
+ k-point    20 :   -0.37500000 0.50000000 0.12500000     weight = 0.09375000
+
+band     1 # energy    3.13052051 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.108  0.000  0.014  0.086  0.289  0.002  0.288  0.016  0.041  0.846
+ 
+band     2 # energy    4.25220036 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.007  0.085  0.009  0.057  0.024  0.003  0.133  0.160  0.375  0.852
+ 
+band     3 # energy    4.84476696 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.003  0.012  0.018  0.034  0.054  0.422  0.023  0.278  0.083  0.927
+ 
+band     4 # energy    6.78416708 # occ. -0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.008  0.008  0.004  0.000  0.422  0.011  0.392  0.111  0.002  0.959
+ 
+band     5 # energy    7.87734248 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.007  0.004  0.001  0.010  0.009  0.447  0.013  0.300  0.192  0.982
+ 
+band     6 # energy   10.56158349 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.067  0.083  0.007  0.205  0.051  0.082  0.035  0.073  0.295  0.898
+ 
+band     7 # energy   15.81458650 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.230  0.203  0.020  0.003  0.275  0.006  0.105  0.003  0.032  0.877
+ 
+band     8 # energy   19.39532604 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.145  0.007  0.321  0.026  0.001  0.055  0.091  0.158  0.002  0.805
+ 
+band     9 # energy   26.97349898 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.015  0.015  0.218  0.028  0.021  0.003  0.266  0.035  0.005  0.605
+ 
+band    10 # energy   30.92965660 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.201  0.029  0.013  0.006  0.020  0.073  0.047  0.231  0.620
+ 
+band    11 # energy   33.25498846 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.040  0.009  0.037  0.067  0.047  0.248  0.077  0.117  0.185  0.828
+ 
+band    12 # energy   39.35538493 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.062  0.079  0.006  0.188  0.075  0.214  0.158  0.179  0.053  1.015
+ 
+
+ k-point    21 :   -0.37500000-0.37500000 0.12500000     weight = 0.01562500
+
+band     1 # energy    3.94055951 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.024  0.094  0.024  0.102  0.026  0.555  0.026  0.000  0.849
+ 
+band     2 # energy    3.94057904 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.071  0.000  0.071  0.000  0.077  0.000  0.077  0.555  0.849
+ 
+band     3 # energy    4.34652061 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.066  0.002  0.002  0.002  0.286  0.286  0.000  0.286  0.000  0.930
+ 
+band     4 # energy    7.42750475 # occ. -0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.004  0.015  0.004  0.461  0.115  0.260  0.115  0.000  0.973
+ 
+band     5 # energy    7.42754517 # occ. -0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.011  0.000  0.011  0.000  0.346  0.000  0.346  0.260  0.973
+ 
+band     6 # energy   13.96307386 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.073  0.291  0.073  0.135  0.034  0.231  0.034  0.000  0.869
+ 
+band     7 # energy   13.96310132 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.218  0.000  0.218  0.000  0.101  0.000  0.101  0.231  0.869
+ 
+band     8 # energy   16.20942471 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.506  0.023  0.023  0.023  0.086  0.086  0.000  0.086  0.000  0.834
+ 
+band     9 # energy   29.94801854 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.016  0.063  0.016  0.030  0.008  0.489  0.008  0.000  0.630
+ 
+band    10 # energy   29.94804261 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.048  0.000  0.048  0.000  0.023  0.000  0.023  0.489  0.630
+ 
+band    11 # energy   30.78985358 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.001  0.167  0.167  0.167  0.062  0.062  0.000  0.062  0.000  0.689
+ 
+band    12 # energy   38.59591020 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.240  0.052  0.052  0.052  0.239  0.239  0.000  0.239  0.000  1.111
+ 
+
+ k-point    22 :    0.25000000 0.25000000 0.25000000     weight = 0.00390625
+
+band     1 # energy    3.94198940 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.050  0.051  0.050  0.251  0.246  0.000  0.246  0.000  0.895
+ 
+band     2 # energy    3.94203774 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.076  0.000  0.076  0.000  0.372  0.000  0.372  0.000  0.895
+ 
+band     3 # energy    3.94203829 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.026  0.101  0.026  0.493  0.125  0.000  0.125  0.000  0.895
+ 
+band     4 # energy    7.73799498 # occ. -0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.987  0.987
+ 
+band     5 # energy    7.73799499 # occ. -0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.000  0.000  0.987  0.000  0.000  0.987
+ 
+band     6 # energy   15.35415901 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.120  0.123  0.120  0.155  0.151  0.000  0.151  0.000  0.820
+ 
+band     7 # energy   15.35420597 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.182  0.000  0.182  0.000  0.228  0.000  0.228  0.000  0.820
+ 
+band     8 # energy   15.35420676 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.062  0.241  0.062  0.302  0.077  0.000  0.077  0.000  0.820
+ 
+band     9 # energy   17.42320447 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.812  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.812
+ 
+band    10 # energy   44.65432541 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000
+ 
+band    11 # energy   44.65432595 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000
+ 
+band    12 # energy   44.65433089 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000
+ 
+
+ k-point    23 :   -0.25000000 0.25000000 0.25000000     weight = 0.01171875
+
+band     1 # energy    1.75086478 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.337  0.000  0.000  0.244  0.000  0.000  0.043  0.000  0.130  0.754
+ 
+band     2 # energy    5.01714137 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.000  0.000  0.663  0.000  0.221  0.884
+ 
+band     3 # energy    5.76330889 # occ.  0.91832469
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.019  0.019  0.000  0.459  0.000  0.000  0.458  0.000  0.955
+ 
+band     4 # energy    5.76335251 # occ.  0.91812720
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.019  0.019  0.000  0.458  0.000  0.000  0.459  0.000  0.955
+ 
+band     5 # energy    6.69424249 # occ. -0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.000  0.975  0.000  0.000  0.000  0.975
+ 
+band     6 # energy    8.35781764 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.094  0.000  0.000  0.044  0.000  0.000  0.206  0.000  0.619  0.964
+ 
+band     7 # energy   23.56013582 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.239  0.239  0.000  0.216  0.000  0.000  0.216  0.000  0.910
+ 
+band     8 # energy   23.56017479 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.239  0.239  0.000  0.216  0.000  0.000  0.216  0.000  0.910
+ 
+band     9 # energy   23.97201707 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.000  0.000  0.536  0.000  0.179  0.715
+ 
+band    10 # energy   26.26044500 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.243  0.000  0.000  0.181  0.000  0.000  0.015  0.000  0.044  0.482
+ 
+band    11 # energy   40.15823162 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.137  0.136  0.000  0.064  0.000  0.000  0.064  0.000  0.401
+ 
+band    12 # energy   40.15826869 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.136  0.137  0.000  0.064  0.000  0.000  0.064  0.000  0.401
+ 
+
+ k-point    24 :   -0.37500000 0.37500000 0.25000000     weight = 0.04687500
+
+band     1 # energy    2.93279689 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.128  0.002  0.000  0.191  0.055  0.000  0.192  0.000  0.234  0.802
+ 
+band     2 # energy    4.10709661 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.026  0.000  0.010  0.055  0.000  0.450  0.000  0.323  0.864
+ 
+band     3 # energy    5.78199545 # occ.  0.81635621
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.036  0.000  0.000  0.282  0.000  0.637  0.000  0.954
+ 
+band     4 # energy    6.33982802 # occ. -0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.009  0.034  0.000  0.001  0.749  0.000  0.153  0.000  0.004  0.950
+ 
+band     5 # energy    7.64843708 # occ. -0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.006  0.000  0.000  0.694  0.000  0.281  0.000  0.981
+ 
+band     6 # energy    9.68056780 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.155  0.023  0.000  0.188  0.032  0.000  0.100  0.000  0.409  0.907
+ 
+band     7 # energy   18.43982361 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.112  0.359  0.000  0.012  0.239  0.000  0.076  0.000  0.058  0.857
+ 
+band     8 # energy   21.17002223 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.572  0.000  0.000  0.017  0.000  0.273  0.000  0.862
+ 
+band     9 # energy   23.91248864 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.095  0.002  0.000  0.029  0.015  0.000  0.538  0.000  0.029  0.708
+ 
+band    10 # energy   27.25068997 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.101  0.161  0.000  0.027  0.046  0.000  0.011  0.000  0.295  0.641
+ 
+band    11 # energy   37.24907663 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.073  0.058  0.000  0.304  0.001  0.000  0.157  0.000  0.257  0.850
+ 
+band    12 # energy   38.88702325 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.115  0.000  0.000  0.590  0.000  0.209  0.000  0.914
+ 
+
+ k-point    25 :    0.50000000 0.50000000 0.25000000     weight = 0.02343750
+
+band     1 # energy    3.27590766 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.040  0.024  0.000  0.024  0.153  0.000  0.612  0.000  0.000  0.854
+ 
+band     2 # energy    3.82463909 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.074  0.000  0.074  0.000  0.000  0.000  0.000  0.686  0.835
+ 
+band     3 # energy    5.70085842 # occ.  1.03545544
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.034  0.000  0.000  0.459  0.000  0.459  0.000  0.953
+ 
+band     4 # energy    6.48308767 # occ. -0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.035  0.009  0.000  0.009  0.658  0.000  0.233  0.000  0.000  0.945
+ 
+band     5 # energy    8.23289584 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.000  0.495  0.000  0.495  0.000  0.991
+ 
+band     6 # energy   11.96750538 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.255  0.000  0.255  0.000  0.000  0.000  0.000  0.343  0.853
+ 
+band     7 # energy   14.77615266 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.318  0.086  0.000  0.086  0.278  0.000  0.114  0.000  0.000  0.881
+ 
+band     8 # energy   20.19191231 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.618  0.000  0.000  0.107  0.000  0.107  0.000  0.831
+ 
+band     9 # energy   23.66775557 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.120  0.011  0.000  0.011  0.008  0.000  0.552  0.000  0.000  0.702
+ 
+band    10 # energy   29.08058349 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.048  0.000  0.048  0.000  0.000  0.000  0.000  0.567  0.662
+ 
+band    11 # energy   34.29881902 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.152  0.238  0.000  0.238  0.030  0.000  0.177  0.000  0.000  0.835
+ 
+band    12 # energy   38.36932744 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.113  0.000  0.000  0.402  0.000  0.402  0.000  0.917
+ 
+
+ k-point    26 :   -0.37500000 0.50000000 0.25000000     weight = 0.04687500
+
+band     1 # energy    3.35935027 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.018  0.005  0.005  0.102  0.013  0.002  0.169  0.013  0.508  0.836
+ 
+band     2 # energy    3.53215448 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.020  0.020  0.000  0.020  0.000  0.581  0.020  0.194  0.855
+ 
+band     3 # energy    5.80720463 # occ.  0.63130345
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.026  0.016  0.016  0.002  0.287  0.290  0.005  0.287  0.014  0.943
+ 
+band     4 # energy    7.14278152 # occ. -0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.019  0.019  0.000  0.431  0.000  0.049  0.431  0.016  0.965
+ 
+band     5 # energy    7.87912227 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.005  0.000  0.000  0.011  0.132  0.656  0.011  0.133  0.032  0.981
+ 
+band     6 # energy   12.42907835 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.104  0.026  0.026  0.357  0.032  0.016  0.067  0.032  0.201  0.860
+ 
+band     7 # energy   16.59612616 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.256  0.256  0.000  0.076  0.000  0.145  0.076  0.048  0.856
+ 
+band     8 # energy   17.21382368 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.244  0.179  0.179  0.001  0.072  0.049  0.005  0.072  0.014  0.815
+ 
+band     9 # energy   25.28547291 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.050  0.050  0.000  0.017  0.000  0.485  0.017  0.162  0.781
+ 
+band    10 # energy   26.65104996 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.071  0.064  0.064  0.001  0.001  0.006  0.121  0.001  0.364  0.693
+ 
+band    11 # energy   32.89585265 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.225  0.070  0.070  0.281  0.004  0.002  0.034  0.004  0.101  0.791
+ 
+band    12 # energy   39.21959682 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.093  0.023  0.023  0.000  0.187  0.356  0.000  0.187  0.000  0.870
+ 
+
+ k-point    27 :   -0.37500000 0.37500000 0.37500000     weight = 0.01171875
+
+band     1 # energy    3.05117986 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.024  0.000  0.000  0.105  0.000  0.000  0.176  0.000  0.527  0.832
+ 
+band     2 # energy    3.40404632 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.000  0.000  0.643  0.000  0.214  0.857
+ 
+band     3 # energy    7.01338734 # occ. -0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.023  0.023  0.000  0.458  0.000  0.000  0.457  0.000  0.961
+ 
+band     4 # energy    7.01343581 # occ. -0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.023  0.023  0.000  0.457  0.000  0.000  0.458  0.000  0.961
+ 
+band     5 # energy    7.66842526 # occ. -0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.000  0.982  0.000  0.000  0.000  0.982
+ 
+band     6 # energy   11.63513997 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.179  0.000  0.000  0.378  0.000  0.000  0.072  0.000  0.215  0.844
+ 
+band     7 # energy   18.46454492 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.321  0.321  0.000  0.085  0.000  0.000  0.085  0.000  0.813
+ 
+band     8 # energy   18.46458006 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.321  0.321  0.000  0.085  0.000  0.000  0.085  0.000  0.813
+ 
+band     9 # energy   22.79233871 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.000  0.000  0.658  0.000  0.219  0.878
+ 
+band    10 # energy   24.52706420 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.242  0.000  0.000  0.005  0.000  0.000  0.116  0.000  0.348  0.711
+ 
+band    11 # energy   32.29862819 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.314  0.000  0.000  0.278  0.000  0.000  0.057  0.000  0.172  0.821
+ 
+band    12 # energy   43.14436280 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.000  0.669  0.000  0.000  0.000  0.669
+ 
+
+ k-point    28 :    0.50000000 0.50000000 0.37500000     weight = 0.02343750
+
+band     1 # energy    3.03191506 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.020  0.000  0.020  0.000  0.000  0.000  0.000  0.809  0.848
+ 
+band     2 # energy    3.03784851 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.002  0.007  0.000  0.007  0.006  0.000  0.830  0.000  0.000  0.852
+ 
+band     3 # energy    7.23221330 # occ. -0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.030  0.000  0.000  0.468  0.000  0.468  0.000  0.967
+ 
+band     4 # energy    7.41880616 # occ. -0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.008  0.017  0.000  0.017  0.911  0.000  0.013  0.000  0.000  0.966
+ 
+band     5 # energy    8.12631039 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.000  0.495  0.000  0.495  0.000  0.989
+ 
+band     6 # energy   14.54810274 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.314  0.000  0.314  0.000  0.000  0.000  0.000  0.179  0.808
+ 
+band     7 # energy   15.40512481 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.164  0.234  0.000  0.234  0.108  0.000  0.066  0.000  0.000  0.805
+ 
+band     8 # energy   17.31324028 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.687  0.000  0.000  0.047  0.000  0.047  0.000  0.781
+ 
+band     9 # energy   23.09498485 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.046  0.003  0.000  0.003  0.003  0.000  0.812  0.000  0.000  0.867
+ 
+band    10 # energy   24.59857343 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.040  0.000  0.040  0.000  0.000  0.000  0.000  0.744  0.823
+ 
+band    11 # energy   29.64343317 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.547  0.106  0.000  0.106  0.007  0.000  0.028  0.000  0.000  0.794
+ 
+band    12 # energy   43.41114518 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.032  0.000  0.000  0.253  0.000  0.253  0.000  0.538
+ 
+
+ k-point    29 :    0.50000000 0.50000000 0.50000000     weight = 0.00195312
+
+band     1 # energy    2.76878203 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.852  0.852
+ 
+band     2 # energy    2.76878204 # occ.  1.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.000  0.000  0.852  0.000  0.000  0.852
+ 
+band     3 # energy    8.08265277 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.328  0.330  0.000  0.330  0.000  0.988
+ 
+band     4 # energy    8.08273227 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.660  0.164  0.000  0.164  0.000  0.988
+ 
+band     5 # energy    8.08273253 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.000  0.494  0.000  0.494  0.000  0.988
+ 
+band     6 # energy   16.03350061 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.239  0.266  0.239  0.000  0.000  0.000  0.000  0.000  0.744
+ 
+band     7 # energy   16.03354205 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.372  0.000  0.372  0.000  0.000  0.000  0.000  0.000  0.744
+ 
+band     8 # energy   16.03354542 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.133  0.477  0.133  0.000  0.000  0.000  0.000  0.000  0.744
+ 
+band     9 # energy   22.50461687 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.000  0.000  0.931  0.000  0.000  0.931
+ 
+band    10 # energy   22.50461688 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.931  0.931
+ 
+band    11 # energy   27.73867016 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.785  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.785
+ 
+band    12 # energy   45.55312946 # occ.  0.00000000
+ 
+ion      s     py     pz     px    dxy    dyz    dz2    dxz  x2-y2    tot
+    1  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000
+ 

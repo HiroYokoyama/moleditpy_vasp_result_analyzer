@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<modeling>
+ <generator>
+  <i name="program" type="string">vasp </i>
+  <i name="version" type="string">6.5.1  </i>
+  <i name="subversion" type="string">10Mar25 (build Jul 17 2026 19:19:58) complex                          parallel </i>
+  <i name="platform" type="string">LinuxIFC </i>
+  <i name="date" type="string">2026 12 23 </i>
+  <i name="time" type="string">06:12:13 </i>
+ </generator>
+ <incar>
+  <i type="string" name="SYSTEM">Si8 MLFF train</i>
+  <i type="string" name="PREC">Normal</i>
+  <i type="int" name="IBRION">     0</i>
+  <i name="EDIFF">      0.00001000</i>
+  <i type="int" name="NSW">    60</i>
+  <i type="int" name="ISYM">     0</i>
+  <i name="ENCUT">    300.00000000</i>
+  <i name="POTIM">      2.00000000</i>
+  <i name="TEBEG">    300.00000000</i>
+  <i name="SMASS">      0.00000000</i>
+  <i type="int" name="ISMEAR">     0</i>
+  <i name="SIGMA">      0.05000000</i>
+  <i type="logical" name="LWAVE"> F  </i>
+  <i type="logical" name="LCHARG"> F  </i>
+  <v type="int" name="RANDOM_SEED"> 12345     0     0</v>
+  <i type="logical" name="ML_LMLFF"> T  </i>
+  <i type="string" name="ML_MODE">train</i>
+  <i type="int" name="MDALGO">     2</i>
+ </incar>
+ <primitive_cell>
+  <structure name="primitive_cell" >
+   <crystal>
+    <varray name="basis" >
+     <v>       5.43000000       0.00000000       0.00000000 </v>
+     <v>       0.00000000       5.43000000       0.00000000 </v>
+     <v>       0.00000000       0.00000000       5.43000000 </v>
+    </varray>
+    <i name="volume">    160.10300700 </i>
+    <varray name="rec_basis" >
+     <v>       0.18416206       0.00000000       0.00000000 </v>
+     <v>       0.00000000       0.18416206       0.00000000 </v>
+     <v>       0.00000000       0.00000000       0.18416206 </v>
+    </varray>
+   </crystal>
+   <varray name="positions" >
+    <v>       0.00000000       0.00000000       0.00000000 </v>
+    <v>       0.25000000       0.25000000       0.25000000 </v>
+    <v>       0.00000000       0.50000000       0.50000000 </v>
+    <v>       0.25000000       0.75000000       0.75000000 </v>
+    <v>       0.50000000       0.00000000       0.50000000 </v>
+    <v>       0.75000000       0.25000000       0.75000000 </v>
+    <v>       0.50000000       0.50000000       0.00000000 </v>
+    <v>       0.75000000       0.75000000       0.25000000 </v>
+   </varray>
+  </structure>
+  <varray name="primitive_index" >
+   <v type="int" >        1 </v>
+   <v type="int" >        2 </v>
+   <v type="int" >        3 </v>
+   <v type="int" >        4 </v>
+   <v type="int" >        5 </v>
+   <v type="int" >        6 </v>
+   <v type="int" >        7 </v>
+   <v type="int" >        8 </v>
+  </varray>
+ </primitive_cell>

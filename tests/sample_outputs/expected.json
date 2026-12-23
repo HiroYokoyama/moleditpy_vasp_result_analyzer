@@ -1,0 +1,8730 @@
+{
+ "al111_slab_locpot": {
+  "alat_bohr": 5.398401407205808,
+  "atom_types": {
+   "abs_sum": 4.0,
+   "entries": 4,
+   "sum": 4.0,
+   "text": 0
+  },
+  "atoms": {
+   "abs_sum": 0.0,
+   "entries": 4,
+   "sum": 0.0,
+   "text": 2661036420
+  },
+  "band_gap": {
+   "abs_sum": 62.7278,
+   "entries": 9,
+   "sum": 62.7278,
+   "text": 884118556
+  },
+  "bands": {
+   "abs_sum": 1475.90096,
+   "entries": 2,
+   "sum": 723.565574,
+   "text": 3603880566
+  },
+  "calculation": "scf",
+  "converged": false,
+  "coords": {
+   "abs_sum": 50.754022,
+   "entries": 4,
+   "sum": 50.754022,
+   "text": 0
+  },
+  "energies_ry": {
+   "abs_sum": 1.043163,
+   "entries": 1,
+   "sum": -1.043163,
+   "text": 0
+  },
+  "energy_components": {
+   "abs_sum": 264.305643,
+   "entries": 12,
+   "sum": -4.172643,
+   "text": 687071012
+  },
+  "energy_rows": {
+   "abs_sum": 0.0,
+   "entries": 12,
+   "sum": 0.0,
+   "text": 303327429
+  },
+  "fermi_energy_ev": 1.13357302,
+  "fermi_of_one_spin": false,
+  "final_energy_ev": -14.19296221,
+  "final_energy_ry": -1.043163481764679,
+  "forces_ev_a": {
+   "abs_sum": 0.313416,
+   "entries": 4,
+   "sum": 0.0,
+   "text": 0
+  },
+  "gradients": {
+   "abs_sum": 6.313416,
+   "entries": 4,
+   "sum": 6.0,
+   "text": 2963923085
+  },
+  "incar": {
+   "abs_sum": 241.200001,
+   "entries": 11,
+   "sum": 241.200001,
+   "text": 3965078657
+  },
+  "isolated_molecule": false,
+  "kpoint_list": {
+   "abs_sum": 12.50876,
+   "entries": 19,
+   "sum": 6.903774,
+   "text": 3262324651
+  },
+  "kpoints_fractional": {
+   "abs_sum": 8.25,
+   "entries": 19,
+   "sum": 5.916667,
+   "text": 0
+  },
+  "kpoints_mode": "Gamma",
+  "lattice": {
+   "abs_sum": 28.756537,
+   "entries": 3,
+   "sum": 28.756537,
+   "text": 0
+  },
+  "non_self_consistent": false,
+  "noncollinear": false,
+  "oszicar_read": true,
+  "outcar_read": true,
+  "parameters": {
+   "abs_sum": 5589.243237,
+   "entries": 270,
+   "sum": 4154.945037,
+   "text": 3430244918
+  },
+  "pressure_kbar": -7.6470645,
+  "program": "VASP",
+  "scan_steps": {
+   "abs_sum": 277.098051,
+   "entries": 1,
+   "sum": 212.165203,
+   "text": 1051663445
+  },
+  "scf_traces": {
+   "abs_sum": 565.220372,
+   "entries": 1,
+   "sum": -34.55064,
+   "text": 2197010935
+  },
+  "settings": {
+   "abs_sum": 0.0,
+   "entries": 13,
+   "sum": 0.0,
+   "text": 3190690522
+  },
+  "single_diagonalization": false,
+  "species": {
+   "abs_sum": 0.0,
+   "entries": 1,
+   "sum": 0.0,
+   "text": 1924143294
+  },
+  "stopped_by_stopcar": false,
+  "stress_kbar": {
+   "abs_sum": 22.941198,
+   "entries": 3,
+   "sum": -22.941198,
+   "text": 0
+  },
+  "structures": {
+   "abs_sum": 167.021118,
+   "entries": 2,
+   "sum": 167.021118,
+   "text": 2307185131
+  },
+  "termination_status": "Terminated normally",
+  "total_force_ev_a": 0.1743733878588777,
+  "version": "6.5.1",
+  "volume CHGCAR": {
+   "abs_sum": 383.775264,
+   "entries": 5,
+   "sum": 383.749719,
+   "text": 3418246639
+  },
+  "volume LOCPOT": {
+   "abs_sum": 484.56552,
+   "entries": 5,
+   "sum": 268.738615,
+   "text": 258341467
+  }
+ },
+ "al111_slab_locpot_dipole": {
+  "alat_bohr": 5.398401407205808,
+  "atom_types": {
+   "abs_sum": 4.0,
+   "entries": 4,
+   "sum": 4.0,
+   "text": 0
+  },
+  "atoms": {
+   "abs_sum": 0.0,
+   "entries": 4,
+   "sum": 0.0,
+   "text": 2661036420
+  },
+  "band_gap": {
+   "abs_sum": 69.0508,
+   "entries": 9,
+   "sum": 66.9492,
+   "text": 884118556
+  },
+  "bands": {
+   "abs_sum": 1484.64496,
+   "entries": 2,
+   "sum": 412.860974,
+   "text": 3603880566
+  },
+  "calculation": "scf",
+  "converged": false,
+  "coords": {
+   "abs_sum": 50.854022,
+   "entries": 4,
+   "sum": 50.854022,
+   "text": 0
+  },
+  "energies_ry": {
+   "abs_sum": 0.954464,
+   "entries": 1,
+   "sum": -0.954464,
+   "text": 0
+  },
+  "energy_components": {
+   "abs_sum": 254.281548,
+   "entries": 12,
+   "sum": -3.817934,
+   "text": 687071012
+  },
+  "energy_rows": {
+   "abs_sum": 0.0,
+   "entries": 12,
+   "sum": 0.0,
+   "text": 2707916270
+  },
+  "fermi_energy_ev": -0.2201301,
+  "fermi_of_one_spin": false,
+  "final_energy_ev": -12.98614396,
+  "final_energy_ry": -0.9544639764112327,
+  "forces_ev_a": {
+   "abs_sum": 4.701927,
+   "entries": 4,
+   "sum": -0.0,
+   "text": 0
+  },
+  "gradients": {
+   "abs_sum": 10.701927,
+   "entries": 4,
+   "sum": 6.0,
+   "text": 2963923085
+  },
+  "incar": {
+   "abs_sum": 244.200001,
+   "entries": 13,
+   "sum": 244.200001,
+   "text": 2944118794
+  },
+  "isolated_molecule": false,
+  "kpoint_list": {
+   "abs_sum": 12.50876,
+   "entries": 19,
+   "sum": 6.903774,
+   "text": 3262324651
+  },
+  "kpoints_fractional": {
+   "abs_sum": 8.25,
+   "entries": 19,
+   "sum": 5.916667,
+   "text": 0
+  },
+  "kpoints_mode": "Gamma",
+  "lattice": {
+   "abs_sum": 28.756537,
+   "entries": 3,
+   "sum": 28.756537,
+   "text": 0
+  },
+  "non_self_consistent": false,
+  "noncollinear": false,
+  "oszicar_read": true,
+  "outcar_read": true,
+  "parameters": {
+   "abs_sum": 5592.243237,
+   "entries": 270,
+   "sum": 4157.945037,
+   "text": 620165731
+  },
+  "pressure_kbar": 435.36621416,
+  "program": "VASP",
+  "scan_steps": {
+   "abs_sum": 4281.927837,
+   "entries": 1,
+   "sum": 1990.284488,
+   "text": 1051663445
+  },
+  "scf_traces": {
+   "abs_sum": 155960.532551,
+   "entries": 1,
+   "sum": -24558.266586,
+   "text": 2616652026
+  },
+  "settings": {
+   "abs_sum": 0.0,
+   "entries": 13,
+   "sum": 0.0,
+   "text": 3190690522
+  },
+  "single_diagonalization": false,
+  "species": {
+   "abs_sum": 0.0,
+   "entries": 1,
+   "sum": 0.0,
+   "text": 1924143294
+  },
+  "stopped_by_stopcar": false,
+  "stress_kbar": {
+   "abs_sum": 3585.475239,
+   "entries": 3,
+   "sum": 1306.099137,
+   "text": 0
+  },
+  "structures": {
+   "abs_sum": 167.23021,
+   "entries": 2,
+   "sum": 167.23021,
+   "text": 2307185131
+  },
+  "termination_status": "Terminated (SCF not converged)",
+  "total_force_ev_a": 2.9665830986845196,
+  "unconverged_scf": {
+   "abs_sum": 1.0,
+   "entries": 1,
+   "sum": 1.0,
+   "text": 0
+  },
+  "version": "6.5.1",
+  "volume CHGCAR": {
+   "abs_sum": 383.789048,
+   "entries": 5,
+   "sum": 383.76598,
+   "text": 3418246639
+  },
+  "volume LOCPOT": {
+   "abs_sum": 488.270475,
+   "entries": 5,
+   "sum": 268.506589,
+   "text": 258341467
+  }
+ },
+ "au_soc_bands": {
+  "alat_bohr": 5.451851681817688,
+  "atom_types": {
+   "abs_sum": 1.0,
+   "entries": 1,
+   "sum": 1.0,
+   "text": 0
+  },
+  "atoms": {
+   "abs_sum": 0.0,
+   "entries": 1,
+   "sum": 0.0,
+   "text": 2295654664
+  },
+  "band_gap": {
+   "abs_sum": 235.7206,
+   "entries": 9,
+   "sum": 235.7206,
+   "text": 1814619060
+  },
+  "bands": {
+   "abs_sum": 11867.537142,
+   "entries": 2,
+   "sum": 11859.145142,
+   "text": 3603880566
+  },
+  "calculation": "bands",
+  "converged": false,
+  "coords": {
+   "abs_sum": 0.0,
+   "entries": 1,
+   "sum": 0.0,
+   "text": 0
+  },
+  "energies_ry": {
+   "abs_sum": 0.279099,
+   "entries": 1,
+   "sum": -0.279099,
+   "text": 0
+  },
+  "energy_components": {
+   "abs_sum": 315.420856,
+   "entries": 12,
+   "sum": -1.116302,
+   "text": 687071012
+  },
+  "energy_rows": {
+   "abs_sum": 0.0,
+   "entries": 12,
+   "sum": 0.0,
+   "text": 2105546590
+  },
+  "fatbands": {
+   "abs_sum": 12913.159113,
+   "entries": 6,
+   "sum": 12904.767113,
+   "text": 1996655805
+  },
+  "fermi_of_one_spin": false,
+  "final_energy_ev": -3.79733351,
+  "final_energy_ry": -0.27909886513488363,
+  "forces_ev_a": {
+   "abs_sum": 0.0,
+   "entries": 1,
+   "sum": 0.0,
+   "text": 0
+  },
+  "gradients": {
+   "abs_sum": 0.0,
+   "entries": 1,
+   "sum": 0.0,
+   "text": 4143524188
+  },
+  "incar": {
+   "abs_sum": 388.05,
+   "entries": 12,
+   "sum": 388.05,
+   "text": 1838321055
+  },
+  "isolated_molecule": false,
+  "kpoint_list": {
+   "abs_sum": 58.568542,
+   "entries": 80,
+   "sum": 58.568542,
+   "text": 2088156825
+  },
+  "kpoints_fractional": {
+   "abs_sum": 80.0,
+   "entries": 80,
+   "sum": 80.0,
+   "text": 0
+  },
+  "kpoints_mode": "listgenerated",
+  "lattice": {
+   "abs_sum": 12.24,
+   "entries": 3,
+   "sum": 12.24,
+   "text": 0
+  },
+  "non_self_consistent": true,
+  "noncollinear": true,
+  "nscf_fermi_energy_ev": 10.36699303,
+  "oszicar_read": true,
+  "outcar_read": true,
+  "parameters": {
+   "abs_sum": 5843.564972,
+   "entries": 270,
+   "sum": 4409.266772,
+   "text": 2563225386
+  },
+  "pdos": {
+   "abs_sum": 4500.6402,
+   "entries": 6,
+   "sum": 4468.9112,
+   "text": 2291042359
+  },
+  "program": "VASP",
+  "scan_steps": {
+   "abs_sum": 32.637976,
+   "entries": 1,
+   "sum": 31.80068,
+   "text": 4152431043
+  },
+  "scf_traces": {
+   "abs_sum": 137.681252,
+   "entries": 1,
+   "sum": 92.969,
+   "text": 588437185
+  },
+  "settings": {
+   "abs_sum": 0.0,
+   "entries": 13,
+   "sum": 0.0,
+   "text": 2719316402
+  },
+  "single_diagonalization": false,
+  "site_moments": {
+   "abs_sum": 9.733,
+   "entries": 1,
+   "sum": 9.733,
+   "text": 2127883741
+  },
+  "site_moments_warning": "OUTCAR's values in a sphere of radius RWIGS around each atom; they do not add up to the cell's totals",
+  "species": {
+   "abs_sum": 0.0,
+   "entries": 1,
+   "sum": 0.0,
+   "text": 1003137131
+  },
+  "stopped_by_stopcar": false,
+  "structures": {
+   "abs_sum": 24.48,
+   "entries": 2,
+   "sum": 24.48,
+   "text": 4002938143
+  },
+  "termination_status": "Terminated normally",
+  "total_force_ev_a": 0.0,
+  "total_magnetization": 0.0,
+  "total_magnetization_vector": {
+   "abs_sum": 0.0,
+   "entries": 3,
+   "sum": 0.0,
+   "text": 0
+  },
+  "version": "6.5.1"
+ },
+ "au_soc_scf": {
+  "alat_bohr": 5.451851681817688,
+  "atom_types": {
+   "abs_sum": 1.0,
+   "entries": 1,
+   "sum": 1.0,
+   "text": 0
+  },
+  "atoms": {
+   "abs_sum": 0.0,
+   "entries": 1,
+   "sum": 0.0,
+   "text": 2295654664
+  },
+  "band_gap": {
+   "abs_sum": 172.4506,
+   "entries": 9,
+   "sum": 172.4506,
+   "text": 884118556
+  },
+  "bands": {
+   "abs_sum": 7323.92185,
+   "entries": 2,
+   "sum": 7309.220798,
+   "text": 3603880566
+  },
+  "calculation": "scf",
+  "converged": false,
+  "coords": {
+   "abs_sum": 0.0,
+   "entries": 1,
+   "sum": 0.0,
+   "text": 0
+  },
+  "energies_ry": {
+   "abs_sum": 0.253208,
+   "entries": 1,
+   "sum": -0.253208,
+   "text": 0
+  },
+  "energy_components": {
+   "abs_sum": 315.369503,
+   "entries": 12,
+   "sum": -1.012738,
+   "text": 687071012
+  },
+  "energy_rows": {
+   "abs_sum": 0.0,
+   "entries": 12,
+   "sum": 0.0,
+   "text": 1663609133
+  },
+  "fatbands": {
+   "abs_sum": 7776.225201,
+   "entries": 6,
+   "sum": 7761.524149,
+   "text": 412387181
+  },
+  "fermi_energy_ev": 9.53182709,
+  "fermi_of_one_spin": false,
+  "final_energy_ev": -3.4450655399999994,
+  "final_energy_ry": -0.25320764689148806,
+  "forces_ev_a": {
+   "abs_sum": 0.0,
+   "entries": 1,
+   "sum": 0.0,
+   "text": 0
+  },
+  "gradients": {
+   "abs_sum": 0.0,
+   "entries": 1,
+   "sum": 0.0,
+   "text": 4143524188
+  },
+  "incar": {
+   "abs_sum": 362.100001,
+   "entries": 11,
+   "sum": 362.100001,
+   "text": 3370462061
+  },
+  "isolated_molecule": false,
+  "kpoint_list": {
+   "abs_sum": 22.85965,
+   "entries": 29,
+   "sum": 9.601398,
+   "text": 3562369998
+  },
+  "kpoints_fractional": {
+   "abs_sum": 17.5,
+   "entries": 29,
+   "sum": 10.75,
+   "text": 0
+  },
+  "kpoints_mode": "Gamma",
+  "lattice": {
+   "abs_sum": 12.24,
+   "entries": 3,
+   "sum": 12.24,
+   "text": 0
+  },
+  "non_self_consistent": false,
+  "noncollinear": true,
+  "oszicar_read": true,
+  "outcar_read": true,
+  "parameters": {
+   "abs_sum": 5839.613881,
+   "entries": 270,
+   "sum": 4405.315681,
+   "text": 3798460813
+  },
+  "pdos": {
+   "abs_sum": 5250.3026,
+   "entries": 6,
+   "sum": 5210.5336,
+   "text": 2291042359
+  },
+  "pressure_kbar": 83.54573195,
+  "program": "VASP",
+  "scan_steps": {
+   "abs_sum": 366.782067,
+   "entries": 1,
+   "sum": 366.022444,
+   "text": 1567088161
+  },
+  "scf_traces": {
+   "abs_sum": 221.171851,
+   "entries": 1,
+   "sum": 137.955054,
+   "text": 1247050801
+  },
+  "settings": {
+   "abs_sum": 0.0,
+   "entries": 13,
+   "sum": 0.0,
+   "text": 642149056
+  },
+  "single_diagonalization": false,
+  "site_moments": {
+   "abs_sum": 9.662,
+   "entries": 1,
+   "sum": 9.662,
+   "text": 2127883741
+  },
+  "site_moments_warning": "OUTCAR's values in a sphere of radius RWIGS around each atom; they do not add up to the cell's totals",
+  "species": {
+   "abs_sum": 0.0,
+   "entries": 1,
+   "sum": 0.0,
+   "text": 1003137131
+  },
+  "stopped_by_stopcar": false,
+  "stress_kbar": {
+   "abs_sum": 250.637196,
+   "entries": 3,
+   "sum": 250.637196,
+   "text": 0
+  },
+  "structures": {
+   "abs_sum": 24.48,
+   "entries": 2,
+   "sum": 24.48,
+   "text": 4002938143
+  },
+  "termination_status": "Terminated normally",
+  "total_force_ev_a": 0.0,
+  "total_magnetization": 0.0,
+  "total_magnetization_vector": {
+   "abs_sum": 0.0,
+   "entries": 3,
+   "sum": 0.0,
+   "text": 0
+  },
+  "version": "6.5.1"
+ },
+ "fe_dos": {
+  "alat_bohr": 4.63143884924253,
+  "atom_types": {
+   "abs_sum": 1.0,
+   "entries": 1,
+   "sum": 1.0,
+   "text": 0
+  },
+  "atoms": {
+   "abs_sum": 0.0,
+   "entries": 1,
+   "sum": 0.0,
+   "text": 3659689899
+  },
+  "band_gap": {
+   "abs_sum": 307.8554,
+   "entries": 9,
+   "sum": 307.8554,
+   "text": 3039095806
+  },
+  "bands": {
+   "abs_sum": 29208.116441,
+   "entries": 2,
+   "sum": 29139.170771,
+   "text": 1788116062
+  },
+  "calculation": "nscf",
+  "converged": false,
+  "coords": {
+   "abs_sum": 0.0,
+   "entries": 1,
+   "sum": 0.0,
+   "text": 0
+  },
+  "energies_ry": {
+   "abs_sum": 0.604376,
+   "entries": 1,
+   "sum": -0.604376,
+   "text": 0
+  },
+  "energy_components": {
+   "abs_sum": 209.210901,
+   "entries": 12,
+   "sum": -2.417503,
+   "text": 687071012
+  },
+  "energy_rows": {
+   "abs_sum": 0.0,
+   "entries": 12,
+   "sum": 0.0,
+   "text": 2685143494
+  },
+  "fatbands": {
+   "abs_sum": 30707.451014,
+   "entries": 6,
+   "sum": 30622.483874,
+   "text": 121132462
+  },
+  "fermi_of_one_spin": false,
+  "final_energy_ev": -8.22295105,
+  "final_energy_ry": -0.6043757547423587,
+  "forces_ev_a": {
+   "abs_sum": 0.0,
+   "entries": 1,
+   "sum": 0.0,
+   "text": 0
+  },
+  "gradients": {
+   "abs_sum": 0.0,
+   "entries": 1,
+   "sum": 0.0,
+   "text": 4143524188
+  },
+  "incar": {
+   "abs_sum": 1380.0,
+   "entries": 10,
+   "sum": 1370.0,
+   "text": 1771879777
+  },
+  "isolated_molecule": false,
+  "kpoint_list": {
+   "abs_sum": 63.632141,
+   "entries": 72,
+   "sum": 47.610671,
+   "text": 549761181
+  },
+  "kpoints_fractional": {
+   "abs_sum": 50.5,
+   "entries": 72,
+   "sum": 26.333333,
+   "text": 0
+  },
+  "kpoints_mode": "Gamma",
+  "lattice": {
+   "abs_sum": 12.735,
+   "entries": 3,
+   "sum": 4.245,
+   "text": 0
+  },
+  "non_self_consistent": true,
+  "noncollinear": false,
+  "nscf_fermi_energy_ev": 5.82218044,
+  "oszicar_read": true,
+  "outcar_read": true,
+  "parameters": {
+   "abs_sum": 6537.905932,
+   "entries": 270,
+   "sum": 5093.607732,
+   "text": 416743895
+  },
+  "pdos": {
+   "abs_sum": 23198.0681,
+   "entries": 6,
+   "sum": 22724.1021,
+   "text": 1087380514
+  },
+  "program": "VASP",
+  "scan_steps": {
+   "abs_sum": 27.974157,
+   "entries": 1,
+   "sum": 17.67103,
+   "text": 2892587642
+  },
+  "scf_traces": {
+   "abs_sum": 108.482118,
+   "entries": 1,
+   "sum": 10.789189,
+   "text": 588437185
+  },
+  "settings": {
+   "abs_sum": 0.0,
+   "entries": 13,
+   "sum": 0.0,
+   "text": 1170759092
+  },
+  "single_diagonalization": false,
+  "site_moments": {
+   "abs_sum": 9.425,
+   "entries": 1,
+   "sum": 9.425,
+   "text": 4190767694
+  },
+  "site_moments_warning": "OUTCAR's values in a sphere of radius RWIGS around each atom; they do not add up to the cell's totals",
+  "species": {
+   "abs_sum": 0.0,
+   "entries": 1,
+   "sum": 0.0,
+   "text": 2332403015
+  },
+  "stopped_by_stopcar": false,
+  "structures": {
+   "abs_sum": 25.47,
+   "entries": 2,
+   "sum": 8.49,
+   "text": 1726124419
+  },
+  "termination_status": "Terminated normally",
+  "total_force_ev_a": 0.0,
+  "total_magnetization": 2.0513,
+  "version": "6.5.1"
+ },
+ "fe_kpoints_opt": {
+  "alat_bohr": 4.63143884924253,
+  "atom_types": {
+   "abs_sum": 1.0,
+   "entries": 1,
+   "sum": 1.0,
+   "text": 0
+  },
+  "atoms": {
+   "abs_sum": 0.0,
+   "entries": 1,
+   "sum": 0.0,
+   "text": 3659689899
+  },
+  "band_gap": {
+   "abs_sum": 162.4804,
+   "entries": 9,
+   "sum": 162.4804,
+   "text": 517977572
+  },
+  "bands": {
+   "abs_sum": 11803.313581,
+   "entries": 2,
+   "sum": 11773.144467,
+   "text": 1788116062
+  },
+  "bands_kpoints_opt": {
+   "abs_sum": 9891.244215,
+   "entries": 5,
+   "sum": 9845.039015,
+   "text": 210960041
+  },
+  "calculation": "scf",
+  "converged": false,
+  "coords": {
+   "abs_sum": 0.0,
+   "entries": 1,
+   "sum": 0.0,
+   "text": 0
+  },
+  "energies_ry": {
+   "abs_sum": 0.60423,
+   "entries": 1,
+   "sum": -0.60423,
+   "text": 0
+  },
+  "energy_components": {
+   "abs_sum": 209.184362,
+   "entries": 12,
+   "sum": -2.416756,
+   "text": 687071012
+  },
+  "energy_rows": {
+   "abs_sum": 0.0,
+   "entries": 12,
+   "sum": 0.0,
+   "text": 3003885275
+  },
+  "fatbands": {
+   "abs_sum": 12421.43432,
+   "entries": 6,
+   "sum": 12387.368092,
+   "text": 2298802893
+  },
+  "fermi_energy_ev": 5.82293389,
+  "fermi_of_one_spin": false,
+  "final_energy_ev": -8.22096388,
+  "final_energy_ry": -0.6042297004412629,
+  "forces_ev_a": {
+   "abs_sum": 0.0,
+   "entries": 1,
+   "sum": 0.0,
+   "text": 0
+  },
+  "gradients": {
+   "abs_sum": 0.0,
+   "entries": 1,
+   "sum": 0.0,
+   "text": 4143524188
+  },
+  "incar": {
+   "abs_sum": 364.100001,
+   "entries": 10,
+   "sum": 364.100001,
+   "text": 3065666721
+  },
+  "isolated_molecule": false,
+  "kpoint_list": {
+   "abs_sum": 28.630281,
+   "entries": 29,
+   "sum": 24.733167,
+   "text": 3562369998
+  },
+  "kpoints_fractional": {
+   "abs_sum": 20.125,
+   "entries": 29,
+   "sum": 13.125,
+   "text": 0
+  },
+  "kpoints_mode": "Gamma",
+  "lattice": {
+   "abs_sum": 12.735,
+   "entries": 3,
+   "sum": 4.245,
+   "text": 0
+  },
+  "non_self_consistent": false,
+  "noncollinear": false,
+  "oszicar_read": true,
+  "outcar_read": true,
+  "parameters": {
+   "abs_sum": 5824.804841,
+   "entries": 270,
+   "sum": 4390.50664,
+   "text": 1789725254
+  },
+  "pdos": {
+   "abs_sum": 6985.9549,
+   "entries": 6,
+   "sum": 6836.7677,
+   "text": 1087380514
+  },
+  "pressure_kbar": -16.26259421,
+  "program": "VASP",
+  "scan_steps": {
+   "abs_sum": 93.024315,
+   "entries": 1,
+   "sum": -47.379128,
+   "text": 3417447072
+  },
+  "scf_traces": {
+   "abs_sum": 712.694142,
+   "entries": 1,
+   "sum": 229.534829,
+   "text": 2999667441
+  },
+  "settings": {
+   "abs_sum": 0.0,
+   "entries": 14,
+   "sum": 0.0,
+   "text": 4053873895
+  },
+  "single_diagonalization": false,
+  "site_moments": {
+   "abs_sum": 9.327,
+   "entries": 1,
+   "sum": 9.327,
+   "text": 4190767694
+  },
+  "site_moments_warning": "OUTCAR's values in a sphere of radius RWIGS around each atom; they do not add up to the cell's totals",
+  "species": {
+   "abs_sum": 0.0,
+   "entries": 1,
+   "sum": 0.0,
+   "text": 2332403015
+  },
+  "stopped_by_stopcar": false,
+  "stress_kbar": {
+   "abs_sum": 48.787783,
+   "entries": 3,
+   "sum": -48.787783,
+   "text": 0
+  },
+  "structures": {
+   "abs_sum": 25.47,
+   "entries": 2,
+   "sum": 8.49,
+   "text": 1726124419
+  },
+  "termination_status": "Terminated normally",
+  "total_force_ev_a": 0.0,
+  "total_magnetization": 2.0513,
+  "version": "6.5.1"
+ },
+ "fe_noncolin_scf": {
+  "alat_bohr": 4.63143884924253,
+  "atom_types": {
+   "abs_sum": 1.0,
+   "entries": 1,
+   "sum": 1.0,
+   "text": 0
+  },
+  "atoms": {
+   "abs_sum": 0.0,
+   "entries": 1,
+   "sum": 0.0,
+   "text": 3659689899
+  },
+  "band_gap": {
+   "abs_sum": 201.2434,
+   "entries": 9,
+   "sum": 201.2434,
+   "text": 884118556
+  },
+  "bands": {
+   "abs_sum": 19918.35922,
+   "entries": 2,
+   "sum": 19858.356188,
+   "text": 3603880566
+  },
+  "calculation": "scf",
+  "converged": false,
+  "coords": {
+   "abs_sum": 0.0,
+   "entries": 1,
+   "sum": 0.0,
+   "text": 0
+  },
+  "energies_ry": {
+   "abs_sum": 0.604239,
+   "entries": 1,
+   "sum": -0.604239,
+   "text": 0
+  },
+  "energy_components": {
+   "abs_sum": 209.084275,
+   "entries": 12,
+   "sum": -2.41684,
+   "text": 687071012
+  },
+  "energy_rows": {
+   "abs_sum": 0.0,
+   "entries": 12,
+   "sum": 0.0,
+   "text": 2446543019
+  },
+  "fatbands": {
+   "abs_sum": 21257.820875,
+   "entries": 6,
+   "sum": 21197.817843,
+   "text": 2993919874
+  },
+  "fermi_energy_ev": 5.82235789,
+  "fermi_of_one_spin": false,
+  "final_energy_ev": -8.22109176,
+  "final_energy_ry": -0.6042390994479027,
+  "forces_ev_a": {
+   "abs_sum": 0.0,
+   "entries": 1,
+   "sum": 0.0,
+   "text": 0
+  },
+  "gradients": {
+   "abs_sum": 0.0,
+   "entries": 1,
+   "sum": 0.0,
+   "text": 4143524188
+  },
+  "incar": {
+   "abs_sum": 362.100001,
+   "entries": 11,
+   "sum": 362.100001,
+   "text": 1682660439
+  },
+  "isolated_molecule": false,
+  "kpoint_list": {
+   "abs_sum": 70.84902,
+   "entries": 78,
+   "sum": 56.126588,
+   "text": 3998110982
+  },
+  "kpoints_fractional": {
+   "abs_sum": 55.25,
+   "entries": 78,
+   "sum": 31.25,
+   "text": 0
+  },
+  "kpoints_mode": "Gamma",
+  "lattice": {
+   "abs_sum": 12.735,
+   "entries": 3,
+   "sum": 4.245,
+   "text": 0
+  },
+  "non_self_consistent": false,
+  "noncollinear": true,
+  "oszicar_read": true,
+  "outcar_read": true,
+  "parameters": {
+   "abs_sum": 5831.804841,
+   "entries": 270,
+   "sum": 4397.50664,
+   "text": 693572551
+  },
+  "pdos": {
+   "abs_sum": 6801.501,
+   "entries": 6,
+   "sum": 6653.9182,
+   "text": 2172014539
+  },
+  "pressure_kbar": -25.905838286666665,
+  "program": "VASP",
+  "scan_steps": {
+   "abs_sum": 131.598113,
+   "entries": 1,
+   "sum": -85.952118,
+   "text": 3417447072
+  },
+  "scf_traces": {
+   "abs_sum": 1426.080594,
+   "entries": 1,
+   "sum": 698.296157,
+   "text": 3603031754
+  },
+  "settings": {
+   "abs_sum": 0.0,
+   "entries": 13,
+   "sum": 0.0,
+   "text": 1974775376
+  },
+  "single_diagonalization": false,
+  "site_moments": {
+   "abs_sum": 11.319,
+   "entries": 1,
+   "sum": 11.319,
+   "text": 2127883741
+  },
+  "site_moments_warning": "OUTCAR's values in a sphere of radius RWIGS around each atom; they do not add up to the cell's totals",
+  "species": {
+   "abs_sum": 0.0,
+   "entries": 1,
+   "sum": 0.0,
+   "text": 2332403015
+  },
+  "stopped_by_stopcar": false,
+  "stress_kbar": {
+   "abs_sum": 77.718323,
+   "entries": 3,
+   "sum": -77.717515,
+   "text": 0
+  },
+  "structures": {
+   "abs_sum": 25.47,
+   "entries": 2,
+   "sum": 8.49,
+   "text": 1726124419
+  },
+  "termination_status": "Terminated normally",
+  "total_force_ev_a": 0.0,
+  "total_magnetization": 2.0217,
+  "total_magnetization_vector": {
+   "abs_sum": 2.0217,
+   "entries": 3,
+   "sum": 2.0217,
+   "text": 0
+  },
+  "version": "6.5.1"
+ },
+ "fe_nupdown": {
+  "alat_bohr": 4.63143884924253,
+  "atom_types": {
+   "abs_sum": 1.0,
+   "entries": 1,
+   "sum": 1.0,
+   "text": 0
+  },
+  "atoms": {
+   "abs_sum": 0.0,
+   "entries": 1,
+   "sum": 0.0,
+   "text": 3659689899
+  },
+  "band_gap": {
+   "abs_sum": 124.6939,
+   "entries": 9,
+   "sum": 124.6939,
+   "text": 1050019708
+  },
+  "bands": {
+   "abs_sum": 11842.834481,
+   "entries": 2,
+   "sum": 11812.850367,
+   "text": 1788116062
+  },
+  "calculation": "scf",
+  "converged": false,
+  "coords": {
+   "abs_sum": 0.0,
+   "entries": 1,
+   "sum": 0.0,
+   "text": 0
+  },
+  "energies_ry": {
+   "abs_sum": 0.603083,
+   "entries": 1,
+   "sum": -0.603083,
+   "text": 0
+  },
+  "energy_components": {
+   "abs_sum": 211.215788,
+   "entries": 12,
+   "sum": -2.412395,
+   "text": 687071012
+  },
+  "energy_rows": {
+   "abs_sum": 0.0,
+   "entries": 12,
+   "sum": 0.0,
+   "text": 379858728
+  },
+  "fatbands": {
+   "abs_sum": 12460.706913,
+   "entries": 6,
+   "sum": 12426.825684,
+   "text": 2298802893
+  },
+  "fermi_energies_ev": {
+   "abs_sum": 11.56751,
+   "entries": 2,
+   "sum": 11.56751,
+   "text": 0
+  },
+  "fermi_of_one_spin": false,
+  "final_energy_ev": -8.20536822,
+  "final_energy_ry": -0.6030834405734987,
+  "forces_ev_a": {
+   "abs_sum": 0.0,
+   "entries": 1,
+   "sum": 0.0,
+   "text": 0
+  },
+  "gradients": {
+   "abs_sum": 0.0,
+   "entries": 1,
+   "sum": 0.0,
+   "text": 4143524188
+  },
+  "incar": {
+   "abs_sum": 365.600001,
+   "entries": 11,
+   "sum": 365.600001,
+   "text": 752105758
+  },
+  "isolated_molecule": false,
+  "kpoint_list": {
+   "abs_sum": 28.630281,
+   "entries": 29,
+   "sum": 24.733167,
+   "text": 3562369998
+  },
+  "kpoints_fractional": {
+   "abs_sum": 20.125,
+   "entries": 29,
+   "sum": 13.125,
+   "text": 0
+  },
+  "kpoints_mode": "Gamma",
+  "lattice": {
+   "abs_sum": 12.735,
+   "entries": 3,
+   "sum": 4.245,
+   "text": 0
+  },
+  "non_self_consistent": false,
+  "noncollinear": false,
+  "oszicar_read": true,
+  "outcar_read": true,
+  "parameters": {
+   "abs_sum": 5824.804841,
+   "entries": 270,
+   "sum": 4392.50664,
+   "text": 3572626001
+  },
+  "pdos": {
+   "abs_sum": 7367.1782,
+   "entries": 6,
+   "sum": 7212.1984,
+   "text": 1420362564
+  },
+  "pressure_kbar": 74.74881947,
+  "program": "VASP",
+  "scan_steps": {
+   "abs_sum": 326.967497,
+   "entries": 1,
+   "sum": 316.668246,
+   "text": 3417447072
+  },
+  "scf_traces": {
+   "abs_sum": 261.988648,
+   "entries": 1,
+   "sum": 25.791011,
+   "text": 3911109105
+  },
+  "settings": {
+   "abs_sum": 0.0,
+   "entries": 13,
+   "sum": 0.0,
+   "text": 376879775
+  },
+  "single_diagonalization": false,
+  "site_moments": {
+   "abs_sum": 9.763,
+   "entries": 1,
+   "sum": 9.763,
+   "text": 4190767694
+  },
+  "site_moments_warning": "OUTCAR's values in a sphere of radius RWIGS around each atom; they do not add up to the cell's totals",
+  "species": {
+   "abs_sum": 0.0,
+   "entries": 1,
+   "sum": 0.0,
+   "text": 2332403015
+  },
+  "stopped_by_stopcar": false,
+  "stress_kbar": {
+   "abs_sum": 224.246458,
+   "entries": 3,
+   "sum": 224.246458,
+   "text": 0
+  },
+  "structures": {
+   "abs_sum": 25.47,
+   "entries": 2,
+   "sum": 8.49,
+   "text": 1726124419
+  },
+  "termination_status": "Terminated normally",
+  "total_force_ev_a": 0.0,
+  "total_magnetization": 2.5,
+  "version": "6.5.1"
+ },
+ "fe_phonon_fd": {
+  "alat_bohr": 5.34792493269093,
+  "atom_types": {
+   "abs_sum": 2.0,
+   "entries": 2,
+   "sum": 2.0,
+   "text": 0
+  },
+  "atoms": {
+   "abs_sum": 0.0,
+   "entries": 2,
+   "sum": 0.0,
+   "text": 2332403015
+  },
+  "calculation": "phonon",
+  "converged": false,
+  "coords": {
+   "abs_sum": 4.245,
+   "entries": 2,
+   "sum": 4.245,
+   "text": 0
+  },
+  "energies_ry": {
+   "abs_sum": 15.759338,
+   "entries": 13,
+   "sum": -15.759338,
+   "text": 0
+  },
+  "energy_components": {
+   "abs_sum": 418.611688,
+   "entries": 12,
+   "sum": -4.84936,
+   "text": 687071012
+  },
+  "energy_rows": {
+   "abs_sum": 0.0,
+   "entries": 12,
+   "sum": 0.0,
+   "text": 1967417241
+  },
+  "fermi_of_one_spin": false,
+  "final_energy_ev": -16.49459161,
+  "final_energy_ry": -1.2123301224638479,
+  "forces_ev_a": {
+   "abs_sum": 0.0,
+   "entries": 2,
+   "sum": 0.0,
+   "text": 0
+  },
+  "gradients": {
+   "abs_sum": 1.0,
+   "entries": 2,
+   "sum": 1.0,
+   "text": 3588213814
+  },
+  "incar": {
+   "abs_sum": 372.115,
+   "entries": 14,
+   "sum": 372.115,
+   "text": 3275545611
+  },
+  "isolated_molecule": false,
+  "kpoint_list": {
+   "abs_sum": 17.0,
+   "entries": 20,
+   "sum": 17.0,
+   "text": 1292195872
+  },
+  "kpoints_fractional": {
+   "abs_sum": 15.0,
+   "entries": 20,
+   "sum": 15.0,
+   "text": 0
+  },
+  "kpoints_mode": "Gamma",
+  "lattice": {
+   "abs_sum": 8.49,
+   "entries": 3,
+   "sum": 8.49,
+   "text": 0
+  },
+  "modes": {
+   "abs_sum": 1203.854328,
+   "entries": 7,
+   "sum": 1202.854708,
+   "text": 1732932952
+  },
+  "non_self_consistent": false,
+  "noncollinear": false,
+  "oszicar_read": true,
+  "outcar_read": true,
+  "parameters": {
+   "abs_sum": 5985.32083,
+   "entries": 270,
+   "sum": 4553.02263,
+   "text": 3289445518
+  },
+  "pressure_kbar": -23.76244417,
+  "program": "VASP",
+  "scan_steps": {
+   "abs_sum": 1927.279751,
+   "entries": 13,
+   "sum": -573.607125,
+   "text": 3170921896
+  },
+  "scf_traces": {
+   "abs_sum": 3624.930511,
+   "entries": 13,
+   "sum": -1433.212166,
+   "text": 2563178796
+  },
+  "settings": {
+   "abs_sum": 0.0,
+   "entries": 13,
+   "sum": 0.0,
+   "text": 2244808846
+  },
+  "single_diagonalization": false,
+  "site_moments": {
+   "abs_sum": 19.712,
+   "entries": 2,
+   "sum": 19.712,
+   "text": 3091786758
+  },
+  "site_moments_warning": "OUTCAR's values in a sphere of radius RWIGS around each atom; they do not add up to the cell's totals",
+  "species": {
+   "abs_sum": 0.0,
+   "entries": 1,
+   "sum": 0.0,
+   "text": 2332403015
+  },
+  "stopped_by_stopcar": false,
+  "stress_kbar": {
+   "abs_sum": 71.287333,
+   "entries": 3,
+   "sum": -71.287333,
+   "text": 0
+  },
+  "structures": {
+   "abs_sum": 199.411802,
+   "entries": 14,
+   "sum": 199.29,
+   "text": 2426724418
+  },
+  "termination_status": "Terminated normally",
+  "total_force_ev_a": 0.0,
+  "total_magnetization": 4.1667,
+  "version": "6.5.1"
+ },
+ "fe_scf": {
+  "alat_bohr": 4.63143884924253,
+  "atom_types": {
+   "abs_sum": 1.0,
+   "entries": 1,
+   "sum": 1.0,
+   "text": 0
+  },
+  "atoms": {
+   "abs_sum": 0.0,
+   "entries": 1,
+   "sum": 0.0,
+   "text": 3659689899
+  },
+  "band_gap": {
+   "abs_sum": 162.4804,
+   "entries": 9,
+   "sum": 162.4804,
+   "text": 517977572
+  },
+  "bands": {
+   "abs_sum": 11803.313581,
+   "entries": 2,
+   "sum": 11773.144467,
+   "text": 1788116062
+  },
+  "calculation": "scf",
+  "converged": false,
+  "coords": {
+   "abs_sum": 0.0,
+   "entries": 1,
+   "sum": 0.0,
+   "text": 0
+  },
+  "energies_ry": {
+   "abs_sum": 0.60423,
+   "entries": 1,
+   "sum": -0.60423,
+   "text": 0
+  },
+  "energy_components": {
+   "abs_sum": 209.184362,
+   "entries": 12,
+   "sum": -2.416756,
+   "text": 687071012
+  },
+  "energy_rows": {
+   "abs_sum": 0.0,
+   "entries": 12,
+   "sum": 0.0,
+   "text": 3003885275
+  },
+  "fatbands": {
+   "abs_sum": 12421.43432,
+   "entries": 6,
+   "sum": 12387.368092,
+   "text": 2298802893
+  },
+  "fermi_energy_ev": 5.82293389,
+  "fermi_of_one_spin": false,
+  "final_energy_ev": -8.22096388,
+  "final_energy_ry": -0.6042297004412629,
+  "forces_ev_a": {
+   "abs_sum": 0.0,
+   "entries": 1,
+   "sum": 0.0,
+   "text": 0
+  },
+  "gradients": {
+   "abs_sum": 0.0,
+   "entries": 1,
+   "sum": 0.0,
+   "text": 4143524188
+  },
+  "incar": {
+   "abs_sum": 364.100001,
+   "entries": 10,
+   "sum": 364.100001,
+   "text": 2386102920
+  },
+  "isolated_molecule": false,
+  "kpoint_list": {
+   "abs_sum": 28.630281,
+   "entries": 29,
+   "sum": 24.733167,
+   "text": 3562369998
+  },
+  "kpoints_fractional": {
+   "abs_sum": 20.125,
+   "entries": 29,
+   "sum": 13.125,
+   "text": 0
+  },
+  "kpoints_mode": "Gamma",
+  "lattice": {
+   "abs_sum": 12.735,
+   "entries": 3,
+   "sum": 4.245,
+   "text": 0
+  },
+  "non_self_consistent": false,
+  "noncollinear": false,
+  "oszicar_read": true,
+  "outcar_read": true,
+  "parameters": {
+   "abs_sum": 5824.804841,
+   "entries": 270,
+   "sum": 4390.50664,
+   "text": 3209490030
+  },
+  "pdos": {
+   "abs_sum": 6985.9549,
+   "entries": 6,
+   "sum": 6836.7677,
+   "text": 1087380514
+  },
+  "pressure_kbar": -16.26259421,
+  "program": "VASP",
+  "scan_steps": {
+   "abs_sum": 93.024315,
+   "entries": 1,
+   "sum": -47.379128,
+   "text": 3417447072
+  },
+  "scf_traces": {
+   "abs_sum": 712.694142,
+   "entries": 1,
+   "sum": 229.534829,
+   "text": 2999667441
+  },
+  "settings": {
+   "abs_sum": 0.0,
+   "entries": 13,
+   "sum": 0.0,
+   "text": 376879775
+  },
+  "single_diagonalization": false,
+  "site_moments": {
+   "abs_sum": 9.327,
+   "entries": 1,
+   "sum": 9.327,
+   "text": 4190767694
+  },
+  "site_moments_warning": "OUTCAR's values in a sphere of radius RWIGS around each atom; they do not add up to the cell's totals",
+  "species": {
+   "abs_sum": 0.0,
+   "entries": 1,
+   "sum": 0.0,
+   "text": 2332403015
+  },
+  "stopped_by_stopcar": false,
+  "stress_kbar": {
+   "abs_sum": 48.787783,
+   "entries": 3,
+   "sum": -48.787783,
+   "text": 0
+  },
+  "structures": {
+   "abs_sum": 25.47,
+   "entries": 2,
+   "sum": 8.49,
+   "text": 1726124419
+  },
+  "termination_status": "Terminated normally",
+  "total_force_ev_a": 0.0,
+  "total_magnetization": 2.0513,
+  "version": "6.5.1"
+ },
+ "h2o_d3_relax": {
+  "alat_bohr": 18.897261246257703,
+  "atom_types": {
+   "abs_sum": 5.0,
+   "entries": 3,
+   "sum": 5.0,
+   "text": 0
+  },
+  "atoms": {
+   "abs_sum": 0.0,
+   "entries": 3,
+   "sum": 0.0,
+   "text": 2405246385
+  },
+  "band_gap": {
+   "abs_sum": 54.73,
+   "entries": 9,
+   "sum": 22.3228,
+   "text": 1618321235
+  },
+  "bands": {
+   "abs_sum": 57.8333,
+   "entries": 2,
+   "sum": -53.1549,
+   "text": 3603880566
+  },
+  "calculation": "relax",
+  "converged": true,
+  "coords": {
+   "abs_sum": 46.173,
+   "entries": 3,
+   "sum": 46.173,
+   "text": 0
+  },
+  "energies_ry": {
+   "abs_sum": 7.31387,
+   "entries": 7,
+   "sum": -7.31387,
+   "text": 0
+  },
+  "energy_components": {
+   "abs_sum": 167.077945,
+   "entries": 13,
+   "sum": -4.181184,
+   "text": 2947837154
+  },
+  "energy_rows": {
+   "abs_sum": 0.0,
+   "entries": 14,
+   "sum": 0.0,
+   "text": 3521434939
+  },
+  "fermi_energy_ev": -6.82684084,
+  "fermi_of_one_spin": false,
+  "final_energy_ev": -14.229402959999998,
+  "final_energy_ry": -1.0458418274888248,
+  "forces_ev_a": {
+   "abs_sum": 0.005822,
+   "entries": 3,
+   "sum": 0.0,
+   "text": 0
+  },
+  "gradients": {
+   "abs_sum": 3.005822,
+   "entries": 3,
+   "sum": 3.0,
+   "text": 469885979
+  },
+  "incar": {
+   "abs_sum": 466.070001,
+   "entries": 13,
+   "sum": 466.030001,
+   "text": 1292346357
+  },
+  "isolated_molecule": true,
+  "kpoint_list": {
+   "abs_sum": 3.0,
+   "entries": 1,
+   "sum": 3.0,
+   "text": 1871068218
+  },
+  "kpoints_fractional": {
+   "abs_sum": 0.0,
+   "entries": 1,
+   "sum": 0.0,
+   "text": 0
+  },
+  "kpoints_mode": "Gamma",
+  "lattice": {
+   "abs_sum": 30.0,
+   "entries": 3,
+   "sum": 30.0,
+   "text": 0
+  },
+  "non_self_consistent": false,
+  "noncollinear": false,
+  "oszicar_read": true,
+  "outcar_read": true,
+  "parameters": {
+   "abs_sum": 6602.153274,
+   "entries": 270,
+   "sum": 5167.815074,
+   "text": 1685717760
+  },
+  "pressure_kbar": -1.3211281966666666,
+  "program": "VASP",
+  "scan_steps": {
+   "abs_sum": 7701.584935,
+   "entries": 7,
+   "sum": 7574.943836,
+   "text": 3268312274
+  },
+  "scf_traces": {
+   "abs_sum": 1607.371881,
+   "entries": 7,
+   "sum": -334.678824,
+   "text": 3000143963
+  },
+  "settings": {
+   "abs_sum": 0.0,
+   "entries": 13,
+   "sum": 0.0,
+   "text": 3946449308
+  },
+  "single_diagonalization": false,
+  "species": {
+   "abs_sum": 0.0,
+   "entries": 2,
+   "sum": 0.0,
+   "text": 728189596
+  },
+  "stopped_by_stopcar": false,
+  "stress_kbar": {
+   "abs_sum": 3.963385,
+   "entries": 3,
+   "sum": -3.963385,
+   "text": 0
+  },
+  "structures": {
+   "abs_sum": 646.3224,
+   "entries": 8,
+   "sum": 646.3224,
+   "text": 2101639388
+  },
+  "termination_status": "Terminated normally",
+  "total_force_ev_a": 0.002697484527592327,
+  "version": "6.5.1"
+ },
+ "h2o_dimer_a": {
+  "alat_bohr": 22.676713495509244,
+  "atom_types": {
+   "abs_sum": 5.0,
+   "entries": 3,
+   "sum": 5.0,
+   "text": 0
+  },
+  "atoms": {
+   "abs_sum": 0.0,
+   "entries": 3,
+   "sum": 0.0,
+   "text": 2405246385
+  },
+  "band_gap": {
+   "abs_sum": 55.051,
+   "entries": 9,
+   "sum": 22.6842,
+   "text": 1618321235
+  },
+  "bands": {
+   "abs_sum": 57.7816,
+   "entries": 2,
+   "sum": -53.7964,
+   "text": 3603880566
+  },
+  "calculation": "scf",
+  "converged": false,
+  "coords": {
+   "abs_sum": 44.603752,
+   "entries": 3,
+   "sum": 44.603752,
+   "text": 0
+  },
+  "energies_ry": {
+   "abs_sum": 1.044955,
+   "entries": 1,
+   "sum": -1.044955,
+   "text": 0
+  },
+  "energy_components": {
+   "abs_sum": 169.852804,
+   "entries": 12,
+   "sum": -4.179819,
+   "text": 687071012
+  },
+  "energy_rows": {
+   "abs_sum": 0.0,
+   "entries": 12,
+   "sum": 0.0,
+   "text": 4007244833
+  },
+  "fermi_energy_ev": -6.90762044,
+  "fermi_of_one_spin": false,
+  "final_energy_ev": -14.217333000000002,
+  "final_energy_ry": -1.0449547017914502,
+  "forces_ev_a": {
+   "abs_sum": 2.380649,
+   "entries": 3,
+   "sum": -0.0,
+   "text": 0
+  },
+  "gradients": {
+   "abs_sum": 5.380649,
+   "entries": 3,
+   "sum": 3.0,
+   "text": 469885979
+  },
+  "incar": {
+   "abs_sum": 656.050001,
+   "entries": 12,
+   "sum": 656.050001,
+   "text": 3954806576
+  },
+  "isolated_molecule": true,
+  "kpoint_list": {
+   "abs_sum": 3.0,
+   "entries": 1,
+   "sum": 3.0,
+   "text": 1871068218
+  },
+  "kpoints_fractional": {
+   "abs_sum": 0.0,
+   "entries": 1,
+   "sum": 0.0,
+   "text": 0
+  },
+  "kpoints_mode": "Gamma",
+  "lattice": {
+   "abs_sum": 32.0,
+   "entries": 3,
+   "sum": 32.0,
+   "text": 0
+  },
+  "non_self_consistent": false,
+  "noncollinear": false,
+  "oszicar_read": true,
+  "outcar_read": true,
+  "parameters": {
+   "abs_sum": 6510.132284,
+   "entries": 270,
+   "sum": 5073.834084,
+   "text": 3835826951
+  },
+  "pressure_kbar": -0.51802875,
+  "program": "VASP",
+  "scan_steps": {
+   "abs_sum": 1294.17458,
+   "entries": 1,
+   "sum": 1280.605151,
+   "text": 4221867535
+  },
+  "scf_traces": {
+   "abs_sum": 699.424293,
+   "entries": 1,
+   "sum": 83.682799,
+   "text": 869852635
+  },
+  "settings": {
+   "abs_sum": 0.0,
+   "entries": 13,
+   "sum": 0.0,
+   "text": 4238870556
+  },
+  "single_diagonalization": false,
+  "species": {
+   "abs_sum": 0.0,
+   "entries": 2,
+   "sum": 0.0,
+   "text": 728189596
+  },
+  "stopped_by_stopcar": false,
+  "stress_kbar": {
+   "abs_sum": 2.318605,
+   "entries": 3,
+   "sum": -2.318605,
+   "text": 0
+  },
+  "structures": {
+   "abs_sum": 161.664419,
+   "entries": 2,
+   "sum": 161.664419,
+   "text": 2706785502
+  },
+  "termination_status": "Terminated normally",
+  "total_force_ev_a": 1.1927436486857212,
+  "version": "6.5.1",
+  "volume CHGCAR": {
+   "abs_sum": 1472.079455,
+   "entries": 5,
+   "sum": 1472.076933,
+   "text": 3418246639
+  }
+ },
+ "h2o_dimer_ab": {
+  "alat_bohr": 22.676713495509244,
+  "atom_types": {
+   "abs_sum": 10.0,
+   "entries": 6,
+   "sum": 10.0,
+   "text": 0
+  },
+  "atoms": {
+   "abs_sum": 0.0,
+   "entries": 6,
+   "sum": 0.0,
+   "text": 2229144278
+  },
+  "band_gap": {
+   "abs_sum": 66.1278,
+   "entries": 9,
+   "sum": 35.7642,
+   "text": 1618321235
+  },
+  "bands": {
+   "abs_sum": 116.7014,
+   "entries": 2,
+   "sum": -104.2656,
+   "text": 3603880566
+  },
+  "calculation": "scf",
+  "converged": false,
+  "coords": {
+   "abs_sum": 96.67916,
+   "entries": 6,
+   "sum": 96.67916,
+   "text": 0
+  },
+  "energies_ry": {
+   "abs_sum": 2.105973,
+   "entries": 1,
+   "sum": -2.105973,
+   "text": 0
+  },
+  "energy_components": {
+   "abs_sum": 353.259824,
+   "entries": 12,
+   "sum": -8.423894,
+   "text": 687071012
+  },
+  "energy_rows": {
+   "abs_sum": 0.0,
+   "entries": 12,
+   "sum": 0.0,
+   "text": 3786080978
+  },
+  "fermi_energy_ev": -6.11118439,
+  "fermi_of_one_spin": false,
+  "final_energy_ev": -28.653227929999996,
+  "final_energy_ry": -2.1059734091447107,
+  "forces_ev_a": {
+   "abs_sum": 6.807063,
+   "entries": 6,
+   "sum": -0.0,
+   "text": 0
+  },
+  "gradients": {
+   "abs_sum": 21.807063,
+   "entries": 6,
+   "sum": 15.0,
+   "text": 2283897006
+  },
+  "incar": {
+   "abs_sum": 656.050001,
+   "entries": 12,
+   "sum": 656.050001,
+   "text": 1468819162
+  },
+  "isolated_molecule": true,
+  "kpoint_list": {
+   "abs_sum": 3.0,
+   "entries": 1,
+   "sum": 3.0,
+   "text": 1871068218
+  },
+  "kpoints_fractional": {
+   "abs_sum": 0.0,
+   "entries": 1,
+   "sum": 0.0,
+   "text": 0
+  },
+  "kpoints_mode": "Gamma",
+  "lattice": {
+   "abs_sum": 32.0,
+   "entries": 3,
+   "sum": 32.0,
+   "text": 0
+  },
+  "non_self_consistent": false,
+  "noncollinear": false,
+  "oszicar_read": true,
+  "outcar_read": true,
+  "parameters": {
+   "abs_sum": 6409.132284,
+   "entries": 270,
+   "sum": 4972.834084,
+   "text": 378526750
+  },
+  "pressure_kbar": -0.7770837533333333,
+  "program": "VASP",
+  "scan_steps": {
+   "abs_sum": 1371.285941,
+   "entries": 1,
+   "sum": 1342.500768,
+   "text": 1466041608
+  },
+  "scf_traces": {
+   "abs_sum": 1231.182058,
+   "entries": 1,
+   "sum": -151.107665,
+   "text": 39380461
+  },
+  "settings": {
+   "abs_sum": 0.0,
+   "entries": 13,
+   "sum": 0.0,
+   "text": 3632913322
+  },
+  "single_diagonalization": false,
+  "species": {
+   "abs_sum": 0.0,
+   "entries": 2,
+   "sum": 0.0,
+   "text": 728189596
+  },
+  "stopped_by_stopcar": false,
+  "stress_kbar": {
+   "abs_sum": 3.64948,
+   "entries": 3,
+   "sum": -3.64948,
+   "text": 0
+  },
+  "structures": {
+   "abs_sum": 275.47327,
+   "entries": 2,
+   "sum": 275.47327,
+   "text": 3706705304
+  },
+  "termination_status": "Terminated normally",
+  "total_force_ev_a": 2.0081262387571814,
+  "version": "6.5.1",
+  "volume CHGCAR": {
+   "abs_sum": 1480.135636,
+   "entries": 5,
+   "sum": 1480.133185,
+   "text": 3418246639
+  }
+ },
+ "h2o_dimer_b": {
+  "alat_bohr": 22.676713495509244,
+  "atom_types": {
+   "abs_sum": 5.0,
+   "entries": 3,
+   "sum": 5.0,
+   "text": 0
+  },
+  "atoms": {
+   "abs_sum": 0.0,
+   "entries": 3,
+   "sum": 0.0,
+   "text": 2405246385
+  },
+  "band_gap": {
+   "abs_sum": 55.1034,
+   "entries": 9,
+   "sum": 22.6254,
+   "text": 1618321235
+  },
+  "bands": {
+   "abs_sum": 57.8003,
+   "entries": 2,
+   "sum": -53.9575,
+   "text": 3603880566
+  },
+  "calculation": "scf",
+  "converged": false,
+  "coords": {
+   "abs_sum": 52.075408,
+   "entries": 3,
+   "sum": 52.075408,
+   "text": 0
+  },
+  "energies_ry": {
+   "abs_sum": 1.044807,
+   "entries": 1,
+   "sum": -1.044807,
+   "text": 0
+  },
+  "energy_components": {
+   "abs_sum": 170.067317,
+   "entries": 12,
+   "sum": -4.179227,
+   "text": 687071012
+  },
+  "energy_rows": {
+   "abs_sum": 0.0,
+   "entries": 12,
+   "sum": 0.0,
+   "text": 3726912189
+  },
+  "fermi_energy_ev": -6.9247726,
+  "fermi_of_one_spin": false,
+  "final_energy_ev": -14.21532103,
+  "final_energy_ry": -1.0448068247239746,
+  "forces_ev_a": {
+   "abs_sum": 3.366942,
+   "entries": 3,
+   "sum": 0.0,
+   "text": 0
+  },
+  "gradients": {
+   "abs_sum": 6.366942,
+   "entries": 3,
+   "sum": 3.0,
+   "text": 469885979
+  },
+  "incar": {
+   "abs_sum": 656.050001,
+   "entries": 12,
+   "sum": 656.050001,
+   "text": 1924193930
+  },
+  "isolated_molecule": true,
+  "kpoint_list": {
+   "abs_sum": 3.0,
+   "entries": 1,
+   "sum": 3.0,
+   "text": 1871068218
+  },
+  "kpoints_fractional": {
+   "abs_sum": 0.0,
+   "entries": 1,
+   "sum": 0.0,
+   "text": 0
+  },
+  "kpoints_mode": "Gamma",
+  "lattice": {
+   "abs_sum": 32.0,
+   "entries": 3,
+   "sum": 32.0,
+   "text": 0
+  },
+  "non_self_consistent": false,
+  "noncollinear": false,
+  "oszicar_read": true,
+  "outcar_read": true,
+  "parameters": {
+   "abs_sum": 6510.132284,
+   "entries": 270,
+   "sum": 5073.834084,
+   "text": 178713174
+  },
+  "pressure_kbar": -0.4597152766666666,
+  "program": "VASP",
+  "scan_steps": {
+   "abs_sum": 1303.836168,
+   "entries": 1,
+   "sum": 1288.465949,
+   "text": 4221867535
+  },
+  "scf_traces": {
+   "abs_sum": 723.335904,
+   "entries": 1,
+   "sum": 103.40769,
+   "text": 869852635
+  },
+  "settings": {
+   "abs_sum": 0.0,
+   "entries": 13,
+   "sum": 0.0,
+   "text": 4238870556
+  },
+  "single_diagonalization": false,
+  "species": {
+   "abs_sum": 0.0,
+   "entries": 2,
+   "sum": 0.0,
+   "text": 728189596
+  },
+  "stopped_by_stopcar": false,
+  "stress_kbar": {
+   "abs_sum": 2.507416,
+   "entries": 3,
+   "sum": -2.075069,
+   "text": 0
+  },
+  "structures": {
+   "abs_sum": 177.80885,
+   "entries": 2,
+   "sum": 177.80885,
+   "text": 2706785502
+  },
+  "termination_status": "Terminated normally",
+  "total_force_ev_a": 1.273086634352401,
+  "version": "6.5.1",
+  "volume CHGCAR": {
+   "abs_sum": 1472.154112,
+   "entries": 5,
+   "sum": 1472.152102,
+   "text": 3418246639
+  }
+ },
+ "h2o_elf": {
+  "alat_bohr": 18.897261246257703,
+  "atom_types": {
+   "abs_sum": 5.0,
+   "entries": 3,
+   "sum": 5.0,
+   "text": 0
+  },
+  "atoms": {
+   "abs_sum": 0.0,
+   "entries": 3,
+   "sum": 0.0,
+   "text": 2405246385
+  },
+  "band_gap": {
+   "abs_sum": 55.0056,
+   "entries": 9,
+   "sum": 22.6104,
+   "text": 1618321235
+  },
+  "bands": {
+   "abs_sum": 58.2458,
+   "entries": 2,
+   "sum": -53.4058,
+   "text": 3603880566
+  },
+  "calculation": "scf",
+  "converged": false,
+  "coords": {
+   "abs_sum": 44.1789,
+   "entries": 3,
+   "sum": 44.1789,
+   "text": 0
+  },
+  "energies_ry": {
+   "abs_sum": 1.044261,
+   "entries": 1,
+   "sum": -1.044261,
+   "text": 0
+  },
+  "energy_components": {
+   "abs_sum": 168.982354,
+   "entries": 12,
+   "sum": -4.177046,
+   "text": 687071012
+  },
+  "energy_rows": {
+   "abs_sum": 0.0,
+   "entries": 12,
+   "sum": 0.0,
+   "text": 3467376021
+  },
+  "fermi_energy_ev": -6.87389638,
+  "fermi_of_one_spin": false,
+  "final_energy_ev": -14.20789982,
+  "final_energy_ry": -1.044261375849528,
+  "forces_ev_a": {
+   "abs_sum": 3.001852,
+   "entries": 3,
+   "sum": -0.0,
+   "text": 0
+  },
+  "gradients": {
+   "abs_sum": 6.001852,
+   "entries": 3,
+   "sum": 3.0,
+   "text": 469885979
+  },
+  "incar": {
+   "abs_sum": 400.050001,
+   "entries": 9,
+   "sum": 400.050001,
+   "text": 2827627709
+  },
+  "isolated_molecule": true,
+  "kpoint_list": {
+   "abs_sum": 3.0,
+   "entries": 1,
+   "sum": 3.0,
+   "text": 1871068218
+  },
+  "kpoints_fractional": {
+   "abs_sum": 0.0,
+   "entries": 1,
+   "sum": 0.0,
+   "text": 0
+  },
+  "kpoints_mode": "Gamma",
+  "lattice": {
+   "abs_sum": 30.0,
+   "entries": 3,
+   "sum": 30.0,
+   "text": 0
+  },
+  "non_self_consistent": false,
+  "noncollinear": false,
+  "oszicar_read": true,
+  "outcar_read": true,
+  "parameters": {
+   "abs_sum": 6504.132284,
+   "entries": 270,
+   "sum": 5067.834084,
+   "text": 1764818343
+  },
+  "pressure_kbar": -0.54129246,
+  "program": "VASP",
+  "scan_steps": {
+   "abs_sum": 1093.32971,
+   "entries": 1,
+   "sum": 1079.16047,
+   "text": 4221867535
+  },
+  "scf_traces": {
+   "abs_sum": 633.319856,
+   "entries": 1,
+   "sum": 112.130813,
+   "text": 3715881106
+  },
+  "settings": {
+   "abs_sum": 0.0,
+   "entries": 13,
+   "sum": 0.0,
+   "text": 2283540205
+  },
+  "single_diagonalization": false,
+  "species": {
+   "abs_sum": 0.0,
+   "entries": 2,
+   "sum": 0.0,
+   "text": 728189596
+  },
+  "stopped_by_stopcar": false,
+  "stress_kbar": {
+   "abs_sum": 2.326289,
+   "entries": 3,
+   "sum": -1.623877,
+   "text": 0
+  },
+  "structures": {
+   "abs_sum": 157.19358,
+   "entries": 2,
+   "sum": 157.19358,
+   "text": 2706785502
+  },
+  "termination_status": "Terminated normally",
+  "total_force_ev_a": 1.3895964799997607,
+  "version": "6.5.1",
+  "volume CHGCAR": {
+   "abs_sum": 1316.235319,
+   "entries": 5,
+   "sum": 1316.232962,
+   "text": 3418246639
+  },
+  "volume ELFCAR": {
+   "abs_sum": 1151.016211,
+   "entries": 5,
+   "sum": 1151.016211,
+   "text": 3089815437
+  }
+ },
+ "h2o_relax": {
+  "alat_bohr": 18.897261246257703,
+  "atom_types": {
+   "abs_sum": 5.0,
+   "entries": 3,
+   "sum": 5.0,
+   "text": 0
+  },
+  "atoms": {
+   "abs_sum": 0.0,
+   "entries": 3,
+   "sum": 0.0,
+   "text": 2405246385
+  },
+  "band_gap": {
+   "abs_sum": 54.73,
+   "entries": 9,
+   "sum": 22.3228,
+   "text": 1618321235
+  },
+  "bands": {
+   "abs_sum": 57.8333,
+   "entries": 2,
+   "sum": -53.1549,
+   "text": 3603880566
+  },
+  "calculation": "relax",
+  "converged": true,
+  "coords": {
+   "abs_sum": 46.173,
+   "entries": 3,
+   "sum": 46.173,
+   "text": 0
+  },
+  "energies_ry": {
+   "abs_sum": 7.308777,
+   "entries": 7,
+   "sum": -7.308777,
+   "text": 0
+  },
+  "energy_components": {
+   "abs_sum": 167.077311,
+   "entries": 12,
+   "sum": -4.180457,
+   "text": 687071012
+  },
+  "energy_rows": {
+   "abs_sum": 0.0,
+   "entries": 12,
+   "sum": 0.0,
+   "text": 2507035523
+  },
+  "fermi_energy_ev": -6.82683926,
+  "fermi_of_one_spin": false,
+  "final_energy_ev": -14.2195028,
+  "final_energy_ry": -1.0451141791499636,
+  "forces_ev_a": {
+   "abs_sum": 0.005824,
+   "entries": 3,
+   "sum": 0.0,
+   "text": 0
+  },
+  "gradients": {
+   "abs_sum": 3.005824,
+   "entries": 3,
+   "sum": 3.0,
+   "text": 469885979
+  },
+  "incar": {
+   "abs_sum": 454.070001,
+   "entries": 12,
+   "sum": 454.030001,
+   "text": 2907994155
+  },
+  "isolated_molecule": true,
+  "kpoint_list": {
+   "abs_sum": 3.0,
+   "entries": 1,
+   "sum": 3.0,
+   "text": 1871068218
+  },
+  "kpoints_fractional": {
+   "abs_sum": 0.0,
+   "entries": 1,
+   "sum": 0.0,
+   "text": 0
+  },
+  "kpoints_mode": "Gamma",
+  "lattice": {
+   "abs_sum": 30.0,
+   "entries": 3,
+   "sum": 30.0,
+   "text": 0
+  },
+  "non_self_consistent": false,
+  "noncollinear": false,
+  "oszicar_read": true,
+  "outcar_read": true,
+  "parameters": {
+   "abs_sum": 6602.153274,
+   "entries": 270,
+   "sum": 5167.815074,
+   "text": 3423109709
+  },
+  "pressure_kbar": -1.32073938,
+  "program": "VASP",
+  "scan_steps": {
+   "abs_sum": 7701.569716,
+   "entries": 7,
+   "sum": 7574.962905,
+   "text": 3268312274
+  },
+  "scf_traces": {
+   "abs_sum": 1607.371994,
+   "entries": 7,
+   "sum": -334.678939,
+   "text": 3000143963
+  },
+  "settings": {
+   "abs_sum": 0.0,
+   "entries": 13,
+   "sum": 0.0,
+   "text": 3946449308
+  },
+  "single_diagonalization": false,
+  "species": {
+   "abs_sum": 0.0,
+   "entries": 2,
+   "sum": 0.0,
+   "text": 728189596
+  },
+  "stopped_by_stopcar": false,
+  "stress_kbar": {
+   "abs_sum": 3.962218,
+   "entries": 3,
+   "sum": -3.962218,
+   "text": 0
+  },
+  "structures": {
+   "abs_sum": 646.3224,
+   "entries": 8,
+   "sum": 646.3224,
+   "text": 2101639388
+  },
+  "termination_status": "Terminated normally",
+  "total_force_ev_a": 0.0026984261922461394,
+  "version": "6.5.1"
+ },
+ "nh3_dimer": {
+  "alat_bohr": 17.007535121631932,
+  "atom_types": {
+   "abs_sum": 7.0,
+   "entries": 4,
+   "sum": 7.0,
+   "text": 0
+  },
+  "atoms": {
+   "abs_sum": 0.0,
+   "entries": 4,
+   "sum": 0.0,
+   "text": 3550280832
+  },
+  "band_gap": {
+   "abs_sum": 43.9386,
+   "entries": 9,
+   "sum": 19.8238,
+   "text": 1618321235
+  },
+  "bands": {
+   "abs_sum": 52.8423,
+   "entries": 2,
+   "sum": -47.0575,
+   "text": 3603880566
+  },
+  "calculation": "ts-search",
+  "converged": true,
+  "coords": {
+   "abs_sum": 57.05,
+   "entries": 4,
+   "sum": 57.05,
+   "text": 0
+  },
+  "energies_ry": {
+   "abs_sum": 38.315698,
+   "entries": 27,
+   "sum": -38.315698,
+   "text": 0
+  },
+  "energy_components": {
+   "abs_sum": 157.785679,
+   "entries": 12,
+   "sum": -5.675963,
+   "text": 687071012
+  },
+  "energy_rows": {
+   "abs_sum": 0.0,
+   "entries": 12,
+   "sum": 0.0,
+   "text": 1281248313
+  },
+  "fermi_energy_ev": -5.19308193,
+  "fermi_of_one_spin": false,
+  "final_energy_ev": -19.30635374,
+  "final_energy_ry": -1.4189908272572602,
+  "forces_ev_a": {
+   "abs_sum": 0.094059,
+   "entries": 4,
+   "sum": -0.0,
+   "text": 0
+  },
+  "gradients": {
+   "abs_sum": 6.094059,
+   "entries": 4,
+   "sum": 6.0,
+   "text": 2963923085
+  },
+  "incar": {
+   "abs_sum": 504.03,
+   "entries": 12,
+   "sum": 503.99,
+   "text": 3960101112
+  },
+  "isolated_molecule": true,
+  "kpoint_list": {
+   "abs_sum": 3.0,
+   "entries": 1,
+   "sum": 3.0,
+   "text": 1871068218
+  },
+  "kpoints_fractional": {
+   "abs_sum": 0.0,
+   "entries": 1,
+   "sum": 0.0,
+   "text": 0
+  },
+  "kpoints_mode": "Gamma",
+  "lattice": {
+   "abs_sum": 28.5,
+   "entries": 3,
+   "sum": 28.5,
+   "text": 0
+  },
+  "non_self_consistent": false,
+  "noncollinear": false,
+  "oszicar_read": true,
+  "outcar_read": true,
+  "parameters": {
+   "abs_sum": 6598.084274,
+   "entries": 270,
+   "sum": 5163.746073,
+   "text": 652831232
+  },
+  "pressure_kbar": -1.4212176533333334,
+  "program": "VASP",
+  "scan_steps": {
+   "abs_sum": 26615.052069,
+   "entries": 27,
+   "sum": 26132.033438,
+   "text": 3760997119
+  },
+  "scf_traces": {
+   "abs_sum": 9784.467514,
+   "entries": 27,
+   "sum": -3787.654318,
+   "text": 3190157693
+  },
+  "settings": {
+   "abs_sum": 0.0,
+   "entries": 13,
+   "sum": 0.0,
+   "text": 3780136431
+  },
+  "single_diagonalization": false,
+  "species": {
+   "abs_sum": 0.0,
+   "entries": 2,
+   "sum": 0.0,
+   "text": 1570902077
+  },
+  "stopped_by_stopcar": false,
+  "stress_kbar": {
+   "abs_sum": 4.264179,
+   "entries": 3,
+   "sum": -4.263127,
+   "text": 0
+  },
+  "structures": {
+   "abs_sum": 2563.54,
+   "entries": 28,
+   "sum": 2563.54,
+   "text": 2845822329
+  },
+  "termination_status": "Terminated normally",
+  "total_force_ev_a": 0.034314278774180876,
+  "version": "6.5.1"
+ },
+ "nh3_irc": {
+  "alat_bohr": 17.007535121631932,
+  "atom_types": {
+   "abs_sum": 7.0,
+   "entries": 4,
+   "sum": 7.0,
+   "text": 0
+  },
+  "atoms": {
+   "abs_sum": 0.0,
+   "entries": 4,
+   "sum": 0.0,
+   "text": 3550280832
+  },
+  "band_gap": {
+   "abs_sum": 44.3218,
+   "entries": 9,
+   "sum": 19.919,
+   "text": 1618321235
+  },
+  "bands": {
+   "abs_sum": 52.8485,
+   "entries": 2,
+   "sum": -47.0711,
+   "text": 3603880566
+  },
+  "calculation": "irc",
+  "converged": false,
+  "coords": {
+   "abs_sum": 56.761189,
+   "entries": 4,
+   "sum": 56.761189,
+   "text": 0
+  },
+  "energies_ry": {
+   "abs_sum": 85.181534,
+   "entries": 60,
+   "sum": -85.181534,
+   "text": 0
+  },
+  "energy_components": {
+   "abs_sum": 157.275941,
+   "entries": 12,
+   "sum": -5.686496,
+   "text": 687071012
+  },
+  "energy_rows": {
+   "abs_sum": 0.0,
+   "entries": 12,
+   "sum": 0.0,
+   "text": 949500263
+  },
+  "fermi_energy_ev": -5.22416947,
+  "fermi_of_one_spin": false,
+  "final_energy_ev": -19.34218031,
+  "final_energy_ry": -1.4216240315840185,
+  "forces_ev_a": {
+   "abs_sum": 1.255037,
+   "entries": 4,
+   "sum": -0.0,
+   "text": 0
+  },
+  "gradients": {
+   "abs_sum": 7.255037,
+   "entries": 4,
+   "sum": 6.0,
+   "text": 2963923085
+  },
+  "incar": {
+   "abs_sum": 500.01,
+   "entries": 11,
+   "sum": 500.01,
+   "text": 1071172647
+  },
+  "isolated_molecule": true,
+  "kpoint_list": {
+   "abs_sum": 3.0,
+   "entries": 1,
+   "sum": 3.0,
+   "text": 1871068218
+  },
+  "kpoints_fractional": {
+   "abs_sum": 0.0,
+   "entries": 1,
+   "sum": 0.0,
+   "text": 0
+  },
+  "kpoints_mode": "Gamma",
+  "lattice": {
+   "abs_sum": 28.5,
+   "entries": 3,
+   "sum": 28.5,
+   "text": 0
+  },
+  "non_self_consistent": false,
+  "noncollinear": false,
+  "oszicar_read": true,
+  "outcar_read": true,
+  "parameters": {
+   "abs_sum": 6594.064275,
+   "entries": 270,
+   "sum": 5159.766074,
+   "text": 3707507024
+  },
+  "pressure_kbar": -1.4429023699999999,
+  "program": "VASP",
+  "scan_steps": {
+   "abs_sum": 61101.990194,
+   "entries": 60,
+   "sum": 60079.356027,
+   "text": 2288472944
+  },
+  "scf_traces": {
+   "abs_sum": 18828.610551,
+   "entries": 60,
+   "sum": -7228.55698,
+   "text": 361545821
+  },
+  "settings": {
+   "abs_sum": 0.0,
+   "entries": 13,
+   "sum": 0.0,
+   "text": 3331403987
+  },
+  "single_diagonalization": false,
+  "species": {
+   "abs_sum": 0.0,
+   "entries": 2,
+   "sum": 0.0,
+   "text": 1570902077
+  },
+  "stopped_by_stopcar": false,
+  "stress_kbar": {
+   "abs_sum": 4.333648,
+   "entries": 3,
+   "sum": -4.323766,
+   "text": 0
+  },
+  "structures": {
+   "abs_sum": 5575.951219,
+   "entries": 61,
+   "sum": 5575.951219,
+   "text": 1681376373
+  },
+  "termination_status": "Terminated normally",
+  "total_force_ev_a": 0.6801029343163394,
+  "version": "6.5.1"
+ },
+ "nh3_neb": {
+  "neb": {
+   "abs_sum": 741.59204,
+   "entries": 5,
+   "sum": 467.188074,
+   "text": 1282935786
+  }
+ },
+ "nio_afm_u": {
+  "alat_bohr": 9.65118302239038,
+  "atom_types": {
+   "abs_sum": 6.0,
+   "entries": 4,
+   "sum": 6.0,
+   "text": 0
+  },
+  "atoms": {
+   "abs_sum": 0.0,
+   "entries": 4,
+   "sum": 0.0,
+   "text": 839567575
+  },
+  "band_gap": {
+   "abs_sum": 256.575,
+   "entries": 9,
+   "sum": 256.575,
+   "text": 2234783821
+  },
+  "bands": {
+   "abs_sum": 3068.619845,
+   "entries": 2,
+   "sum": 1922.848073,
+   "text": 1788116062
+  },
+  "calculation": "scf",
+  "converged": false,
+  "coords": {
+   "abs_sum": 37.53,
+   "entries": 4,
+   "sum": 37.53,
+   "text": 0
+  },
+  "energies_ry": {
+   "abs_sum": 1.514027,
+   "entries": 1,
+   "sum": -1.514027,
+   "text": 0
+  },
+  "energy_components": {
+   "abs_sum": 971.466657,
+   "entries": 12,
+   "sum": -6.05611,
+   "text": 687071012
+  },
+  "energy_rows": {
+   "abs_sum": 0.0,
+   "entries": 12,
+   "sum": 0.0,
+   "text": 3193514600
+  },
+  "fatbands": {
+   "abs_sum": 3667.049069,
+   "entries": 6,
+   "sum": 2511.785523,
+   "text": 2165926563
+  },
+  "fermi_energy_ev": 6.71396022,
+  "fermi_of_one_spin": false,
+  "final_energy_ev": -20.59939284,
+  "final_energy_ry": -1.5140274482005263,
+  "forces_ev_a": {
+   "abs_sum": 0.0,
+   "entries": 4,
+   "sum": 0.0,
+   "text": 0
+  },
+  "gradients": {
+   "abs_sum": 6.0,
+   "entries": 4,
+   "sum": 6.0,
+   "text": 2963923085
+  },
+  "incar": {
+   "abs_sum": 519.050001,
+   "entries": 14,
+   "sum": 519.050001,
+   "text": 721898222
+  },
+  "isolated_molecule": false,
+  "kpoint_list": {
+   "abs_sum": 16.543845,
+   "entries": 13,
+   "sum": 7.052073,
+   "text": 2490954485
+  },
+  "kpoints_fractional": {
+   "abs_sum": 9.75,
+   "entries": 13,
+   "sum": 8.25,
+   "text": 0
+  },
+  "kpoints_mode": "Gamma",
+  "lattice": {
+   "abs_sum": 25.02,
+   "entries": 3,
+   "sum": 25.02,
+   "text": 0
+  },
+  "non_self_consistent": false,
+  "noncollinear": false,
+  "oszicar_read": true,
+  "outcar_read": true,
+  "parameters": {
+   "abs_sum": 6265.260663,
+   "entries": 275,
+   "sum": 4824.962463,
+   "text": 3556613646
+  },
+  "pdos": {
+   "abs_sum": 3536.1402,
+   "entries": 6,
+   "sum": 1805.4878,
+   "text": 2628989433
+  },
+  "pressure_kbar": -41.53776786,
+  "program": "VASP",
+  "scan_steps": {
+   "abs_sum": 286.472384,
+   "entries": 1,
+   "sum": -70.860671,
+   "text": 4198458270
+  },
+  "scf_traces": {
+   "abs_sum": 933.327873,
+   "entries": 1,
+   "sum": 318.20099,
+   "text": 4279363545
+  },
+  "settings": {
+   "abs_sum": 0.0,
+   "entries": 13,
+   "sum": 0.0,
+   "text": 3470528464
+  },
+  "single_diagonalization": false,
+  "site_moments": {
+   "abs_sum": 37.488,
+   "entries": 4,
+   "sum": 34.136,
+   "text": 1778178463
+  },
+  "site_moments_warning": "OUTCAR's values in a sphere of radius RWIGS around each atom; they do not add up to the cell's totals",
+  "species": {
+   "abs_sum": 0.0,
+   "entries": 2,
+   "sum": 0.0,
+   "text": 839567575
+  },
+  "stopped_by_stopcar": false,
+  "stress_kbar": {
+   "abs_sum": 134.857718,
+   "entries": 3,
+   "sum": -134.857718,
+   "text": 0
+  },
+  "structures": {
+   "abs_sum": 134.1,
+   "entries": 2,
+   "sum": 134.1,
+   "text": 1732311481
+  },
+  "termination_status": "Terminated normally",
+  "total_force_ev_a": 0.0,
+  "total_magnetization": 0.0,
+  "version": "6.5.1"
+ },
+ "o2_spinflip": {
+  "alat_bohr": 15.117808997006161,
+  "atom_types": {
+   "abs_sum": 2.0,
+   "entries": 2,
+   "sum": 2.0,
+   "text": 0
+  },
+  "atoms": {
+   "abs_sum": 0.0,
+   "entries": 2,
+   "sum": 0.0,
+   "text": 2550900580
+  },
+  "band_gap": {
+   "abs_sum": 102.2613,
+   "entries": 9,
+   "sum": 33.8921,
+   "text": 1785680666
+  },
+  "bands": {
+   "abs_sum": 213.092,
+   "entries": 2,
+   "sum": -187.8434,
+   "text": 1788116062
+  },
+  "calculation": "scf",
+  "converged": false,
+  "coords": {
+   "abs_sum": 25.5,
+   "entries": 2,
+   "sum": 25.5,
+   "text": 0
+  },
+  "energies_ry": {
+   "abs_sum": 0.723771,
+   "entries": 1,
+   "sum": -0.723771,
+   "text": 0
+  },
+  "energy_components": {
+   "abs_sum": 282.662065,
+   "entries": 12,
+   "sum": -2.895085,
+   "text": 687071012
+  },
+  "energy_rows": {
+   "abs_sum": 0.0,
+   "entries": 12,
+   "sum": 0.0,
+   "text": 1251235253
+  },
+  "fermi_energy_ev": -6.66364909,
+  "fermi_of_one_spin": false,
+  "final_energy_ev": -9.84740791,
+  "final_energy_ry": -0.7237711317595794,
+  "forces_ev_a": {
+   "abs_sum": 0.615265,
+   "entries": 2,
+   "sum": -0.0,
+   "text": 0
+  },
+  "gradients": {
+   "abs_sum": 1.615265,
+   "entries": 2,
+   "sum": 1.0,
+   "text": 3588213814
+  },
+  "incar": {
+   "abs_sum": 534.010001,
+   "entries": 13,
+   "sum": 534.010001,
+   "text": 1378820069
+  },
+  "isolated_molecule": true,
+  "kpoint_list": {
+   "abs_sum": 2.0,
+   "entries": 1,
+   "sum": 2.0,
+   "text": 1871068218
+  },
+  "kpoints_fractional": {
+   "abs_sum": 0.0,
+   "entries": 1,
+   "sum": 0.0,
+   "text": 0
+  },
+  "kpoints_mode": "Gamma",
+  "lattice": {
+   "abs_sum": 25.5,
+   "entries": 3,
+   "sum": 25.5,
+   "text": 0
+  },
+  "non_self_consistent": false,
+  "noncollinear": false,
+  "oszicar_read": true,
+  "outcar_read": true,
+  "parameters": {
+   "abs_sum": 6486.692284,
+   "entries": 270,
+   "sum": 5052.394084,
+   "text": 1771759753
+  },
+  "pressure_kbar": -3.6399568666666666,
+  "program": "VASP",
+  "scan_steps": {
+   "abs_sum": 684.79626,
+   "entries": 1,
+   "sum": 652.274761,
+   "text": 2692752528
+  },
+  "scf_traces": {
+   "abs_sum": 752.335111,
+   "entries": 1,
+   "sum": 342.202341,
+   "text": 869852635
+  },
+  "settings": {
+   "abs_sum": 0.0,
+   "entries": 13,
+   "sum": 0.0,
+   "text": 2352991846
+  },
+  "single_diagonalization": false,
+  "species": {
+   "abs_sum": 0.0,
+   "entries": 1,
+   "sum": 0.0,
+   "text": 2550900580
+  },
+  "stopped_by_stopcar": false,
+  "stress_kbar": {
+   "abs_sum": 10.919871,
+   "entries": 3,
+   "sum": -10.919871,
+   "text": 0
+  },
+  "structures": {
+   "abs_sum": 108.0,
+   "entries": 2,
+   "sum": 108.0,
+   "text": 4115311988
+  },
+  "termination_status": "Terminated normally",
+  "total_force_ev_a": 0.4350308734054244,
+  "total_magnetization": 2.0,
+  "version": "6.5.1"
+ },
+ "si_aborted": {
+  "alat_bohr": 7.255773194183835,
+  "atom_types": {
+   "abs_sum": 2.0,
+   "entries": 2,
+   "sum": 2.0,
+   "text": 0
+  },
+  "atoms": {
+   "abs_sum": 0.0,
+   "entries": 2,
+   "sum": 0.0,
+   "text": 1473292338
+  },
+  "band_gap": {
+   "abs_sum": 113.2872,
+   "entries": 9,
+   "sum": 113.2872,
+   "text": 388196370
+  },
+  "bands": {
+   "abs_sum": 2481.885241,
+   "entries": 2,
+   "sum": 2052.911704,
+   "text": 3603880566
+  },
+  "calculation": "relax",
+  "converged": false,
+  "coords": {
+   "abs_sum": 9.5525,
+   "entries": 2,
+   "sum": 9.5525,
+   "text": 0
+  },
+  "energies_ry": {
+   "abs_sum": 2.382547,
+   "entries": 3,
+   "sum": -2.382547,
+   "text": 0
+  },
+  "energy_components": {
+   "abs_sum": 168.899785,
+   "entries": 12,
+   "sum": -3.179199,
+   "text": 687071012
+  },
+  "energy_rows": {
+   "abs_sum": 0.0,
+   "entries": 12,
+   "sum": 0.0,
+   "text": 2845414204
+  },
+  "fermi_energy_ev": 6.0591132,
+  "fermi_of_one_spin": false,
+  "final_energy_ev": -10.81380269,
+  "final_energy_ry": -0.7947998379977828,
+  "forces_ev_a": {
+   "abs_sum": 0.05028,
+   "entries": 2,
+   "sum": 0.0,
+   "text": 0
+  },
+  "gradients": {
+   "abs_sum": 1.05028,
+   "entries": 2,
+   "sum": 1.0,
+   "text": 3588213814
+  },
+  "incar": {
+   "abs_sum": 324.151,
+   "entries": 13,
+   "sum": 324.149,
+   "text": 2637536936
+  },
+  "isolated_molecule": false,
+  "kpoint_list": {
+   "abs_sum": 38.591041,
+   "entries": 46,
+   "sum": 13.842304,
+   "text": 3260191344
+  },
+  "kpoints_fractional": {
+   "abs_sum": 30.333333,
+   "entries": 46,
+   "sum": 15.333333,
+   "text": 0
+  },
+  "kpoints_mode": "Gamma",
+  "lattice": {
+   "abs_sum": 16.29,
+   "entries": 3,
+   "sum": 16.29,
+   "text": 0
+  },
+  "non_self_consistent": false,
+  "noncollinear": false,
+  "oszicar_read": true,
+  "outcar_read": true,
+  "parameters": {
+   "abs_sum": 5572.503999,
+   "entries": 270,
+   "sum": 4140.203799,
+   "text": 3831798022
+  },
+  "pressure_kbar": 19.36230397,
+  "program": "VASP",
+  "scan_steps": {
+   "abs_sum": 531.851699,
+   "entries": 3,
+   "sum": 382.636729,
+   "text": 731926678
+  },
+  "scf_traces": {
+   "abs_sum": 354.816914,
+   "entries": 3,
+   "sum": -100.131398,
+   "text": 3219705128
+  },
+  "settings": {
+   "abs_sum": 0.0,
+   "entries": 13,
+   "sum": 0.0,
+   "text": 1247694477
+  },
+  "single_diagonalization": false,
+  "species": {
+   "abs_sum": 0.0,
+   "entries": 1,
+   "sum": 0.0,
+   "text": 1473292338
+  },
+  "stopped_by_stopcar": true,
+  "stress_kbar": {
+   "abs_sum": 60.803176,
+   "entries": 3,
+   "sum": 60.803176,
+   "text": 0
+  },
+  "structures": {
+   "abs_sum": 97.546832,
+   "entries": 4,
+   "sum": 97.546832,
+   "text": 2168615318
+  },
+  "termination_status": "Stopped by STOPCAR (3 complete ionic steps)",
+  "total_force_ev_a": 0.03555310268388963,
+  "version": "6.5.1"
+ },
+ "si_aeccar": {
+  "alat_bohr": 7.255773194183835,
+  "atom_types": {
+   "abs_sum": 2.0,
+   "entries": 2,
+   "sum": 2.0,
+   "text": 0
+  },
+  "atoms": {
+   "abs_sum": 0.0,
+   "entries": 2,
+   "sum": 0.0,
+   "text": 1473292338
+  },
+  "band_gap": {
+   "abs_sum": 69.3244,
+   "entries": 9,
+   "sum": 69.3244,
+   "text": 388196370
+  },
+  "bands": {
+   "abs_sum": 871.166706,
+   "entries": 2,
+   "sum": 718.737643,
+   "text": 3603880566
+  },
+  "calculation": "scf",
+  "converged": false,
+  "coords": {
+   "abs_sum": 4.0725,
+   "entries": 2,
+   "sum": 4.0725,
+   "text": 0
+  },
+  "energies_ry": {
+   "abs_sum": 0.794843,
+   "entries": 1,
+   "sum": -0.794843,
+   "text": 0
+  },
+  "energy_components": {
+   "abs_sum": 168.83403,
+   "entries": 12,
+   "sum": -3.179373,
+   "text": 687071012
+  },
+  "energy_rows": {
+   "abs_sum": 0.0,
+   "entries": 12,
+   "sum": 0.0,
+   "text": 1396525524
+  },
+  "fermi_energy_ev": 6.0587432,
+  "fermi_of_one_spin": false,
+  "final_energy_ev": -10.81439303,
+  "final_energy_ry": -0.7948432271874891,
+  "forces_ev_a": {
+   "abs_sum": 0.0,
+   "entries": 2,
+   "sum": 0.0,
+   "text": 0
+  },
+  "gradients": {
+   "abs_sum": 1.0,
+   "entries": 2,
+   "sum": 1.0,
+   "text": 3588213814
+  },
+  "incar": {
+   "abs_sum": 300.050001,
+   "entries": 9,
+   "sum": 300.050001,
+   "text": 3786378191
+  },
+  "isolated_molecule": false,
+  "kpoint_list": {
+   "abs_sum": 14.078006,
+   "entries": 16,
+   "sum": 7.478343,
+   "text": 4187283252
+  },
+  "kpoints_fractional": {
+   "abs_sum": 9.333333,
+   "entries": 16,
+   "sum": 6.333333,
+   "text": 0
+  },
+  "kpoints_mode": "Gamma",
+  "lattice": {
+   "abs_sum": 16.29,
+   "entries": 3,
+   "sum": 16.29,
+   "text": 0
+  },
+  "non_self_consistent": false,
+  "noncollinear": false,
+  "oszicar_read": true,
+  "outcar_read": true,
+  "parameters": {
+   "abs_sum": 5534.90201,
+   "entries": 270,
+   "sum": 4100.60381,
+   "text": 737410160
+  },
+  "pressure_kbar": 19.475707,
+  "program": "VASP",
+  "scan_steps": {
+   "abs_sum": 143.483345,
+   "entries": 1,
+   "sum": 141.098815,
+   "text": 917139427
+  },
+  "scf_traces": {
+   "abs_sum": 202.62222,
+   "entries": 1,
+   "sum": -36.554593,
+   "text": 1930092806
+  },
+  "settings": {
+   "abs_sum": 0.0,
+   "entries": 13,
+   "sum": 0.0,
+   "text": 3320491986
+  },
+  "single_diagonalization": false,
+  "species": {
+   "abs_sum": 0.0,
+   "entries": 1,
+   "sum": 0.0,
+   "text": 1473292338
+  },
+  "stopped_by_stopcar": false,
+  "stress_kbar": {
+   "abs_sum": 58.427121,
+   "entries": 3,
+   "sum": 58.427121,
+   "text": 0
+  },
+  "structures": {
+   "abs_sum": 42.225,
+   "entries": 2,
+   "sum": 42.225,
+   "text": 369426257
+  },
+  "termination_status": "Terminated normally",
+  "total_force_ev_a": 0.0,
+  "version": "6.5.1",
+  "volume AECCAR0": {
+   "abs_sum": 12980.412892,
+   "entries": 5,
+   "sum": 12980.412829,
+   "text": 3418246639
+  },
+  "volume AECCAR2": {
+   "abs_sum": 194.321587,
+   "entries": 5,
+   "sum": 194.262136,
+   "text": 3418246639
+  },
+  "volume CHGCAR": {
+   "abs_sum": 144.994889,
+   "entries": 5,
+   "sum": 144.619738,
+   "text": 3418246639
+  }
+ },
+ "si_bands": {
+  "alat_bohr": 7.255773194183835,
+  "atom_types": {
+   "abs_sum": 2.0,
+   "entries": 2,
+   "sum": 2.0,
+   "text": 0
+  },
+  "atoms": {
+   "abs_sum": 0.0,
+   "entries": 2,
+   "sum": 0.0,
+   "text": 1473292338
+  },
+  "band_gap": {
+   "abs_sum": 192.7728,
+   "entries": 9,
+   "sum": 192.7728,
+   "text": 1184912284
+  },
+  "bands": {
+   "abs_sum": 9664.107242,
+   "entries": 2,
+   "sum": 8951.802442,
+   "text": 3603880566
+  },
+  "calculation": "bands",
+  "converged": false,
+  "coords": {
+   "abs_sum": 4.0725,
+   "entries": 2,
+   "sum": 4.0725,
+   "text": 0
+  },
+  "energies_ry": {
+   "abs_sum": 0.700047,
+   "entries": 1,
+   "sum": -0.700047,
+   "text": 0
+  },
+  "energy_components": {
+   "abs_sum": 168.652517,
+   "entries": 12,
+   "sum": -2.800186,
+   "text": 687071012
+  },
+  "energy_rows": {
+   "abs_sum": 0.0,
+   "entries": 12,
+   "sum": 0.0,
+   "text": 517902641
+  },
+  "fatbands": {
+   "abs_sum": 9989.766117,
+   "entries": 6,
+   "sum": 9277.461317,
+   "text": 3543356361
+  },
+  "fermi_of_one_spin": false,
+  "final_energy_ev": -9.52461886,
+  "final_energy_ry": -0.7000465741731253,
+  "forces_ev_a": {
+   "abs_sum": 0.0,
+   "entries": 2,
+   "sum": 0.0,
+   "text": 0
+  },
+  "gradients": {
+   "abs_sum": 1.0,
+   "entries": 2,
+   "sum": 1.0,
+   "text": 3588213814
+  },
+  "incar": {
+   "abs_sum": 334.05,
+   "entries": 10,
+   "sum": 334.05,
+   "text": 3126376007
+  },
+  "isolated_molecule": false,
+  "kpoint_list": {
+   "abs_sum": 59.568542,
+   "entries": 80,
+   "sum": 59.568542,
+   "text": 2088156825
+  },
+  "kpoints_fractional": {
+   "abs_sum": 80.0,
+   "entries": 80,
+   "sum": 80.0,
+   "text": 0
+  },
+  "kpoints_mode": "listgenerated",
+  "lattice": {
+   "abs_sum": 16.29,
+   "entries": 3,
+   "sum": 16.29,
+   "text": 0
+  },
+  "non_self_consistent": true,
+  "noncollinear": false,
+  "nscf_fermi_energy_ev": 6.10851681,
+  "oszicar_read": true,
+  "outcar_read": true,
+  "parameters": {
+   "abs_sum": 5554.903101,
+   "entries": 270,
+   "sum": 4120.604901,
+   "text": 3631146981
+  },
+  "pdos": {
+   "abs_sum": 3231.9932,
+   "entries": 6,
+   "sum": 2663.5814,
+   "text": 3467436163
+  },
+  "program": "VASP",
+  "scan_steps": {
+   "abs_sum": 65.438322,
+   "entries": 1,
+   "sum": 63.338182,
+   "text": 2294197536
+  },
+  "scf_traces": {
+   "abs_sum": 92.900258,
+   "entries": 1,
+   "sum": -20.712925,
+   "text": 588437185
+  },
+  "settings": {
+   "abs_sum": 0.0,
+   "entries": 13,
+   "sum": 0.0,
+   "text": 3424049539
+  },
+  "single_diagonalization": false,
+  "species": {
+   "abs_sum": 0.0,
+   "entries": 1,
+   "sum": 0.0,
+   "text": 1473292338
+  },
+  "stopped_by_stopcar": false,
+  "structures": {
+   "abs_sum": 42.225,
+   "entries": 2,
+   "sum": 42.225,
+   "text": 369426257
+  },
+  "termination_status": "Terminated normally",
+  "total_force_ev_a": 0.0,
+  "version": "6.5.1"
+ },
+ "si_chi_inverse": {
+  "alat_bohr": 7.255773194183835,
+  "atom_types": {
+   "abs_sum": 2.0,
+   "entries": 2,
+   "sum": 2.0,
+   "text": 0
+  },
+  "atoms": {
+   "abs_sum": 0.0,
+   "entries": 2,
+   "sum": 0.0,
+   "text": 1473292338
+  },
+  "band_gap": {
+   "abs_sum": 69.387,
+   "entries": 9,
+   "sum": 69.387,
+   "text": 388196370
+  },
+  "bands": {
+   "abs_sum": 7121.471406,
+   "entries": 2,
+   "sum": 6969.062143,
+   "text": 3603880566
+  },
+  "calculation": "scf",
+  "converged": false,
+  "coords": {
+   "abs_sum": 4.0725,
+   "entries": 2,
+   "sum": 4.0725,
+   "text": 0
+  },
+  "fermi_energy_ev": 6.07861246,
+  "fermi_of_one_spin": false,
+  "incar": {
+   "abs_sum": 174.15,
+   "entries": 11,
+   "sum": 174.15,
+   "text": 2353455800
+  },
+  "isolated_molecule": false,
+  "kpoint_list": {
+   "abs_sum": 14.078006,
+   "entries": 16,
+   "sum": 7.478343,
+   "text": 4187283252
+  },
+  "kpoints_fractional": {
+   "abs_sum": 9.333333,
+   "entries": 16,
+   "sum": 6.333333,
+   "text": 0
+  },
+  "kpoints_mode": "Gamma",
+  "lattice": {
+   "abs_sum": 16.29,
+   "entries": 3,
+   "sum": 16.29,
+   "text": 0
+  },
+  "non_self_consistent": false,
+  "noncollinear": false,
+  "optics": {
+   "abs_sum": 16411.989906,
+   "entries": 4,
+   "sum": 14552.745706,
+   "text": 96030672
+  },
+  "oszicar_read": false,
+  "outcar_read": true,
+  "parameters": {
+   "abs_sum": 5729.393101,
+   "entries": 270,
+   "sum": 4309.494901,
+   "text": 2366445339
+  },
+  "program": "VASP",
+  "settings": {
+   "abs_sum": 0.0,
+   "entries": 13,
+   "sum": 0.0,
+   "text": 3427288337
+  },
+  "single_diagonalization": false,
+  "species": {
+   "abs_sum": 0.0,
+   "entries": 1,
+   "sum": 0.0,
+   "text": 1473292338
+  },
+  "stopped_by_stopcar": false,
+  "structures": {
+   "abs_sum": 21.1125,
+   "entries": 1,
+   "sum": 21.1125,
+   "text": 3272613425
+  },
+  "termination_status": "Terminated normally",
+  "version": "6.5.1"
+ },
+ "si_dos": {
+  "alat_bohr": 7.255773194183835,
+  "atom_types": {
+   "abs_sum": 2.0,
+   "entries": 2,
+   "sum": 2.0,
+   "text": 0
+  },
+  "atoms": {
+   "abs_sum": 0.0,
+   "entries": 2,
+   "sum": 0.0,
+   "text": 1473292338
+  },
+  "band_gap": {
+   "abs_sum": 122.7744,
+   "entries": 9,
+   "sum": 122.7744,
+   "text": 1184912284
+  },
+  "bands": {
+   "abs_sum": 3892.355522,
+   "entries": 2,
+   "sum": 3213.467658,
+   "text": 3603880566
+  },
+  "calculation": "nscf",
+  "converged": false,
+  "coords": {
+   "abs_sum": 4.0725,
+   "entries": 2,
+   "sum": 4.0725,
+   "text": 0
+  },
+  "energies_ry": {
+   "abs_sum": 0.796597,
+   "entries": 1,
+   "sum": -0.796597,
+   "text": 0
+  },
+  "energy_components": {
+   "abs_sum": 168.845619,
+   "entries": 12,
+   "sum": -3.18639,
+   "text": 687071012
+  },
+  "energy_rows": {
+   "abs_sum": 0.0,
+   "entries": 12,
+   "sum": 0.0,
+   "text": 482264661
+  },
+  "fatbands": {
+   "abs_sum": 4132.655859,
+   "entries": 6,
+   "sum": 3453.767995,
+   "text": 2194734126
+  },
+  "fermi_of_one_spin": false,
+  "final_energy_ev": -10.83826032,
+  "final_energy_ry": -0.7965974406468292,
+  "forces_ev_a": {
+   "abs_sum": 0.0,
+   "entries": 2,
+   "sum": 0.0,
+   "text": 0
+  },
+  "gradients": {
+   "abs_sum": 1.0,
+   "entries": 2,
+   "sum": 1.0,
+   "text": 3588213814
+  },
+  "incar": {
+   "abs_sum": 1336.0,
+   "entries": 10,
+   "sum": 1326.0,
+   "text": 2240209549
+  },
+  "isolated_molecule": false,
+  "kpoint_list": {
+   "abs_sum": 57.447222,
+   "entries": 72,
+   "sum": 19.499158,
+   "text": 549761181
+  },
+  "kpoints_fractional": {
+   "abs_sum": 44.666667,
+   "entries": 72,
+   "sum": 23.333333,
+   "text": 0
+  },
+  "kpoints_mode": "Gamma",
+  "lattice": {
+   "abs_sum": 16.29,
+   "entries": 3,
+   "sum": 16.29,
+   "text": 0
+  },
+  "non_self_consistent": true,
+  "noncollinear": false,
+  "nscf_fermi_energy_ev": 5.86461687,
+  "oszicar_read": true,
+  "outcar_read": true,
+  "parameters": {
+   "abs_sum": 6256.053102,
+   "entries": 270,
+   "sum": 4811.754902,
+   "text": 2512746453
+  },
+  "pdos": {
+   "abs_sum": 8526.9243,
+   "entries": 6,
+   "sum": 5989.9837,
+   "text": 3467436163
+  },
+  "program": "VASP",
+  "scan_steps": {
+   "abs_sum": 65.583148,
+   "entries": 1,
+   "sum": 63.193356,
+   "text": 2294197536
+  },
+  "scf_traces": {
+   "abs_sum": 101.538482,
+   "entries": 1,
+   "sum": -28.236947,
+   "text": 588437185
+  },
+  "settings": {
+   "abs_sum": 0.0,
+   "entries": 13,
+   "sum": 0.0,
+   "text": 3096553460
+  },
+  "single_diagonalization": false,
+  "species": {
+   "abs_sum": 0.0,
+   "entries": 1,
+   "sum": 0.0,
+   "text": 1473292338
+  },
+  "stopped_by_stopcar": false,
+  "structures": {
+   "abs_sum": 42.225,
+   "entries": 2,
+   "sum": 42.225,
+   "text": 369426257
+  },
+  "termination_status": "Terminated normally",
+  "total_force_ev_a": 0.0,
+  "version": "6.5.1"
+ },
+ "si_elastic": {
+  "alat_bohr": 7.307322082045973,
+  "atom_types": {
+   "abs_sum": 2.0,
+   "entries": 2,
+   "sum": 2.0,
+   "text": 0
+  },
+  "atoms": {
+   "abs_sum": 0.0,
+   "entries": 2,
+   "sum": 0.0,
+   "text": 1473292338
+  },
+  "calculation": "phonon",
+  "converged": false,
+  "coords": {
+   "abs_sum": 4.101433,
+   "entries": 2,
+   "sum": 4.101433,
+   "text": 0
+  },
+  "elastic": {
+   "abs_sum": 2198.40741,
+   "entries": 3,
+   "sum": 2052.64305,
+   "text": 1213145545
+  },
+  "energies_ry": {
+   "abs_sum": 11.954214,
+   "entries": 15,
+   "sum": -11.954214,
+   "text": 0
+  },
+  "energy_components": {
+   "abs_sum": 156.627633,
+   "entries": 12,
+   "sum": -3.1887,
+   "text": 687071012
+  },
+  "energy_rows": {
+   "abs_sum": 0.0,
+   "entries": 12,
+   "sum": 0.0,
+   "text": 3553510549
+  },
+  "fermi_of_one_spin": false,
+  "final_energy_ev": -10.84612011,
+  "final_energy_ry": -0.7971751245567154,
+  "forces_ev_a": {
+   "abs_sum": 0.0,
+   "entries": 2,
+   "sum": 0.0,
+   "text": 0
+  },
+  "gradients": {
+   "abs_sum": 1.0,
+   "entries": 2,
+   "sum": 1.0,
+   "text": 3588213814
+  },
+  "incar": {
+   "abs_sum": 462.065,
+   "entries": 14,
+   "sum": 462.065,
+   "text": 4056963844
+  },
+  "isolated_molecule": false,
+  "kpoint_list": {
+   "abs_sum": 23.85965,
+   "entries": 29,
+   "sum": 10.601398,
+   "text": 3562369998
+  },
+  "kpoints_fractional": {
+   "abs_sum": 17.5,
+   "entries": 29,
+   "sum": 10.75,
+   "text": 0
+  },
+  "kpoints_mode": "Gamma",
+  "lattice": {
+   "abs_sum": 16.405733,
+   "entries": 3,
+   "sum": 16.405733,
+   "text": 0
+  },
+  "modes": {
+   "abs_sum": 1840.987696,
+   "entries": 7,
+   "sum": 1838.710393,
+   "text": 3498650868
+  },
+  "non_self_consistent": false,
+  "noncollinear": false,
+  "oszicar_read": true,
+  "outcar_read": true,
+  "parameters": {
+   "abs_sum": 6000.675749,
+   "entries": 270,
+   "sum": 4568.377549,
+   "text": 908766966
+  },
+  "pressure_kbar": 0.04382149999999999,
+  "program": "VASP",
+  "scan_steps": {
+   "abs_sum": 1745.190463,
+   "entries": 15,
+   "sum": 1196.143517,
+   "text": 3348360277
+  },
+  "scf_traces": {
+   "abs_sum": 2560.023479,
+   "entries": 15,
+   "sum": -780.781962,
+   "text": 252267516
+  },
+  "settings": {
+   "abs_sum": 0.0,
+   "entries": 13,
+   "sum": 0.0,
+   "text": 1160305276
+  },
+  "single_diagonalization": false,
+  "species": {
+   "abs_sum": 0.0,
+   "entries": 1,
+   "sum": 0.0,
+   "text": 1473292338
+  },
+  "stopped_by_stopcar": false,
+  "stress_kbar": {
+   "abs_sum": 0.131464,
+   "entries": 3,
+   "sum": 0.131464,
+   "text": 0
+  },
+  "structures": {
+   "abs_sum": 340.407201,
+   "entries": 16,
+   "sum": 340.114657,
+   "text": 1920469762
+  },
+  "termination_status": "Terminated normally",
+  "total_force_ev_a": 0.0,
+  "version": "6.5.1"
+ },
+ "si_elf": {
+  "alat_bohr": 7.255773194183835,
+  "atom_types": {
+   "abs_sum": 2.0,
+   "entries": 2,
+   "sum": 2.0,
+   "text": 0
+  },
+  "atoms": {
+   "abs_sum": 0.0,
+   "entries": 2,
+   "sum": 0.0,
+   "text": 1473292338
+  },
+  "band_gap": {
+   "abs_sum": 69.3244,
+   "entries": 9,
+   "sum": 69.3244,
+   "text": 388196370
+  },
+  "bands": {
+   "abs_sum": 871.166706,
+   "entries": 2,
+   "sum": 718.737643,
+   "text": 3603880566
+  },
+  "calculation": "scf",
+  "converged": false,
+  "coords": {
+   "abs_sum": 4.0725,
+   "entries": 2,
+   "sum": 4.0725,
+   "text": 0
+  },
+  "energies_ry": {
+   "abs_sum": 0.794843,
+   "entries": 1,
+   "sum": -0.794843,
+   "text": 0
+  },
+  "energy_components": {
+   "abs_sum": 168.83403,
+   "entries": 12,
+   "sum": -3.179373,
+   "text": 687071012
+  },
+  "energy_rows": {
+   "abs_sum": 0.0,
+   "entries": 12,
+   "sum": 0.0,
+   "text": 1396525524
+  },
+  "fermi_energy_ev": 6.0587432,
+  "fermi_of_one_spin": false,
+  "final_energy_ev": -10.81439303,
+  "final_energy_ry": -0.7948432271874891,
+  "forces_ev_a": {
+   "abs_sum": 0.0,
+   "entries": 2,
+   "sum": 0.0,
+   "text": 0
+  },
+  "gradients": {
+   "abs_sum": 1.0,
+   "entries": 2,
+   "sum": 1.0,
+   "text": 3588213814
+  },
+  "incar": {
+   "abs_sum": 300.050001,
+   "entries": 9,
+   "sum": 300.050001,
+   "text": 3624216710
+  },
+  "isolated_molecule": false,
+  "kpoint_list": {
+   "abs_sum": 14.078006,
+   "entries": 16,
+   "sum": 7.478343,
+   "text": 4187283252
+  },
+  "kpoints_fractional": {
+   "abs_sum": 9.333333,
+   "entries": 16,
+   "sum": 6.333333,
+   "text": 0
+  },
+  "kpoints_mode": "Gamma",
+  "lattice": {
+   "abs_sum": 16.29,
+   "entries": 3,
+   "sum": 16.29,
+   "text": 0
+  },
+  "non_self_consistent": false,
+  "noncollinear": false,
+  "oszicar_read": true,
+  "outcar_read": true,
+  "parameters": {
+   "abs_sum": 5534.90201,
+   "entries": 270,
+   "sum": 4100.60381,
+   "text": 4006882061
+  },
+  "pressure_kbar": 19.475707,
+  "program": "VASP",
+  "scan_steps": {
+   "abs_sum": 143.483345,
+   "entries": 1,
+   "sum": 141.098815,
+   "text": 917139427
+  },
+  "scf_traces": {
+   "abs_sum": 202.62222,
+   "entries": 1,
+   "sum": -36.554593,
+   "text": 1930092806
+  },
+  "settings": {
+   "abs_sum": 0.0,
+   "entries": 13,
+   "sum": 0.0,
+   "text": 3320491986
+  },
+  "single_diagonalization": false,
+  "species": {
+   "abs_sum": 0.0,
+   "entries": 1,
+   "sum": 0.0,
+   "text": 1473292338
+  },
+  "stopped_by_stopcar": false,
+  "stress_kbar": {
+   "abs_sum": 58.427121,
+   "entries": 3,
+   "sum": 58.427121,
+   "text": 0
+  },
+  "structures": {
+   "abs_sum": 42.225,
+   "entries": 2,
+   "sum": 42.225,
+   "text": 369426257
+  },
+  "termination_status": "Terminated normally",
+  "total_force_ev_a": 0.0,
+  "version": "6.5.1",
+  "volume CHGCAR": {
+   "abs_sum": 144.994889,
+   "entries": 5,
+   "sum": 144.619738,
+   "text": 3418246639
+  },
+  "volume ELFCAR": {
+   "abs_sum": 89.430711,
+   "entries": 5,
+   "sum": 89.430711,
+   "text": 3089815437
+  }
+ },
+ "si_error": {
+  "converged": false,
+  "error": {
+   "abs_sum": 0.0,
+   "entries": 3,
+   "sum": 0.0,
+   "text": 2499105878
+  },
+  "fermi_of_one_spin": false,
+  "incar": {
+   "abs_sum": 302.05,
+   "entries": 8,
+   "sum": 302.05,
+   "text": 580210647
+  },
+  "isolated_molecule": false,
+  "kpoint_list": {
+   "abs_sum": 12.333333,
+   "entries": 16,
+   "sum": 9.333333,
+   "text": 4187283252
+  },
+  "kpoints_fractional": {
+   "abs_sum": 9.333333,
+   "entries": 16,
+   "sum": 6.333333,
+   "text": 0
+  },
+  "kpoints_mode": "Gamma",
+  "non_self_consistent": false,
+  "noncollinear": false,
+  "oszicar_read": false,
+  "outcar_read": true,
+  "program": "VASP",
+  "settings": {
+   "abs_sum": 0.0,
+   "entries": 1,
+   "sum": 0.0,
+   "text": 4081052446
+  },
+  "single_diagonalization": false,
+  "stopped_by_stopcar": false,
+  "termination_status": "Error termination (The number of bands is not sufficient to hold all electrons. I am sorry, but this calculation does not make sense. If you want to calculate only selected states, you need to set either EFERMI or EREF. EREF specifies around which energy states are supposed to be calculated. I found NBANDS = 2, NELECT = 8.)",
+  "version": "6.5.1"
+ },
+ "si_fatbands_jump": {
+  "alat_bohr": 7.255773194183835,
+  "atom_types": {
+   "abs_sum": 2.0,
+   "entries": 2,
+   "sum": 2.0,
+   "text": 0
+  },
+  "atoms": {
+   "abs_sum": 0.0,
+   "entries": 2,
+   "sum": 0.0,
+   "text": 1473292338
+  },
+  "band_gap": {
+   "abs_sum": 116.8784,
+   "entries": 9,
+   "sum": 116.8784,
+   "text": 1184912284
+  },
+  "bands": {
+   "abs_sum": 4818.35767,
+   "entries": 2,
+   "sum": 4436.57547,
+   "text": 3603880566
+  },
+  "calculation": "bands",
+  "converged": false,
+  "coords": {
+   "abs_sum": 4.0725,
+   "entries": 2,
+   "sum": 4.0725,
+   "text": 0
+  },
+  "energies_ry": {
+   "abs_sum": 0.501507,
+   "entries": 1,
+   "sum": -0.501507,
+   "text": 0
+  },
+  "energy_components": {
+   "abs_sum": 186.562138,
+   "entries": 12,
+   "sum": -2.006027,
+   "text": 687071012
+  },
+  "energy_rows": {
+   "abs_sum": 0.0,
+   "entries": 12,
+   "sum": 0.0,
+   "text": 4128831928
+  },
+  "fatbands": {
+   "abs_sum": 4998.85461,
+   "entries": 6,
+   "sum": 4617.07241,
+   "text": 3885000371
+  },
+  "fermi_of_one_spin": false,
+  "final_energy_ev": -6.823346349999999,
+  "final_energy_ry": -0.5015067066646064,
+  "forces_ev_a": {
+   "abs_sum": 0.0,
+   "entries": 2,
+   "sum": 0.0,
+   "text": 0
+  },
+  "gradients": {
+   "abs_sum": 1.0,
+   "entries": 2,
+   "sum": 1.0,
+   "text": 3588213814
+  },
+  "incar": {
+   "abs_sum": 34.05,
+   "entries": 10,
+   "sum": 34.05,
+   "text": 2534129804
+  },
+  "isolated_molecule": false,
+  "kpoint_list": {
+   "abs_sum": 25.98097,
+   "entries": 40,
+   "sum": 25.98097,
+   "text": 4236190765
+  },
+  "kpoints_fractional": {
+   "abs_sum": 32.5,
+   "entries": 40,
+   "sum": 32.5,
+   "text": 0
+  },
+  "kpoints_mode": "listgenerated",
+  "lattice": {
+   "abs_sum": 16.29,
+   "entries": 3,
+   "sum": 16.29,
+   "text": 0
+  },
+  "non_self_consistent": true,
+  "noncollinear": false,
+  "nscf_fermi_energy_ev": 6.10453412,
+  "oszicar_read": true,
+  "outcar_read": true,
+  "parameters": {
+   "abs_sum": 5445.592,
+   "entries": 270,
+   "sum": 4011.2938,
+   "text": 968908507
+  },
+  "pdos": {
+   "abs_sum": 3201.199,
+   "entries": 6,
+   "sum": 2629.5454,
+   "text": 3467436163
+  },
+  "program": "VASP",
+  "scan_steps": {
+   "abs_sum": 65.140512,
+   "entries": 1,
+   "sum": 63.635992,
+   "text": 2294197536
+  },
+  "scf_traces": {
+   "abs_sum": 78.232879,
+   "entries": 1,
+   "sum": -2.992058,
+   "text": 588437185
+  },
+  "settings": {
+   "abs_sum": 0.0,
+   "entries": 13,
+   "sum": 0.0,
+   "text": 772336432
+  },
+  "single_diagonalization": false,
+  "species": {
+   "abs_sum": 0.0,
+   "entries": 1,
+   "sum": 0.0,
+   "text": 1473292338
+  },
+  "stopped_by_stopcar": false,
+  "structures": {
+   "abs_sum": 42.225,
+   "entries": 2,
+   "sum": 42.225,
+   "text": 369426257
+  },
+  "termination_status": "Terminated normally",
+  "total_force_ev_a": 0.0,
+  "version": "6.5.1"
+ },
+ "si_g0w0": {
+  "alat_bohr": 7.255773194183835,
+  "atom_types": {
+   "abs_sum": 2.0,
+   "entries": 2,
+   "sum": 2.0,
+   "text": 0
+  },
+  "atoms": {
+   "abs_sum": 0.0,
+   "entries": 2,
+   "sum": 0.0,
+   "text": 1473292338
+  },
+  "band_gap": {
+   "abs_sum": 59.2938,
+   "entries": 9,
+   "sum": 59.2938,
+   "text": 388196370
+  },
+  "bands": {
+   "abs_sum": 12538.405301,
+   "entries": 2,
+   "sum": 12453.389074,
+   "text": 3603880566
+  },
+  "calculation": "gw",
+  "converged": false,
+  "coords": {
+   "abs_sum": 4.0725,
+   "entries": 2,
+   "sum": 4.0725,
+   "text": 0
+  },
+  "fermi_energy_ev": 5.82685026,
+  "fermi_of_one_spin": false,
+  "incar": {
+   "abs_sum": 450.05,
+   "entries": 13,
+   "sum": 450.05,
+   "text": 408377022
+  },
+  "isolated_molecule": false,
+  "kpoint_list": {
+   "abs_sum": 8.303301,
+   "entries": 8,
+   "sum": 5.474874,
+   "text": 2629356905
+  },
+  "kpoints_fractional": {
+   "abs_sum": 4.5,
+   "entries": 8,
+   "sum": 3.5,
+   "text": 0
+  },
+  "kpoints_mode": "Gamma",
+  "lattice": {
+   "abs_sum": 16.29,
+   "entries": 3,
+   "sum": 16.29,
+   "text": 0
+  },
+  "non_self_consistent": false,
+  "noncollinear": false,
+  "optics": {
+   "abs_sum": 16818.530457,
+   "entries": 4,
+   "sum": 13178.537257,
+   "text": 96030672
+  },
+  "oszicar_read": false,
+  "outcar_read": true,
+  "parameters": {
+   "abs_sum": 5742.703101,
+   "entries": 270,
+   "sum": 4322.804901,
+   "text": 399337782
+  },
+  "program": "VASP",
+  "settings": {
+   "abs_sum": 0.0,
+   "entries": 13,
+   "sum": 0.0,
+   "text": 810972560
+  },
+  "single_diagonalization": false,
+  "species": {
+   "abs_sum": 0.0,
+   "entries": 1,
+   "sum": 0.0,
+   "text": 1473292338
+  },
+  "stopped_by_stopcar": false,
+  "structures": {
+   "abs_sum": 21.1125,
+   "entries": 1,
+   "sum": 21.1125,
+   "text": 3272613425
+  },
+  "termination_status": "Terminated normally",
+  "version": "6.5.1"
+ },
+ "si_g0w0_empty_bands": {
+  "alat_bohr": 7.255773194183835,
+  "atom_types": {
+   "abs_sum": 2.0,
+   "entries": 2,
+   "sum": 2.0,
+   "text": 0
+  },
+  "atoms": {
+   "abs_sum": 0.0,
+   "entries": 2,
+   "sum": 0.0,
+   "text": 1473292338
+  },
+  "band_gap": {
+   "abs_sum": 57.4354,
+   "entries": 9,
+   "sum": 57.4354,
+   "text": 388196370
+  },
+  "bands": {
+   "abs_sum": 12531.312001,
+   "entries": 2,
+   "sum": 12455.191174,
+   "text": 3603880566
+  },
+  "calculation": "nscf",
+  "converged": false,
+  "coords": {
+   "abs_sum": 4.0725,
+   "entries": 2,
+   "sum": 4.0725,
+   "text": 0
+  },
+  "energies_ry": {
+   "abs_sum": 0.781741,
+   "entries": 1,
+   "sum": -0.781741,
+   "text": 0
+  },
+  "energy_components": {
+   "abs_sum": 186.32571,
+   "entries": 12,
+   "sum": -3.126964,
+   "text": 687071012
+  },
+  "energy_rows": {
+   "abs_sum": 0.0,
+   "entries": 12,
+   "sum": 0.0,
+   "text": 30350622
+  },
+  "fermi_energy_ev": 6.13786126,
+  "fermi_of_one_spin": false,
+  "final_energy_ev": -10.63612658,
+  "final_energy_ry": -0.7817408847791648,
+  "forces_ev_a": {
+   "abs_sum": 0.0,
+   "entries": 2,
+   "sum": 0.0,
+   "text": 0
+  },
+  "gradients": {
+   "abs_sum": 1.0,
+   "entries": 2,
+   "sum": 1.0,
+   "text": 3588213814
+  },
+  "incar": {
+   "abs_sum": 300.15,
+   "entries": 14,
+   "sum": 300.15,
+   "text": 804209544
+  },
+  "isolated_molecule": false,
+  "kpoint_list": {
+   "abs_sum": 8.303301,
+   "entries": 8,
+   "sum": 5.474874,
+   "text": 2629356905
+  },
+  "kpoints_fractional": {
+   "abs_sum": 4.5,
+   "entries": 8,
+   "sum": 3.5,
+   "text": 0
+  },
+  "kpoints_mode": "Gamma",
+  "lattice": {
+   "abs_sum": 16.29,
+   "entries": 3,
+   "sum": 16.29,
+   "text": 0
+  },
+  "non_self_consistent": false,
+  "noncollinear": false,
+  "optics": {
+   "abs_sum": 268324.579734,
+   "entries": 2,
+   "sum": 255917.498934,
+   "text": 3452865790
+  },
+  "oszicar_read": true,
+  "outcar_read": true,
+  "parameters": {
+   "abs_sum": 5457.901999,
+   "entries": 270,
+   "sum": 4033.603799,
+   "text": 1373407708
+  },
+  "pressure_kbar": 24.36839249,
+  "program": "VASP",
+  "scan_steps": {
+   "abs_sum": 163.034433,
+   "entries": 1,
+   "sum": 160.68921,
+   "text": 917139427
+  },
+  "scf_traces": {
+   "abs_sum": 23.272253,
+   "entries": 1,
+   "sum": -19.272253,
+   "text": 3865894689
+  },
+  "settings": {
+   "abs_sum": 0.0,
+   "entries": 13,
+   "sum": 0.0,
+   "text": 3478066965
+  },
+  "single_diagonalization": true,
+  "species": {
+   "abs_sum": 0.0,
+   "entries": 1,
+   "sum": 0.0,
+   "text": 1473292338
+  },
+  "stopped_by_stopcar": false,
+  "stress_kbar": {
+   "abs_sum": 73.105177,
+   "entries": 3,
+   "sum": 73.105177,
+   "text": 0
+  },
+  "structures": {
+   "abs_sum": 42.225,
+   "entries": 2,
+   "sum": 42.225,
+   "text": 369426257
+  },
+  "termination_status": "Terminated normally",
+  "total_force_ev_a": 0.0,
+  "version": "6.5.1"
+ },
+ "si_g0w0_scf": {
+  "alat_bohr": 7.255773194183835,
+  "atom_types": {
+   "abs_sum": 2.0,
+   "entries": 2,
+   "sum": 2.0,
+   "text": 0
+  },
+  "atoms": {
+   "abs_sum": 0.0,
+   "entries": 2,
+   "sum": 0.0,
+   "text": 1473292338
+  },
+  "band_gap": {
+   "abs_sum": 57.4354,
+   "entries": 9,
+   "sum": 57.4354,
+   "text": 388196370
+  },
+  "bands": {
+   "abs_sum": 437.853501,
+   "entries": 2,
+   "sum": 361.732474,
+   "text": 3603880566
+  },
+  "calculation": "scf",
+  "converged": false,
+  "coords": {
+   "abs_sum": 4.0725,
+   "entries": 2,
+   "sum": 4.0725,
+   "text": 0
+  },
+  "energies_ry": {
+   "abs_sum": 0.781741,
+   "entries": 1,
+   "sum": -0.781741,
+   "text": 0
+  },
+  "energy_components": {
+   "abs_sum": 186.327181,
+   "entries": 12,
+   "sum": -3.126964,
+   "text": 687071012
+  },
+  "energy_rows": {
+   "abs_sum": 0.0,
+   "entries": 12,
+   "sum": 0.0,
+   "text": 147018219
+  },
+  "fermi_energy_ev": 6.17104355,
+  "fermi_of_one_spin": false,
+  "final_energy_ev": -10.63612657,
+  "final_energy_ry": -0.7817408840441783,
+  "forces_ev_a": {
+   "abs_sum": 0.0,
+   "entries": 2,
+   "sum": 0.0,
+   "text": 0
+  },
+  "gradients": {
+   "abs_sum": 1.0,
+   "entries": 2,
+   "sum": 1.0,
+   "text": 3588213814
+  },
+  "incar": {
+   "abs_sum": 250.05,
+   "entries": 8,
+   "sum": 250.05,
+   "text": 4049040763
+  },
+  "isolated_molecule": false,
+  "kpoint_list": {
+   "abs_sum": 8.303301,
+   "entries": 8,
+   "sum": 5.474874,
+   "text": 2629356905
+  },
+  "kpoints_fractional": {
+   "abs_sum": 4.5,
+   "entries": 8,
+   "sum": 3.5,
+   "text": 0
+  },
+  "kpoints_mode": "Gamma",
+  "lattice": {
+   "abs_sum": 16.29,
+   "entries": 3,
+   "sum": 16.29,
+   "text": 0
+  },
+  "non_self_consistent": false,
+  "noncollinear": false,
+  "oszicar_read": true,
+  "outcar_read": true,
+  "parameters": {
+   "abs_sum": 5430.901999,
+   "entries": 270,
+   "sum": 3996.603799,
+   "text": 2235113492
+  },
+  "pressure_kbar": 24.368623440000004,
+  "program": "VASP",
+  "scan_steps": {
+   "abs_sum": 163.035357,
+   "entries": 1,
+   "sum": 160.690134,
+   "text": 917139427
+  },
+  "scf_traces": {
+   "abs_sum": 267.981149,
+   "entries": 1,
+   "sum": -31.35527,
+   "text": 3911109105
+  },
+  "settings": {
+   "abs_sum": 0.0,
+   "entries": 13,
+   "sum": 0.0,
+   "text": 2711878597
+  },
+  "single_diagonalization": false,
+  "species": {
+   "abs_sum": 0.0,
+   "entries": 1,
+   "sum": 0.0,
+   "text": 1473292338
+  },
+  "stopped_by_stopcar": false,
+  "stress_kbar": {
+   "abs_sum": 73.10587,
+   "entries": 3,
+   "sum": 73.10587,
+   "text": 0
+  },
+  "structures": {
+   "abs_sum": 42.225,
+   "entries": 2,
+   "sum": 42.225,
+   "text": 369426257
+  },
+  "termination_status": "Terminated normally",
+  "total_force_ev_a": 0.0,
+  "version": "6.5.1"
+ },
+ "si_hse_bands": {
+  "alat_bohr": 7.255773194183835,
+  "atom_types": {
+   "abs_sum": 2.0,
+   "entries": 2,
+   "sum": 2.0,
+   "text": 0
+  },
+  "atoms": {
+   "abs_sum": 0.0,
+   "entries": 2,
+   "sum": 0.0,
+   "text": 1473292338
+  },
+  "band_gap": {
+   "abs_sum": 91.4378,
+   "entries": 9,
+   "sum": 91.4378,
+   "text": 388196370
+  },
+  "band_path_indices": {
+   "abs_sum": 248.0,
+   "entries": 16,
+   "sum": 248.0,
+   "text": 0
+  },
+  "bands": {
+   "abs_sum": 3013.439169,
+   "entries": 2,
+   "sum": 2678.023742,
+   "text": 3603880566
+  },
+  "calculation": "scf",
+  "converged": false,
+  "coords": {
+   "abs_sum": 4.0725,
+   "entries": 2,
+   "sum": 4.0725,
+   "text": 0
+  },
+  "energies_ry": {
+   "abs_sum": 0.912407,
+   "entries": 1,
+   "sum": -0.912407,
+   "text": 0
+  },
+  "energy_components": {
+   "abs_sum": 290.28499,
+   "entries": 12,
+   "sum": -4.4832,
+   "text": 687071012
+  },
+  "energy_rows": {
+   "abs_sum": 0.0,
+   "entries": 12,
+   "sum": 0.0,
+   "text": 1763539567
+  },
+  "fermi_energy_ev": 5.69316424,
+  "fermi_of_one_spin": false,
+  "final_energy_ev": -12.41392617,
+  "final_energy_ry": -0.9124067445725178,
+  "forces_ev_a": {
+   "abs_sum": 0.0,
+   "entries": 2,
+   "sum": 0.0,
+   "text": 0
+  },
+  "gradients": {
+   "abs_sum": 1.0,
+   "entries": 2,
+   "sum": 1.0,
+   "text": 3588213814
+  },
+  "incar": {
+   "abs_sum": 312.650001,
+   "entries": 13,
+   "sum": 312.650001,
+   "text": 2886590569
+  },
+  "isolated_molecule": false,
+  "kpoint_list": {
+   "abs_sum": 15.374369,
+   "entries": 24,
+   "sum": 12.545942,
+   "text": 3329887341
+  },
+  "kpoints_fractional": {
+   "abs_sum": 14.5,
+   "entries": 24,
+   "sum": 13.5,
+   "text": 0
+  },
+  "lattice": {
+   "abs_sum": 16.29,
+   "entries": 3,
+   "sum": 16.29,
+   "text": 0
+  },
+  "non_self_consistent": false,
+  "noncollinear": false,
+  "oszicar_read": true,
+  "outcar_read": true,
+  "parameters": {
+   "abs_sum": 5555.80201,
+   "entries": 270,
+   "sum": 4119.50381,
+   "text": 3870341558
+  },
+  "program": "VASP",
+  "scan_steps": {
+   "abs_sum": 65.756862,
+   "entries": 1,
+   "sum": 63.019642,
+   "text": 2294197536
+  },
+  "scf_traces": {
+   "abs_sum": 1713.609261,
+   "entries": 1,
+   "sum": -792.223453,
+   "text": 3715881106
+  },
+  "settings": {
+   "abs_sum": 0.0,
+   "entries": 13,
+   "sum": 0.0,
+   "text": 188604649
+  },
+  "single_diagonalization": false,
+  "species": {
+   "abs_sum": 0.0,
+   "entries": 1,
+   "sum": 0.0,
+   "text": 1473292338
+  },
+  "stopped_by_stopcar": false,
+  "structures": {
+   "abs_sum": 42.225,
+   "entries": 2,
+   "sum": 42.225,
+   "text": 369426257
+  },
+  "termination_status": "Terminated normally",
+  "total_force_ev_a": 0.0,
+  "version": "6.5.1"
+ },
+ "si_hse_scf": {
+  "alat_bohr": 7.255773194183835,
+  "atom_types": {
+   "abs_sum": 2.0,
+   "entries": 2,
+   "sum": 2.0,
+   "text": 0
+  },
+  "atoms": {
+   "abs_sum": 0.0,
+   "entries": 2,
+   "sum": 0.0,
+   "text": 1473292338
+  },
+  "band_gap": {
+   "abs_sum": 60.0242,
+   "entries": 9,
+   "sum": 60.0242,
+   "text": 388196370
+  },
+  "bands": {
+   "abs_sum": 460.280301,
+   "entries": 2,
+   "sum": 350.543274,
+   "text": 3603880566
+  },
+  "calculation": "scf",
+  "converged": false,
+  "coords": {
+   "abs_sum": 4.0725,
+   "entries": 2,
+   "sum": 4.0725,
+   "text": 0
+  },
+  "energies_ry": {
+   "abs_sum": 0.912407,
+   "entries": 1,
+   "sum": -0.912407,
+   "text": 0
+  },
+  "energy_components": {
+   "abs_sum": 290.292123,
+   "entries": 12,
+   "sum": -4.483212,
+   "text": 687071012
+  },
+  "energy_rows": {
+   "abs_sum": 0.0,
+   "entries": 12,
+   "sum": 0.0,
+   "text": 2021520781
+  },
+  "fermi_energy_ev": 5.73306566,
+  "fermi_of_one_spin": false,
+  "final_energy_ev": -12.41392587,
+  "final_energy_ry": -0.9124067225229245,
+  "forces_ev_a": {
+   "abs_sum": 0.0,
+   "entries": 2,
+   "sum": 0.0,
+   "text": 0
+  },
+  "gradients": {
+   "abs_sum": 1.0,
+   "entries": 2,
+   "sum": 1.0,
+   "text": 3588213814
+  },
+  "incar": {
+   "abs_sum": 300.650001,
+   "entries": 12,
+   "sum": 300.650001,
+   "text": 1525787219
+  },
+  "isolated_molecule": false,
+  "kpoint_list": {
+   "abs_sum": 8.303301,
+   "entries": 8,
+   "sum": 5.474874,
+   "text": 2629356905
+  },
+  "kpoints_fractional": {
+   "abs_sum": 4.5,
+   "entries": 8,
+   "sum": 3.5,
+   "text": 0
+  },
+  "kpoints_mode": "Gamma",
+  "lattice": {
+   "abs_sum": 16.29,
+   "entries": 3,
+   "sum": 16.29,
+   "text": 0
+  },
+  "non_self_consistent": false,
+  "noncollinear": false,
+  "oszicar_read": true,
+  "outcar_read": true,
+  "parameters": {
+   "abs_sum": 5551.80201,
+   "entries": 270,
+   "sum": 4115.50381,
+   "text": 959217694
+  },
+  "program": "VASP",
+  "scan_steps": {
+   "abs_sum": 65.756862,
+   "entries": 1,
+   "sum": 63.019642,
+   "text": 2294197536
+  },
+  "scf_traces": {
+   "abs_sum": 1711.866328,
+   "entries": 1,
+   "sum": -776.904625,
+   "text": 3715881106
+  },
+  "settings": {
+   "abs_sum": 0.0,
+   "entries": 13,
+   "sum": 0.0,
+   "text": 641844914
+  },
+  "single_diagonalization": false,
+  "species": {
+   "abs_sum": 0.0,
+   "entries": 1,
+   "sum": 0.0,
+   "text": 1473292338
+  },
+  "stopped_by_stopcar": false,
+  "structures": {
+   "abs_sum": 42.225,
+   "entries": 2,
+   "sum": 42.225,
+   "text": 369426257
+  },
+  "termination_status": "Terminated normally",
+  "total_force_ev_a": 0.0,
+  "version": "6.5.1"
+ },
+ "si_kpoints_opt": {
+  "alat_bohr": 7.255773194183835,
+  "atom_types": {
+   "abs_sum": 2.0,
+   "entries": 2,
+   "sum": 2.0,
+   "text": 0
+  },
+  "atoms": {
+   "abs_sum": 0.0,
+   "entries": 2,
+   "sum": 0.0,
+   "text": 1473292338
+  },
+  "band_gap": {
+   "abs_sum": 69.3868,
+   "entries": 9,
+   "sum": 69.3868,
+   "text": 388196370
+  },
+  "bands": {
+   "abs_sum": 872.194106,
+   "entries": 2,
+   "sum": 719.784843,
+   "text": 3603880566
+  },
+  "bands_kpoints_opt": {
+   "abs_sum": 2256.793541,
+   "entries": 5,
+   "sum": 1875.011341,
+   "text": 4209102348
+  },
+  "calculation": "scf",
+  "converged": false,
+  "coords": {
+   "abs_sum": 4.0725,
+   "entries": 2,
+   "sum": 4.0725,
+   "text": 0
+  },
+  "energies_ry": {
+   "abs_sum": 0.793638,
+   "entries": 1,
+   "sum": -0.793638,
+   "text": 0
+  },
+  "energy_components": {
+   "abs_sum": 187.139827,
+   "entries": 12,
+   "sum": -3.174551,
+   "text": 687071012
+  },
+  "energy_rows": {
+   "abs_sum": 0.0,
+   "entries": 12,
+   "sum": 0.0,
+   "text": 2994300319
+  },
+  "fermi_energy_ev": 6.06365117,
+  "fermi_of_one_spin": false,
+  "final_energy_ev": -10.7979914,
+  "final_energy_ry": -0.793637729617337,
+  "forces_ev_a": {
+   "abs_sum": 0.0,
+   "entries": 2,
+   "sum": 0.0,
+   "text": 0
+  },
+  "gradients": {
+   "abs_sum": 1.0,
+   "entries": 2,
+   "sum": 1.0,
+   "text": 3588213814
+  },
+  "incar": {
+   "abs_sum": 0.05,
+   "entries": 7,
+   "sum": 0.05,
+   "text": 456339934
+  },
+  "isolated_molecule": false,
+  "kpoint_list": {
+   "abs_sum": 14.078006,
+   "entries": 16,
+   "sum": 7.478343,
+   "text": 4187283252
+  },
+  "kpoints_fractional": {
+   "abs_sum": 9.333333,
+   "entries": 16,
+   "sum": 6.333333,
+   "text": 0
+  },
+  "kpoints_mode": "Gamma",
+  "lattice": {
+   "abs_sum": 16.29,
+   "entries": 3,
+   "sum": 16.29,
+   "text": 0
+  },
+  "non_self_consistent": false,
+  "noncollinear": false,
+  "oszicar_read": true,
+  "outcar_read": true,
+  "parameters": {
+   "abs_sum": 5421.592,
+   "entries": 270,
+   "sum": 3987.2938,
+   "text": 4076091931
+  },
+  "pressure_kbar": 18.67613995,
+  "program": "VASP",
+  "scan_steps": {
+   "abs_sum": 140.283268,
+   "entries": 1,
+   "sum": 137.902355,
+   "text": 917139427
+  },
+  "scf_traces": {
+   "abs_sum": 244.219611,
+   "entries": 1,
+   "sum": -38.928184,
+   "text": 2200444296
+  },
+  "settings": {
+   "abs_sum": 0.0,
+   "entries": 14,
+   "sum": 0.0,
+   "text": 1975580884
+  },
+  "single_diagonalization": false,
+  "species": {
+   "abs_sum": 0.0,
+   "entries": 1,
+   "sum": 0.0,
+   "text": 1473292338
+  },
+  "stopped_by_stopcar": false,
+  "stress_kbar": {
+   "abs_sum": 56.02842,
+   "entries": 3,
+   "sum": 56.02842,
+   "text": 0
+  },
+  "structures": {
+   "abs_sum": 42.225,
+   "entries": 2,
+   "sum": 42.225,
+   "text": 369426257
+  },
+  "termination_status": "Terminated normally",
+  "total_force_ev_a": 0.0,
+  "version": "6.5.1"
+ },
+ "si_md": {
+  "alat_bohr": 14.51154638836767,
+  "atom_types": {
+   "abs_sum": 16.0,
+   "entries": 16,
+   "sum": 16.0,
+   "text": 0
+  },
+  "atoms": {
+   "abs_sum": 0.0,
+   "entries": 16,
+   "sum": 0.0,
+   "text": 1539439586
+  },
+  "band_gap": {
+   "abs_sum": 152.5762,
+   "entries": 9,
+   "sum": 152.5762,
+   "text": 1618321235
+  },
+  "bands": {
+   "abs_sum": 197.6969,
+   "entries": 2,
+   "sum": 128.0107,
+   "text": 3603880566
+  },
+  "calculation": "md",
+  "converged": false,
+  "coords": {
+   "abs_sum": 238.92,
+   "entries": 16,
+   "sum": 238.92,
+   "text": 0
+  },
+  "energies_ry": {
+   "abs_sum": 145.839372,
+   "entries": 30,
+   "sum": -145.839372,
+   "text": 0
+  },
+  "energy_components": {
+   "abs_sum": 1336.510865,
+   "entries": 12,
+   "sum": -19.418205,
+   "text": 687071012
+  },
+  "energy_rows": {
+   "abs_sum": 0.0,
+   "entries": 12,
+   "sum": 0.0,
+   "text": 3089512102
+  },
+  "fermi_energy_ev": 6.20478564,
+  "fermi_of_one_spin": false,
+  "final_energy_ev": -66.04953601,
+  "final_energy_ry": -4.854551356769458,
+  "forces_ev_a": {
+   "abs_sum": 14.888018,
+   "entries": 16,
+   "sum": 0.000258,
+   "text": 0
+  },
+  "gradients": {
+   "abs_sum": 134.888018,
+   "entries": 16,
+   "sum": 119.999742,
+   "text": 1165772861
+  },
+  "incar": {
+   "abs_sum": 634.05001,
+   "entries": 15,
+   "sum": 634.05001,
+   "text": 1876614141
+  },
+  "isolated_molecule": false,
+  "kpoint_list": {
+   "abs_sum": 3.0,
+   "entries": 1,
+   "sum": 3.0,
+   "text": 1871068218
+  },
+  "kpoints_fractional": {
+   "abs_sum": 0.0,
+   "entries": 1,
+   "sum": 0.0,
+   "text": 0
+  },
+  "kpoints_mode": "Gamma",
+  "lattice": {
+   "abs_sum": 32.58,
+   "entries": 3,
+   "sum": 32.58,
+   "text": 0
+  },
+  "md_rows": {
+   "abs_sum": 14007.657977,
+   "entries": 30,
+   "sum": 6098.302096,
+   "text": 1267418891
+  },
+  "non_self_consistent": false,
+  "noncollinear": false,
+  "oszicar_read": true,
+  "outcar_read": true,
+  "parameters": {
+   "abs_sum": 6473.464624,
+   "entries": 270,
+   "sum": 5047.166424,
+   "text": 1738141900
+  },
+  "program": "VASP",
+  "scan_steps": {
+   "abs_sum": 33316.926565,
+   "entries": 30,
+   "sum": 31763.310079,
+   "text": 3248623692
+  },
+  "scf_traces": {
+   "abs_sum": 9905.575596,
+   "entries": 30,
+   "sum": -7256.718829,
+   "text": 219129279
+  },
+  "settings": {
+   "abs_sum": 0.0,
+   "entries": 13,
+   "sum": 0.0,
+   "text": 3876191948
+  },
+  "single_diagonalization": false,
+  "species": {
+   "abs_sum": 0.0,
+   "entries": 1,
+   "sum": 0.0,
+   "text": 1473292338
+  },
+  "stopped_by_stopcar": false,
+  "structures": {
+   "abs_sum": 8647.820001,
+   "entries": 31,
+   "sum": 8647.820001,
+   "text": 1013609855
+  },
+  "termination_status": "Terminated normally",
+  "total_force_ev_a": 2.695232747921242,
+  "version": "6.5.1"
+ },
+ "si_md_long": {
+  "alat_bohr": 10.261212856717933,
+  "atom_types": {
+   "abs_sum": 8.0,
+   "entries": 8,
+   "sum": 8.0,
+   "text": 0
+  },
+  "atoms": {
+   "abs_sum": 0.0,
+   "entries": 8,
+   "sum": 0.0,
+   "text": 4265733589
+  },
+  "band_gap": {
+   "abs_sum": 95.8754,
+   "entries": 9,
+   "sum": 95.8754,
+   "text": 1618321235
+  },
+  "bands": {
+   "abs_sum": 115.8207,
+   "entries": 2,
+   "sum": 77.7171,
+   "text": 3603880566
+  },
+  "calculation": "md",
+  "converged": false,
+  "coords": {
+   "abs_sum": 76.02,
+   "entries": 8,
+   "sum": 76.02,
+   "text": 0
+  },
+  "energies_ry": {
+   "abs_sum": 1669.054723,
+   "entries": 510,
+   "sum": -1669.054723,
+   "text": 0
+  },
+  "energy_components": {
+   "abs_sum": 683.249838,
+   "entries": 12,
+   "sum": -13.672842,
+   "text": 687071012
+  },
+  "energy_rows": {
+   "abs_sum": 0.0,
+   "entries": 12,
+   "sum": 0.0,
+   "text": 771025516
+  },
+  "fermi_energy_ev": 5.36104556,
+  "fermi_of_one_spin": false,
+  "final_energy_ev": -46.50712383,
+  "final_energy_ry": -3.418210554184508,
+  "forces_ev_a": {
+   "abs_sum": 11.516823,
+   "entries": 8,
+   "sum": 0.000978,
+   "text": 0
+  },
+  "gradients": {
+   "abs_sum": 39.516823,
+   "entries": 8,
+   "sum": 27.999022,
+   "text": 2216285983
+  },
+  "incar": {
+   "abs_sum": 1364.05001,
+   "entries": 15,
+   "sum": 1364.05001,
+   "text": 946126805
+  },
+  "isolated_molecule": false,
+  "kpoint_list": {
+   "abs_sum": 3.0,
+   "entries": 1,
+   "sum": 3.0,
+   "text": 1871068218
+  },
+  "kpoints_fractional": {
+   "abs_sum": 0.0,
+   "entries": 1,
+   "sum": 0.0,
+   "text": 0
+  },
+  "kpoints_mode": "Gamma",
+  "lattice": {
+   "abs_sum": 16.29,
+   "entries": 3,
+   "sum": 16.29,
+   "text": 0
+  },
+  "md_rows": {
+   "abs_sum": 476605.701126,
+   "entries": 510,
+   "sum": 398027.443214,
+   "text": 3975906113
+  },
+  "non_self_consistent": false,
+  "noncollinear": false,
+  "oszicar_read": true,
+  "outcar_read": true,
+  "parameters": {
+   "abs_sum": 7765.51811,
+   "entries": 270,
+   "sum": 6339.21991,
+   "text": 1275010891
+  },
+  "program": "VASP",
+  "scan_steps": {
+   "abs_sum": 856757.917235,
+   "entries": 510,
+   "sum": 837430.703079,
+   "text": 201471519
+  },
+  "scf_traces": {
+   "abs_sum": 216752.696362,
+   "entries": 510,
+   "sum": 49596.054639,
+   "text": 3387083938
+  },
+  "settings": {
+   "abs_sum": 0.0,
+   "entries": 13,
+   "sum": 0.0,
+   "text": 1456692098
+  },
+  "single_diagonalization": false,
+  "species": {
+   "abs_sum": 0.0,
+   "entries": 1,
+   "sum": 0.0,
+   "text": 1473292338
+  },
+  "stopped_by_stopcar": false,
+  "structures": {
+   "abs_sum": 51083.690001,
+   "entries": 511,
+   "sum": 51083.690001,
+   "text": 38873604
+  },
+  "termination_status": "Terminated normally",
+  "total_force_ev_a": 3.4002812115233043,
+  "version": "6.5.1"
+ },
+ "si_md_nve": {
+  "alat_bohr": 14.51154638836767,
+  "atom_types": {
+   "abs_sum": 16.0,
+   "entries": 16,
+   "sum": 16.0,
+   "text": 0
+  },
+  "atoms": {
+   "abs_sum": 0.0,
+   "entries": 16,
+   "sum": 0.0,
+   "text": 1539439586
+  },
+  "band_gap": {
+   "abs_sum": 153.0706,
+   "entries": 9,
+   "sum": 153.0706,
+   "text": 1618321235
+  },
+  "bands": {
+   "abs_sum": 197.7551,
+   "entries": 2,
+   "sum": 127.5641,
+   "text": 3603880566
+  },
+  "calculation": "md",
+  "converged": false,
+  "coords": {
+   "abs_sum": 228.06,
+   "entries": 16,
+   "sum": 228.06,
+   "text": 0
+  },
+  "energies_ry": {
+   "abs_sum": 145.810053,
+   "entries": 30,
+   "sum": -145.810053,
+   "text": 0
+  },
+  "energy_components": {
+   "abs_sum": 1377.857052,
+   "entries": 12,
+   "sum": -19.444395,
+   "text": 687071012
+  },
+  "energy_rows": {
+   "abs_sum": 0.0,
+   "entries": 12,
+   "sum": 0.0,
+   "text": 1004626006
+  },
+  "fermi_energy_ev": 6.24814447,
+  "fermi_of_one_spin": false,
+  "final_energy_ev": -66.13861617,
+  "final_energy_ry": -4.861098627768059,
+  "forces_ev_a": {
+   "abs_sum": 15.742984,
+   "entries": 16,
+   "sum": 0.000603,
+   "text": 0
+  },
+  "gradients": {
+   "abs_sum": 135.742984,
+   "entries": 16,
+   "sum": 119.999397,
+   "text": 1165772861
+  },
+  "incar": {
+   "abs_sum": 633.05001,
+   "entries": 15,
+   "sum": 633.05001,
+   "text": 2166776097
+  },
+  "isolated_molecule": false,
+  "kpoint_list": {
+   "abs_sum": 3.0,
+   "entries": 1,
+   "sum": 3.0,
+   "text": 1871068218
+  },
+  "kpoints_fractional": {
+   "abs_sum": 0.0,
+   "entries": 1,
+   "sum": 0.0,
+   "text": 0
+  },
+  "kpoints_mode": "Gamma",
+  "lattice": {
+   "abs_sum": 32.58,
+   "entries": 3,
+   "sum": 32.58,
+   "text": 0
+  },
+  "md_rows": {
+   "abs_sum": 11352.690897,
+   "entries": 30,
+   "sum": 3444.134559,
+   "text": 1267418891
+  },
+  "non_self_consistent": false,
+  "noncollinear": false,
+  "oszicar_read": true,
+  "outcar_read": true,
+  "parameters": {
+   "abs_sum": 6475.402909,
+   "entries": 270,
+   "sum": 5043.104709,
+   "text": 2650230580
+  },
+  "program": "VASP",
+  "scan_steps": {
+   "abs_sum": 30592.092973,
+   "entries": 30,
+   "sum": 29061.624085,
+   "text": 3248623692
+  },
+  "scf_traces": {
+   "abs_sum": 9976.230138,
+   "entries": 30,
+   "sum": -7315.376085,
+   "text": 333583507
+  },
+  "settings": {
+   "abs_sum": 0.0,
+   "entries": 13,
+   "sum": 0.0,
+   "text": 3876191948
+  },
+  "single_diagonalization": false,
+  "species": {
+   "abs_sum": 0.0,
+   "entries": 1,
+   "sum": 0.0,
+   "text": 1473292338
+  },
+  "stopped_by_stopcar": false,
+  "structures": {
+   "abs_sum": 8588.52,
+   "entries": 31,
+   "sum": 8588.52,
+   "text": 1013609855
+  },
+  "termination_status": "Terminated normally",
+  "total_force_ev_a": 2.9614771495151135,
+  "version": "6.5.1"
+ },
+ "si_mlff_refit": {
+  "alat_bohr": 10.261212856717933,
+  "atom_types": {
+   "abs_sum": 8.0,
+   "entries": 8,
+   "sum": 8.0,
+   "text": 0
+  },
+  "atoms": {
+   "abs_sum": 0.0,
+   "entries": 8,
+   "sum": 0.0,
+   "text": 4265733589
+  },
+  "calculation": "md",
+  "converged": false,
+  "coords": {
+   "abs_sum": 59.73,
+   "entries": 8,
+   "sum": 59.73,
+   "text": 0
+  },
+  "energies_ry": {
+   "abs_sum": 3.123746,
+   "entries": 1,
+   "sum": -3.123746,
+   "text": 0
+  },
+  "fermi_of_one_spin": false,
+  "final_energy_ev": -42.50073292,
+  "final_energy_ry": -3.1237462535580103,
+  "force_field_steps": 1,
+  "forces_ev_a": {
+   "abs_sum": 0.0,
+   "entries": 8,
+   "sum": 0.0,
+   "text": 0
+  },
+  "gradients": {
+   "abs_sum": 28.0,
+   "entries": 8,
+   "sum": 28.0,
+   "text": 2216285983
+  },
+  "incar": {
+   "abs_sum": 607.05001,
+   "entries": 18,
+   "sum": 607.05001,
+   "text": 2479757951
+  },
+  "isolated_molecule": false,
+  "kpoint_list": {
+   "abs_sum": 9.0,
+   "entries": 8,
+   "sum": 9.0,
+   "text": 2629356905
+  },
+  "kpoints_fractional": {
+   "abs_sum": 6.0,
+   "entries": 8,
+   "sum": 6.0,
+   "text": 0
+  },
+  "kpoints_mode": "Gamma",
+  "lattice": {
+   "abs_sum": 16.29,
+   "entries": 3,
+   "sum": 16.29,
+   "text": 0
+  },
+  "md_rows": {
+   "abs_sum": 386.003292,
+   "entries": 1,
+   "sum": 216.543256,
+   "text": 4125131747
+  },
+  "non_self_consistent": false,
+  "noncollinear": false,
+  "oszicar_read": true,
+  "outcar_read": true,
+  "parameters": {
+   "abs_sum": 6248.46051,
+   "entries": 270,
+   "sum": 4822.16231,
+   "text": 1892088703
+  },
+  "pressure_kbar": 27.47605446,
+  "program": "VASP",
+  "scan_steps": {
+   "abs_sum": 674.978417,
+   "entries": 1,
+   "sum": 659.399587,
+   "text": 4264297889
+  },
+  "settings": {
+   "abs_sum": 0.0,
+   "entries": 13,
+   "sum": 0.0,
+   "text": 3890643384
+  },
+  "single_diagonalization": false,
+  "species": {
+   "abs_sum": 0.0,
+   "entries": 1,
+   "sum": 0.0,
+   "text": 1473292338
+  },
+  "stopped_by_stopcar": false,
+  "stress_kbar": {
+   "abs_sum": 82.428163,
+   "entries": 3,
+   "sum": 82.428163,
+   "text": 0
+  },
+  "structures": {
+   "abs_sum": 148.32,
+   "entries": 2,
+   "sum": 148.32,
+   "text": 1411267754
+  },
+  "termination_status": "Terminated normally",
+  "total_force_ev_a": 0.0,
+  "version": "6.5.1"
+ },
+ "si_mlff_run": {
+  "alat_bohr": 10.261212856717933,
+  "atom_types": {
+   "abs_sum": 8.0,
+   "entries": 8,
+   "sum": 8.0,
+   "text": 0
+  },
+  "atoms": {
+   "abs_sum": 0.0,
+   "entries": 8,
+   "sum": 0.0,
+   "text": 4265733589
+  },
+  "calculation": "md",
+  "converged": false,
+  "coords": {
+   "abs_sum": 65.16,
+   "entries": 8,
+   "sum": 65.16,
+   "text": 0
+  },
+  "energies_ry": {
+   "abs_sum": 310.467983,
+   "entries": 100,
+   "sum": -310.467983,
+   "text": 0
+  },
+  "fermi_of_one_spin": false,
+  "final_energy_ev": -42.1976697,
+  "final_energy_ry": -3.101471517735261,
+  "force_field_steps": 100,
+  "incar": {
+   "abs_sum": 707.05001,
+   "entries": 19,
+   "sum": 707.05001,
+   "text": 3514475785
+  },
+  "isolated_molecule": false,
+  "kpoint_list": {
+   "abs_sum": 9.0,
+   "entries": 8,
+   "sum": 9.0,
+   "text": 2629356905
+  },
+  "kpoints_fractional": {
+   "abs_sum": 6.0,
+   "entries": 8,
+   "sum": 6.0,
+   "text": 0
+  },
+  "kpoints_mode": "Gamma",
+  "lattice": {
+   "abs_sum": 16.29,
+   "entries": 3,
+   "sum": 16.29,
+   "text": 0
+  },
+  "md_rows": {
+   "abs_sum": 42909.286666,
+   "entries": 100,
+   "sum": 26015.232102,
+   "text": 3211327379
+  },
+  "non_self_consistent": false,
+  "noncollinear": false,
+  "oszicar_read": true,
+  "outcar_read": true,
+  "parameters": {
+   "abs_sum": 5644.46051,
+   "entries": 270,
+   "sum": 4218.16231,
+   "text": 2374994144
+  },
+  "positions_note": "100 force-field step(s) in vasprun.xml have energies only; their positions are from XDATCAR",
+  "program": "VASP",
+  "scan_steps": {
+   "abs_sum": 67959.883931,
+   "entries": 100,
+   "sum": 66387.854824,
+   "text": 1729932154
+  },
+  "settings": {
+   "abs_sum": 0.0,
+   "entries": 13,
+   "sum": 0.0,
+   "text": 1238097631
+  },
+  "single_diagonalization": false,
+  "species": {
+   "abs_sum": 0.0,
+   "entries": 1,
+   "sum": 0.0,
+   "text": 1473292338
+  },
+  "stopped_by_stopcar": false,
+  "structures": {
+   "abs_sum": 7513.690502,
+   "entries": 101,
+   "sum": 7490.159999,
+   "text": 380738896
+  },
+  "termination_status": "Terminated normally",
+  "version": "6.5.1"
+ },
+ "si_mlff_run_outblock5": {
+  "alat_bohr": 10.261212856717933,
+  "atom_types": {
+   "abs_sum": 8.0,
+   "entries": 8,
+   "sum": 8.0,
+   "text": 0
+  },
+  "atoms": {
+   "abs_sum": 0.0,
+   "entries": 8,
+   "sum": 0.0,
+   "text": 4265733589
+  },
+  "calculation": "md",
+  "converged": false,
+  "coords": {
+   "abs_sum": 65.16,
+   "entries": 8,
+   "sum": 65.16,
+   "text": 0
+  },
+  "energies_ry": {
+   "abs_sum": 62.084541,
+   "entries": 20,
+   "sum": -62.084541,
+   "text": 0
+  },
+  "fermi_of_one_spin": false,
+  "final_energy_ev": -42.1976697,
+  "final_energy_ry": -3.101471517735261,
+  "force_field_steps": 20,
+  "incar": {
+   "abs_sum": 711.05001,
+   "entries": 19,
+   "sum": 711.05001,
+   "text": 94937394
+  },
+  "isolated_molecule": false,
+  "kpoint_list": {
+   "abs_sum": 9.0,
+   "entries": 8,
+   "sum": 9.0,
+   "text": 2629356905
+  },
+  "kpoints_fractional": {
+   "abs_sum": 6.0,
+   "entries": 8,
+   "sum": 6.0,
+   "text": 0
+  },
+  "kpoints_mode": "Gamma",
+  "lattice": {
+   "abs_sum": 16.29,
+   "entries": 3,
+   "sum": 16.29,
+   "text": 0
+  },
+  "md_rows": {
+   "abs_sum": 8545.626245,
+   "entries": 20,
+   "sum": 5167.062024,
+   "text": 440026171
+  },
+  "non_self_consistent": false,
+  "noncollinear": false,
+  "oszicar_read": true,
+  "outcar_read": true,
+  "parameters": {
+   "abs_sum": 5549.46051,
+   "entries": 270,
+   "sum": 4123.16231,
+   "text": 1721527585
+  },
+  "positions_note": "20 force-field step(s) in vasprun.xml have energies only; their positions are from XDATCAR",
+  "program": "VASP",
+  "scan_steps": {
+   "abs_sum": 11956.052827,
+   "entries": 20,
+   "sum": 11641.540628,
+   "text": 4148719253
+  },
+  "settings": {
+   "abs_sum": 0.0,
+   "entries": 13,
+   "sum": 0.0,
+   "text": 1238097631
+  },
+  "single_diagonalization": false,
+  "species": {
+   "abs_sum": 0.0,
+   "entries": 1,
+   "sum": 0.0,
+   "text": 1473292338
+  },
+  "stopped_by_stopcar": false,
+  "structures": {
+   "abs_sum": 1562.224263,
+   "entries": 21,
+   "sum": 1557.36,
+   "text": 3874499266
+  },
+  "termination_status": "Terminated normally",
+  "version": "6.5.1"
+ },
+ "si_mlff_train": {
+  "alat_bohr": 10.261212856717933,
+  "atom_types": {
+   "abs_sum": 8.0,
+   "entries": 8,
+   "sum": 8.0,
+   "text": 0
+  },
+  "atoms": {
+   "abs_sum": 0.0,
+   "entries": 8,
+   "sum": 0.0,
+   "text": 4265733589
+  },
+  "calculation": "md",
+  "converged": false,
+  "coords": {
+   "abs_sum": 65.16,
+   "entries": 8,
+   "sum": 65.16,
+   "text": 0
+  },
+  "energies_ry": {
+   "abs_sum": 186.306556,
+   "entries": 60,
+   "sum": -186.306556,
+   "text": 0
+  },
+  "fermi_of_one_spin": false,
+  "final_energy_ev": -42.23457556,
+  "final_energy_ry": -3.1041840484138814,
+  "force_field_steps": 47,
+  "forces_ev_a": {
+   "abs_sum": 13.348606,
+   "entries": 8,
+   "sum": 0.0,
+   "text": 0
+  },
+  "gradients": {
+   "abs_sum": 41.348606,
+   "entries": 8,
+   "sum": 28.0,
+   "text": 2216285983
+  },
+  "incar": {
+   "abs_sum": 666.05001,
+   "entries": 18,
+   "sum": 666.05001,
+   "text": 2508961648
+  },
+  "isolated_molecule": false,
+  "kpoint_list": {
+   "abs_sum": 9.0,
+   "entries": 8,
+   "sum": 9.0,
+   "text": 2629356905
+  },
+  "kpoints_fractional": {
+   "abs_sum": 6.0,
+   "entries": 8,
+   "sum": 6.0,
+   "text": 0
+  },
+  "kpoints_mode": "Gamma",
+  "lattice": {
+   "abs_sum": 16.29,
+   "entries": 3,
+   "sum": 16.29,
+   "text": 0
+  },
+  "md_rows": {
+   "abs_sum": 24404.133846,
+   "entries": 60,
+   "sum": 14295.967796,
+   "text": 1585101480
+  },
+  "non_self_consistent": false,
+  "noncollinear": false,
+  "oszicar_read": true,
+  "outcar_read": true,
+  "parameters": {
+   "abs_sum": 6366.46051,
+   "entries": 270,
+   "sum": 4940.16231,
+   "text": 2840516078
+  },
+  "pressure_kbar": 31.27011358,
+  "program": "VASP",
+  "scan_steps": {
+   "abs_sum": 50779.462041,
+   "entries": 60,
+   "sum": 46193.551406,
+   "text": 2337571218
+  },
+  "scf_traces": {
+   "abs_sum": 4161.081834,
+   "entries": 13,
+   "sum": -3005.354455,
+   "text": 3838685800
+  },
+  "settings": {
+   "abs_sum": 0.0,
+   "entries": 13,
+   "sum": 0.0,
+   "text": 216388687
+  },
+  "single_diagonalization": false,
+  "species": {
+   "abs_sum": 0.0,
+   "entries": 1,
+   "sum": 0.0,
+   "text": 1473292338
+  },
+  "stopped_by_stopcar": false,
+  "stress_kbar": {
+   "abs_sum": 156.101469,
+   "entries": 3,
+   "sum": 108.535235,
+   "text": 0
+  },
+  "structures": {
+   "abs_sum": 5546.13,
+   "entries": 61,
+   "sum": 5546.13,
+   "text": 3675713393
+  },
+  "termination_status": "Terminated normally",
+  "total_force_ev_a": 3.3589379045842676,
+  "version": "6.5.1"
+ },
+ "si_mlff_train_error": {
+  "converged": false,
+  "error": {
+   "abs_sum": 0.0,
+   "entries": 3,
+   "sum": 0.0,
+   "text": 4052591387
+  },
+  "fermi_of_one_spin": false,
+  "incar": {
+   "abs_sum": 664.05001,
+   "entries": 17,
+   "sum": 664.05001,
+   "text": 3404214081
+  },
+  "isolated_molecule": false,
+  "non_self_consistent": false,
+  "noncollinear": false,
+  "oszicar_read": false,
+  "outcar_read": true,
+  "program": "VASP",
+  "settings": {
+   "abs_sum": 0.0,
+   "entries": 1,
+   "sum": 0.0,
+   "text": 4277606036
+  },
+  "single_diagonalization": false,
+  "stopped_by_stopcar": false,
+  "termination_status": "Error termination (ML_INTERFACE: ERROR: ML_MODE = train is not possible with ISIF = 0 or 1 because the stress tensor is required, exiting ...)",
+  "version": "6.5.1"
+ },
+ "si_npt_md": {
+  "alat_bohr": 10.309184320641378,
+  "atom_types": {
+   "abs_sum": 8.0,
+   "entries": 8,
+   "sum": 8.0,
+   "text": 0
+  },
+  "atoms": {
+   "abs_sum": 0.0,
+   "entries": 8,
+   "sum": 0.0,
+   "text": 4265733589
+  },
+  "band_gap": {
+   "abs_sum": 88.6216,
+   "entries": 9,
+   "sum": 88.6216,
+   "text": 1618321235
+  },
+  "bands": {
+   "abs_sum": 948.640494,
+   "entries": 2,
+   "sum": 671.651105,
+   "text": 3603880566
+  },
+  "calculation": "vc-md",
+  "converged": false,
+  "coords": {
+   "abs_sum": 65.180576,
+   "entries": 8,
+   "sum": 65.180576,
+   "text": 0
+  },
+  "energies_ry": {
+   "abs_sum": 62.316302,
+   "entries": 20,
+   "sum": -62.316302,
+   "text": 0
+  },
+  "energy_components": {
+   "abs_sum": 675.682384,
+   "entries": 12,
+   "sum": -12.471315,
+   "text": 687071012
+  },
+  "energy_rows": {
+   "abs_sum": 0.0,
+   "entries": 12,
+   "sum": 0.0,
+   "text": 4239622145
+  },
+  "fermi_energy_ev": 6.14033963,
+  "fermi_of_one_spin": false,
+  "final_energy_ev": -42.42022196,
+  "final_energy_ry": -3.117828807142586,
+  "forces_ev_a": {
+   "abs_sum": 6.117722,
+   "entries": 8,
+   "sum": -0.000192,
+   "text": 0
+  },
+  "gradients": {
+   "abs_sum": 34.117722,
+   "entries": 8,
+   "sum": 28.000192,
+   "text": 2216285983
+  },
+  "incar": {
+   "abs_sum": 1638.05001,
+   "entries": 17,
+   "sum": 1638.05001,
+   "text": 1045359745
+  },
+  "isolated_molecule": false,
+  "kpoint_list": {
+   "abs_sum": 9.029994,
+   "entries": 8,
+   "sum": 9.018605,
+   "text": 2629356905
+  },
+  "kpoints_fractional": {
+   "abs_sum": 6.0,
+   "entries": 8,
+   "sum": 6.0,
+   "text": 0
+  },
+  "kpoints_mode": "Gamma",
+  "lattice": {
+   "abs_sum": 16.382163,
+   "entries": 3,
+   "sum": 16.315324,
+   "text": 0
+  },
+  "md_rows": {
+   "abs_sum": 5771.303943,
+   "entries": 20,
+   "sum": 2390.869569,
+   "text": 440026171
+  },
+  "non_self_consistent": false,
+  "noncollinear": false,
+  "oszicar_read": true,
+  "outcar_read": true,
+  "parameters": {
+   "abs_sum": 6292.402909,
+   "entries": 270,
+   "sum": 4860.104709,
+   "text": 2515375766
+  },
+  "pressure_kbar": 21.5705131,
+  "program": "VASP",
+  "scan_steps": {
+   "abs_sum": 12960.129894,
+   "entries": 20,
+   "sum": 11897.198248,
+   "text": 2253534077
+  },
+  "scf_traces": {
+   "abs_sum": 4491.837611,
+   "entries": 20,
+   "sum": -3395.226228,
+   "text": 1651156658
+  },
+  "settings": {
+   "abs_sum": 0.0,
+   "entries": 13,
+   "sum": 0.0,
+   "text": 3890278045
+  },
+  "single_diagonalization": false,
+  "species": {
+   "abs_sum": 0.0,
+   "entries": 1,
+   "sum": 0.0,
+   "text": 1473292338
+  },
+  "stopped_by_stopcar": false,
+  "stress_kbar": {
+   "abs_sum": 101.355657,
+   "entries": 3,
+   "sum": 72.568077,
+   "text": 0
+  },
+  "structures": {
+   "abs_sum": 1911.814977,
+   "entries": 21,
+   "sum": 1911.362639,
+   "text": 3874499266
+  },
+  "termination_status": "Terminated normally",
+  "total_force_ev_a": 1.5853839424723721,
+  "version": "6.5.1"
+ },
+ "si_optics": {
+  "alat_bohr": 7.255773194183835,
+  "atom_types": {
+   "abs_sum": 2.0,
+   "entries": 2,
+   "sum": 2.0,
+   "text": 0
+  },
+  "atoms": {
+   "abs_sum": 0.0,
+   "entries": 2,
+   "sum": 0.0,
+   "text": 1473292338
+  },
+  "band_gap": {
+   "abs_sum": 69.3254,
+   "entries": 9,
+   "sum": 69.3254,
+   "text": 388196370
+  },
+  "bands": {
+   "abs_sum": 7104.920306,
+   "entries": 2,
+   "sum": 6952.496843,
+   "text": 3603880566
+  },
+  "calculation": "scf",
+  "converged": false,
+  "coords": {
+   "abs_sum": 4.0725,
+   "entries": 2,
+   "sum": 4.0725,
+   "text": 0
+  },
+  "energies_ry": {
+   "abs_sum": 0.794843,
+   "entries": 1,
+   "sum": -0.794843,
+   "text": 0
+  },
+  "energy_components": {
+   "abs_sum": 168.800403,
+   "entries": 12,
+   "sum": -3.179373,
+   "text": 687071012
+  },
+  "energy_rows": {
+   "abs_sum": 0.0,
+   "entries": 12,
+   "sum": 0.0,
+   "text": 1266976254
+  },
+  "fermi_energy_ev": 6.04878255,
+  "fermi_of_one_spin": false,
+  "final_energy_ev": -10.8143932,
+  "final_energy_ry": -0.7948432396822587,
+  "forces_ev_a": {
+   "abs_sum": 0.0,
+   "entries": 2,
+   "sum": 0.0,
+   "text": 0
+  },
+  "gradients": {
+   "abs_sum": 1.0,
+   "entries": 2,
+   "sum": 1.0,
+   "text": 3588213814
+  },
+  "incar": {
+   "abs_sum": 2324.150001,
+   "entries": 12,
+   "sum": 2324.150001,
+   "text": 905581378
+  },
+  "isolated_molecule": false,
+  "kpoint_list": {
+   "abs_sum": 14.078006,
+   "entries": 16,
+   "sum": 7.478343,
+   "text": 4187283252
+  },
+  "kpoints_fractional": {
+   "abs_sum": 9.333333,
+   "entries": 16,
+   "sum": 6.333333,
+   "text": 0
+  },
+  "kpoints_mode": "Gamma",
+  "lattice": {
+   "abs_sum": 16.29,
+   "entries": 3,
+   "sum": 16.29,
+   "text": 0
+  },
+  "non_self_consistent": false,
+  "noncollinear": false,
+  "optics": {
+   "abs_sum": 384120.289644,
+   "entries": 2,
+   "sum": 358394.167044,
+   "text": 3452865790
+  },
+  "oszicar_read": true,
+  "outcar_read": true,
+  "parameters": {
+   "abs_sum": 7245.90201,
+   "entries": 270,
+   "sum": 5811.60381,
+   "text": 518795287
+  },
+  "pressure_kbar": 19.43793694,
+  "program": "VASP",
+  "scan_steps": {
+   "abs_sum": 143.332264,
+   "entries": 1,
+   "sum": 140.947735,
+   "text": 917139427
+  },
+  "scf_traces": {
+   "abs_sum": 231.941768,
+   "entries": 1,
+   "sum": -28.430378,
+   "text": 1247050801
+  },
+  "settings": {
+   "abs_sum": 0.0,
+   "entries": 13,
+   "sum": 0.0,
+   "text": 1341071883
+  },
+  "single_diagonalization": false,
+  "species": {
+   "abs_sum": 0.0,
+   "entries": 1,
+   "sum": 0.0,
+   "text": 1473292338
+  },
+  "stopped_by_stopcar": false,
+  "stress_kbar": {
+   "abs_sum": 58.313811,
+   "entries": 3,
+   "sum": 58.313811,
+   "text": 0
+  },
+  "structures": {
+   "abs_sum": 42.225,
+   "entries": 2,
+   "sum": 42.225,
+   "text": 369426257
+  },
+  "termination_status": "Terminated normally",
+  "total_force_ev_a": 0.0,
+  "version": "6.5.1"
+ },
+ "si_parchg": {
+  "alat_bohr": 7.255773194183835,
+  "atom_types": {
+   "abs_sum": 2.0,
+   "entries": 2,
+   "sum": 2.0,
+   "text": 0
+  },
+  "atoms": {
+   "abs_sum": 0.0,
+   "entries": 2,
+   "sum": 0.0,
+   "text": 1473292338
+  },
+  "calculation": "nscf",
+  "converged": false,
+  "coords": {
+   "abs_sum": 4.0725,
+   "entries": 2,
+   "sum": 4.0725,
+   "text": 0
+  },
+  "fermi_of_one_spin": false,
+  "incar": {
+   "abs_sum": 320.050001,
+   "entries": 12,
+   "sum": 320.050001,
+   "text": 538499410
+  },
+  "isolated_molecule": false,
+  "kpoint_list": {
+   "abs_sum": 14.078006,
+   "entries": 16,
+   "sum": 7.478343,
+   "text": 4187283252
+  },
+  "kpoints_fractional": {
+   "abs_sum": 9.333333,
+   "entries": 16,
+   "sum": 6.333333,
+   "text": 0
+  },
+  "kpoints_mode": "Gamma",
+  "lattice": {
+   "abs_sum": 16.29,
+   "entries": 3,
+   "sum": 16.29,
+   "text": 0
+  },
+  "non_self_consistent": true,
+  "noncollinear": false,
+  "oszicar_read": false,
+  "outcar_read": true,
+  "parameters": {
+   "abs_sum": 5539.90201,
+   "entries": 270,
+   "sum": 4115.60381,
+   "text": 3342182963
+  },
+  "program": "VASP",
+  "settings": {
+   "abs_sum": 0.0,
+   "entries": 13,
+   "sum": 0.0,
+   "text": 3320491986
+  },
+  "single_diagonalization": false,
+  "species": {
+   "abs_sum": 0.0,
+   "entries": 1,
+   "sum": 0.0,
+   "text": 1473292338
+  },
+  "stopped_by_stopcar": false,
+  "structures": {
+   "abs_sum": 21.1125,
+   "entries": 1,
+   "sum": 21.1125,
+   "text": 3272613425
+  },
+  "termination_status": "Running or stopped early (0 complete ionic steps)",
+  "version": "6.5.1",
+  "volume PARCHG 0004 ALLK": {
+   "abs_sum": 136.036699,
+   "entries": 5,
+   "sum": 136.036161,
+   "text": 3418246639
+  },
+  "volume PARCHG 0005 ALLK": {
+   "abs_sum": 136.036171,
+   "entries": 5,
+   "sum": 136.035767,
+   "text": 3418246639
+  }
+ },
+ "si_phonon_fd": {
+  "alat_bohr": 7.255773194183835,
+  "atom_types": {
+   "abs_sum": 2.0,
+   "entries": 2,
+   "sum": 2.0,
+   "text": 0
+  },
+  "atoms": {
+   "abs_sum": 0.0,
+   "entries": 2,
+   "sum": 0.0,
+   "text": 1473292338
+  },
+  "calculation": "phonon",
+  "converged": false,
+  "coords": {
+   "abs_sum": 4.0725,
+   "entries": 2,
+   "sum": 4.0725,
+   "text": 0
+  },
+  "energies_ry": {
+   "abs_sum": 10.331602,
+   "entries": 13,
+   "sum": -10.331602,
+   "text": 0
+  },
+  "energy_components": {
+   "abs_sum": 168.816741,
+   "entries": 12,
+   "sum": -3.179373,
+   "text": 687071012
+  },
+  "energy_rows": {
+   "abs_sum": 0.0,
+   "entries": 12,
+   "sum": 0.0,
+   "text": 3024018954
+  },
+  "fermi_of_one_spin": false,
+  "final_energy_ev": -10.81439333,
+  "final_energy_ry": -0.7948432492370824,
+  "forces_ev_a": {
+   "abs_sum": 0.0,
+   "entries": 2,
+   "sum": 0.0,
+   "text": 0
+  },
+  "gradients": {
+   "abs_sum": 1.0,
+   "entries": 2,
+   "sum": 1.0,
+   "text": 3588213814
+  },
+  "incar": {
+   "abs_sum": 308.065,
+   "entries": 12,
+   "sum": 308.065,
+   "text": 2339322694
+  },
+  "isolated_molecule": false,
+  "kpoint_list": {
+   "abs_sum": 14.078006,
+   "entries": 16,
+   "sum": 7.478343,
+   "text": 4187283252
+  },
+  "kpoints_fractional": {
+   "abs_sum": 9.333333,
+   "entries": 16,
+   "sum": 6.333333,
+   "text": 0
+  },
+  "kpoints_mode": "Gamma",
+  "lattice": {
+   "abs_sum": 16.29,
+   "entries": 3,
+   "sum": 16.29,
+   "text": 0
+  },
+  "modes": {
+   "abs_sum": 1883.460551,
+   "entries": 7,
+   "sum": 1882.122374,
+   "text": 3498650868
+  },
+  "non_self_consistent": false,
+  "noncollinear": false,
+  "oszicar_read": true,
+  "outcar_read": true,
+  "parameters": {
+   "abs_sum": 5658.417999,
+   "entries": 270,
+   "sum": 4226.119799,
+   "text": 1359161231
+  },
+  "pressure_kbar": 19.43101108,
+  "program": "VASP",
+  "scan_steps": {
+   "abs_sum": 2182.258772,
+   "entries": 13,
+   "sum": 1999.189233,
+   "text": 3889834385
+  },
+  "scf_traces": {
+   "abs_sum": 1832.164676,
+   "entries": 13,
+   "sum": -656.086245,
+   "text": 2604945519
+  },
+  "settings": {
+   "abs_sum": 0.0,
+   "entries": 13,
+   "sum": 0.0,
+   "text": 1069055891
+  },
+  "single_diagonalization": false,
+  "species": {
+   "abs_sum": 0.0,
+   "entries": 1,
+   "sum": 0.0,
+   "text": 1473292338
+  },
+  "stopped_by_stopcar": false,
+  "stress_kbar": {
+   "abs_sum": 58.293033,
+   "entries": 3,
+   "sum": 58.293033,
+   "text": 0
+  },
+  "structures": {
+   "abs_sum": 295.714724,
+   "entries": 14,
+   "sum": 295.575,
+   "text": 2124345749
+  },
+  "termination_status": "Terminated normally",
+  "total_force_ev_a": 0.0,
+  "version": "6.5.1"
+ },
+ "si_pstress_relax": {
+  "alat_bohr": 7.08870050455069,
+  "atom_types": {
+   "abs_sum": 2.0,
+   "entries": 2,
+   "sum": 2.0,
+   "text": 0
+  },
+  "atoms": {
+   "abs_sum": 0.0,
+   "entries": 2,
+   "sum": 0.0,
+   "text": 1473292338
+  },
+  "band_gap": {
+   "abs_sum": 71.6944,
+   "entries": 9,
+   "sum": 71.6944,
+   "text": 388196370
+  },
+  "bands": {
+   "abs_sum": 941.349006,
+   "entries": 2,
+   "sum": 808.280343,
+   "text": 3603880566
+  },
+  "calculation": "vc-relax",
+  "converged": true,
+  "coords": {
+   "abs_sum": 3.978726,
+   "entries": 2,
+   "sum": 3.978726,
+   "text": 0
+  },
+  "energies_ry": {
+   "abs_sum": 1.837288,
+   "entries": 3,
+   "sum": -1.837288,
+   "text": 0
+  },
+  "energy_components": {
+   "abs_sum": 190.122889,
+   "entries": 13,
+   "sum": -2.980043,
+   "text": 741368417
+  },
+  "energy_rows": {
+   "abs_sum": 0.0,
+   "entries": 14,
+   "sum": 0.0,
+   "text": 3710617330
+  },
+  "fermi_energy_ev": 6.8191091,
+  "fermi_of_one_spin": false,
+  "final_energy_ev": -8.38920209,
+  "final_energy_ry": -0.6165949808043576,
+  "forces_ev_a": {
+   "abs_sum": 0.0,
+   "entries": 2,
+   "sum": 0.0,
+   "text": 0
+  },
+  "gradients": {
+   "abs_sum": 1.0,
+   "entries": 2,
+   "sum": 1.0,
+   "text": 3588213814
+  },
+  "incar": {
+   "abs_sum": 425.050101,
+   "entries": 13,
+   "sum": 425.050101,
+   "text": 3640959779
+  },
+  "isolated_molecule": false,
+  "kpoint_list": {
+   "abs_sum": 14.078006,
+   "entries": 16,
+   "sum": 7.478343,
+   "text": 4187283252
+  },
+  "kpoints_fractional": {
+   "abs_sum": 9.333333,
+   "entries": 16,
+   "sum": 6.333333,
+   "text": 0
+  },
+  "kpoints_mode": "Gamma",
+  "lattice": {
+   "abs_sum": 15.914904,
+   "entries": 3,
+   "sum": 15.914904,
+   "text": 0
+  },
+  "non_self_consistent": false,
+  "noncollinear": false,
+  "oszicar_read": true,
+  "outcar_read": true,
+  "parameters": {
+   "abs_sum": 5673.9031,
+   "entries": 270,
+   "sum": 4241.6049,
+   "text": 2866631985
+  },
+  "pressure_kbar": 98.69292722,
+  "program": "VASP",
+  "pv_ry": 0.17122107519175353,
+  "scan_steps": {
+   "abs_sum": 1552.880596,
+   "entries": 3,
+   "sum": 1547.174712,
+   "text": 211275368
+  },
+  "scf_traces": {
+   "abs_sum": 434.018866,
+   "entries": 3,
+   "sum": -143.63647,
+   "text": 2396002815
+  },
+  "settings": {
+   "abs_sum": 0.0,
+   "entries": 14,
+   "sum": 0.0,
+   "text": 289783070
+  },
+  "single_diagonalization": false,
+  "species": {
+   "abs_sum": 0.0,
+   "entries": 1,
+   "sum": 0.0,
+   "text": 1473292338
+  },
+  "stopped_by_stopcar": false,
+  "stress_kbar": {
+   "abs_sum": 296.078782,
+   "entries": 3,
+   "sum": 296.078782,
+   "text": 0
+  },
+  "structures": {
+   "abs_sum": 101.492602,
+   "entries": 4,
+   "sum": 101.492602,
+   "text": 2168615318
+  },
+  "termination_status": "Terminated normally",
+  "total_force_ev_a": 0.0,
+  "version": "6.5.1"
+ },
+ "si_relax": {
+  "alat_bohr": 7.255773194183835,
+  "atom_types": {
+   "abs_sum": 2.0,
+   "entries": 2,
+   "sum": 2.0,
+   "text": 0
+  },
+  "atoms": {
+   "abs_sum": 0.0,
+   "entries": 2,
+   "sum": 0.0,
+   "text": 1473292338
+  },
+  "band_gap": {
+   "abs_sum": 113.3246,
+   "entries": 9,
+   "sum": 113.3246,
+   "text": 388196370
+  },
+  "bands": {
+   "abs_sum": 2481.802441,
+   "entries": 2,
+   "sum": 2052.837104,
+   "text": 3603880566
+  },
+  "calculation": "relax",
+  "converged": true,
+  "coords": {
+   "abs_sum": 9.5525,
+   "entries": 2,
+   "sum": 9.5525,
+   "text": 0
+  },
+  "energies_ry": {
+   "abs_sum": 2.383144,
+   "entries": 3,
+   "sum": -2.383144,
+   "text": 0
+  },
+  "energy_components": {
+   "abs_sum": 168.817973,
+   "entries": 12,
+   "sum": -3.179374,
+   "text": 687071012
+  },
+  "energy_rows": {
+   "abs_sum": 0.0,
+   "entries": 12,
+   "sum": 0.0,
+   "text": 3060141710
+  },
+  "fermi_energy_ev": 6.05891543,
+  "fermi_of_one_spin": false,
+  "final_energy_ev": -10.814397,
+  "final_energy_ry": -0.7948435189771071,
+  "forces_ev_a": {
+   "abs_sum": 0.001521,
+   "entries": 2,
+   "sum": 0.0,
+   "text": 0
+  },
+  "gradients": {
+   "abs_sum": 1.001521,
+   "entries": 2,
+   "sum": 1.0,
+   "text": 3588213814
+  },
+  "incar": {
+   "abs_sum": 324.060001,
+   "entries": 12,
+   "sum": 324.040001,
+   "text": 2486316548
+  },
+  "isolated_molecule": false,
+  "kpoint_list": {
+   "abs_sum": 38.591041,
+   "entries": 46,
+   "sum": 13.842304,
+   "text": 3260191344
+  },
+  "kpoints_fractional": {
+   "abs_sum": 30.333333,
+   "entries": 46,
+   "sum": 15.333333,
+   "text": 0
+  },
+  "kpoints_mode": "Gamma",
+  "lattice": {
+   "abs_sum": 16.29,
+   "entries": 3,
+   "sum": 16.29,
+   "text": 0
+  },
+  "non_self_consistent": false,
+  "noncollinear": false,
+  "oszicar_read": true,
+  "outcar_read": true,
+  "parameters": {
+   "abs_sum": 5572.913,
+   "entries": 270,
+   "sum": 4140.5948,
+   "text": 3860836187
+  },
+  "pressure_kbar": 19.43297349,
+  "program": "VASP",
+  "scan_steps": {
+   "abs_sum": 509.940917,
+   "entries": 3,
+   "sum": 419.443918,
+   "text": 213499270
+  },
+  "scf_traces": {
+   "abs_sum": 366.52469,
+   "entries": 3,
+   "sum": -131.835066,
+   "text": 1135885222
+  },
+  "settings": {
+   "abs_sum": 0.0,
+   "entries": 13,
+   "sum": 0.0,
+   "text": 3777702914
+  },
+  "single_diagonalization": false,
+  "species": {
+   "abs_sum": 0.0,
+   "entries": 1,
+   "sum": 0.0,
+   "text": 1473292338
+  },
+  "stopped_by_stopcar": false,
+  "stress_kbar": {
+   "abs_sum": 58.617845,
+   "entries": 3,
+   "sum": 57.979996,
+   "text": 0
+  },
+  "structures": {
+   "abs_sum": 97.546832,
+   "entries": 4,
+   "sum": 97.546832,
+   "text": 2168615318
+  },
+  "termination_status": "Terminated normally",
+  "total_force_ev_a": 0.0010758488254397082,
+  "version": "6.5.1"
+ },
+ "si_relax_unconverged": {
+  "alat_bohr": 7.255773194183835,
+  "atom_types": {
+   "abs_sum": 2.0,
+   "entries": 2,
+   "sum": 2.0,
+   "text": 0
+  },
+  "atoms": {
+   "abs_sum": 0.0,
+   "entries": 2,
+   "sum": 0.0,
+   "text": 1473292338
+  },
+  "band_gap": {
+   "abs_sum": 112.926,
+   "entries": 9,
+   "sum": 112.926,
+   "text": 388196370
+  },
+  "bands": {
+   "abs_sum": 2481.771841,
+   "entries": 2,
+   "sum": 2052.761704,
+   "text": 3603880566
+  },
+  "calculation": "relax",
+  "converged": false,
+  "coords": {
+   "abs_sum": 9.5525,
+   "entries": 2,
+   "sum": 9.5525,
+   "text": 0
+  },
+  "energies_ry": {
+   "abs_sum": 1.5883,
+   "entries": 2,
+   "sum": -1.5883,
+   "text": 0
+  },
+  "energy_components": {
+   "abs_sum": 168.830847,
+   "entries": 12,
+   "sum": -3.178859,
+   "text": 687071012
+  },
+  "energy_rows": {
+   "abs_sum": 0.0,
+   "entries": 12,
+   "sum": 0.0,
+   "text": 694923023
+  },
+  "fermi_energy_ev": 6.14371166,
+  "fermi_of_one_spin": false,
+  "final_energy_ev": -10.81264529,
+  "final_energy_ry": -0.7947147706668106,
+  "forces_ev_a": {
+   "abs_sum": 0.438385,
+   "entries": 2,
+   "sum": 0.0,
+   "text": 0
+  },
+  "gradients": {
+   "abs_sum": 1.438385,
+   "entries": 2,
+   "sum": 1.0,
+   "text": 3588213814
+  },
+  "incar": {
+   "abs_sum": 306.060001,
+   "entries": 12,
+   "sum": 306.040001,
+   "text": 3939674178
+  },
+  "isolated_molecule": false,
+  "kpoint_list": {
+   "abs_sum": 38.591041,
+   "entries": 46,
+   "sum": 13.842304,
+   "text": 3260191344
+  },
+  "kpoints_fractional": {
+   "abs_sum": 30.333333,
+   "entries": 46,
+   "sum": 15.333333,
+   "text": 0
+  },
+  "kpoints_mode": "Gamma",
+  "lattice": {
+   "abs_sum": 16.29,
+   "entries": 3,
+   "sum": 16.29,
+   "text": 0
+  },
+  "non_self_consistent": false,
+  "noncollinear": false,
+  "oszicar_read": true,
+  "outcar_read": true,
+  "parameters": {
+   "abs_sum": 5536.913,
+   "entries": 270,
+   "sum": 4104.5948,
+   "text": 3127962227
+  },
+  "pressure_kbar": 19.520769883333333,
+  "program": "VASP",
+  "scan_steps": {
+   "abs_sum": 356.814263,
+   "entries": 2,
+   "sum": 269.342686,
+   "text": 369263262
+  },
+  "scf_traces": {
+   "abs_sum": 299.452697,
+   "entries": 2,
+   "sum": -90.763308,
+   "text": 314873709
+  },
+  "settings": {
+   "abs_sum": 0.0,
+   "entries": 13,
+   "sum": 0.0,
+   "text": 1363373035
+  },
+  "single_diagonalization": false,
+  "species": {
+   "abs_sum": 0.0,
+   "entries": 1,
+   "sum": 0.0,
+   "text": 1473292338
+  },
+  "stopped_by_stopcar": false,
+  "stress_kbar": {
+   "abs_sum": 71.305968,
+   "entries": 3,
+   "sum": 71.305968,
+   "text": 0
+  },
+  "structures": {
+   "abs_sum": 69.945124,
+   "entries": 3,
+   "sum": 69.945124,
+   "text": 2323050011
+  },
+  "termination_status": "Terminated (geometry not converged)",
+  "total_force_ev_a": 0.309985218402499,
+  "version": "6.5.1"
+ },
+ "si_scf": {
+  "alat_bohr": 7.255773194183835,
+  "atom_types": {
+   "abs_sum": 2.0,
+   "entries": 2,
+   "sum": 2.0,
+   "text": 0
+  },
+  "atoms": {
+   "abs_sum": 0.0,
+   "entries": 2,
+   "sum": 0.0,
+   "text": 1473292338
+  },
+  "band_gap": {
+   "abs_sum": 69.3244,
+   "entries": 9,
+   "sum": 69.3244,
+   "text": 388196370
+  },
+  "bands": {
+   "abs_sum": 871.166706,
+   "entries": 2,
+   "sum": 718.737643,
+   "text": 3603880566
+  },
+  "calculation": "scf",
+  "converged": false,
+  "coords": {
+   "abs_sum": 4.0725,
+   "entries": 2,
+   "sum": 4.0725,
+   "text": 0
+  },
+  "energies_ry": {
+   "abs_sum": 0.794843,
+   "entries": 1,
+   "sum": -0.794843,
+   "text": 0
+  },
+  "energy_components": {
+   "abs_sum": 168.83403,
+   "entries": 12,
+   "sum": -3.179373,
+   "text": 687071012
+  },
+  "energy_rows": {
+   "abs_sum": 0.0,
+   "entries": 12,
+   "sum": 0.0,
+   "text": 1396525524
+  },
+  "fermi_energy_ev": 6.0587432,
+  "fermi_of_one_spin": false,
+  "final_energy_ev": -10.81439303,
+  "final_energy_ry": -0.7948432271874891,
+  "forces_ev_a": {
+   "abs_sum": 0.0,
+   "entries": 2,
+   "sum": 0.0,
+   "text": 0
+  },
+  "gradients": {
+   "abs_sum": 1.0,
+   "entries": 2,
+   "sum": 1.0,
+   "text": 3588213814
+  },
+  "incar": {
+   "abs_sum": 300.050001,
+   "entries": 8,
+   "sum": 300.050001,
+   "text": 467944288
+  },
+  "isolated_molecule": false,
+  "kpoint_list": {
+   "abs_sum": 14.078006,
+   "entries": 16,
+   "sum": 7.478343,
+   "text": 4187283252
+  },
+  "kpoints_fractional": {
+   "abs_sum": 9.333333,
+   "entries": 16,
+   "sum": 6.333333,
+   "text": 0
+  },
+  "kpoints_mode": "Gamma",
+  "lattice": {
+   "abs_sum": 16.29,
+   "entries": 3,
+   "sum": 16.29,
+   "text": 0
+  },
+  "non_self_consistent": false,
+  "noncollinear": false,
+  "oszicar_read": true,
+  "outcar_read": true,
+  "parameters": {
+   "abs_sum": 5530.90201,
+   "entries": 270,
+   "sum": 4096.60381,
+   "text": 845060204
+  },
+  "pressure_kbar": 19.47570697,
+  "program": "VASP",
+  "scan_steps": {
+   "abs_sum": 143.483344,
+   "entries": 1,
+   "sum": 141.098815,
+   "text": 917139427
+  },
+  "scf_traces": {
+   "abs_sum": 202.62222,
+   "entries": 1,
+   "sum": -36.554593,
+   "text": 1930092806
+  },
+  "settings": {
+   "abs_sum": 0.0,
+   "entries": 13,
+   "sum": 0.0,
+   "text": 3320491986
+  },
+  "single_diagonalization": false,
+  "species": {
+   "abs_sum": 0.0,
+   "entries": 1,
+   "sum": 0.0,
+   "text": 1473292338
+  },
+  "stopped_by_stopcar": false,
+  "stress_kbar": {
+   "abs_sum": 58.427121,
+   "entries": 3,
+   "sum": 58.427121,
+   "text": 0
+  },
+  "structures": {
+   "abs_sum": 42.225,
+   "entries": 2,
+   "sum": 42.225,
+   "text": 369426257
+  },
+  "termination_status": "Terminated normally",
+  "total_force_ev_a": 0.0,
+  "version": "6.5.1"
+ },
+ "si_scf_unconverged": {
+  "alat_bohr": 7.255773194183835,
+  "atom_types": {
+   "abs_sum": 2.0,
+   "entries": 2,
+   "sum": 2.0,
+   "text": 0
+  },
+  "atoms": {
+   "abs_sum": 0.0,
+   "entries": 2,
+   "sum": 0.0,
+   "text": 1473292338
+  },
+  "band_gap": {
+   "abs_sum": 62.7702,
+   "entries": 9,
+   "sum": 62.7702,
+   "text": 388196370
+  },
+  "bands": {
+   "abs_sum": 842.686706,
+   "entries": 2,
+   "sum": 666.711843,
+   "text": 3603880566
+  },
+  "calculation": "scf",
+  "converged": false,
+  "coords": {
+   "abs_sum": 4.0725,
+   "entries": 2,
+   "sum": 4.0725,
+   "text": 0
+  },
+  "energies_ry": {
+   "abs_sum": 0.808318,
+   "entries": 1,
+   "sum": -0.808318,
+   "text": 0
+  },
+  "energy_components": {
+   "abs_sum": 60.30199,
+   "entries": 12,
+   "sum": -3.233273,
+   "text": 687071012
+  },
+  "energy_rows": {
+   "abs_sum": 0.0,
+   "entries": 12,
+   "sum": 0.0,
+   "text": 3405057239
+  },
+  "fermi_energy_ev": 5.47869206,
+  "fermi_of_one_spin": false,
+  "final_energy_ev": -10.99773094,
+  "final_energy_ry": -0.8083183150306956,
+  "forces_ev_a": {
+   "abs_sum": 0.0,
+   "entries": 2,
+   "sum": 0.0,
+   "text": 0
+  },
+  "gradients": {
+   "abs_sum": 1.0,
+   "entries": 2,
+   "sum": 1.0,
+   "text": 3588213814
+  },
+  "incar": {
+   "abs_sum": 303.05,
+   "entries": 9,
+   "sum": 303.05,
+   "text": 2338330294
+  },
+  "isolated_molecule": false,
+  "kpoint_list": {
+   "abs_sum": 14.078006,
+   "entries": 16,
+   "sum": 7.478343,
+   "text": 4187283252
+  },
+  "kpoints_fractional": {
+   "abs_sum": 9.333333,
+   "entries": 16,
+   "sum": 6.333333,
+   "text": 0
+  },
+  "kpoints_mode": "Gamma",
+  "lattice": {
+   "abs_sum": 16.29,
+   "entries": 3,
+   "sum": 16.29,
+   "text": 0
+  },
+  "non_self_consistent": false,
+  "noncollinear": false,
+  "oszicar_read": true,
+  "outcar_read": true,
+  "parameters": {
+   "abs_sum": 5473.901999,
+   "entries": 270,
+   "sum": 4039.603799,
+   "text": 1289157599
+  },
+  "pressure_kbar": 112.40084729,
+  "program": "VASP",
+  "scan_steps": {
+   "abs_sum": 515.204118,
+   "entries": 1,
+   "sum": 512.779163,
+   "text": 917139427
+  },
+  "scf_traces": {
+   "abs_sum": 55.679943,
+   "entries": 1,
+   "sum": -9.987027,
+   "text": 1939173633
+  },
+  "settings": {
+   "abs_sum": 0.0,
+   "entries": 13,
+   "sum": 0.0,
+   "text": 2988026448
+  },
+  "single_diagonalization": false,
+  "species": {
+   "abs_sum": 0.0,
+   "entries": 1,
+   "sum": 0.0,
+   "text": 1473292338
+  },
+  "stopped_by_stopcar": false,
+  "stress_kbar": {
+   "abs_sum": 337.202542,
+   "entries": 3,
+   "sum": 337.202542,
+   "text": 0
+  },
+  "structures": {
+   "abs_sum": 42.225,
+   "entries": 2,
+   "sum": 42.225,
+   "text": 369426257
+  },
+  "termination_status": "Terminated (SCF not converged)",
+  "total_force_ev_a": 0.0,
+  "unconverged_scf": {
+   "abs_sum": 1.0,
+   "entries": 1,
+   "sum": 1.0,
+   "text": 0
+  },
+  "version": "6.5.1"
+ },
+ "si_seldyn_cart": {
+  "alat_bohr": 7.255773194183835,
+  "atom_types": {
+   "abs_sum": 2.0,
+   "entries": 2,
+   "sum": 2.0,
+   "text": 0
+  },
+  "atoms": {
+   "abs_sum": 0.0,
+   "entries": 2,
+   "sum": 0.0,
+   "text": 1473292338
+  },
+  "band_gap": {
+   "abs_sum": 201.9214,
+   "entries": 9,
+   "sum": 201.9214,
+   "text": 388196370
+  },
+  "bands": {
+   "abs_sum": 6009.959981,
+   "entries": 2,
+   "sum": 4978.940389,
+   "text": 3603880566
+  },
+  "calculation": "relax",
+  "converged": true,
+  "coords": {
+   "abs_sum": 4.162736,
+   "entries": 2,
+   "sum": 4.162736,
+   "text": 0
+  },
+  "energies_ry": {
+   "abs_sum": 3.965446,
+   "entries": 5,
+   "sum": -3.965446,
+   "text": 0
+  },
+  "energy_components": {
+   "abs_sum": 169.034039,
+   "entries": 12,
+   "sum": -3.171992,
+   "text": 687071012
+  },
+  "energy_rows": {
+   "abs_sum": 0.0,
+   "entries": 12,
+   "sum": 0.0,
+   "text": 2656092587
+  },
+  "fermi_energy_ev": 6.29250965,
+  "fermi_of_one_spin": false,
+  "final_energy_ev": -10.78928792,
+  "final_energy_ry": -0.7929980356361981,
+  "forces_ev_a": {
+   "abs_sum": 2.339648,
+   "entries": 2,
+   "sum": 0.0,
+   "text": 0
+  },
+  "free_axes": {
+   "abs_sum": 0.0,
+   "entries": 2,
+   "sum": 0.0,
+   "text": 2695288116
+  },
+  "gradients": {
+   "abs_sum": 1.013257,
+   "entries": 2,
+   "sum": 0.987819,
+   "text": 422369361
+  },
+  "incar": {
+   "abs_sum": 324.060001,
+   "entries": 13,
+   "sum": 324.040001,
+   "text": 1061992944
+  },
+  "isolated_molecule": false,
+  "kpoint_list": {
+   "abs_sum": 94.923882,
+   "entries": 112,
+   "sum": 33.16989,
+   "text": 1179357043
+  },
+  "kpoints_fractional": {
+   "abs_sum": 84.0,
+   "entries": 112,
+   "sum": 42.666667,
+   "text": 0
+  },
+  "kpoints_mode": "Gamma",
+  "lattice": {
+   "abs_sum": 16.29,
+   "entries": 3,
+   "sum": 16.29,
+   "text": 0
+  },
+  "non_self_consistent": false,
+  "noncollinear": false,
+  "oszicar_read": true,
+  "outcar_read": true,
+  "parameters": {
+   "abs_sum": 5570.913,
+   "entries": 270,
+   "sum": 4138.5948,
+   "text": 1510251930
+  },
+  "pressure_kbar": 20.71223673,
+  "program": "VASP",
+  "scan_steps": {
+   "abs_sum": 1118.132025,
+   "entries": 5,
+   "sum": 454.870544,
+   "text": 1682217473
+  },
+  "scf_traces": {
+   "abs_sum": 459.861003,
+   "entries": 5,
+   "sum": -188.859735,
+   "text": 981962268
+  },
+  "settings": {
+   "abs_sum": 0.0,
+   "entries": 13,
+   "sum": 0.0,
+   "text": 3678259509
+  },
+  "single_diagonalization": false,
+  "species": {
+   "abs_sum": 0.0,
+   "entries": 1,
+   "sum": 0.0,
+   "text": 1473292338
+  },
+  "stopped_by_stopcar": false,
+  "stress_kbar": {
+   "abs_sum": 129.771433,
+   "entries": 3,
+   "sum": -5.498013,
+   "text": 0
+  },
+  "structures": {
+   "abs_sum": 127.208482,
+   "entries": 6,
+   "sum": 127.208482,
+   "text": 1560194411
+  },
+  "termination_status": "Terminated normally",
+  "total_force_ev_a": 1.163787427897725,
+  "version": "6.5.1"
+ },
+ "si_seldyn_direct": {
+  "alat_bohr": 7.255773194183835,
+  "atom_types": {
+   "abs_sum": 2.0,
+   "entries": 2,
+   "sum": 2.0,
+   "text": 0
+  },
+  "atoms": {
+   "abs_sum": 0.0,
+   "entries": 2,
+   "sum": 0.0,
+   "text": 1473292338
+  },
+  "band_gap": {
+   "abs_sum": 201.9214,
+   "entries": 9,
+   "sum": 201.9214,
+   "text": 388196370
+  },
+  "bands": {
+   "abs_sum": 6009.959981,
+   "entries": 2,
+   "sum": 4978.940389,
+   "text": 3603880566
+  },
+  "calculation": "relax",
+  "converged": true,
+  "coords": {
+   "abs_sum": 4.162736,
+   "entries": 2,
+   "sum": 4.162736,
+   "text": 0
+  },
+  "energies_ry": {
+   "abs_sum": 3.965446,
+   "entries": 5,
+   "sum": -3.965446,
+   "text": 0
+  },
+  "energy_components": {
+   "abs_sum": 169.034039,
+   "entries": 12,
+   "sum": -3.171992,
+   "text": 687071012
+  },
+  "energy_rows": {
+   "abs_sum": 0.0,
+   "entries": 12,
+   "sum": 0.0,
+   "text": 2656092587
+  },
+  "fermi_energy_ev": 6.29250965,
+  "fermi_of_one_spin": false,
+  "final_energy_ev": -10.78928792,
+  "final_energy_ry": -0.7929980356361981,
+  "forces_ev_a": {
+   "abs_sum": 2.339648,
+   "entries": 2,
+   "sum": 0.0,
+   "text": 0
+  },
+  "free_axes": {
+   "abs_sum": 0.0,
+   "entries": 2,
+   "sum": 0.0,
+   "text": 2695288116
+  },
+  "gradients": {
+   "abs_sum": 1.013257,
+   "entries": 2,
+   "sum": 0.987819,
+   "text": 422369361
+  },
+  "incar": {
+   "abs_sum": 324.060001,
+   "entries": 13,
+   "sum": 324.040001,
+   "text": 3765222217
+  },
+  "isolated_molecule": false,
+  "kpoint_list": {
+   "abs_sum": 94.923882,
+   "entries": 112,
+   "sum": 33.16989,
+   "text": 1179357043
+  },
+  "kpoints_fractional": {
+   "abs_sum": 84.0,
+   "entries": 112,
+   "sum": 42.666667,
+   "text": 0
+  },
+  "kpoints_mode": "Gamma",
+  "lattice": {
+   "abs_sum": 16.29,
+   "entries": 3,
+   "sum": 16.29,
+   "text": 0
+  },
+  "non_self_consistent": false,
+  "noncollinear": false,
+  "oszicar_read": true,
+  "outcar_read": true,
+  "parameters": {
+   "abs_sum": 5570.913,
+   "entries": 270,
+   "sum": 4138.5948,
+   "text": 2731968004
+  },
+  "pressure_kbar": 20.71223673,
+  "program": "VASP",
+  "scan_steps": {
+   "abs_sum": 1118.132025,
+   "entries": 5,
+   "sum": 454.870544,
+   "text": 1682217473
+  },
+  "scf_traces": {
+   "abs_sum": 459.861003,
+   "entries": 5,
+   "sum": -188.859735,
+   "text": 981962268
+  },
+  "settings": {
+   "abs_sum": 0.0,
+   "entries": 13,
+   "sum": 0.0,
+   "text": 3678259509
+  },
+  "single_diagonalization": false,
+  "species": {
+   "abs_sum": 0.0,
+   "entries": 1,
+   "sum": 0.0,
+   "text": 1473292338
+  },
+  "stopped_by_stopcar": false,
+  "stress_kbar": {
+   "abs_sum": 129.771433,
+   "entries": 3,
+   "sum": -5.498013,
+   "text": 0
+  },
+  "structures": {
+   "abs_sum": 127.208482,
+   "entries": 6,
+   "sum": 127.208482,
+   "text": 1560194411
+  },
+  "termination_status": "Terminated normally",
+  "total_force_ev_a": 1.163787427897725,
+  "version": "6.5.1"
+ },
+ "si_seldyn_md": {
+  "alat_bohr": 14.51154638836767,
+  "atom_types": {
+   "abs_sum": 16.0,
+   "entries": 16,
+   "sum": 16.0,
+   "text": 0
+  },
+  "atoms": {
+   "abs_sum": 0.0,
+   "entries": 16,
+   "sum": 0.0,
+   "text": 1539439586
+  },
+  "band_gap": {
+   "abs_sum": 153.3204,
+   "entries": 9,
+   "sum": 153.3204,
+   "text": 1618321235
+  },
+  "bands": {
+   "abs_sum": 198.7684,
+   "entries": 2,
+   "sum": 130.4508,
+   "text": 3603880566
+  },
+  "calculation": "md",
+  "converged": false,
+  "coords": {
+   "abs_sum": 206.005029,
+   "entries": 16,
+   "sum": 206.005029,
+   "text": 0
+  },
+  "energies_ry": {
+   "abs_sum": 48.598152,
+   "entries": 10,
+   "sum": -48.598152,
+   "text": 0
+  },
+  "energy_components": {
+   "abs_sum": 1459.81498,
+   "entries": 12,
+   "sum": -19.389385,
+   "text": 687071012
+  },
+  "energy_rows": {
+   "abs_sum": 0.0,
+   "entries": 12,
+   "sum": 0.0,
+   "text": 1480442822
+  },
+  "fermi_energy_ev": 6.38472432,
+  "fermi_of_one_spin": false,
+  "final_energy_ev": -65.95150393,
+  "final_energy_ry": -4.847346131786518,
+  "forces_ev_a": {
+   "abs_sum": 19.114029,
+   "entries": 16,
+   "sum": -0.000269,
+   "text": 0
+  },
+  "free_axes": {
+   "abs_sum": 0.0,
+   "entries": 16,
+   "sum": 0.0,
+   "text": 1504072580
+  },
+  "gradients": {
+   "abs_sum": 136.661713,
+   "entries": 16,
+   "sum": 120.208309,
+   "text": 2812534049
+  },
+  "incar": {
+   "abs_sum": 614.05001,
+   "entries": 15,
+   "sum": 614.05001,
+   "text": 1244672881
+  },
+  "isolated_molecule": false,
+  "kpoint_list": {
+   "abs_sum": 3.0,
+   "entries": 1,
+   "sum": 3.0,
+   "text": 1871068218
+  },
+  "kpoints_fractional": {
+   "abs_sum": 0.0,
+   "entries": 1,
+   "sum": 0.0,
+   "text": 0
+  },
+  "kpoints_mode": "Gamma",
+  "lattice": {
+   "abs_sum": 32.58,
+   "entries": 3,
+   "sum": 32.58,
+   "text": 0
+  },
+  "md_rows": {
+   "abs_sum": 3531.944871,
+   "entries": 10,
+   "sum": 893.560464,
+   "text": 3510706410
+  },
+  "non_self_consistent": false,
+  "noncollinear": false,
+  "oszicar_read": true,
+  "outcar_read": true,
+  "parameters": {
+   "abs_sum": 6433.452281,
+   "entries": 270,
+   "sum": 5007.154081,
+   "text": 1128635970
+  },
+  "program": "VASP",
+  "scan_steps": {
+   "abs_sum": 9345.301333,
+   "entries": 10,
+   "sum": 8890.237012,
+   "text": 1661192284
+  },
+  "scf_traces": {
+   "abs_sum": 4083.441728,
+   "entries": 10,
+   "sum": -2494.588623,
+   "text": 2240155055
+  },
+  "settings": {
+   "abs_sum": 0.0,
+   "entries": 13,
+   "sum": 0.0,
+   "text": 553491185
+  },
+  "single_diagonalization": false,
+  "species": {
+   "abs_sum": 0.0,
+   "entries": 1,
+   "sum": 0.0,
+   "text": 1473292338
+  },
+  "stopped_by_stopcar": false,
+  "structures": {
+   "abs_sum": 2633.901152,
+   "entries": 11,
+   "sum": 2633.901152,
+   "text": 685355359
+  },
+  "termination_status": "Terminated normally",
+  "total_force_ev_a": 3.4676283998658266,
+  "version": "6.5.1"
+ },
+ "si_seldyn_phonon": {
+  "alat_bohr": 7.255773194183835,
+  "atom_types": {
+   "abs_sum": 2.0,
+   "entries": 2,
+   "sum": 2.0,
+   "text": 0
+  },
+  "atoms": {
+   "abs_sum": 0.0,
+   "entries": 2,
+   "sum": 0.0,
+   "text": 1473292338
+  },
+  "calculation": "phonon",
+  "converged": false,
+  "coords": {
+   "abs_sum": 4.0725,
+   "entries": 2,
+   "sum": 4.0725,
+   "text": 0
+  },
+  "energies_ry": {
+   "abs_sum": 7.15268,
+   "entries": 9,
+   "sum": -7.15268,
+   "text": 0
+  },
+  "energy_components": {
+   "abs_sum": 168.812587,
+   "entries": 12,
+   "sum": -3.179372,
+   "text": 687071012
+  },
+  "energy_rows": {
+   "abs_sum": 0.0,
+   "entries": 12,
+   "sum": 0.0,
+   "text": 3873073893
+  },
+  "fermi_of_one_spin": false,
+  "final_energy_ev": -10.81438877,
+  "final_energy_ry": -0.7948429140832642,
+  "forces_ev_a": {
+   "abs_sum": 6.5e-05,
+   "entries": 2,
+   "sum": 0.0,
+   "text": 0
+  },
+  "free_axes": {
+   "abs_sum": 0.0,
+   "entries": 2,
+   "sum": 0.0,
+   "text": 121001594
+  },
+  "gradients": {
+   "abs_sum": 1.000044,
+   "entries": 2,
+   "sum": 1.000022,
+   "text": 829464028
+  },
+  "incar": {
+   "abs_sum": 308.065,
+   "entries": 14,
+   "sum": 308.065,
+   "text": 3839871158
+  },
+  "isolated_molecule": false,
+  "kpoint_list": {
+   "abs_sum": 94.923882,
+   "entries": 112,
+   "sum": 33.16989,
+   "text": 1179357043
+  },
+  "kpoints_fractional": {
+   "abs_sum": 84.0,
+   "entries": 112,
+   "sum": 42.666667,
+   "text": 0
+  },
+  "kpoints_mode": "Gamma",
+  "lattice": {
+   "abs_sum": 16.29,
+   "entries": 3,
+   "sum": 16.29,
+   "text": 0
+  },
+  "modes": {
+   "abs_sum": 1523.726374,
+   "entries": 7,
+   "sum": 1523.155117,
+   "text": 99616533
+  },
+  "non_self_consistent": false,
+  "noncollinear": false,
+  "oszicar_read": true,
+  "outcar_read": true,
+  "parameters": {
+   "abs_sum": 5656.417999,
+   "entries": 270,
+   "sum": 4224.119799,
+   "text": 2338357043
+  },
+  "pressure_kbar": 19.428681196666666,
+  "program": "VASP",
+  "scan_steps": {
+   "abs_sum": 1469.865153,
+   "entries": 9,
+   "sum": 1347.80253,
+   "text": 405017705
+  },
+  "scf_traces": {
+   "abs_sum": 1190.894082,
+   "entries": 9,
+   "sum": -453.954091,
+   "text": 3153508357
+  },
+  "settings": {
+   "abs_sum": 0.0,
+   "entries": 13,
+   "sum": 0.0,
+   "text": 4080524024
+  },
+  "single_diagonalization": false,
+  "species": {
+   "abs_sum": 0.0,
+   "entries": 1,
+   "sum": 0.0,
+   "text": 1473292338
+  },
+  "stopped_by_stopcar": false,
+  "stress_kbar": {
+   "abs_sum": 58.286175,
+   "entries": 3,
+   "sum": 58.286128,
+   "text": 0
+  },
+  "structures": {
+   "abs_sum": 211.171575,
+   "entries": 10,
+   "sum": 211.125,
+   "text": 4224876188
+  },
+  "termination_status": "Terminated normally",
+  "total_force_ev_a": 2.661854240938072e-05,
+  "version": "6.5.1"
+ },
+ "si_vcrelax": {
+  "alat_bohr": 7.306691110388092,
+  "atom_types": {
+   "abs_sum": 2.0,
+   "entries": 2,
+   "sum": 2.0,
+   "text": 0
+  },
+  "atoms": {
+   "abs_sum": 0.0,
+   "entries": 2,
+   "sum": 0.0,
+   "text": 1473292338
+  },
+  "band_gap": {
+   "abs_sum": 68.625,
+   "entries": 9,
+   "sum": 68.625,
+   "text": 388196370
+  },
+  "bands": {
+   "abs_sum": 850.677806,
+   "entries": 2,
+   "sum": 692.454743,
+   "text": 3603880566
+  },
+  "calculation": "vc-relax",
+  "converged": true,
+  "coords": {
+   "abs_sum": 4.101079,
+   "entries": 2,
+   "sum": 4.101079,
+   "text": 0
+  },
+  "energies_ry": {
+   "abs_sum": 2.380931,
+   "entries": 3,
+   "sum": -2.380931,
+   "text": 0
+  },
+  "energy_components": {
+   "abs_sum": 161.509625,
+   "entries": 12,
+   "sum": -3.181807,
+   "text": 687071012
+  },
+  "energy_rows": {
+   "abs_sum": 0.0,
+   "entries": 12,
+   "sum": 0.0,
+   "text": 432735039
+  },
+  "fermi_energy_ev": 5.8891957,
+  "fermi_of_one_spin": false,
+  "final_energy_ev": -10.82267378,
+  "final_energy_ry": -0.7954518510867015,
+  "forces_ev_a": {
+   "abs_sum": 0.0,
+   "entries": 2,
+   "sum": 0.0,
+   "text": 0
+  },
+  "gradients": {
+   "abs_sum": 1.0,
+   "entries": 2,
+   "sum": 1.0,
+   "text": 3588213814
+  },
+  "incar": {
+   "abs_sum": 335.060001,
+   "entries": 12,
+   "sum": 335.040001,
+   "text": 4274010179
+  },
+  "isolated_molecule": false,
+  "kpoint_list": {
+   "abs_sum": 14.078006,
+   "entries": 16,
+   "sum": 7.478343,
+   "text": 4187283252
+  },
+  "kpoints_fractional": {
+   "abs_sum": 9.333333,
+   "entries": 16,
+   "sum": 6.333333,
+   "text": 0
+  },
+  "kpoints_mode": "Gamma",
+  "lattice": {
+   "abs_sum": 16.404316,
+   "entries": 3,
+   "sum": 16.404316,
+   "text": 0
+  },
+  "non_self_consistent": false,
+  "noncollinear": false,
+  "oszicar_read": true,
+  "outcar_read": true,
+  "parameters": {
+   "abs_sum": 5613.076474,
+   "entries": 270,
+   "sum": 4180.758274,
+   "text": 4235381864
+  },
+  "pressure_kbar": 0.00610339,
+  "program": "VASP",
+  "scan_steps": {
+   "abs_sum": 674.728897,
+   "entries": 3,
+   "sum": 228.22184,
+   "text": 641536731
+  },
+  "scf_traces": {
+   "abs_sum": 433.771803,
+   "entries": 3,
+   "sum": -150.138032,
+   "text": 2396002815
+  },
+  "settings": {
+   "abs_sum": 0.0,
+   "entries": 13,
+   "sum": 0.0,
+   "text": 1101199140
+  },
+  "single_diagonalization": false,
+  "species": {
+   "abs_sum": 0.0,
+   "entries": 1,
+   "sum": 0.0,
+   "text": 1473292338
+  },
+  "stopped_by_stopcar": false,
+  "stress_kbar": {
+   "abs_sum": 0.01831,
+   "entries": 3,
+   "sum": 0.01831,
+   "text": 0
+  },
+  "structures": {
+   "abs_sum": 85.743055,
+   "entries": 4,
+   "sum": 85.743055,
+   "text": 2168615318
+  },
+  "termination_status": "Terminated normally",
+  "total_force_ev_a": 0.0,
+  "version": "6.5.1"
+ },
+ "sic4h_elastic": {
+  "alat_bohr": 5.8466336347336085,
+  "atom_types": {
+   "abs_sum": 12.0,
+   "entries": 8,
+   "sum": 12.0,
+   "text": 0
+  },
+  "atoms": {
+   "abs_sum": 0.0,
+   "entries": 8,
+   "sum": 0.0,
+   "text": 509437209
+  },
+  "calculation": "phonon",
+  "converged": false,
+  "coords": {
+   "abs_sum": 56.56517,
+   "entries": 8,
+   "sum": 56.565164,
+   "text": 0
+  },
+  "elastic": {
+   "abs_sum": 5190.08994,
+   "entries": 3,
+   "sum": 4852.06248,
+   "text": 1213145545
+  },
+  "energies_ry": {
+   "abs_sum": 128.391904,
+   "entries": 29,
+   "sum": -128.391904,
+   "text": 0
+  },
+  "energy_components": {
+   "abs_sum": 780.000465,
+   "entries": 12,
+   "sum": -17.712269,
+   "text": 687071012
+  },
+  "energy_rows": {
+   "abs_sum": 0.0,
+   "entries": 12,
+   "sum": 0.0,
+   "text": 1399724197
+  },
+  "fermi_of_one_spin": false,
+  "final_energy_ev": -60.246923939999995,
+  "final_energy_ry": -4.428067235927784,
+  "forces_ev_a": {
+   "abs_sum": 0.002025,
+   "entries": 8,
+   "sum": 0.0,
+   "text": 0
+  },
+  "gradients": {
+   "abs_sum": 28.002025,
+   "entries": 8,
+   "sum": 28.0,
+   "text": 2216285983
+  },
+  "incar": {
+   "abs_sum": 512.065,
+   "entries": 14,
+   "sum": 512.065,
+   "text": 1813010104
+  },
+  "isolated_molecule": false,
+  "kpoint_list": {
+   "abs_sum": 14.829076,
+   "entries": 20,
+   "sum": 14.829076,
+   "text": 1292195872
+  },
+  "kpoints_fractional": {
+   "abs_sum": 12.0,
+   "entries": 20,
+   "sum": 12.0,
+   "text": 0
+  },
+  "kpoints_mode": "Gamma",
+  "lattice": {
+   "abs_sum": 17.449197,
+   "entries": 3,
+   "sum": 14.355292,
+   "text": 0
+  },
+  "modes": {
+   "abs_sum": 14545.704566,
+   "entries": 7,
+   "sum": 14526.652474,
+   "text": 2922318679
+  },
+  "non_self_consistent": false,
+  "noncollinear": false,
+  "oszicar_read": true,
+  "outcar_read": true,
+  "parameters": {
+   "abs_sum": 6717.522797,
+   "entries": 270,
+   "sum": 5283.224597,
+   "text": 1888823733
+  },
+  "pressure_kbar": 0.03356066333333334,
+  "program": "VASP",
+  "scan_steps": {
+   "abs_sum": 7767.361492,
+   "entries": 29,
+   "sum": 6082.335054,
+   "text": 906622679
+  },
+  "scf_traces": {
+   "abs_sum": 22357.576166,
+   "entries": 29,
+   "sum": -17444.217554,
+   "text": 539132629
+  },
+  "settings": {
+   "abs_sum": 0.0,
+   "entries": 13,
+   "sum": 0.0,
+   "text": 3926373630
+  },
+  "single_diagonalization": false,
+  "species": {
+   "abs_sum": 0.0,
+   "entries": 2,
+   "sum": 0.0,
+   "text": 3579585545
+  },
+  "stopped_by_stopcar": false,
+  "stress_kbar": {
+   "abs_sum": 0.178571,
+   "entries": 3,
+   "sum": 0.100682,
+   "text": 0
+  },
+  "structures": {
+   "abs_sum": 2484.477953,
+   "entries": 30,
+   "sum": 2390.11367,
+   "text": 1056231636
+  },
+  "termination_status": "Terminated normally",
+  "total_force_ev_a": 0.0009202169424651994,
+  "version": "6.5.1"
+ },
+ "sic_phonon_gamma": {
+  "alat_bohr": 5.825998365864001,
+  "atom_types": {
+   "abs_sum": 3.0,
+   "entries": 2,
+   "sum": 3.0,
+   "text": 0
+  },
+  "atoms": {
+   "abs_sum": 0.0,
+   "entries": 2,
+   "sum": 0.0,
+   "text": 2864740191
+  },
+  "band_gap": {
+   "abs_sum": 108.8824,
+   "entries": 9,
+   "sum": 108.8824,
+   "text": 388196370
+  },
+  "bands": {
+   "abs_sum": 1340.903106,
+   "entries": 2,
+   "sum": 1193.770843,
+   "text": 3603880566
+  },
+  "calculation": "phonon",
+  "converged": false,
+  "coords": {
+   "abs_sum": 3.27,
+   "entries": 2,
+   "sum": 3.27,
+   "text": 0
+  },
+  "energies_ry": {
+   "abs_sum": 1.106347,
+   "entries": 1,
+   "sum": -1.106347,
+   "text": 0
+  },
+  "energy_components": {
+   "abs_sum": 200.592456,
+   "entries": 12,
+   "sum": -4.425388,
+   "text": 687071012
+  },
+  "energy_rows": {
+   "abs_sum": 0.0,
+   "entries": 12,
+   "sum": 0.0,
+   "text": 4070180276
+  },
+  "fermi_energy_ev": 8.39252311,
+  "fermi_of_one_spin": false,
+  "final_energy_ev": -15.052616729999999,
+  "final_energy_ry": -1.1063469235951737,
+  "forces_ev_a": {
+   "abs_sum": 0.0,
+   "entries": 2,
+   "sum": 0.0,
+   "text": 0
+  },
+  "gradients": {
+   "abs_sum": 1.0,
+   "entries": 2,
+   "sum": 1.0,
+   "text": 3588213814
+  },
+  "incar": {
+   "abs_sum": 409.05,
+   "entries": 12,
+   "sum": 409.05,
+   "text": 1587411230
+  },
+  "isolated_molecule": false,
+  "kpoint_list": {
+   "abs_sum": 14.078006,
+   "entries": 16,
+   "sum": 7.478343,
+   "text": 4187283252
+  },
+  "kpoints_fractional": {
+   "abs_sum": 9.333333,
+   "entries": 16,
+   "sum": 6.333333,
+   "text": 0
+  },
+  "kpoints_mode": "Gamma",
+  "lattice": {
+   "abs_sum": 13.08,
+   "entries": 3,
+   "sum": 13.08,
+   "text": 0
+  },
+  "modes": {
+   "abs_sum": 2839.546163,
+   "entries": 7,
+   "sum": 2835.8189,
+   "text": 1667252182
+  },
+  "non_self_consistent": false,
+  "noncollinear": false,
+  "optics": {
+   "abs_sum": 5015821.407475,
+   "entries": 2,
+   "sum": 4859241.609843,
+   "text": 884317002
+  },
+  "oszicar_read": true,
+  "outcar_read": true,
+  "parameters": {
+   "abs_sum": 6070.926413,
+   "entries": 270,
+   "sum": 4636.628213,
+   "text": 1868193374
+  },
+  "pressure_kbar": 18.00493312,
+  "program": "VASP",
+  "scan_steps": {
+   "abs_sum": 114.749717,
+   "entries": 1,
+   "sum": 111.430676,
+   "text": 2359038848
+  },
+  "scf_traces": {
+   "abs_sum": 379.832853,
+   "entries": 1,
+   "sum": -85.904509,
+   "text": 3599618632
+  },
+  "settings": {
+   "abs_sum": 0.0,
+   "entries": 13,
+   "sum": 0.0,
+   "text": 182286539
+  },
+  "single_diagonalization": false,
+  "species": {
+   "abs_sum": 0.0,
+   "entries": 2,
+   "sum": 0.0,
+   "text": 3579585545
+  },
+  "stopped_by_stopcar": false,
+  "stress_kbar": {
+   "abs_sum": 54.014799,
+   "entries": 3,
+   "sum": 54.014799,
+   "text": 0
+  },
+  "structures": {
+   "abs_sum": 34.2,
+   "entries": 2,
+   "sum": 34.2,
+   "text": 423785588
+  },
+  "termination_status": "Terminated normally",
+  "total_force_ev_a": 0.0,
+  "version": "6.5.1"
+ },
+ "sio2_quartz_dfpt": {
+  "alat_bohr": 9.28498034073626,
+  "atom_types": {
+   "abs_sum": 12.0,
+   "entries": 9,
+   "sum": 12.0,
+   "text": 0
+  },
+  "atoms": {
+   "abs_sum": 0.0,
+   "entries": 9,
+   "sum": 0.0,
+   "text": 12170628
+  },
+  "band_gap": {
+   "abs_sum": 141.0698,
+   "entries": 9,
+   "sum": 141.0698,
+   "text": 388196370
+  },
+  "bands": {
+   "abs_sum": 3010.588945,
+   "entries": 2,
+   "sum": -630.577855,
+   "text": 3603880566
+  },
+  "calculation": "phonon",
+  "converged": false,
+  "coords": {
+   "abs_sum": 52.937346,
+   "entries": 9,
+   "sum": 48.468117,
+   "text": 0
+  },
+  "energies_ry": {
+   "abs_sum": 5.230389,
+   "entries": 1,
+   "sum": -5.230389,
+   "text": 0
+  },
+  "energy_components": {
+   "abs_sum": 1694.943879,
+   "entries": 12,
+   "sum": -20.921557,
+   "text": 687071012
+  },
+  "energy_rows": {
+   "abs_sum": 0.0,
+   "entries": 12,
+   "sum": 0.0,
+   "text": 3348104337
+  },
+  "fermi_energy_ev": 1.3641191,
+  "fermi_of_one_spin": false,
+  "final_energy_ev": -71.16307038,
+  "final_energy_ry": -5.230389200808398,
+  "forces_ev_a": {
+   "abs_sum": 4.188137,
+   "entries": 9,
+   "sum": 0.0,
+   "text": 0
+  },
+  "gradients": {
+   "abs_sum": 40.188137,
+   "entries": 9,
+   "sum": 36.0,
+   "text": 2730956120
+  },
+  "incar": {
+   "abs_sum": 409.05,
+   "entries": 12,
+   "sum": 409.05,
+   "text": 2169754659
+  },
+  "isolated_molecule": false,
+  "kpoint_list": {
+   "abs_sum": 11.841045,
+   "entries": 13,
+   "sum": 11.841045,
+   "text": 2490954485
+  },
+  "kpoints_fractional": {
+   "abs_sum": 7.25,
+   "entries": 13,
+   "sum": 7.25,
+   "text": 0
+  },
+  "kpoints_mode": "Gamma",
+  "lattice": {
+   "abs_sum": 17.030429,
+   "entries": 3,
+   "sum": 12.117029,
+   "text": 0
+  },
+  "modes": {
+   "abs_sum": 17535.044118,
+   "entries": 7,
+   "sum": 17487.722521,
+   "text": 299456201
+  },
+  "non_self_consistent": false,
+  "noncollinear": false,
+  "optics": {
+   "abs_sum": 7196068.691239,
+   "entries": 2,
+   "sum": 7154516.29861,
+   "text": 884317002
+  },
+  "oszicar_read": true,
+  "outcar_read": true,
+  "parameters": {
+   "abs_sum": 6191.752096,
+   "entries": 270,
+   "sum": 4757.453896,
+   "text": 4156182915
+  },
+  "pressure_kbar": 27.154681993333337,
+  "program": "VASP",
+  "scan_steps": {
+   "abs_sum": 348.462051,
+   "entries": 1,
+   "sum": 315.01198,
+   "text": 3517630775
+  },
+  "scf_traces": {
+   "abs_sum": 1963.154587,
+   "entries": 1,
+   "sum": -499.980229,
+   "text": 83071961
+  },
+  "settings": {
+   "abs_sum": 0.0,
+   "entries": 13,
+   "sum": 0.0,
+   "text": 1108480159
+  },
+  "single_diagonalization": false,
+  "species": {
+   "abs_sum": 0.0,
+   "entries": 2,
+   "sum": 0.0,
+   "text": 4106796393
+  },
+  "stopped_by_stopcar": false,
+  "stress_kbar": {
+   "abs_sum": 81.464046,
+   "entries": 3,
+   "sum": 81.464046,
+   "text": 0
+  },
+  "structures": {
+   "abs_sum": 163.935549,
+   "entries": 2,
+   "sum": 145.170292,
+   "text": 1622854366
+  },
+  "termination_status": "Terminated normally",
+  "total_force_ev_a": 1.0374053697322685,
+  "version": "6.5.1"
+ }
+}

@@ -47,7 +47,14 @@ from PySide6.QtWidgets import (
 
 from . import klabels, postproc
 from .arrow_style import ArrowStyle
-from .bands_analysis import path_distances, reference_level, split_at_jumps
+from .bandgap import band_gap
+from .bands_analysis import (
+    NSCF_FERMI_NAME,
+    bands_reference,
+    path_distances,
+    reference_level,
+    split_at_jumps,
+)
 from .gif_export import (
     GIF_FPS_TOOLTIP,
     HAS_PIL,
@@ -443,6 +450,14 @@ class FatBandsDialog(PlotDialog):
         self.fermi, self.fermi_source = hub_fermi(parent)
         self.fermi_spin = hub_fermi_spin(parent)
         data = hub_data(parent)
+        # The same zero as the Bands window: along a path, the E-fermi of a
+        # non-SCF run is not the Fermi level.
+        references, name, self.zero_note = bands_reference(data, band_gap(data))
+        self.zero_label = "E_F"
+        if name == "valence band maximum":
+            self.fermi, self.zero_label = references["none"], "E_VBM"
+        elif name == NSCF_FERMI_NAME:
+            self.zero_label = NSCF_FERMI_NAME
         self.ibrav = klabels.bravais_index(data)
         self.axes = klabels.axes_in_alat(data)
         self.combo_group = self.combo("Group by:", GROUPINGS, self.regroup)
@@ -459,7 +474,10 @@ class FatBandsDialog(PlotDialog):
         self.spin_scale.valueChanged.connect(self.update_plot)
         self.add_control("Marker size:", self.spin_scale)
         self.chk_shift = self.check(
-            "Zero at E_F", True, self.update_plot, enabled=self.fermi is not None
+            f"Zero at {self.zero_label}",
+            True,
+            self.update_plot,
+            enabled=self.fermi is not None,
         )
         self.combo_labels = self.combo(
             "Labels:",
@@ -631,7 +649,7 @@ class FatBandsDialog(PlotDialog):
         if fermi is not None:
             ax.axhline(fermi - shift, color="#888888", linestyle=":")
             ax.set_ylim(fermi - shift - 15, fermi - shift + 10)
-        ax.set_ylabel("E - E_F (eV)" if shifting else "Energy (eV)")
+        ax.set_ylabel(f"E - {self.zero_label} (eV)" if shifting else "Energy (eV)")
         if not self.is_path:
             ax.set_xlabel("k point of the mesh (not a path: no lines between them)")
         elif not ticks:
@@ -643,6 +661,7 @@ class FatBandsDialog(PlotDialog):
         self.lbl_info.setText(
             f"{len(xs)} k points, {n_bands} bands, {len(self.proj['states'])} "
             "atom x l projections. Marker area is proportional to the weight."
+            + (f" {self.zero_note}" if self.zero_note else "")
         )
         self.table = (headers, columns)
         self.figure.tight_layout()
@@ -972,6 +991,13 @@ class ModesDialog(PlotDialog):
             "drawing the mode in 3D", self._draw, None, self.chk_arrows.isChecked()
         )
 
+    def redraw_3d(self):
+        """Draw the mode again, unless playing (the next frame does); False when not in 3D."""
+        if not self.can_3d or not self._fitted:
+            return False
+        self.show_static()
+        return True
+
     def toggle_animation(self, on):
         if on:
             self.phase = 0
@@ -1079,8 +1105,10 @@ class ModesDialog(PlotDialog):
     def closeEvent(self, event):  # pylint: disable=invalid-name
         self.timer.stop()
         self.clear_arrows()
-        if self.can_3d and self._fitted:
-            self.hub.load_structure_3d(fit_camera=True)
+        # Not on File > New, which closes the windows of the old document.
+        suppressed = getattr(self.hub, "_suppress_restore", False) is True
+        if self.can_3d and self._fitted and not suppressed:
+            self.hub.redraw_structure(fit_camera=True)
         # accept() not super().closeEvent(): QDialog.closeEvent calls reject(),
         # which is routed back through close() and would recurse.
         event.accept()

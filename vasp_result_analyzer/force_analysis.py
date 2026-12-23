@@ -313,29 +313,17 @@ class ConvergenceGraphDialog(QDialog):
             line = plot_result[0]
             lines.append(line)
             labels.append(name)
+            # Before the threshold's tick: setting the scale replaces every tick.
+            ax.set_yscale("symlog", linthresh=1e-6)
 
             # Threshold dashed line and Y-axis triangle marker
             if targets[k] is not None:
                 ax.axhline(
                     y=targets[k], color=color, linestyle="--", linewidth=1.5, alpha=0.8
                 )
-                # Add threshold value to y-ticks
-                try:
-                    yticks = list(ax.get_yticks())
-                    # Filter out ticks that are too close to avoid overlapping labels in log space
-                    yticks = [
-                        t
-                        for t in yticks
-                        if abs(
-                            math.log10(max(1e-10, abs(t)))
-                            - math.log10(max(1e-10, abs(targets[k])))
-                        )
-                        > 0.3
-                    ]
-                    yticks.append(targets[k])
-                    ax.set_yticks(yticks)
-                except (IndexError, TypeError, ValueError) as e:
-                    logging.warning("Failed to add threshold tick: %s", e)
+                # The threshold's value as a minor tick: the major ones stay
+                # matplotlib's own, which follow the zoom.
+                ax.set_yticks([targets[k]], labels=[f"{targets[k]:.2g}"], minor=True)
 
                 # Draw a triangle marker on the side of the Y-axis
                 try:
@@ -347,12 +335,13 @@ class ConvergenceGraphDialog(QDialog):
                     x_axes_val = (
                         axes_x_coords[idx % len(axes_x_coords)] if is_multi else 0.0
                     )
+                    # On the inner side of the axis: the tick labels are outside.
                     if x_axes_val <= 0.0:
-                        marker_shape = ">"
-                        x_marker_val = x_axes_val - 0.015
-                    else:
                         marker_shape = "<"
-                        x_marker_val = x_axes_val + 0.015
+                        x_marker_val = x_axes_val + 0.01
+                    else:
+                        marker_shape = ">"
+                        x_marker_val = x_axes_val - 0.01
 
                     ax.plot(
                         x_marker_val,
@@ -369,8 +358,7 @@ class ConvergenceGraphDialog(QDialog):
                     logging.warning("Failed to draw threshold marker on axis: %s", e)
 
             ax.set_ylabel(name, color=color, fontsize=9)
-            ax.tick_params(axis="y", colors=color, labelsize=8)
-            ax.set_yscale("symlog", linthresh=1e-6)
+            ax.tick_params(axis="y", which="both", colors=color, labelsize=8)
 
             # Set Y-axis spine color to match the metric color
             if is_multi:
@@ -478,7 +466,14 @@ class ForceViewerDialog(QDialog):
         main_layout.addWidget(view_group)
 
         # Force and Gradient Table
-        table_label = QLabel("Forces from vasprun.xml (eV/Å); gradient = -force:")
+        # VASP moves the atoms by, and tests, what the fixed directions leave.
+        flags = (self.parser.data.get("free_axes") if self.parser else None) or []
+        what = (
+            "Forces on the free directions (eV/Å; vasprun.xml has the full ones)"
+            if any(not all(axes) for axes in flags if axes)
+            else "Forces from vasprun.xml (eV/Å)"
+        )
+        table_label = QLabel(f"{what}; gradient = -force:")
         main_layout.addWidget(table_label)
 
         self.force_table = QTableWidget()
@@ -657,30 +652,11 @@ class ForceViewerDialog(QDialog):
 
         if self._displacement_run():
             initial_val = 0  # the undisplaced structure, which describes the run
-        elif is_running:
+        elif is_running or (self.traj_steps and not self.traj_steps[-1].get("gradients")):
             initial_val = self.get_last_force_containing_step_idx()
         else:
+            # The final entry: the last step, in the run's own words.
             initial_val = len(self.traj_steps)
-            if (
-                self.parser
-                and not self.parser.data.get("converged", False)
-                and self.traj_steps
-            ):
-                # Prefer last step that has convergence data
-                found = False
-                for idx in range(len(self.traj_steps) - 1, -1, -1):
-                    step = self.traj_steps[idx]
-                    if step.get("convergence"):
-                        initial_val = idx
-                        found = True
-                        break
-
-                # Fall back to last step with coords (very early in calc)
-                if not found:
-                    for idx in range(len(self.traj_steps) - 1, -1, -1):
-                        if self.traj_steps[idx].get("atoms"):
-                            initial_val = idx
-                            break
 
         self.traj_slider.setValue(initial_val)
         self.traj_slider.blockSignals(False)
@@ -711,12 +687,21 @@ class ForceViewerDialog(QDialog):
 
         # pass current_step_idx so it can draw a vertical line for the current frame
         current_idx = getattr(self, "current_step_idx", None)
-        self.graph_dlg = ConvergenceGraphDialog(
+        graph = ConvergenceGraphDialog(
             self, self.traj_steps, current_idx, step_name=self._step_name()
         )
+        # Freed once closed: Qt would keep it, figure and all, as a child of this window.
+        graph.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
+        graph.finished.connect(lambda *_a, g=graph: self._forget_graph(g))
+        self.graph_dlg = graph
         self.graph_dlg.show()
         self.graph_dlg.raise_()
         self.graph_dlg.activateWindow()
+
+    def _forget_graph(self, graph):
+        """Drop the threshold graph once closed, unless a newer one took its place."""
+        if self.graph_dlg is graph:
+            self.graph_dlg = None
 
     def _final_step(self):
         """The last computed step: its structure is the one its forces belong to.
@@ -1031,6 +1016,13 @@ class ForceViewerDialog(QDialog):
             if fresh is None:  # cancelled by the user
                 return
 
+            # The other windows were built for the old contents: closed, as the
+            # hub's own Reload does.
+            close_others = getattr(self.parent_dlg, "close_for_new_data", None)
+            if callable(close_others) and close_others(keep=self) is False:
+                return
+            at_final = self.current_step_idx in (-1, len(self.traj_steps))
+
             adopt_parser_state(self.parser, fresh)
             self._refresh_main_window()
 
@@ -1054,10 +1046,8 @@ class ForceViewerDialog(QDialog):
                     # Switch to the last force containing frame
                     self.current_step_idx = self.get_last_force_containing_step_idx()
                 else:
-                    # Keep current selection within bounds
-                    if self.current_step_idx < 0 or self.current_step_idx > len(
-                        self.traj_steps
-                    ):
+                    # Keep the step shown; the final entry stays the final one
+                    if at_final or self.current_step_idx > len(self.traj_steps):
                         self.current_step_idx = len(self.traj_steps)
 
                 self.traj_slider.setValue(self.current_step_idx)
@@ -1154,6 +1144,15 @@ class ForceViewerDialog(QDialog):
                 self.parent_dlg.context, lattice, getattr(self.parent_dlg, "mw", None)
             )
 
+    def _fixed_cell_vectors(self, atom_idx):
+        """Which of a, b, c an atom cannot move along on a skew cell.
+
+        No Cartesian axis of its force is fixed there, so its record has no mark.
+        """
+        flags = (self.parser.data.get("free_axes") if self.parser else None) or []
+        axes = flags[atom_idx] if atom_idx < len(flags) else None
+        return [name for name, free in zip("abc", axes or ()) if not free]
+
     def populate_force_table(self):
         """Populate the force and gradient table from current gradient data"""
         self.force_table.setRowCount(0)
@@ -1192,9 +1191,9 @@ class ForceViewerDialog(QDialog):
             magnitude = np.sqrt(fx**2 + fy**2 + fz**2)
 
             atom_label = f"{atoms[atom_idx]}{atom_idx + 1}"  # 1-based
-            fixed = grad_item.get("fixed_axes")
+            fixed = grad_item.get("fixed_axes") or self._fixed_cell_vectors(atom_idx)
             if fixed:
-                # Selective dynamics fixes these components; the row shows the force vasprun.xml gives.
+                # Selective dynamics fixes these; the row shows what is left of the force.
                 atom_label += (
                     " (fixed)" if len(fixed) == 3 else f" ({', '.join(fixed)} fixed)"
                 )

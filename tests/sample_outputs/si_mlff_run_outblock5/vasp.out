@@ -1,0 +1,35 @@
+ running    4 mpi-ranks, on    1 nodes
+ distrk:  each k-point on    4 cores,    1 groups
+ distr:  one band on    1 cores,    4 groups
+ vasp.6.5.1 10Mar25 (build Jul 17 2026 19:19:58) complex                        
+  
+ POSCAR found type information on POSCAR Si
+ POSCAR found :  1 types and       8 ions
+ scaLAPACK will be used
+ LDA part: xc-table for (Slater+PW92), standard interpolation
+ Machine learning selected
+ Setting communicators for machine learning
+ Initializing machine learning
+ The following ML algorithm is executed for production run: FAST.
+ POSCAR, INCAR and KPOINTS ok, starting setup
+ entering main loop
+      5 T=   191. E= -.42228628E+02 F= -.42398920E+02 E0= -.42398920E+02  EK= 0.17289E+00 SP= -.34E-02 SK= 0.82E-03
+     10 T=    29. E= -.42227909E+02 F= -.42235794E+02 E0= -.42235794E+02  EK= 0.25958E-01 SP= -.70E-01 SK= 0.52E-01
+     15 T=   222. E= -.42226957E+02 F= -.42347136E+02 E0= -.42347136E+02  EK= 0.20087E+00 SP= -.27E+00 SK= 0.19E+00
+     20 T=   670. E= -.42231603E+02 F= -.42414446E+02 E0= -.42414446E+02  EK= 0.60636E+00 SP= -.50E+00 SK= 0.73E-01
+     25 T=   318. E= -.42229118E+02 F= -.41954997E+02 E0= -.41954997E+02  EK= 0.28759E+00 SP= -.56E+00 SK= 0.31E-03
+     30 T=   210. E= -.42228116E+02 F= -.41835175E+02 E0= -.41835175E+02  EK= 0.18963E+00 SP= -.60E+00 SK= 0.17E-01
+     35 T=   714. E= -.42233151E+02 F= -.42231112E+02 E0= -.42231112E+02  EK= 0.64564E+00 SP= -.65E+00 SK= 0.20E-02
+     40 T=   358. E= -.42227860E+02 F= -.42145544E+02 E0= -.42145544E+02  EK= 0.32381E+00 SP= -.52E+00 SK= 0.11E+00
+     45 T=   127. E= -.42228523E+02 F= -.42053704E+02 E0= -.42053704E+02  EK= 0.11477E+00 SP= -.34E+00 SK= 0.55E-01
+     50 T=   259. E= -.42229454E+02 F= -.42233316E+02 E0= -.42233316E+02  EK= 0.23455E+00 SP= -.25E+00 SK= 0.16E-01
+     55 T=   262. E= -.42229023E+02 F= -.42299604E+02 E0= -.42299604E+02  EK= 0.23679E+00 SP= -.18E+00 SK= 0.12E-01
+     60 T=   156. E= -.42228351E+02 F= -.42233176E+02 E0= -.42233176E+02  EK= 0.14078E+00 SP= -.14E+00 SK= 0.31E-03
+     65 T=   230. E= -.42228381E+02 F= -.42282229E+02 E0= -.42282229E+02  EK= 0.20772E+00 SP= -.16E+00 SK= 0.11E-01
+     70 T=   406. E= -.42229514E+02 F= -.42376536E+02 E0= -.42376536E+02  EK= 0.36720E+00 SP= -.23E+00 SK= 0.59E-02
+     75 T=   327. E= -.42228848E+02 F= -.42283603E+02 E0= -.42283603E+02  EK= 0.29621E+00 SP= -.24E+00 SK= 0.10E-03
+     80 T=   252. E= -.42228347E+02 F= -.42216758E+02 E0= -.42216758E+02  EK= 0.22822E+00 SP= -.24E+00 SK= 0.32E-03
+     85 T=   397. E= -.42229277E+02 F= -.42335635E+02 E0= -.42335635E+02  EK= 0.35880E+00 SP= -.25E+00 SK= 0.57E-06
+     90 T=   384. E= -.42229111E+02 F= -.42371889E+02 E0= -.42371889E+02  EK= 0.34752E+00 SP= -.22E+00 SK= 0.14E-01
+     95 T=   181. E= -.42228362E+02 F= -.42255973E+02 E0= -.42255973E+02  EK= 0.16381E+00 SP= -.15E+00 SK= 0.10E-01
+    100 T=   108. E= -.42228361E+02 F= -.42197670E+02 E0= -.42197670E+02  EK= 0.97974E-01 SP= -.13E+00 SK= 0.43E-02

@@ -1,7 +1,7 @@
 """Plugin entry points and metadata for the VASP Result Analyzer plugin."""
 
 PLUGIN_NAME = "VASP Result Analyzer"
-PLUGIN_VERSION = "0.4.1"
+PLUGIN_VERSION = "0.4.2"
 PLUGIN_AUTHOR = "HiroYokoyama"
 PLUGIN_DESCRIPTION = (
     "Analyzer for VASP results (vasprun.xml): structure and cell, "
@@ -17,6 +17,7 @@ PLUGIN_OPTIONAL_DEPENDENCIES = []
 PLUGIN_LICENSE = "LGPL-3.0-or-later"
 
 import logging
+import os
 
 try:
     from PySide6.QtWidgets import QApplication, QMessageBox
@@ -61,7 +62,10 @@ def _open_vasp_file(path, context):
     existing = context.get_window("analyzer")
     if existing is not None:
         try:
+            # The new file's structure is drawn next: not the old one once more.
+            existing._suppress_restore = True
             if existing.close() is False:
+                existing._suppress_restore = False
                 return False
         except (RuntimeError, AttributeError) as e:
             logging.warning("Could not close the previous analyzer window: %s", e)
@@ -161,10 +165,11 @@ def initialize(context):
         raise ValueError(f"{path} was not opened: {reason}")
 
     def open_vasp_file(path):
+        # Windows raises PermissionError, not IsADirectoryError, for one.
+        if os.path.isdir(path):
+            return not_opened(path, "it is a directory")
         try:
             ours = is_vasp_output(path)
-        except IsADirectoryError:
-            return not_opened(path, "it is a directory")
         except OSError as e:
             logging.error("Reading %s failed: %s", path, e)
             QMessageBox.critical(

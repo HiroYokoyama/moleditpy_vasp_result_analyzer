@@ -445,5 +445,58 @@ class TestFermiWindowRegressions(unittest.TestCase):
         self.assertEqual(hlines, [0.0])
 
 
+def loaded(case):
+    path = os.path.join(SAMPLES, case, "vasprun.xml")
+    parser = P.VASPParser()
+    with open(path, encoding="latin-1") as f:
+        parser.load_from_memory(f.read(), path)
+    return parser
+
+
+class TestKpointsOptRun(unittest.TestCase):
+    """fe_kpoints_opt writes the DOS and projections of its path before the mesh's."""
+
+    def test_the_mesh_is_shown(self):
+        parser = loaded("fe_kpoints_opt")
+        self.assertEqual(parser.data["fermi_energy_ev"], 5.82293389)
+        projections = PP.read_projections(parser)
+        self.assertEqual(len(projections["energies"]), 2 * 29)
+        self.assertEqual(len(parser.data["bands_kpoints_opt"]["kpoints"]), 24)
+        # OUTCAR's total charge of the atom, which the path's weights cannot give.
+        self.assertAlmostEqual(projections["charges"][0][2], 7.269, places=2)
+        pdos = PP.read_pdos(parser)
+        with open(os.path.join(SAMPLES, "fe_kpoints_opt", "DOSCAR"), encoding="utf-8") as f:
+            rows = [line.split() for line in f.read().splitlines()[6:6 + len(pdos["energies"])]]
+        for got, row in zip(pdos["total"]["up"], rows):
+            self.assertAlmostEqual(got, float(row[1]), delta=1e-3)
+
+
+class TestPartlyFixedAtoms(unittest.TestCase):
+    """si_seldyn_phonon: atom 1 may move along x only, in a cell that is not orthogonal."""
+
+    def test_the_displacement_was_cartesian(self):
+        steps = loaded("si_seldyn_phonon").data["scan_steps"]
+        moved = [b - a for a, b in zip(steps[0]["coords"][0], steps[1]["coords"][0])]
+        for got, want in zip(moved, (0.015, 0.0, 0.0)):
+            self.assertAlmostEqual(abs(got), want, places=6)
+
+    def test_modes(self):
+        modes = PP.read_modes(loaded("si_seldyn_phonon"))
+        self.assertEqual(modes["warning"], "")
+        self.assertEqual(len(modes["modes"]), 4)
+        self.assertAlmostEqual(modes["modes"][0]["cm1"], -0.003631, places=5)
+        self.assertAlmostEqual(modes["modes"][-1]["cm1"], 515.138, places=3)
+        for mode in modes["modes"]:
+            self.assertEqual(mode["vector"][0][1:], [0j, 0j])
+
+    def test_the_fixed_components_of_the_force(self):
+        parser = loaded("si_seldyn_phonon")
+        # The displaced atom's force along x stays; y and z are fixed.
+        record = parser.data["scan_steps"][3]["gradients"][0]
+        force = parser.data["scan_steps"][3]["forces_ev_a"][0]
+        self.assertEqual(record["fixed_axes"], ["y", "z"])
+        self.assertEqual(record["vector"], [-force[0], 0.0, 0.0])
+
+
 if __name__ == "__main__":
     unittest.main()

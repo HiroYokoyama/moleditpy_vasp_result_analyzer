@@ -221,7 +221,8 @@ class TestScfTraceMatchesOszicar(unittest.TestCase):
                     if _ELECTRONIC.match(line):
                         n += 1
                     elif " F=" in line:
-                        counts.append(n)
+                        if n:  # an ML force-field step has none
+                            counts.append(n)
                         n = 0
             traces = parsed(case).data["scf_traces"]
             with self.subTest(case=case):

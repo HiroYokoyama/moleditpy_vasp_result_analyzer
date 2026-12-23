@@ -1,0 +1,99 @@
+ running    4 mpi-ranks, on    1 nodes
+ distrk:  each k-point on    4 cores,    1 groups
+ distr:  one band on    1 cores,    4 groups
+ vasp.6.5.1 10Mar25 (build Jul 17 2026 19:19:58) complex                        
+  
+ POSCAR found type information on POSCAR Si
+ POSCAR found :  1 types and       2 ions
+ scaLAPACK will be used
+ -----------------------------------------------------------------------------
+|                                                                             |
+|           W    W    AA    RRRRR   N    N  II  N    N   GGGG   !!!           |
+|           W    W   A  A   R    R  NN   N  II  NN   N  G    G  !!!           |
+|           W    W  A    A  R    R  N N  N  II  N N  N  G       !!!           |
+|           W WW W  AAAAAA  RRRRR   N  N N  II  N  N N  G  GGG   !            |
+|           WW  WW  A    A  R   R   N   NN  II  N   NN  G    G                |
+|           W    W  A    A  R    R  N    N  II  N    N   GGGG   !!!           |
+|                                                                             |
+|     The default for ENCUTGWSOFT is different in this version of VASP.       |
+|     If you wish to obtain identical results as using pre vasp.6.3           |
+|     please manually set ENCUTGWSOFT =100 in the INCAR file.                 |
+|                                                                             |
+ -----------------------------------------------------------------------------
+
+ LDA part: xc-table for (Slater+PW92), standard interpolation
+ found WAVECAR, reading the header
+ POSCAR, INCAR and KPOINTS ok, starting setup
+ FFT: planning ... GRIDC
+ FFT: planning ... GRID_SOFT
+ FFT: planning ... GRID
+ reading WAVECAR
+ the WAVECAR file was read successfully
+ initial charge from wavefunction
+ available memory per node:  130.49 GB, setting MAXMEM to  133623
+
+ The Fermi energy was updated, please check that it is located mid-gap
+ values below the HOMO (VB) or above the LUMO (CB) will cause erroneous energies
+ E-fermi :   6.2348
+
+ calculate exact exchange contribution
+ the WAVEDER file was read successfully
+energies w= 
+    0.000    0.000    0.290    0.000    0.579    0.000    0.865    0.000
+    1.149    0.000    1.429    0.000    1.704    0.000    1.974    0.000
+    2.240    0.000    2.500    0.000    2.756    0.000    3.008    0.000
+    3.257    0.000    3.502    0.000    3.745    0.000    3.986    0.000
+    4.227    0.000    4.468    0.000    4.709    0.000    4.954    0.000
+    5.201    0.000    5.453    0.000    5.711    0.000    5.976    0.000
+    6.251    0.000    6.535    0.000    6.835    0.000    7.149    0.000
+    7.482    0.000    7.837    0.000    8.218    0.000    8.632    0.000
+    9.082    0.000    9.578    0.000   10.129    0.000   10.748    0.000
+   11.449    0.000   12.256    0.000   13.194    0.000   14.304    0.000
+   15.639    0.000   17.279    0.000   19.345    0.000   22.027    0.000
+   25.648    0.000   30.800    0.000   38.695    0.000   52.274    0.000
+   80.997    0.000  181.316    0.000
+ responsefunction array rank=     100
+ LDA part: xc-table for (Slater+PW92), standard interpolation
+
+ min. memory requirement per mpi rank     52.3 MB, per node    209.3 MB
+
+ allocating  13 responsefunctions rank=   100
+ allocating  50 responsefunctions rank=   100
+ Doing           13  frequencies on each core in blocks of           50
+NQ=   1    0.0000    0.0000    0.0000, 
+|.........|.........|.........|.........|.........|.........|.........|.........
+ performed         28000 updates of chi_q(r,r)
+ total number of BLAS operations          1.82 Gflops
+NQ=   2    0.2500    0.0000    0.0000, 
+|.........|.........|.........|.........|.........|.........|.........|.........
+ performed         78000 updates of chi_q(r,r)
+ total number of BLAS operations          5.00 Gflops
+NQ=   3    0.5000    0.0000    0.0000, 
+|.........|.........|.........|.........|.........|.........|.........|.........
+ performed        122000 updates of chi_q(r,r)
+ total number of BLAS operations          7.85 Gflops
+NQ=   4    0.2500    0.2500    0.0000, 
+|.........|.........|.........|.........|.........|.........|.........|.........
+ performed        172000 updates of chi_q(r,r)
+ total number of BLAS operations         10.68 Gflops
+NQ=   5    0.5000    0.2500    0.0000, 
+|.........|.........|.........|.........|.........|.........|.........|.........
+ performed        239000 updates of chi_q(r,r)
+ total number of BLAS operations         15.03 Gflops
+NQ=   6   -0.2500    0.2500    0.0000, 
+|.........|.........|.........|.........|.........|.........|.........|.........
+ performed        299000 updates of chi_q(r,r)
+ total number of BLAS operations         19.24 Gflops
+NQ=   7    0.5000    0.5000    0.0000, 
+|.........|.........|.........|.........|.........|.........|.........|.........
+ performed        338000 updates of chi_q(r,r)
+ total number of BLAS operations         21.91 Gflops
+NQ=   8   -0.2500    0.5000    0.2500, 
+|.........|.........|.........|.........|.........|.........|.........|.........
+ performed        386000 updates of chi_q(r,r)
+ total number of BLAS operations         25.80 Gflops
+ resolving degeneracies of screened two electron integrals
+
+
+ calculate QP shifts <psi_nk| G(iteration)W_0 |psi_nk>: iteration 1
+ entering main loop

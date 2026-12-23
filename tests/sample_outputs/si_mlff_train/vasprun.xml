@@ -1,0 +1,4506 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<modeling>
+ <generator>
+  <i name="program" type="string">vasp </i>
+  <i name="version" type="string">6.5.1  </i>
+  <i name="subversion" type="string">10Mar25 (build Jul 17 2026 19:19:58) complex                          parallel </i>
+  <i name="platform" type="string">LinuxIFC </i>
+  <i name="date" type="string">2026 12 23 </i>
+  <i name="time" type="string">06:22:11 </i>
+ </generator>
+ <incar>
+  <i type="string" name="SYSTEM">Si8 MLFF train</i>
+  <i type="string" name="PREC">Normal</i>
+  <i type="int" name="IBRION">     0</i>
+  <i name="EDIFF">      0.00001000</i>
+  <i type="int" name="NSW">    60</i>
+  <i type="int" name="ISIF">     2</i>
+  <i type="int" name="ISYM">     0</i>
+  <i name="ENCUT">    300.00000000</i>
+  <i name="POTIM">      2.00000000</i>
+  <i name="TEBEG">    300.00000000</i>
+  <i name="SMASS">      0.00000000</i>
+  <i type="int" name="ISMEAR">     0</i>
+  <i name="SIGMA">      0.05000000</i>
+  <i type="logical" name="LWAVE"> F  </i>
+  <i type="logical" name="LCHARG"> F  </i>
+  <v type="int" name="RANDOM_SEED"> 12345     0     0</v>
+  <i type="logical" name="ML_LMLFF"> T  </i>
+  <i type="string" name="ML_MODE">train</i>
+  <i type="int" name="MDALGO">     2</i>
+ </incar>
+ <primitive_cell>
+  <structure name="primitive_cell" >
+   <crystal>
+    <varray name="basis" >
+     <v>       5.43000000       0.00000000       0.00000000 </v>
+     <v>       0.00000000       5.43000000       0.00000000 </v>
+     <v>       0.00000000       0.00000000       5.43000000 </v>
+    </varray>
+    <i name="volume">    160.10300700 </i>
+    <varray name="rec_basis" >
+     <v>       0.18416206       0.00000000       0.00000000 </v>
+     <v>       0.00000000       0.18416206       0.00000000 </v>
+     <v>       0.00000000       0.00000000       0.18416206 </v>
+    </varray>
+   </crystal>
+   <varray name="positions" >
+    <v>       0.00000000       0.00000000       0.00000000 </v>
+    <v>       0.25000000       0.25000000       0.25000000 </v>
+    <v>       0.00000000       0.50000000       0.50000000 </v>
+    <v>       0.25000000       0.75000000       0.75000000 </v>
+    <v>       0.50000000       0.00000000       0.50000000 </v>
+    <v>       0.75000000       0.25000000       0.75000000 </v>
+    <v>       0.50000000       0.50000000       0.00000000 </v>
+    <v>       0.75000000       0.75000000       0.25000000 </v>
+   </varray>
+  </structure>
+  <varray name="primitive_index" >
+   <v type="int" >        1 </v>
+   <v type="int" >        2 </v>
+   <v type="int" >        3 </v>
+   <v type="int" >        4 </v>
+   <v type="int" >        5 </v>
+   <v type="int" >        6 </v>
+   <v type="int" >        7 </v>
+   <v type="int" >        8 </v>
+  </varray>
+ </primitive_cell>
+ <kpoints>
+  <generation param="Gamma">
+   <v type="int" name="divisions">       2        2        2 </v>
+   <v name="usershift">      0.00000000       0.00000000       0.00000000 </v>
+   <v name="genvec1">      0.50000000       0.00000000       0.00000000 </v>
+   <v name="genvec2">      0.00000000       0.50000000       0.00000000 </v>
+   <v name="genvec3">      0.00000000       0.00000000       0.50000000 </v>
+   <v name="shift">      0.00000000       0.00000000       0.00000000 </v>
+  </generation>
+  <varray name="kpointlist" >
+   <v>       0.00000000       0.00000000       0.00000000 </v>
+   <v>       0.50000000       0.00000000       0.00000000 </v>
+   <v>       0.00000000       0.50000000       0.00000000 </v>
+   <v>       0.00000000       0.00000000       0.50000000 </v>
+   <v>       0.50000000       0.50000000       0.00000000 </v>
+   <v>       0.00000000       0.50000000       0.50000000 </v>
+   <v>       0.50000000       0.00000000       0.50000000 </v>
+   <v>       0.50000000       0.50000000       0.50000000 </v>
+  </varray>
+  <varray name="weights" >
+   <v>       0.12500000 </v>
+   <v>       0.12500000 </v>
+   <v>       0.12500000 </v>
+   <v>       0.12500000 </v>
+   <v>       0.12500000 </v>
+   <v>       0.12500000 </v>
+   <v>       0.12500000 </v>
+   <v>       0.12500000 </v>
+  </varray>
+ </kpoints>
+ <parameters>
+  <separator name="general" >
+   <i type="string" name="SYSTEM">Si8 MLFF train</i>
+   <i type="logical" name="LCOMPAT"> F  </i>
+  </separator>
+  <separator name="electronic" >
+   <i type="string" name="PREC">normal</i>
+   <i name="ENMAX">    300.00000000</i>
+   <i name="ENAUG">    322.06900000</i>
+   <i name="EDIFF">      0.00001000</i>
+   <i type="int" name="IALGO">    38</i>
+   <i type="int" name="IWAVPR">    11</i>
+   <i type="int" name="NBANDS">    24</i>
+   <i type="int" name="NBANDSLOW">    -1</i>
+   <i type="int" name="NBANDSHIGH">    -1</i>
+   <i name="NELECT">     32.00000000</i>
+   <i type="int" name="TURBO">     0</i>
+   <i type="int" name="IRESTART">     0</i>
+   <i type="int" name="NREBOOT">     0</i>
+   <i type="int" name="NMIN">     0</i>
+   <i name="EREF">      0.00000000</i>
+   <separator name="electronic smearing" >
+    <i type="int" name="ISMEAR">     0</i>
+    <i name="SIGMA">      0.05000000</i>
+    <i name="KSPACING">      0.50000000</i>
+    <i type="logical" name="KGAMMA"> T  </i>
+    <i type="logical" name="KBLOWUP"> T  </i>
+   </separator>
+   <separator name="electronic projectors" >
+    <i type="logical" name="LREAL"> F  </i>
+    <v name="ROPT">      0.00000000</v>
+    <i type="int" name="LMAXPAW">  -100</i>
+    <i type="int" name="LMAXMIX">     2</i>
+    <i type="logical" name="NLSPLINE"> F  </i>
+   </separator>
+   <separator name="electronic startup" >
+    <i type="int" name="ISTART">     0</i>
+    <i type="int" name="ICHARG">     2</i>
+    <i type="int" name="INIWAV">     1</i>
+   </separator>
+   <separator name="electronic spin" >
+    <i type="int" name="ISPIN">     1</i>
+    <i type="logical" name="LNONCOLLINEAR"> F  </i>
+    <v name="MAGMOM">      1.00000000      1.00000000      1.00000000      1.00000000      1.00000000      1.00000000      1.00000000      1.00000000</v>
+    <i name="NUPDOWN">     -1.00000000</i>
+    <i type="logical" name="LSORBIT"> F  </i>
+    <v name="SAXIS">      0.00000000      0.00000000      1.00000000</v>
+    <i type="logical" name="LSPIRAL"> F  </i>
+    <v name="QSPIRAL">      0.00000000      0.00000000      0.00000000</v>
+    <i type="logical" name="LZEROZ"> F  </i>
+   </separator>
+   <separator name="electronic exchange-correlation" >
+    <i type="logical" name="LASPH"> F  </i>
+   </separator>
+   <separator name="electronic convergence" >
+    <i type="int" name="NELM">    60</i>
+    <i type="int" name="NELMDL">    -5</i>
+    <i type="int" name="NELMIN">     2</i>
+    <i name="ENINI">    300.00000000</i>
+    <separator name="electronic convergence detail" >
+     <i type="logical" name="LDIAG"> T  </i>
+     <i type="logical" name="LSUBROT"> F  </i>
+     <i type="logical" name="LROBUST"> F  </i>
+     <i type="int" name="ISEARCH">     0</i>
+     <i name="WEIMIN">      0.00100000</i>
+     <i name="EBREAK">      0.00000010</i>
+     <i name="DEPER">      0.30000000</i>
+     <i type="int" name="NRMM">     4</i>
+     <i name="TIME">      0.40000000</i>
+    </separator>
+   </separator>
+   <separator name="electronic mixer" >
+    <i name="AMIX">      0.40000000</i>
+    <i name="BMIX">      1.00000000</i>
+    <i name="AMIN">      0.10000000</i>
+    <i name="AMIX_MAG">      1.60000000</i>
+    <i name="BMIX_MAG">      1.00000000</i>
+    <separator name="electronic mixer details" >
+     <i type="int" name="IMIX">     4</i>
+     <i type="logical" name="MIXFIRST"> F  </i>
+     <i type="int" name="MAXMIX">   -45</i>
+     <i name="WC">    100.00000000</i>
+     <i type="int" name="INIMIX">     1</i>
+     <i type="int" name="MIXPRE">     1</i>
+     <i type="int" name="MREMOVE">     5</i>
+    </separator>
+   </separator>
+   <separator name="electronic dipolcorrection" >
+    <i type="logical" name="LDIPOL"> F  </i>
+    <i type="logical" name="LMONO"> F  </i>
+    <i type="int" name="IDIPOL">     0</i>
+    <i name="EPSILON">      1.00000000</i>
+    <v name="DIPOL">   -100.00000000   -100.00000000   -100.00000000</v>
+    <i name="EFIELD">      0.00000000</i>
+    <i type="logical" name="LVACPOTAV"> F  </i>
+   </separator>
+  </separator>
+  <separator name="grids" >
+   <i type="int" name="NGX">    24</i>
+   <i type="int" name="NGY">    24</i>
+   <i type="int" name="NGZ">    24</i>
+   <i type="int" name="NGXF">    48</i>
+   <i type="int" name="NGYF">    48</i>
+   <i type="int" name="NGZF">    48</i>
+   <i type="logical" name="ADDGRID"> F  </i>
+  </separator>
+  <separator name="ionic" >
+   <i type="int" name="NSW">    60</i>
+   <i type="int" name="IBRION">     0</i>
+   <i type="int" name="MDALGO">     2</i>
+   <i type="int" name="ISIF">     2</i>
+   <i name="PSTRESS">      0.00000000</i>
+   <i name="EDIFFG">      0.00010000</i>
+   <i type="int" name="NFREE">     0</i>
+   <i name="POTIM">      2.00000000</i>
+   <i name="SMASS">      0.05760071</i>
+   <i name="SCALEE">      1.00000000</i>
+  </separator>
+  <separator name="ionic md" >
+   <i name="TEBEG">    300.00000000</i>
+   <i name="TEEND">    300.00000000</i>
+   <i type="int" name="NBLOCK">     1</i>
+   <i type="int" name="KBLOCK">    60</i>
+   <i type="int" name="NPACO">   256</i>
+   <i name="APACO">     10.00000000</i>
+  </separator>
+  <separator name="symmetry" >
+   <i type="int" name="ISYM">     0</i>
+   <i name="SYMPREC">      0.00001000</i>
+  </separator>
+  <separator name="dos" >
+   <i type="int" name="LORBIT">     0</i>
+   <v name="RWIGS">     -1.00000000</v>
+   <i type="int" name="NEDOS">   301</i>
+   <i name="EMIN">     10.00000000</i>
+   <i name="EMAX">    -10.00000000</i>
+   <i name="EFERMI">      0.00000000</i>
+  </separator>
+  <separator name="writing" >
+   <i type="int" name="NWRITE">     2</i>
+   <i type="logical" name="LWAVE"> F  </i>
+   <i type="logical" name="LDOWNSAMPLE"> F  </i>
+   <i type="logical" name="LCHARG"> F  </i>
+   <i type="logical" name="LPARD"> F  </i>
+   <i type="logical" name="LVTOT"> F  </i>
+   <i type="logical" name="LVHAR"> F  </i>
+   <i type="logical" name="LELF"> F  </i>
+   <i type="logical" name="LOPTICS"> F  </i>
+   <v name="STM">      0.00000000      0.00000000      0.00000000      0.00000000      0.00000000      0.00000000      0.00000000</v>
+  </separator>
+  <separator name="performance" >
+   <i type="int" name="NPAR">     4</i>
+   <i type="int" name="NSIM">     4</i>
+   <i type="int" name="NBLK">    -1</i>
+   <i type="logical" name="LPLANE"> T  </i>
+   <i type="logical" name="LSCALAPACK"> T  </i>
+   <i type="logical" name="LSCAAWARE"> F  </i>
+   <i type="logical" name="LSCALU"> F  </i>
+   <i type="logical" name="LASYNC"> F  </i>
+   <i type="logical" name="LORBITALREAL"> F  </i>
+  </separator>
+  <separator name="miscellaneous" >
+   <i type="int" name="IDIOT">     3</i>
+   <i type="int" name="PHON_NSTRUCT">    -1</i>
+   <i type="logical" name="LMUSIC"> F  </i>
+   <v name="POMASS">     28.08500000</v>
+   <v name="DARWINR">      0.00000000</v>
+   <v name="DARWINV">      1.00000000</v>
+   <i type="logical" name="LCORR"> T  </i>
+  </separator>
+  <i type="logical" name="GGA_COMPAT"> T  </i>
+  <i type="logical" name="LBERRY"> F  </i>
+  <i type="int" name="ICORELEVEL">     0</i>
+  <i type="logical" name="LDAU"> F  </i>
+  <i type="int" name="I_CONSTRAINED_M">     0</i>
+  <separator name="electronic exchange-correlation" >
+   <i type="string" name="GGA    ">PE</i>
+   <i type="string" name="XC_C">1</i>
+   <i type="int" name="VOSKOWN">     0</i>
+   <i type="logical" name="LHFCALC"> F  </i>
+   <i type="string" name="PRECFOCK"></i>
+   <i type="logical" name="LSYMGRAD"> F  </i>
+   <i type="logical" name="LHFONE"> F  </i>
+   <i type="logical" name="LRHFCALC"> F  </i>
+   <i type="logical" name="LTHOMAS"> F  </i>
+   <i type="logical" name="LMODELHF"> F  </i>
+   <i type="logical" name="LFOCKACE"> F  </i>
+   <i name="ENCUT4O">     -1.00000000</i>
+   <i type="int" name="EXXOEP">     0</i>
+   <i type="int" name="FOURORBIT">     0</i>
+   <i name="AEXX">      0.00000000</i>
+   <i name="HFALPHA">      0.00000000</i>
+   <i name="MCALPHA">      0.00000000</i>
+   <i name="ALDAX">      1.00000000</i>
+   <i name="AGGAX">      1.00000000</i>
+   <i name="AMGGAX">      1.00000000</i>
+   <i name="ALDAC">      1.00000000</i>
+   <i name="AGGAC">      1.00000000</i>
+   <i name="AMGGAC">      1.00000000</i>
+   <i type="int" name="NKREDX">     1</i>
+   <i type="int" name="NKREDY">     1</i>
+   <i type="int" name="NKREDZ">     1</i>
+   <i type="logical" name="SHIFTRED"> F  </i>
+   <i type="logical" name="ODDONLY"> F  </i>
+   <i type="logical" name="EVENONLY"> F  </i>
+   <i type="int" name="LMAXFOCK">     0</i>
+   <i type="int" name="NMAXFOCKAE">     0</i>
+   <i type="logical" name="LFOCKAEDFT"> F  </i>
+   <i name="HFSCREEN">      0.00000000</i>
+   <i name="HFSCREENC">      0.00000000</i>
+   <i type="int" name="NBANDSGWLOW">     0</i>
+  </separator>
+  <separator name="vdW DFT" >
+   <i type="logical" name="LUSE_VDW"> F  </i>
+   <i type="int" name="IVDW_NL">    -1</i>
+   <i type="logical" name="LSPIN_VDW"> F  </i>
+   <i name="ZAB_VDW">     -0.84910000</i>
+   <i name="GAMMA_VDW">      1.39626340</i>
+   <i name="ALPHA_VDW">      0.00000000</i>
+   <i name="PARAM1">      0.12340000</i>
+   <i name="PARAM2">      1.00000000</i>
+   <i name="BPARAM">      6.30000000</i>
+   <i name="CPARAM">      0.00930000</i>
+  </separator>
+  <separator name="model GW" >
+   <i type="int" name="MODEL_GW">     0</i>
+   <i name="MODEL_EPS0">     12.00772552</i>
+   <i name="MODEL_ALPHA">      1.00000000</i>
+  </separator>
+  <separator name="linear response parameters" >
+   <i type="logical" name="LEPSILON"> F  </i>
+   <i type="logical" name="LRPA"> F  </i>
+   <i type="logical" name="LNABLA"> F  </i>
+   <i type="logical" name="LVEL"> F  </i>
+   <i name="CSHIFT">      0.10000000</i>
+   <i name="OMEGAMAX">     -1.00000000</i>
+   <i name="DEG_THRESHOLD">      0.00200000</i>
+   <i name="RTIME">     -0.10000000</i>
+   <i name="WPLASMAI">      0.00000000</i>
+   <v name="DFIELD">      0.00000000      0.00000000      0.00000000</v>
+   <v name="WPLASMA">      0.00000000      0.00000000      0.00000000      0.00000000      0.00000000      0.00000000      0.00000000      0.00000000      0.00000000</v>
+  </separator>
+  <separator name="orbital magnetization" >
+   <i type="logical" name="NUCIND"> F  </i>
+   <v name="MAGPOS">      0.00000000      0.00000000      0.00000000</v>
+   <i type="logical" name="LNICSALL"> T  </i>
+   <i type="logical" name="ORBITALMAG"> F  </i>
+   <i type="logical" name="LMAGBLOCH"> F  </i>
+   <i type="logical" name="LCHIMAG"> F  </i>
+   <i type="logical" name="LGAUGE"> T  </i>
+   <i type="int" name="MAGATOM">     0</i>
+   <v name="MAGDIPOL">      0.00000000      0.00000000      0.00000000</v>
+   <v name="AVECCONST">      0.00000000      0.00000000      0.00000000</v>
+  </separator>
+  <separator name="response functions" >
+   <i type="logical" name="LALL_IN_ONE"> F  </i>
+   <i type="int" name="IALL_IN_ONE">    -1</i>
+   <i type="int" name="NBANDS_WAVE">    -1</i>
+   <i type="logical" name="LFINITE_TEMPERATURE"> F  </i>
+   <i type="logical" name="LADDER"> F  </i>
+   <i type="logical" name="LRPAFORCE"> F  </i>
+   <i type="logical" name="LFXC"> F  </i>
+   <i type="logical" name="LHARTREE"> T  </i>
+   <i type="int" name="IBSE">     2</i>
+   <v type="int" name="KPOINT">    -1     0     0     0</v>
+   <i type="logical" name="LTCTC"> F  </i>
+   <i type="logical" name="LTCTE"> F  </i>
+   <i type="logical" name="LTETE"> F  </i>
+   <i type="logical" name="LTRIPLET"> F  </i>
+   <i type="logical" name="LFXCEPS"> F  </i>
+   <i type="logical" name="LFXHEG"> F  </i>
+   <i type="int" name="NATURALO">     2</i>
+   <i type="logical" name="LHOLEGF"> F  </i>
+   <i type="logical" name="L2ORDER"> F  </i>
+   <i type="logical" name="LDMP1"> F  </i>
+   <i type="logical" name="LMP2LT"> F  </i>
+   <i type="logical" name="LSMP2LT"> F  </i>
+   <i type="logical" name="LGWLF"> F  </i>
+   <i name="ENCUTGW">     -1.60000002</i>
+   <i name="ENCUTGWSOFT">     -1.60000002</i>
+   <i name="ENCUTLF">     -1.00000000</i>
+   <i type="logical" name="ESF_SPLINES"> F  </i>
+   <i name="ESF_CONV">      0.01000000</i>
+   <i type="int" name="ESF_NINTER">    15</i>
+   <i type="int" name="LMAXMP2">    -1</i>
+   <i name="SCISSOR">      0.00000000</i>
+   <i type="int" name="NOMEGA">     0</i>
+   <i type="int" name="NOMEGAR">     0</i>
+   <i type="int" name="NBANDSGW">    -1</i>
+   <i type="int" name="NBANDSO">    -1</i>
+   <i type="int" name="NBANDSV">    -1</i>
+   <i type="int" name="NELMGW">     1</i>
+   <i type="int" name="NELMHF">     1</i>
+   <i type="int" name="DIM">     3</i>
+   <i type="int" name="IESPILON">     4</i>
+   <i type="int" name="ANTIRES">     0</i>
+   <i name="OMEGAMAX">    -30.00000000</i>
+   <i name="OMEGAMIN">    -30.00000000</i>
+   <i name="OMEGATL">   -200.00000000</i>
+   <i type="int" name="OMEGAGRID">     0</i>
+   <i name="CSHIFT">     -0.10000000</i>
+   <i type="logical" name="LSELFENERGY"> F  </i>
+   <i type="logical" name="LSPECTRAL"> F  </i>
+   <i type="logical" name="LSPECTRALGW"> F  </i>
+   <i type="logical" name="LSINGLES"> F  </i>
+   <i type="logical" name="LFERMIGW"> F  </i>
+   <i type="logical" name="ODDONLYGW"> F  </i>
+   <i type="logical" name="EVENONLYGW"> F  </i>
+   <i type="int" name="NKREDLFX">     1</i>
+   <i type="int" name="NKREDLFY">     1</i>
+   <i type="int" name="NKREDLFZ">     1</i>
+   <i type="int" name="MAXMEM">  2800</i>
+   <i type="int" name="TELESCOPE">     0</i>
+   <i type="int" name="NTAUPAR">    -1</i>
+   <i type="int" name="NOMEGAPAR">    -1</i>
+   <i name="DAMP_NEWTON">      0.80000001</i>
+   <i name="LAMBDA">      1.00000000</i>
+  </separator>
+  <separator name="External order field" >
+   <i name="OFIELD_KAPPA">      0.00000000</i>
+   <v name="OFIELD_K">      0.00000000      0.00000000      0.00000000</v>
+   <i name="OFIELD_Q6_NEAR">      0.00000000</i>
+   <i name="OFIELD_Q6_FAR">      0.00000000</i>
+   <i name="OFIELD_A">      0.00000000</i>
+  </separator>
+  <separator name="optional k-points parameters" >
+   <i type="int" name="KPOINTS_OPT_MODE">     1</i>
+   <i type="logical" name="LKPOINTS_OPT"> F  </i>
+  </separator>
+ </parameters>
+ <atominfo>
+  <atoms>       8 </atoms>
+  <types>       1 </types>
+  <array name="atoms" >
+   <dimension dim="1">ion</dimension>
+   <field type="string">element</field>
+   <field type="int">atomtype</field>
+   <set>
+    <rc><c>Si</c><c>   1</c></rc>
+    <rc><c>Si</c><c>   1</c></rc>
+    <rc><c>Si</c><c>   1</c></rc>
+    <rc><c>Si</c><c>   1</c></rc>
+    <rc><c>Si</c><c>   1</c></rc>
+    <rc><c>Si</c><c>   1</c></rc>
+    <rc><c>Si</c><c>   1</c></rc>
+    <rc><c>Si</c><c>   1</c></rc>
+   </set>
+  </array>
+  <array name="atomtypes" >
+   <dimension dim="1">type</dimension>
+   <field type="int">atomspertype</field>
+   <field type="string">element</field>
+   <field>mass</field>
+   <field>valence</field>
+   <field type="string">pseudopotential</field>
+   <set>
+    <rc><c>   8</c><c>Si</c><c>     28.08500000</c><c>      4.00000000</c><c>  PAW_PBE Si 05Jan2001                  </c></rc>
+   </set>
+  </array>
+ </atominfo>
+ <structure name="initialpos" >
+  <crystal>
+   <varray name="basis" >
+    <v>       5.43000000       0.00000000       0.00000000 </v>
+    <v>       0.00000000       5.43000000       0.00000000 </v>
+    <v>       0.00000000       0.00000000       5.43000000 </v>
+   </varray>
+   <i name="volume">    160.10300700 </i>
+   <varray name="rec_basis" >
+    <v>       0.18416206       0.00000000       0.00000000 </v>
+    <v>       0.00000000       0.18416206       0.00000000 </v>
+    <v>       0.00000000       0.00000000       0.18416206 </v>
+   </varray>
+  </crystal>
+  <varray name="positions" >
+   <v>       0.00000000       0.00000000       0.00000000 </v>
+   <v>       0.25000000       0.25000000       0.25000000 </v>
+   <v>       0.00000000       0.50000000       0.50000000 </v>
+   <v>       0.25000000       0.75000000       0.75000000 </v>
+   <v>       0.50000000       0.00000000       0.50000000 </v>
+   <v>       0.75000000       0.25000000       0.75000000 </v>
+   <v>       0.50000000       0.50000000       0.00000000 </v>
+   <v>       0.75000000       0.75000000       0.25000000 </v>
+  </varray>
+  <varray name="velocities" >
+   <v>      -0.00147644       0.00151104       0.00038649 </v>
+   <v>       0.00005585      -0.00104491       0.00086885 </v>
+   <v>       0.00141604       0.00023024       0.00018274 </v>
+   <v>      -0.00194049       0.00094279       0.00122637 </v>
+   <v>       0.00182547      -0.00005690      -0.00098550 </v>
+   <v>       0.00005031      -0.00025959      -0.00135973 </v>
+   <v>      -0.00036630      -0.00189701      -0.00033464 </v>
+   <v>       0.00043557       0.00057435       0.00001542 </v>
+  </varray>
+ </structure>
+ <calculation>
+  <scstep>
+   <time name="dav">    0.07    0.18</time>
+   <time name="total">    0.08    0.22</time>
+   <energy>
+    <i name="alphaZ">     13.45658905 </i>
+    <i name="ewald">   -914.25413255 </i>
+    <i name="hartreedc">    -44.00432968 </i>
+    <i name="XCdc">    -74.40729076 </i>
+    <i name="pawpsdc">    704.99039692 </i>
+    <i name="pawaedc">   -564.24414232 </i>
+    <i name="eentropy">     -0.00836030 </i>
+    <i name="bandstr">     98.51623364 </i>
+    <i name="atom">    824.51874349 </i>
+    <i name="e_fr_energy">     44.56370750 </i>
+    <i name="e_wo_entrp">     44.57206780 </i>
+    <i name="e_0_energy">     44.56788765 </i>
+   </energy>
+  </scstep>
+  <scstep>
+   <time name="dav">    0.07    0.07</time>
+   <time name="total">    0.07    0.07</time>
+   <energy>
+    <i name="e_fr_energy">    -39.94026485 </i>
+    <i name="e_wo_entrp">    -39.94026485 </i>
+    <i name="e_0_energy">    -39.94026485 </i>
+   </energy>
+  </scstep>
+  <scstep>
+   <time name="dav">    0.07    0.07</time>
+   <time name="total">    0.07    0.07</time>
+   <energy>
+    <i name="e_fr_energy">    -43.27809117 </i>
+    <i name="e_wo_entrp">    -43.27809117 </i>
+    <i name="e_0_energy">    -43.27809117 </i>
+   </energy>
+  </scstep>
+  <scstep>
+   <time name="dav">    0.07    0.07</time>
+   <time name="total">    0.07    0.07</time>
+   <energy>
+    <i name="e_fr_energy">    -43.32871614 </i>
+    <i name="e_wo_entrp">    -43.32871614 </i>
+    <i name="e_0_energy">    -43.32871614 </i>
+   </energy>
+  </scstep>
+  <scstep>
+   <time name="dav">    0.07    0.07</time>
+   <time name="total">    0.07    0.08</time>
+   <energy>
+    <i name="e_fr_energy">    -43.32957805 </i>
+    <i name="e_wo_entrp">    -43.32957805 </i>
+    <i name="e_0_energy">    -43.32957805 </i>
+   </energy>
+  </scstep>
+  <scstep>
+   <time name="dav">    0.07    0.07</time>
+   <time name="total">    0.08    0.08</time>
+   <energy>
+    <i name="e_fr_energy">    -42.75411283 </i>
+    <i name="e_wo_entrp">    -42.75411283 </i>
+    <i name="e_0_energy">    -42.75411283 </i>
+   </energy>
+  </scstep>
+  <scstep>
+   <time name="dav">    0.06    0.06</time>
+   <time name="total">    0.07    0.07</time>
+   <energy>
+    <i name="e_fr_energy">    -42.49308509 </i>
+    <i name="e_wo_entrp">    -42.49308509 </i>
+    <i name="e_0_energy">    -42.49308509 </i>
+   </energy>
+  </scstep>
+  <scstep>
+   <time name="dav">    0.07    0.07</time>
+   <time name="total">    0.08    0.08</time>
+   <energy>
+    <i name="e_fr_energy">    -42.49898067 </i>
+    <i name="e_wo_entrp">    -42.49898067 </i>
+    <i name="e_0_energy">    -42.49898067 </i>
+   </energy>
+  </scstep>
+  <scstep>
+   <time name="dav">    0.07    0.07</time>
+   <time name="total">    0.08    0.08</time>
+   <energy>
+    <i name="e_fr_energy">    -42.50016708 </i>
+    <i name="e_wo_entrp">    -42.50016708 </i>
+    <i name="e_0_energy">    -42.50016708 </i>
+   </energy>
+  </scstep>
+  <scstep>
+   <time name="dav">    0.06    0.06</time>
+   <time name="total">    0.07    0.08</time>
+   <energy>
+    <i name="e_fr_energy">    -42.50042384 </i>
+    <i name="e_wo_entrp">    -42.50042384 </i>
+    <i name="e_0_energy">    -42.50042384 </i>
+   </energy>
+  </scstep>
+  <scstep>
+   <time name="dav">    0.05    0.05</time>
+   <time name="total">    0.06    0.06</time>
+   <energy>
+    <i name="alphaZ">     13.45658905 </i>
+    <i name="ewald">   -914.25413255 </i>
+    <i name="hartreedc">    -61.18025899 </i>
+    <i name="XCdc">    -71.65617269 </i>
+    <i name="pawpsdc">   3698.91764802 </i>
+    <i name="pawaedc">  -3559.11896622 </i>
+    <i name="eentropy">     -0.00000000 </i>
+    <i name="bandstr">     26.81612606 </i>
+    <i name="atom">    824.51874349 </i>
+    <i name="e_fr_energy">    -42.50042383 </i>
+    <i name="e_wo_entrp">    -42.50042383 </i>
+    <i name="e_0_energy">    -42.50042383 </i>
+   </energy>
+  </scstep>
+  <structure>
+   <crystal>
+    <varray name="basis" >
+     <v>       5.43000000       0.00000000       0.00000000 </v>
+     <v>       0.00000000       5.43000000       0.00000000 </v>
+     <v>       0.00000000       0.00000000       5.43000000 </v>
+    </varray>
+    <i name="volume">    160.10300700 </i>
+    <varray name="rec_basis" >
+     <v>       0.18416206       0.00000000       0.00000000 </v>
+     <v>       0.00000000       0.18416206       0.00000000 </v>
+     <v>       0.00000000       0.00000000       0.18416206 </v>
+    </varray>
+   </crystal>
+   <varray name="positions" >
+    <v>       0.00000000       0.00000000       0.00000000 </v>
+    <v>       0.25000000       0.25000000       0.25000000 </v>
+    <v>       0.00000000       0.50000000       0.50000000 </v>
+    <v>       0.25000000       0.75000000       0.75000000 </v>
+    <v>       0.50000000       0.00000000       0.50000000 </v>
+    <v>       0.75000000       0.25000000       0.75000000 </v>
+    <v>       0.50000000       0.50000000       0.00000000 </v>
+    <v>       0.75000000       0.75000000       0.25000000 </v>
+   </varray>
+  </structure>
+  <varray name="forces" >
+   <v>       0.00000949      -0.00004981       0.00000626 </v>
+   <v>       0.00002364      -0.00002195       0.00004236 </v>
+   <v>      -0.00001497      -0.00000781       0.00001907 </v>
+   <v>      -0.00001932       0.00000184       0.00001971 </v>
+   <v>      -0.00000237       0.00003617      -0.00001387 </v>
+   <v>       0.00000093       0.00000832      -0.00003716 </v>
+   <v>      -0.00000278       0.00000429       0.00000301 </v>
+   <v>       0.00001930       0.00001004       0.00001503 </v>
+  </varray>
+  <varray name="stress" >
+   <v>      27.47134620       0.00165079       0.00087800 </v>
+   <v>       0.00165093      27.47134053       0.00211823 </v>
+   <v>       0.00087794       0.00211832      27.47135724 </v>
+  </varray>
+  <energy>
+   <i name="e_fr_energy">    -42.50042383 </i>
+   <i name="e_wo_entrp">    -42.50042383 </i>
+   <i name="e_0_energy">    -42.50042383 </i>
+   <i name="kinetic">      0.27144765 </i>
+   <i name="lattice kinetic">      0.00000000 </i>
+   <i name="nosepot">      0.00000000 </i>
+   <i name="nosekinetic">      0.00000000 </i>
+   <i name="total">    -42.22897618 </i>
+  </energy>
+  <time name="totalsc">    0.89    1.14</time>
+ </calculation>
+ <calculation>
+  <scstep>
+   <time name="dav">    0.06    0.06</time>
+   <time name="total">    0.07    0.07</time>
+   <energy>
+    <i name="alphaZ">     13.45658905 </i>
+    <i name="ewald">   -914.22404659 </i>
+    <i name="hartreedc">    -61.19878941 </i>
+    <i name="XCdc">    -71.65597005 </i>
+    <i name="pawpsdc">   3701.87263533 </i>
+    <i name="pawaedc">  -3562.07385117 </i>
+    <i name="eentropy">     -0.00000000 </i>
+    <i name="bandstr">     26.81282819 </i>
+    <i name="atom">    824.51874349 </i>
+    <i name="e_fr_energy">    -42.49186117 </i>
+    <i name="e_wo_entrp">    -42.49186117 </i>
+    <i name="e_0_energy">    -42.49186117 </i>
+   </energy>
+  </scstep>
+  <scstep>
+   <time name="dav">    0.07    0.07</time>
+   <time name="total">    0.08    0.08</time>
+   <energy>
+    <i name="e_fr_energy">    -42.49311593 </i>
+    <i name="e_wo_entrp">    -42.49311593 </i>
+    <i name="e_0_energy">    -42.49311593 </i>
+   </energy>
+  </scstep>
+  <scstep>
+   <time name="dav">    0.06    0.06</time>
+   <time name="total">    0.07    0.08</time>
+   <energy>
+    <i name="e_fr_energy">    -42.49294697 </i>
+    <i name="e_wo_entrp">    -42.49294697 </i>
+    <i name="e_0_energy">    -42.49294697 </i>
+   </energy>
+  </scstep>
+  <scstep>
+   <time name="dav">    0.07    0.07</time>
+   <time name="total">    0.08    0.08</time>
+   <energy>
+    <i name="e_fr_energy">    -42.49293744 </i>
+    <i name="e_wo_entrp">    -42.49293744 </i>
+    <i name="e_0_energy">    -42.49293744 </i>
+   </energy>
+  </scstep>
+  <scstep>
+   <time name="dav">    0.06    0.06</time>
+   <time name="total">    0.07    0.07</time>
+   <energy>
+    <i name="alphaZ">     13.45658905 </i>
+    <i name="ewald">   -914.22404659 </i>
+    <i name="hartreedc">    -61.19867472 </i>
+    <i name="XCdc">    -71.65605198 </i>
+    <i name="pawpsdc">   3701.68646015 </i>
+    <i name="pawaedc">  -3561.88785231 </i>
+    <i name="eentropy">     -0.00000000 </i>
+    <i name="bandstr">     26.81189267 </i>
+    <i name="atom">    824.51874349 </i>
+    <i name="e_fr_energy">    -42.49294024 </i>
+    <i name="e_wo_entrp">    -42.49294024 </i>
+    <i name="e_0_energy">    -42.49294024 </i>
+   </energy>
+  </scstep>
+  <structure>
+   <crystal>
+    <varray name="basis" >
+     <v>       5.43000000       0.00000000       0.00000000 </v>
+     <v>       0.00000000       5.43000000       0.00000000 </v>
+     <v>       0.00000000       0.00000000       5.43000000 </v>
+    </varray>
+    <i name="volume">    160.10300700 </i>
+    <varray name="rec_basis" >
+     <v>       0.18416206       0.00000000       0.00000000 </v>
+     <v>       0.00000000       0.18416206       0.00000000 </v>
+     <v>       0.00000000       0.00000000       0.18416206 </v>
+    </varray>
+   </crystal>
+   <varray name="positions" >
+    <v>       0.00041828       0.99973485       0.00174511 </v>
+    <v>       0.24959892       0.24917495       0.25078615 </v>
+    <v>       0.00041506       0.50121144       0.49741120 </v>
+    <v>       0.25123562       0.75015069       0.74934361 </v>
+    <v>       0.49962423       0.00063419       0.50085532 </v>
+    <v>       0.74869955       0.24899881       0.75024504 </v>
+    <v>       0.49837017       0.49987732       0.99920493 </v>
+    <v>       0.75163818       0.75021775       0.25040865 </v>
+   </varray>
+  </structure>
+  <varray name="forces" >
+   <v>       0.00157863      -0.00067112      -0.17359176 </v>
+   <v>       0.04696592       0.07225387      -0.05550925 </v>
+   <v>      -0.03359523      -0.13955893       0.26417380 </v>
+   <v>      -0.16072906       0.01322891       0.02275071 </v>
+   <v>       0.08467268      -0.07912049      -0.08235316 </v>
+   <v>       0.16857485       0.13987752      -0.00622638 </v>
+   <v>       0.13502340      -0.00907108       0.10983609 </v>
+   <v>      -0.24246991       0.00309182      -0.07901807 </v>
+  </varray>
+  <varray name="stress" >
+   <v>      27.55971708      -0.79061641       1.56189394 </v>
+   <v>      -0.79061633      27.63006267      -1.29268031 </v>
+   <v>       1.56189405      -1.29268038      27.54827291 </v>
+  </varray>
+  <energy>
+   <i name="e_fr_energy">    -42.49294024 </i>
+   <i name="e_wo_entrp">    -42.49294024 </i>
+   <i name="e_0_energy">    -42.49294024 </i>
+   <i name="kinetic">      0.26403397 </i>
+   <i name="lattice kinetic">      0.00000000 </i>
+   <i name="nosepot">      0.00000000 </i>
+   <i name="nosekinetic">      0.00000000 </i>
+   <i name="total">    -42.22890627 </i>
+  </energy>
+  <time name="totalsc">    0.49    0.56</time>
+ </calculation>
+ <structure>
+  <crystal>
+   <varray name="basis" >
+    <v>       5.43000000       0.00000000       0.00000000 </v>
+    <v>       0.00000000       5.43000000       0.00000000 </v>
+    <v>       0.00000000       0.00000000       5.43000000 </v>
+   </varray>
+   <i name="volume">    160.10300700 </i>
+   <varray name="rec_basis" >
+    <v>       0.18416206       0.00000000       0.00000000 </v>
+    <v>       0.00000000       0.18416206       0.00000000 </v>
+    <v>       0.00000000       0.00000000       0.18416206 </v>
+   </varray>
+  </crystal>
+  <varray name="positions" >
+   <v>       0.00083696       0.99946953       0.00344628 </v>
+   <v>       0.24920972       0.24836819       0.25155824 </v>
+   <v>       0.00082162       0.50238755       0.49488925 </v>
+   <v>       0.25243055       0.75030473       0.74869298 </v>
+   <v>       0.49926989       0.00124836       0.50168979 </v>
+   <v>       0.74744176       0.24803301       0.75048851 </v>
+   <v>       0.49677450       0.49975234       0.99843766 </v>
+   <v>       0.75321501       0.75043629       0.25079730 </v>
+  </varray>
+ </structure>
+ <varray name="forces" >
+  <v>       0.00314977       0.00078174       0.00029344 </v>
+  <v>       0.00400353      -0.00676024       0.00575062 </v>
+  <v>      -0.00174140       0.00220894      -0.00385308 </v>
+  <v>       0.00055280       0.00059943      -0.00315068 </v>
+  <v>      -0.00065281       0.00218822      -0.00343916 </v>
+  <v>       0.00701837      -0.00130616       0.00129315 </v>
+  <v>      -0.00786664       0.00290167       0.00308329 </v>
+  <v>      -0.00446363      -0.00061360       0.00002242 </v>
+ </varray>
+ <varray name="stress" >
+  <v>      27.47369568      -0.12233930       0.20930387 </v>
+  <v>      -0.12233930      27.47936272      -0.15837339 </v>
+  <v>       0.20930387      -0.15837339      27.47263955 </v>
+ </varray>
+ <energy>
+  <i name="e_fr_energy">    -42.49677767 </i>
+  <i name="e_wo_entrp">    -42.49677767 </i>
+  <i name="e_0_energy">    -42.49677767 </i>
+  <i name="kinetic">      0.25695267 </i>
+  <i name="lattice kinetic">      0.00000000 </i>
+  <i name="nosepot">     -0.00018156 </i>
+  <i name="nosekinetic">      0.00000984 </i>
+  <i name="total">    -42.23999672 </i>
+ </energy>
+ <time name="totalsc">    0.00    0.00</time>
+ <structure>
+  <crystal>
+   <varray name="basis" >
+    <v>       5.43000000       0.00000000       0.00000000 </v>
+    <v>       0.00000000       5.43000000       0.00000000 </v>
+    <v>       0.00000000       0.00000000       5.43000000 </v>
+   </varray>
+   <i name="volume">    160.10300700 </i>
+   <varray name="rec_basis" >
+    <v>       0.18416206       0.00000000       0.00000000 </v>
+    <v>       0.00000000       0.18416206       0.00000000 </v>
+    <v>       0.00000000       0.00000000       0.18416206 </v>
+   </varray>
+  </crystal>
+  <varray name="positions" >
+   <v>       0.00125672       0.99920422       0.00514866 </v>
+   <v>       0.24882127       0.24755917       0.25233231 </v>
+   <v>       0.00122801       0.50356501       0.49236464 </v>
+   <v>       0.25362643       0.75045903       0.74804111 </v>
+   <v>       0.49891515       0.00186349       0.50252396 </v>
+   <v>       0.74618490       0.24706624       0.75073247 </v>
+   <v>       0.49517578       0.49962801       0.99767065 </v>
+   <v>       0.75479175       0.75065482       0.25118621 </v>
+  </varray>
+ </structure>
+ <varray name="forces" >
+  <v>       0.00465631       0.00122897       0.00033287 </v>
+  <v>       0.00595434      -0.01011353       0.00870183 </v>
+  <v>      -0.00333038       0.00287649      -0.00567450 </v>
+  <v>       0.00104753       0.00095725      -0.00465588 </v>
+  <v>      -0.00078042       0.00345735      -0.00496662 </v>
+  <v>       0.01087168      -0.00160212       0.00130859 </v>
+  <v>      -0.01155983       0.00446017       0.00479732 </v>
+  <v>      -0.00685923      -0.00126458       0.00015640 </v>
+ </varray>
+ <varray name="stress" >
+  <v>      27.41313004      -0.18975537       0.31222608 </v>
+  <v>      -0.18975537      27.42577436      -0.22899249 </v>
+  <v>       0.31222608      -0.22899249      27.41089144 </v>
+ </varray>
+ <energy>
+  <i name="e_fr_energy">    -42.49689745 </i>
+  <i name="e_wo_entrp">    -42.49689745 </i>
+  <i name="e_0_energy">    -42.49689745 </i>
+  <i name="kinetic">      0.25758292 </i>
+  <i name="lattice kinetic">      0.00000000 </i>
+  <i name="nosepot">     -0.00072077 </i>
+  <i name="nosekinetic">      0.00003820 </i>
+  <i name="total">    -42.23999711 </i>
+ </energy>
+ <time name="totalsc">    0.00    0.00</time>
+ <structure>
+  <crystal>
+   <varray name="basis" >
+    <v>       5.43000000       0.00000000       0.00000000 </v>
+    <v>       0.00000000       5.43000000       0.00000000 </v>
+    <v>       0.00000000       0.00000000       5.43000000 </v>
+   </varray>
+   <i name="volume">    160.10300700 </i>
+   <varray name="rec_basis" >
+    <v>       0.18416206       0.00000000       0.00000000 </v>
+    <v>       0.00000000       0.18416206       0.00000000 </v>
+    <v>       0.00000000       0.00000000       0.18416206 </v>
+   </varray>
+  </crystal>
+  <varray name="positions" >
+   <v>       0.00167820       0.99893888       0.00685337 </v>
+   <v>       0.24843382       0.24674653       0.25310960 </v>
+   <v>       0.00163409       0.50474475       0.48983526 </v>
+   <v>       0.25482415       0.75061377       0.74738720 </v>
+   <v>       0.49855974       0.00248030       0.50335796 </v>
+   <v>       0.74492914       0.24609779       0.75097708 </v>
+   <v>       0.49357202       0.49950465       0.99690385 </v>
+   <v>       0.75636884       0.75087331       0.25157567 </v>
+  </varray>
+ </structure>
+ <varray name="forces" >
+  <v>       0.00611822       0.00172365       0.00029011 </v>
+  <v>       0.00789635      -0.01347461       0.01171912 </v>
+  <v>      -0.00539556       0.00328889      -0.00744057 </v>
+  <v>       0.00168887       0.00134641      -0.00611672 </v>
+  <v>      -0.00079736       0.00484821      -0.00639305 </v>
+  <v>       0.01496670      -0.00168807       0.00091636 </v>
+  <v>      -0.01511484       0.00611003       0.00663824 </v>
+  <v>      -0.00936238      -0.00215451       0.00038651 </v>
+ </varray>
+ <varray name="stress" >
+  <v>      27.32871077      -0.26203030       0.41538288 </v>
+  <v>      -0.26203030      27.35115884      -0.29513703 </v>
+  <v>       0.41538288      -0.29513703      27.32500467 </v>
+ </varray>
+ <energy>
+  <i name="e_fr_energy">    -42.49705066 </i>
+  <i name="e_wo_entrp">    -42.49705066 </i>
+  <i name="e_0_energy">    -42.49705066 </i>
+  <i name="kinetic">      0.25857356 </i>
+  <i name="lattice kinetic">      0.00000000 </i>
+  <i name="nosepot">     -0.00160208 </i>
+  <i name="nosekinetic">      0.00008188 </i>
+  <i name="total">    -42.23999730 </i>
+ </energy>
+ <time name="totalsc">    0.00    0.00</time>
+ <structure>
+  <crystal>
+   <varray name="basis" >
+    <v>       5.43000000       0.00000000       0.00000000 </v>
+    <v>       0.00000000       5.43000000       0.00000000 </v>
+    <v>       0.00000000       0.00000000       5.43000000 </v>
+   </varray>
+   <i name="volume">    160.10300700 </i>
+   <varray name="rec_basis" >
+    <v>       0.18416206       0.00000000       0.00000000 </v>
+    <v>       0.00000000       0.18416206       0.00000000 </v>
+    <v>       0.00000000       0.00000000       0.18416206 </v>
+   </varray>
+  </crystal>
+  <varray name="positions" >
+   <v>       0.00210206       0.99867347       0.00856145 </v>
+   <v>       0.24804762       0.24592891       0.25389136 </v>
+   <v>       0.00203958       0.50592761       0.48729911 </v>
+   <v>       0.25602461       0.75076915       0.74673049 </v>
+   <v>       0.49820344       0.00309954       0.50419196 </v>
+   <v>       0.74367474       0.24512704       0.75122239 </v>
+   <v>       0.49196133       0.49938260       0.99613725 </v>
+   <v>       0.75794660       0.75109168       0.25196599 </v>
+  </varray>
+ </structure>
+ <varray name="forces" >
+  <v>       0.00753394       0.00226369       0.00016090 </v>
+  <v>       0.00983258      -0.01684303       0.01480240 </v>
+  <v>      -0.00793313       0.00346452      -0.00915655 </v>
+  <v>       0.00247266       0.00176457      -0.00753560 </v>
+  <v>      -0.00070425       0.00635744      -0.00771812 </v>
+  <v>       0.01929446      -0.00157040       0.00012625 </v>
+  <v>      -0.01853004       0.00784996       0.00860544 </v>
+  <v>      -0.01196621      -0.00328675       0.00071528 </v>
+ </varray>
+ <varray name="stress" >
+  <v>      27.22042841      -0.33909234       0.51871743 </v>
+  <v>      -0.33909234      27.25557162      -0.35686959 </v>
+  <v>       0.51871743      -0.35686959      27.21510568 </v>
+ </varray>
+ <energy>
+  <i name="e_fr_energy">    -42.49723014 </i>
+  <i name="e_wo_entrp">    -42.49723014 </i>
+  <i name="e_0_energy">    -42.49723014 </i>
+  <i name="kinetic">      0.25989764 </i>
+  <i name="lattice kinetic">      0.00000000 </i>
+  <i name="nosepot">     -0.00280102 </i>
+  <i name="nosekinetic">      0.00013617 </i>
+  <i name="total">    -42.23999735 </i>
+ </energy>
+ <time name="totalsc">    0.00    0.00</time>
+ <structure>
+  <crystal>
+   <varray name="basis" >
+    <v>       5.43000000       0.00000000       0.00000000 </v>
+    <v>       0.00000000       5.43000000       0.00000000 </v>
+    <v>       0.00000000       0.00000000       5.43000000 </v>
+   </varray>
+   <i name="volume">    160.10300700 </i>
+   <varray name="rec_basis" >
+    <v>       0.18416206       0.00000000       0.00000000 </v>
+    <v>       0.00000000       0.18416206       0.00000000 </v>
+    <v>       0.00000000       0.00000000       0.18416206 </v>
+   </varray>
+  </crystal>
+  <varray name="positions" >
+   <v>       0.00252887       0.99840796       0.01027383 </v>
+   <v>       0.24766296       0.24510498       0.25467882 </v>
+   <v>       0.00244408       0.50711429       0.48475433 </v>
+   <v>       0.25722869       0.75092537       0.74607022 </v>
+   <v>       0.49784608       0.00372193       0.50502607 </v>
+   <v>       0.74242211       0.24415348       0.75146835 </v>
+   <v>       0.49034194       0.49926223       0.99537091 </v>
+   <v>       0.75952526       0.75130976       0.25235746 </v>
+  </varray>
+ </structure>
+ <varray name="forces" >
+  <v>       0.00890115       0.00284721      -0.00005937 </v>
+  <v>       0.01176561      -0.02021802       0.01795178 </v>
+  <v>      -0.01093891       0.00342290      -0.01082798 </v>
+  <v>       0.00339419       0.00220907      -0.00891555 </v>
+  <v>      -0.00050224       0.00798127      -0.00894191 </v>
+  <v>       0.02384576      -0.00125573      -0.00105087 </v>
+  <v>      -0.02180318       0.00967827       0.01069813 </v>
+  <v>      -0.01466239      -0.00466498       0.00114577 </v>
+ </varray>
+ <varray name="stress" >
+  <v>      27.08824022      -0.42083233       0.62214905 </v>
+  <v>      -0.42083233      27.13905949      -0.41427836 </v>
+  <v>       0.62214905      -0.41427836      27.08131060 </v>
+ </varray>
+ <energy>
+  <i name="e_fr_energy">    -42.49742935 </i>
+  <i name="e_wo_entrp">    -42.49742935 </i>
+  <i name="e_0_energy">    -42.49742935 </i>
+  <i name="kinetic">      0.26152172 </i>
+  <i name="lattice kinetic">      0.00000000 </i>
+  <i name="nosepot">     -0.00428493 </i>
+  <i name="nosekinetic">      0.00019525 </i>
+  <i name="total">    -42.23999731 </i>
+ </energy>
+ <time name="totalsc">    0.00    0.00</time>
+ <calculation>
+  <scstep>
+   <time name="dav">    0.06    0.06</time>
+   <time name="total">    0.07    0.07</time>
+   <energy>
+    <i name="alphaZ">     13.45658905 </i>
+    <i name="ewald">   -912.86310537 </i>
+    <i name="hartreedc">    -61.79289049 </i>
+    <i name="XCdc">    -71.64718318 </i>
+    <i name="pawpsdc">   3701.58194699 </i>
+    <i name="pawaedc">  -3561.78335985 </i>
+    <i name="eentropy">     -0.00000873 </i>
+    <i name="bandstr">     26.40663194 </i>
+    <i name="atom">    824.51874349 </i>
+    <i name="e_fr_energy">    -42.12263615 </i>
+    <i name="e_wo_entrp">    -42.12262742 </i>
+    <i name="e_0_energy">    -42.12263178 </i>
+   </energy>
+  </scstep>
+  <scstep>
+   <time name="dav">    0.07    0.07</time>
+   <time name="total">    0.07    0.07</time>
+   <energy>
+    <i name="e_fr_energy">    -42.17726403 </i>
+    <i name="e_wo_entrp">    -42.17725502 </i>
+    <i name="e_0_energy">    -42.17725953 </i>
+   </energy>
+  </scstep>
+  <scstep>
+   <time name="dav">    0.06    0.06</time>
+   <time name="total">    0.06    0.06</time>
+   <energy>
+    <i name="e_fr_energy">    -42.17807523 </i>
+    <i name="e_wo_entrp">    -42.17806622 </i>
+    <i name="e_0_energy">    -42.17807073 </i>
+   </energy>
+  </scstep>
+  <scstep>
+   <time name="dav">    0.07    0.07</time>
+   <time name="total">    0.07    0.07</time>
+   <energy>
+    <i name="e_fr_energy">    -42.17809682 </i>
+    <i name="e_wo_entrp">    -42.17808782 </i>
+    <i name="e_0_energy">    -42.17809232 </i>
+   </energy>
+  </scstep>
+  <scstep>
+   <time name="dav">    0.06    0.06</time>
+   <time name="total">    0.07    0.08</time>
+   <energy>
+    <i name="e_fr_energy">    -42.15982488 </i>
+    <i name="e_wo_entrp">    -42.15982051 </i>
+    <i name="e_0_energy">    -42.15982270 </i>
+   </energy>
+  </scstep>
+  <scstep>
+   <time name="dav">    0.07    0.07</time>
+   <time name="total">    0.08    0.08</time>
+   <energy>
+    <i name="e_fr_energy">    -42.15902796 </i>
+    <i name="e_wo_entrp">    -42.15902519 </i>
+    <i name="e_0_energy">    -42.15902658 </i>
+   </energy>
+  </scstep>
+  <scstep>
+   <time name="dav">    0.06    0.06</time>
+   <time name="total">    0.07    0.08</time>
+   <energy>
+    <i name="e_fr_energy">    -42.15930756 </i>
+    <i name="e_wo_entrp">    -42.15930456 </i>
+    <i name="e_0_energy">    -42.15930606 </i>
+   </energy>
+  </scstep>
+  <scstep>
+   <time name="dav">    0.07    0.07</time>
+   <time name="total">    0.08    0.08</time>
+   <energy>
+    <i name="e_fr_energy">    -42.15936351 </i>
+    <i name="e_wo_entrp">    -42.15936074 </i>
+    <i name="e_0_energy">    -42.15936213 </i>
+   </energy>
+  </scstep>
+  <scstep>
+   <time name="dav">    0.06    0.06</time>
+   <time name="total">    0.08    0.08</time>
+   <energy>
+    <i name="e_fr_energy">    -42.15934244 </i>
+    <i name="e_wo_entrp">    -42.15933958 </i>
+    <i name="e_0_energy">    -42.15934101 </i>
+   </energy>
+  </scstep>
+  <scstep>
+   <time name="dav">    0.05    0.05</time>
+   <time name="total">    0.06    0.06</time>
+   <energy>
+    <i name="alphaZ">     13.45658905 </i>
+    <i name="ewald">   -912.86310537 </i>
+    <i name="hartreedc">    -61.83028830 </i>
+    <i name="XCdc">    -71.64027609 </i>
+    <i name="pawpsdc">   3735.28087456 </i>
+    <i name="pawaedc">  -3595.50163713 </i>
+    <i name="eentropy">     -0.00000287 </i>
+    <i name="bandstr">     26.41975900 </i>
+    <i name="atom">    824.51874349 </i>
+    <i name="e_fr_energy">    -42.15934367 </i>
+    <i name="e_wo_entrp">    -42.15934079 </i>
+    <i name="e_0_energy">    -42.15934223 </i>
+   </energy>
+  </scstep>
+  <structure>
+   <crystal>
+    <varray name="basis" >
+     <v>       5.43000000       0.00000000       0.00000000 </v>
+     <v>       0.00000000       5.43000000       0.00000000 </v>
+     <v>       0.00000000       0.00000000       5.43000000 </v>
+    </varray>
+    <i name="volume">    160.10300700 </i>
+    <varray name="rec_basis" >
+     <v>       0.18416206       0.00000000       0.00000000 </v>
+     <v>       0.00000000       0.18416206       0.00000000 </v>
+     <v>       0.00000000       0.00000000       0.18416206 </v>
+    </varray>
+   </crystal>
+   <varray name="positions" >
+    <v>       0.00295922       0.99814239       0.01199129 </v>
+    <v>       0.24728012       0.24427347       0.25547318 </v>
+    <v>       0.00284701       0.50830537       0.48219921 </v>
+    <v>       0.25843722       0.75108261       0.74540573 </v>
+    <v>       0.49748753       0.00434820       0.50586041 </v>
+    <v>       0.74117179       0.24317669       0.75171478 </v>
+    <v>       0.48871219       0.49914396       0.99460501 </v>
+    <v>       0.76110491       0.75152731       0.25275039 </v>
+   </varray>
+  </structure>
+  <varray name="forces" >
+   <v>       0.00919935       0.02292310      -1.20044702 </v>
+   <v>       0.34069756       0.49798518      -0.34964621 </v>
+   <v>       0.02966506      -0.92015957       1.73788774 </v>
+   <v>      -1.08527517       0.07948745       0.12828507 </v>
+   <v>       0.53489527      -0.51731581      -0.59487522 </v>
+   <v>       1.02907619       0.84959811       0.12880488 </v>
+   <v>       0.85341005      -0.17056163       0.69787964 </v>
+   <v>      -1.71170303       0.15818361      -0.54795947 </v>
+  </varray>
+  <varray name="stress" >
+   <v>      33.29548534      -3.75317948      11.38556472 </v>
+   <v>      -3.75317952      36.07610834     -10.49033043 </v>
+   <v>      11.38556473     -10.49033053      32.39123048 </v>
+  </varray>
+  <energy>
+   <i name="e_fr_energy">    -42.15934367 </i>
+   <i name="e_wo_entrp">    -42.15934079 </i>
+   <i name="e_0_energy">    -42.15934223 </i>
+   <i name="kinetic">      0.21757562 </i>
+   <i name="lattice kinetic">      0.00000000 </i>
+   <i name="nosepot">     -0.00601372 </i>
+   <i name="nosekinetic">      0.00025284 </i>
+   <i name="total">    -41.94752893 </i>
+  </energy>
+  <time name="totalsc">    0.83    0.84</time>
+ </calculation>
+ <calculation>
+  <scstep>
+   <time name="dav">    0.06    0.06</time>
+   <time name="total">    0.07    0.07</time>
+   <energy>
+    <i name="alphaZ">     13.45658905 </i>
+    <i name="ewald">   -912.52779861 </i>
+    <i name="hartreedc">    -61.99592207 </i>
+    <i name="XCdc">    -71.63744959 </i>
+    <i name="pawpsdc">   3735.20089946 </i>
+    <i name="pawaedc">  -3595.42167416 </i>
+    <i name="eentropy">     -0.00003367 </i>
+    <i name="bandstr">     26.32875137 </i>
+    <i name="atom">    824.51874349 </i>
+    <i name="e_fr_energy">    -42.07789473 </i>
+    <i name="e_wo_entrp">    -42.07786106 </i>
+    <i name="e_0_energy">    -42.07787789 </i>
+   </energy>
+  </scstep>
+  <scstep>
+   <time name="dav">    0.07    0.07</time>
+   <time name="total">    0.08    0.08</time>
+   <energy>
+    <i name="e_fr_energy">    -42.07858088 </i>
+    <i name="e_wo_entrp">    -42.07854951 </i>
+    <i name="e_0_energy">    -42.07856519 </i>
+   </energy>
+  </scstep>
+  <scstep>
+   <time name="dav">    0.06    0.06</time>
+   <time name="total">    0.07    0.07</time>
+   <energy>
+    <i name="e_fr_energy">    -42.07847694 </i>
+    <i name="e_wo_entrp">    -42.07844782 </i>
+    <i name="e_0_energy">    -42.07846238 </i>
+   </energy>
+  </scstep>
+  <scstep>
+   <time name="dav">    0.07    0.07</time>
+   <time name="total">    0.08    0.08</time>
+   <energy>
+    <i name="e_fr_energy">    -42.07847830 </i>
+    <i name="e_wo_entrp">    -42.07845043 </i>
+    <i name="e_0_energy">    -42.07846437 </i>
+   </energy>
+  </scstep>
+  <scstep>
+   <time name="dav">    0.05    0.05</time>
+   <time name="total">    0.06    0.06</time>
+   <energy>
+    <i name="alphaZ">     13.45658905 </i>
+    <i name="ewald">   -912.52779861 </i>
+    <i name="hartreedc">    -61.97624478 </i>
+    <i name="XCdc">    -71.63802384 </i>
+    <i name="pawpsdc">   3742.19391968 </i>
+    <i name="pawaedc">  -3602.41879221 </i>
+    <i name="eentropy">     -0.00002802 </i>
+    <i name="bandstr">     26.31315524 </i>
+    <i name="atom">    824.51874349 </i>
+    <i name="e_fr_energy">    -42.07847999 </i>
+    <i name="e_wo_entrp">    -42.07845197 </i>
+    <i name="e_0_energy">    -42.07846598 </i>
+   </energy>
+  </scstep>
+  <structure>
+   <crystal>
+    <varray name="basis" >
+     <v>       5.43000000       0.00000000       0.00000000 </v>
+     <v>       0.00000000       5.43000000       0.00000000 </v>
+     <v>       0.00000000       0.00000000       5.43000000 </v>
+    </varray>
+    <i name="volume">    160.10300700 </i>
+    <varray name="rec_basis" >
+     <v>       0.18416206       0.00000000       0.00000000 </v>
+     <v>       0.00000000       0.18416206       0.00000000 </v>
+     <v>       0.00000000       0.00000000       0.18416206 </v>
+    </varray>
+   </crystal>
+   <varray name="positions" >
+    <v>       0.00339336       0.99788172       0.01341028 </v>
+    <v>       0.24698236       0.24356537       0.25618160 </v>
+    <v>       0.00325884       0.50926723       0.48007597 </v>
+    <v>       0.25937473       0.75126053       0.74477150 </v>
+    <v>       0.49726335       0.00484545       0.50654679 </v>
+    <v>       0.74017810       0.24241196       0.75199469 </v>
+    <v>       0.48729325       0.49898204       0.99401342 </v>
+    <v>       0.76225601       0.75178569       0.25300574 </v>
+   </varray>
+  </structure>
+  <varray name="forces" >
+   <v>       0.00579495       0.03286342      -1.34083673 </v>
+   <v>       0.38731628       0.54955406      -0.38439210 </v>
+   <v>       0.05745571      -1.01528455       1.92565755 </v>
+   <v>      -1.20112259       0.08247734       0.14256043 </v>
+   <v>       0.58485676      -0.56863874      -0.66743648 </v>
+   <v>       1.13849973       0.92954898       0.16423237 </v>
+   <v>       0.93186845      -0.19661470       0.76783533 </v>
+   <v>      -1.90468439       0.18623022      -0.60761968 </v>
+  </varray>
+  <varray name="stress" >
+   <v>      34.70649205      -3.88267769      12.77378266 </v>
+   <v>      -3.88267779      37.98903769     -11.88953162 </v>
+   <v>      12.77378273     -11.88953159      33.42033171 </v>
+  </varray>
+  <energy>
+   <i name="e_fr_energy">    -42.07847999 </i>
+   <i name="e_wo_entrp">    -42.07845197 </i>
+   <i name="e_0_energy">    -42.07846598 </i>
+   <i name="kinetic">      0.13907203 </i>
+   <i name="lattice kinetic">      0.00000000 </i>
+   <i name="nosepot">     -0.00901335 </i>
+   <i name="nosekinetic">      0.00129124 </i>
+   <i name="total">    -41.94713008 </i>
+  </energy>
+  <time name="totalsc">    0.46    0.47</time>
+ </calculation>
+ <calculation>
+  <scstep>
+   <time name="dav">    0.06    0.06</time>
+   <time name="total">    0.07    0.07</time>
+   <energy>
+    <i name="alphaZ">     13.45658905 </i>
+    <i name="ewald">   -912.25995149 </i>
+    <i name="hartreedc">    -62.11109234 </i>
+    <i name="XCdc">    -71.63583211 </i>
+    <i name="pawpsdc">   3742.34861420 </i>
+    <i name="pawaedc">  -3602.57361321 </i>
+    <i name="eentropy">     -0.00011457 </i>
+    <i name="bandstr">     26.24207611 </i>
+    <i name="atom">    824.51874349 </i>
+    <i name="e_fr_energy">    -42.01458088 </i>
+    <i name="e_wo_entrp">    -42.01446631 </i>
+    <i name="e_0_energy">    -42.01452359 </i>
+   </energy>
+  </scstep>
+  <scstep>
+   <time name="dav">    0.07    0.07</time>
+   <time name="total">    0.08    0.08</time>
+   <energy>
+    <i name="e_fr_energy">    -42.01495547 </i>
+    <i name="e_wo_entrp">    -42.01484682 </i>
+    <i name="e_0_energy">    -42.01490114 </i>
+   </energy>
+  </scstep>
+  <scstep>
+   <time name="dav">    0.06    0.06</time>
+   <time name="total">    0.08    0.08</time>
+   <energy>
+    <i name="e_fr_energy">    -42.01489986 </i>
+    <i name="e_wo_entrp">    -42.01479630 </i>
+    <i name="e_0_energy">    -42.01484808 </i>
+   </energy>
+  </scstep>
+  <scstep>
+   <time name="dav">    0.07    0.07</time>
+   <time name="total">    0.08    0.08</time>
+   <energy>
+    <i name="alphaZ">     13.45658905 </i>
+    <i name="ewald">   -912.25995149 </i>
+    <i name="hartreedc">    -62.08928745 </i>
+    <i name="XCdc">    -71.63730597 </i>
+    <i name="pawpsdc">   3746.94650297 </i>
+    <i name="pawaedc">  -3607.17399148 </i>
+    <i name="eentropy">     -0.00010103 </i>
+    <i name="bandstr">     26.22389973 </i>
+    <i name="atom">    824.51874349 </i>
+    <i name="e_fr_energy">    -42.01490217 </i>
+    <i name="e_wo_entrp">    -42.01480114 </i>
+    <i name="e_0_energy">    -42.01485166 </i>
+   </energy>
+  </scstep>
+  <structure>
+   <crystal>
+    <varray name="basis" >
+     <v>       5.43000000       0.00000000       0.00000000 </v>
+     <v>       0.00000000       5.43000000       0.00000000 </v>
+     <v>       0.00000000       0.00000000       5.43000000 </v>
+    </varray>
+    <i name="volume">    160.10300700 </i>
+    <varray name="rec_basis" >
+     <v>       0.18416206       0.00000000       0.00000000 </v>
+     <v>       0.00000000       0.18416206       0.00000000 </v>
+     <v>       0.00000000       0.00000000       0.18416206 </v>
+    </varray>
+   </crystal>
+   <varray name="positions" >
+    <v>       0.00383231       0.99762739       0.01449954 </v>
+    <v>       0.24678070       0.24299143       0.25679782 </v>
+    <v>       0.00368842       0.50997856       0.47842562 </v>
+    <v>       0.26001431       0.75146077       0.74416862 </v>
+    <v>       0.49718603       0.00520206       0.50706888 </v>
+    <v>       0.73946600       0.24187749       0.75231849 </v>
+    <v>       0.48610014       0.49876893       0.99361235 </v>
+    <v>       0.76293208       0.75209337       0.25310870 </v>
+   </varray>
+  </structure>
+  <varray name="forces" >
+   <v>      -0.00359488       0.04455016      -1.44620689 </v>
+   <v>       0.42619265       0.58192619      -0.41114488 </v>
+   <v>       0.06134370      -1.07144761       2.05651303 </v>
+   <v>      -1.27756785       0.07521432       0.16092934 </v>
+   <v>       0.61810463      -0.59897153      -0.71877097 </v>
+   <v>       1.22304573       0.98343298       0.18971456 </v>
+   <v>       0.98226704      -0.20642858       0.81209615 </v>
+   <v>      -2.02996117       0.19169620      -0.64322000 </v>
+  </varray>
+  <varray name="stress" >
+   <v>      35.81675597      -3.83988421      13.63135928 </v>
+   <v>      -3.83988417      39.40573435     -12.78065581 </v>
+   <v>      13.63135924     -12.78065587      34.12426854 </v>
+  </varray>
+  <energy>
+   <i name="e_fr_energy">    -42.01490217 </i>
+   <i name="e_wo_entrp">    -42.01480114 </i>
+   <i name="e_0_energy">    -42.01485166 </i>
+   <i name="kinetic">      0.07812497 </i>
+   <i name="lattice kinetic">      0.00000000 </i>
+   <i name="nosepot">     -0.01520873 </i>
+   <i name="nosekinetic">      0.00505867 </i>
+   <i name="total">    -41.94692725 </i>
+  </energy>
+  <time name="totalsc">    0.40    0.41</time>
+ </calculation>
+ <calculation>
+  <scstep>
+   <time name="dav">    0.06    0.06</time>
+   <time name="total">    0.07    0.07</time>
+   <energy>
+    <i name="alphaZ">     13.45658905 </i>
+    <i name="ewald">   -912.08674269 </i>
+    <i name="hartreedc">    -62.17812307 </i>
+    <i name="XCdc">    -71.63605737 </i>
+    <i name="pawpsdc">   3747.30964408 </i>
+    <i name="pawaedc">  -3607.53752432 </i>
+    <i name="eentropy">     -0.00019521 </i>
+    <i name="bandstr">     26.17890719 </i>
+    <i name="atom">    824.51874349 </i>
+    <i name="e_fr_energy">    -41.97475885 </i>
+    <i name="e_wo_entrp">    -41.97456364 </i>
+    <i name="e_0_energy">    -41.97466124 </i>
+   </energy>
+  </scstep>
+  <scstep>
+   <time name="dav">    0.07    0.07</time>
+   <time name="total">    0.08    0.08</time>
+   <energy>
+    <i name="e_fr_energy">    -41.97492434 </i>
+    <i name="e_wo_entrp">    -41.97473590 </i>
+    <i name="e_0_energy">    -41.97483012 </i>
+   </energy>
+  </scstep>
+  <scstep>
+   <time name="dav">    0.06    0.06</time>
+   <time name="total">    0.07    0.07</time>
+   <energy>
+    <i name="e_fr_energy">    -41.97490206 </i>
+    <i name="e_wo_entrp">    -41.97471845 </i>
+    <i name="e_0_energy">    -41.97481026 </i>
+   </energy>
+  </scstep>
+  <scstep>
+   <time name="dav">    0.06    0.06</time>
+   <time name="total">    0.07    0.07</time>
+   <energy>
+    <i name="alphaZ">     13.45658905 </i>
+    <i name="ewald">   -912.08674269 </i>
+    <i name="hartreedc">    -62.15570638 </i>
+    <i name="XCdc">    -71.63797169 </i>
+    <i name="pawpsdc">   3749.75223077 </i>
+    <i name="pawaedc">  -3609.98136145 </i>
+    <i name="eentropy">     -0.00018158 </i>
+    <i name="bandstr">     26.15949659 </i>
+    <i name="atom">    824.51874349 </i>
+    <i name="e_fr_energy">    -41.97490390 </i>
+    <i name="e_wo_entrp">    -41.97472232 </i>
+    <i name="e_0_energy">    -41.97481311 </i>
+   </energy>
+  </scstep>
+  <structure>
+   <crystal>
+    <varray name="basis" >
+     <v>       5.43000000       0.00000000       0.00000000 </v>
+     <v>       0.00000000       5.43000000       0.00000000 </v>
+     <v>       0.00000000       0.00000000       5.43000000 </v>
+    </varray>
+    <i name="volume">    160.10300700 </i>
+    <varray name="rec_basis" >
+     <v>       0.18416206       0.00000000       0.00000000 </v>
+     <v>       0.00000000       0.18416206       0.00000000 </v>
+     <v>       0.00000000       0.00000000       0.18416206 </v>
+    </varray>
+   </crystal>
+   <varray name="positions" >
+    <v>       0.00427706       0.99738054       0.01523665 </v>
+    <v>       0.24668465       0.24255713       0.25731861 </v>
+    <v>       0.00414022       0.51042753       0.47727448 </v>
+    <v>       0.26033788       0.75168325       0.74359756 </v>
+    <v>       0.49726516       0.00541138       0.50741565 </v>
+    <v>       0.73905490       0.24158564       0.75269561 </v>
+    <v>       0.48513929       0.49849991       0.99341224 </v>
+    <v>       0.76310083       0.75245464       0.25304920 </v>
+   </varray>
+  </structure>
+  <varray name="forces" >
+   <v>      -0.01975224       0.05669324      -1.51339457 </v>
+   <v>       0.45393860       0.59612769      -0.43103868 </v>
+   <v>       0.03476101      -1.08597804       2.12581319 </v>
+   <v>      -1.31225404       0.05714938       0.18571846 </v>
+   <v>       0.63763756      -0.60736473      -0.74468595 </v>
+   <v>       1.27883098       1.01205377       0.20231999 </v>
+   <v>       1.00819874      -0.19934896       0.82789231 </v>
+   <v>      -2.08150836       0.17041217      -0.65280143 </v>
+  </varray>
+  <varray name="stress" >
+   <v>      36.53535269      -3.66450822      13.86548231 </v>
+   <v>      -3.66450830      40.20077978     -13.04420502 </v>
+   <v>      13.86548239     -13.04420501      34.49140576 </v>
+  </varray>
+  <energy>
+   <i name="e_fr_energy">    -41.97490390 </i>
+   <i name="e_wo_entrp">    -41.97472232 </i>
+   <i name="e_0_energy">    -41.97481311 </i>
+   <i name="kinetic">      0.04051466 </i>
+   <i name="lattice kinetic">      0.00000000 </i>
+   <i name="nosepot">     -0.02609493 </i>
+   <i name="nosekinetic">      0.01368732 </i>
+   <i name="total">    -41.94679685 </i>
+  </energy>
+  <time name="totalsc">    0.40    0.40</time>
+ </calculation>
+ <calculation>
+  <scstep>
+   <time name="dav">    0.06    0.06</time>
+   <time name="total">    0.07    0.07</time>
+   <energy>
+    <i name="alphaZ">     13.45658905 </i>
+    <i name="ewald">   -912.02545584 </i>
+    <i name="hartreedc">    -62.19295470 </i>
+    <i name="XCdc">    -71.63784032 </i>
+    <i name="pawpsdc">   3749.88828734 </i>
+    <i name="pawaedc">  -3610.11768800 </i>
+    <i name="eentropy">     -0.00019554 </i>
+    <i name="bandstr">     26.14854777 </i>
+    <i name="atom">    824.51874349 </i>
+    <i name="e_fr_energy">    -41.96196675 </i>
+    <i name="e_wo_entrp">    -41.96177121 </i>
+    <i name="e_0_energy">    -41.96186898 </i>
+   </energy>
+  </scstep>
+  <scstep>
+   <time name="dav">    0.07    0.07</time>
+   <time name="total">    0.08    0.08</time>
+   <energy>
+    <i name="e_fr_energy">    -41.96204010 </i>
+    <i name="e_wo_entrp">    -41.96184710 </i>
+    <i name="e_0_energy">    -41.96194360 </i>
+   </energy>
+  </scstep>
+  <scstep>
+   <time name="dav">    0.05    0.05</time>
+   <time name="total">    0.06    0.06</time>
+   <energy>
+    <i name="alphaZ">     13.45658905 </i>
+    <i name="ewald">   -912.02545584 </i>
+    <i name="hartreedc">    -62.18008842 </i>
+    <i name="XCdc">    -71.63918310 </i>
+    <i name="pawpsdc">   3750.41189231 </i>
+    <i name="pawaedc">  -3610.64109295 </i>
+    <i name="eentropy">     -0.00019223 </i>
+    <i name="bandstr">     26.13675307 </i>
+    <i name="atom">    824.51874349 </i>
+    <i name="e_fr_energy">    -41.96203463 </i>
+    <i name="e_wo_entrp">    -41.96184239 </i>
+    <i name="e_0_energy">    -41.96193851 </i>
+   </energy>
+  </scstep>
+  <structure>
+   <crystal>
+    <varray name="basis" >
+     <v>       5.43000000       0.00000000       0.00000000 </v>
+     <v>       0.00000000       5.43000000       0.00000000 </v>
+     <v>       0.00000000       0.00000000       5.43000000 </v>
+    </varray>
+    <i name="volume">    160.10300700 </i>
+    <varray name="rec_basis" >
+     <v>       0.18416206       0.00000000       0.00000000 </v>
+     <v>       0.00000000       0.18416206       0.00000000 </v>
+     <v>       0.00000000       0.00000000       0.18416206 </v>
+    </varray>
+   </crystal>
+   <varray name="positions" >
+    <v>       0.00472799       0.99714199       0.01560455 </v>
+    <v>       0.24670251       0.24226463       0.25774209 </v>
+    <v>       0.00461234       0.51060954       0.47663905 </v>
+    <v>       0.26033334       0.75192600       0.74305968 </v>
+    <v>       0.49750970       0.00547034       0.50758036 </v>
+    <v>       0.73896116       0.24154578       0.75313411 </v>
+    <v>       0.48441255       0.49817303       0.99341925 </v>
+    <v>       0.76274042       0.75286870       0.25282092 </v>
+   </varray>
+  </structure>
+  <varray name="forces" >
+   <v>      -0.04283435       0.06859942      -1.54352132 </v>
+   <v>       0.46927575       0.59342918      -0.44405766 </v>
+   <v>      -0.02560258      -1.06148863       2.13553272 </v>
+   <v>      -1.30680330       0.02941413       0.21795924 </v>
+   <v>       0.64659338      -0.59510437      -0.74532535 </v>
+   <v>       1.30704493       1.01831930       0.20058136 </v>
+   <v>       1.01446044      -0.17538919       0.81596579 </v>
+   <v>      -2.06202743       0.12173487      -0.63727361 </v>
+  </varray>
+  <varray name="stress" >
+   <v>      36.73589703      -3.42287571      13.46461750 </v>
+   <v>      -3.42287566      40.26603480     -12.61535529 </v>
+   <v>      13.46461758     -12.61535527      34.47314069 </v>
+  </varray>
+  <energy>
+   <i name="e_fr_energy">    -41.96203463 </i>
+   <i name="e_wo_entrp">    -41.96184239 </i>
+   <i name="e_0_energy">    -41.96193851 </i>
+   <i name="kinetic">      0.02972928 </i>
+   <i name="lattice kinetic">      0.00000000 </i>
+   <i name="nosepot">     -0.04259386 </i>
+   <i name="nosekinetic">      0.02826237 </i>
+   <i name="total">    -41.94663684 </i>
+  </energy>
+  <time name="totalsc">    0.31    0.32</time>
+ </calculation>
+ <calculation>
+  <scstep>
+   <time name="dav">    0.06    0.06</time>
+   <time name="total">    0.07    0.07</time>
+   <energy>
+    <i name="alphaZ">     13.45658905 </i>
+    <i name="ewald">   -912.08310286 </i>
+    <i name="hartreedc">    -62.15894306 </i>
+    <i name="XCdc">    -71.64054544 </i>
+    <i name="pawpsdc">   3750.05677948 </i>
+    <i name="pawaedc">  -3610.28607389 </i>
+    <i name="eentropy">     -0.00012024 </i>
+    <i name="bandstr">     26.15961969 </i>
+    <i name="atom">    824.51874349 </i>
+    <i name="e_fr_energy">    -41.97705378 </i>
+    <i name="e_wo_entrp">    -41.97693354 </i>
+    <i name="e_0_energy">    -41.97699366 </i>
+   </energy>
+  </scstep>
+  <scstep>
+   <time name="dav">    0.07    0.07</time>
+   <time name="total">    0.08    0.08</time>
+   <energy>
+    <i name="e_fr_energy">    -41.97714753 </i>
+    <i name="e_wo_entrp">    -41.97702613 </i>
+    <i name="e_0_energy">    -41.97708683 </i>
+   </energy>
+  </scstep>
+  <scstep>
+   <time name="dav">    0.06    0.06</time>
+   <time name="total">    0.07    0.07</time>
+   <energy>
+    <i name="alphaZ">     13.45658905 </i>
+    <i name="ewald">   -912.08310286 </i>
+    <i name="hartreedc">    -62.15207501 </i>
+    <i name="XCdc">    -71.64153710 </i>
+    <i name="pawpsdc">   3748.14403841 </i>
+    <i name="pawaedc">  -3608.37225080 </i>
+    <i name="eentropy">     -0.00012340 </i>
+    <i name="bandstr">     26.15258050 </i>
+    <i name="atom">    824.51874349 </i>
+    <i name="e_fr_energy">    -41.97713771 </i>
+    <i name="e_wo_entrp">    -41.97701432 </i>
+    <i name="e_0_energy">    -41.97707601 </i>
+   </energy>
+  </scstep>
+  <structure>
+   <crystal>
+    <varray name="basis" >
+     <v>       5.43000000       0.00000000       0.00000000 </v>
+     <v>       0.00000000       5.43000000       0.00000000 </v>
+     <v>       0.00000000       0.00000000       5.43000000 </v>
+    </varray>
+    <i name="volume">    160.10300700 </i>
+    <varray name="rec_basis" >
+     <v>       0.18416206       0.00000000       0.00000000 </v>
+     <v>       0.00000000       0.18416206       0.00000000 </v>
+     <v>       0.00000000       0.00000000       0.18416206 </v>
+    </varray>
+   </crystal>
+   <varray name="positions" >
+    <v>       0.00518432       0.99691242       0.01558813 </v>
+    <v>       0.24684194       0.24211439       0.25806661 </v>
+    <v>       0.00509509       0.51052467       0.47653074 </v>
+    <v>       0.25999188       0.75218520       0.74255834 </v>
+    <v>       0.49792978       0.00537812       0.50755901 </v>
+    <v>       0.73920081       0.24176690       0.75364030 </v>
+    <v>       0.48392070       0.49778903       0.99363678 </v>
+    <v>       0.76183548       0.75332927       0.25242008 </v>
+   </varray>
+  </structure>
+  <varray name="forces" >
+   <v>      -0.07255037       0.08001807      -1.53537282 </v>
+   <v>       0.47031450       0.57362623      -0.45055616 </v>
+   <v>      -0.12019952      -1.00057973       2.08784260 </v>
+   <v>      -1.26148241      -0.00661376       0.25687885 </v>
+   <v>       0.64541539      -0.56242368      -0.71924826 </v>
+   <v>       1.30739661       1.00307193       0.18224800 </v>
+   <v>       1.00349540      -0.13402265       0.77679068 </v>
+   <v>      -1.97253107       0.04644139      -0.59864667 </v>
+  </varray>
+  <varray name="stress" >
+   <v>      36.43914387      -3.10559480      12.41368469 </v>
+   <v>      -3.10559487      39.69884795     -11.55193180 </v>
+   <v>      12.41368463     -11.55193164      34.13245879 </v>
+  </varray>
+  <energy>
+   <i name="e_fr_energy">    -41.97713771 </i>
+   <i name="e_wo_entrp">    -41.97701432 </i>
+   <i name="e_0_energy">    -41.97707601 </i>
+   <i name="kinetic">      0.04793682 </i>
+   <i name="lattice kinetic">      0.00000000 </i>
+   <i name="nosepot">     -0.06496693 </i>
+   <i name="nosekinetic">      0.04774225 </i>
+   <i name="total">    -41.94642558 </i>
+  </energy>
+  <time name="totalsc">    0.32    0.33</time>
+ </calculation>
+ <calculation>
+  <scstep>
+   <time name="dav">    0.06    0.06</time>
+   <time name="total">    0.07    0.07</time>
+   <energy>
+    <i name="alphaZ">     13.45658905 </i>
+    <i name="ewald">   -912.25611428 </i>
+    <i name="hartreedc">    -62.07495274 </i>
+    <i name="XCdc">    -71.64415757 </i>
+    <i name="pawpsdc">   3747.31927658 </i>
+    <i name="pawaedc">  -3607.54714183 </i>
+    <i name="eentropy">     -0.00004268 </i>
+    <i name="bandstr">     26.20962042 </i>
+    <i name="atom">    824.51874349 </i>
+    <i name="e_fr_energy">    -42.01817956 </i>
+    <i name="e_wo_entrp">    -42.01813688 </i>
+    <i name="e_0_energy">    -42.01815822 </i>
+   </energy>
+  </scstep>
+  <scstep>
+   <time name="dav">    0.07    0.07</time>
+   <time name="total">    0.08    0.08</time>
+   <energy>
+    <i name="e_fr_energy">    -42.01841728 </i>
+    <i name="e_wo_entrp">    -42.01837354 </i>
+    <i name="e_0_energy">    -42.01839541 </i>
+   </energy>
+  </scstep>
+  <scstep>
+   <time name="dav">    0.06    0.06</time>
+   <time name="total">    0.08    0.08</time>
+   <energy>
+    <i name="e_fr_energy">    -42.01838390 </i>
+    <i name="e_wo_entrp">    -42.01833863 </i>
+    <i name="e_0_energy">    -42.01836126 </i>
+   </energy>
+  </scstep>
+  <scstep>
+   <time name="dav">    0.07    0.07</time>
+   <time name="total">    0.08    0.08</time>
+   <energy>
+    <i name="alphaZ">     13.45658905 </i>
+    <i name="ewald">   -912.25611428 </i>
+    <i name="hartreedc">    -62.07213026 </i>
+    <i name="XCdc">    -71.64540495 </i>
+    <i name="pawpsdc">   3742.25328050 </i>
+    <i name="pawaedc">  -3602.47826397 </i>
+    <i name="eentropy">     -0.00004627 </i>
+    <i name="bandstr">     26.20496465 </i>
+    <i name="atom">    824.51874349 </i>
+    <i name="e_fr_energy">    -42.01838204 </i>
+    <i name="e_wo_entrp">    -42.01833577 </i>
+    <i name="e_0_energy">    -42.01835890 </i>
+   </energy>
+  </scstep>
+  <structure>
+   <crystal>
+    <varray name="basis" >
+     <v>       5.43000000       0.00000000       0.00000000 </v>
+     <v>       0.00000000       5.43000000       0.00000000 </v>
+     <v>       0.00000000       0.00000000       5.43000000 </v>
+    </varray>
+    <i name="volume">    160.10300700 </i>
+    <varray name="rec_basis" >
+     <v>       0.18416206       0.00000000       0.00000000 </v>
+     <v>       0.00000000       0.18416206       0.00000000 </v>
+     <v>       0.00000000       0.00000000       0.18416206 </v>
+    </varray>
+   </crystal>
+   <varray name="positions" >
+    <v>       0.00564363       0.99669266       0.01517310 </v>
+    <v>       0.24710990       0.24210563       0.25828986 </v>
+    <v>       0.00556972       0.51017651       0.47695825 </v>
+    <v>       0.25930727       0.75245507       0.74209966 </v>
+    <v>       0.49853713       0.00513578       0.50735028 </v>
+    <v>       0.73979064       0.24225848       0.75421786 </v>
+    <v>       0.48366541       0.49735202       0.99406597 </v>
+    <v>       0.76037630       0.75382384       0.25184502 </v>
+   </varray>
+  </structure>
+  <varray name="forces" >
+   <v>      -0.11001766       0.09105018      -1.48331448 </v>
+   <v>       0.45555168       0.53532341      -0.45008486 </v>
+   <v>      -0.24591244      -0.90522811       1.98243223 </v>
+   <v>      -1.17293213      -0.04943544       0.29866588 </v>
+   <v>       0.63009849      -0.50782041      -0.66192682 </v>
+   <v>       1.27794477       0.96397820       0.14528687 </v>
+   <v>       0.97280229      -0.07506735       0.70970723 </v>
+   <v>      -1.80766121      -0.05296179      -0.54068234 </v>
+  </varray>
+  <varray name="stress" >
+   <v>      35.65042039      -2.78345453      10.64404101 </v>
+   <v>      -2.78345448      38.44341664      -9.72054340 </v>
+   <v>      10.64404097      -9.72054341      33.46486566 </v>
+  </varray>
+  <energy>
+   <i name="e_fr_energy">    -42.01838204 </i>
+   <i name="e_wo_entrp">    -42.01833577 </i>
+   <i name="e_0_energy">    -42.01835890 </i>
+   <i name="kinetic">      0.09637607 </i>
+   <i name="lattice kinetic">      0.00000000 </i>
+   <i name="nosepot">     -0.09276109 </i>
+   <i name="nosekinetic">      0.06853519 </i>
+   <i name="total">    -41.94623187 </i>
+  </energy>
+  <time name="totalsc">    0.41    0.42</time>
+ </calculation>
+ <calculation>
+  <scstep>
+   <time name="dav">    0.06    0.06</time>
+   <time name="total">    0.07    0.07</time>
+   <energy>
+    <i name="alphaZ">     13.45658905 </i>
+    <i name="ewald">   -912.52959930 </i>
+    <i name="hartreedc">    -61.94703023 </i>
+    <i name="XCdc">    -71.64878973 </i>
+    <i name="pawpsdc">   3741.76987228 </i>
+    <i name="pawaedc">  -3601.99463627 </i>
+    <i name="eentropy">     -0.00000768 </i>
+    <i name="bandstr">     26.29411931 </i>
+    <i name="atom">    824.51874349 </i>
+    <i name="e_fr_energy">    -42.08073907 </i>
+    <i name="e_wo_entrp">    -42.08073140 </i>
+    <i name="e_0_energy">    -42.08073523 </i>
+   </energy>
+  </scstep>
+  <scstep>
+   <time name="dav">    0.07    0.07</time>
+   <time name="total">    0.08    0.08</time>
+   <energy>
+    <i name="e_fr_energy">    -42.08127921 </i>
+    <i name="e_wo_entrp">    -42.08127127 </i>
+    <i name="e_0_energy">    -42.08127524 </i>
+   </energy>
+  </scstep>
+  <scstep>
+   <time name="dav">    0.06    0.06</time>
+   <time name="total">    0.08    0.08</time>
+   <energy>
+    <i name="e_fr_energy">    -42.08119696 </i>
+    <i name="e_wo_entrp">    -42.08118862 </i>
+    <i name="e_0_energy">    -42.08119279 </i>
+   </energy>
+  </scstep>
+  <scstep>
+   <time name="dav">    0.07    0.07</time>
+   <time name="total">    0.08    0.08</time>
+   <energy>
+    <i name="alphaZ">     13.45658905 </i>
+    <i name="ewald">   -912.52959930 </i>
+    <i name="hartreedc">    -61.94690728 </i>
+    <i name="XCdc">    -71.65011120 </i>
+    <i name="pawpsdc">   3735.05431752 </i>
+    <i name="pawaedc">  -3595.27503156 </i>
+    <i name="eentropy">     -0.00000862 </i>
+    <i name="bandstr">     26.29081614 </i>
+    <i name="atom">    824.51874349 </i>
+    <i name="e_fr_energy">    -42.08119176 </i>
+    <i name="e_wo_entrp">    -42.08118314 </i>
+    <i name="e_0_energy">    -42.08118745 </i>
+   </energy>
+  </scstep>
+  <structure>
+   <crystal>
+    <varray name="basis" >
+     <v>       5.43000000       0.00000000       0.00000000 </v>
+     <v>       0.00000000       5.43000000       0.00000000 </v>
+     <v>       0.00000000       0.00000000       5.43000000 </v>
+    </varray>
+    <i name="volume">    160.10300700 </i>
+    <varray name="rec_basis" >
+     <v>       0.18416206       0.00000000       0.00000000 </v>
+     <v>       0.00000000       0.18416206       0.00000000 </v>
+     <v>       0.00000000       0.00000000       0.18416206 </v>
+    </varray>
+   </crystal>
+   <varray name="positions" >
+    <v>       0.00610067       0.99648399       0.01434807 </v>
+    <v>       0.24751183       0.24223575       0.25840875 </v>
+    <v>       0.00600759       0.50957271       0.47792641 </v>
+    <v>       0.25827800       0.75272757       0.74169239 </v>
+    <v>       0.49934340       0.00474733       0.50695725 </v>
+    <v>       0.74074705       0.24302925       0.75486640 </v>
+    <v>       0.48364872       0.49687037       0.99470455 </v>
+    <v>       0.75836273       0.75433303       0.25109618 </v>
+   </varray>
+  </structure>
+  <varray name="forces" >
+   <v>      -0.15589389       0.10249966      -1.38630506 </v>
+   <v>       0.42623327       0.47773579      -0.44050809 </v>
+   <v>      -0.39325351      -0.78263193       1.82518056 </v>
+   <v>      -1.04250769      -0.09739798       0.33725376 </v>
+   <v>       0.59589213      -0.43181995      -0.57394186 </v>
+   <v>       1.22173612       0.90081014       0.09119198 </v>
+   <v>       0.92043026      -0.00031145       0.61775680 </v>
+   <v>      -1.57281397      -0.16899457      -0.47048671 </v>
+  </varray>
+  <varray name="stress" >
+   <v>      34.39085002      -2.48537558       8.48036844 </v>
+   <v>      -2.48537556      36.62667984      -7.42825069 </v>
+   <v>       8.48036833      -7.42825063      32.46056476 </v>
+  </varray>
+  <energy>
+   <i name="e_fr_energy">    -42.08119176 </i>
+   <i name="e_wo_entrp">    -42.08118314 </i>
+   <i name="e_0_energy">    -42.08118745 </i>
+   <i name="kinetic">      0.17478972 </i>
+   <i name="lattice kinetic">      0.00000000 </i>
+   <i name="nosepot">     -0.12477904 </i>
+   <i name="nosekinetic">      0.08496556 </i>
+   <i name="total">    -41.94621553 </i>
+  </energy>
+  <time name="totalsc">    0.41    0.42</time>
+ </calculation>
+ <calculation>
+  <scstep>
+   <time name="dav">    0.06    0.06</time>
+   <time name="total">    0.07    0.07</time>
+   <energy>
+    <i name="alphaZ">     13.45658905 </i>
+    <i name="ewald">   -912.87701819 </i>
+    <i name="hartreedc">    -61.78179758 </i>
+    <i name="XCdc">    -71.65441252 </i>
+    <i name="pawpsdc">   3734.17356855 </i>
+    <i name="pawaedc">  -3594.39393367 </i>
+    <i name="eentropy">     -0.00000065 </i>
+    <i name="bandstr">     26.40075826 </i>
+    <i name="atom">    824.51874349 </i>
+    <i name="e_fr_energy">    -42.15750327 </i>
+    <i name="e_wo_entrp">    -42.15750262 </i>
+    <i name="e_0_energy">    -42.15750295 </i>
+   </energy>
+  </scstep>
+  <scstep>
+   <time name="dav">    0.07    0.07</time>
+   <time name="total">    0.08    0.08</time>
+   <energy>
+    <i name="e_fr_energy">    -42.15847685 </i>
+    <i name="e_wo_entrp">    -42.15847617 </i>
+    <i name="e_0_energy">    -42.15847651 </i>
+   </energy>
+  </scstep>
+  <scstep>
+   <time name="dav">    0.06    0.06</time>
+   <time name="total">    0.08    0.08</time>
+   <energy>
+    <i name="e_fr_energy">    -42.15832915 </i>
+    <i name="e_wo_entrp">    -42.15832843 </i>
+    <i name="e_0_energy">    -42.15832879 </i>
+   </energy>
+  </scstep>
+  <scstep>
+   <time name="dav">    0.07    0.07</time>
+   <time name="total">    0.08    0.08</time>
+   <energy>
+    <i name="e_fr_energy">    -42.15832064 </i>
+    <i name="e_wo_entrp">    -42.15831989 </i>
+    <i name="e_0_energy">    -42.15832027 </i>
+   </energy>
+  </scstep>
+  <scstep>
+   <time name="dav">    0.06    0.06</time>
+   <time name="total">    0.06    0.06</time>
+   <energy>
+    <i name="alphaZ">     13.45658905 </i>
+    <i name="ewald">   -912.87701819 </i>
+    <i name="hartreedc">    -61.78473668 </i>
+    <i name="XCdc">    -71.65616705 </i>
+    <i name="pawpsdc">   3724.85971940 </i>
+    <i name="pawaedc">  -3585.07470806 </i>
+    <i name="eentropy">     -0.00000074 </i>
+    <i name="bandstr">     26.39925728 </i>
+    <i name="atom">    824.51874349 </i>
+    <i name="e_fr_energy">    -42.15832149 </i>
+    <i name="e_wo_entrp">    -42.15832075 </i>
+    <i name="e_0_energy">    -42.15832112 </i>
+   </energy>
+  </scstep>
+  <structure>
+   <crystal>
+    <varray name="basis" >
+     <v>       5.43000000       0.00000000       0.00000000 </v>
+     <v>       0.00000000       5.43000000       0.00000000 </v>
+     <v>       0.00000000       0.00000000       5.43000000 </v>
+    </varray>
+    <i name="volume">    160.10300700 </i>
+    <varray name="rec_basis" >
+     <v>       0.18416206       0.00000000       0.00000000 </v>
+     <v>       0.00000000       0.18416206       0.00000000 </v>
+     <v>       0.00000000       0.00000000       0.18416206 </v>
+    </varray>
+   </crystal>
+   <varray name="positions" >
+    <v>       0.00654631       0.99628871       0.01310804 </v>
+    <v>       0.24805088       0.24249899       0.25842021 </v>
+    <v>       0.00637083       0.50872577       0.47943337 </v>
+    <v>       0.25691044       0.75299211       0.74134708 </v>
+    <v>       0.50035702       0.00422119       0.50638909 </v>
+    <v>       0.74208390       0.24408474       0.75558035 </v>
+    <v>       0.48387138       0.49635775       0.99554544 </v>
+    <v>       0.75580924       0.75483075       0.25017643 </v>
+   </varray>
+  </structure>
+  <varray name="forces" >
+   <v>      -0.20959949       0.11547629      -1.24424228 </v>
+   <v>       0.38283538       0.40159033      -0.41997578 </v>
+   <v>      -0.55144326      -0.64140224       1.62188162 </v>
+   <v>      -0.87144575      -0.14727264       0.36773739 </v>
+   <v>       0.53812020      -0.33554378      -0.45668785 </v>
+   <v>       1.14017023       0.81370460       0.02189264 </v>
+   <v>       0.84499998       0.08682397       0.50353009 </v>
+   <v>      -1.27414504      -0.29338934      -0.39410803 </v>
+  </varray>
+  <varray name="stress" >
+   <v>      32.78906282      -2.22832477       5.95607305 </v>
+   <v>      -2.22832472      34.41905616      -4.72901018 </v>
+   <v>       5.95607307      -4.72901007      31.21093981 </v>
+  </varray>
+  <energy>
+   <i name="e_fr_energy">    -42.15832149 </i>
+   <i name="e_wo_entrp">    -42.15832075 </i>
+   <i name="e_0_energy">    -42.15832112 </i>
+   <i name="kinetic">      0.28005749 </i>
+   <i name="lattice kinetic">      0.00000000 </i>
+   <i name="nosepot">     -0.15908686 </i>
+   <i name="nosekinetic">      0.09081897 </i>
+   <i name="total">    -41.94653189 </i>
+  </energy>
+  <time name="totalsc">    0.48    0.49</time>
+ </calculation>
+ <calculation>
+  <scstep>
+   <time name="dav">    0.06    0.06</time>
+   <time name="total">    0.07    0.07</time>
+   <energy>
+    <i name="alphaZ">     13.45658905 </i>
+    <i name="ewald">   -913.26048478 </i>
+    <i name="hartreedc">    -61.59393078 </i>
+    <i name="XCdc">    -71.66092383 </i>
+    <i name="pawpsdc">   3724.45143981 </i>
+    <i name="pawaedc">  -3584.66626623 </i>
+    <i name="eentropy">     -0.00000003 </i>
+    <i name="bandstr">     26.51595093 </i>
+    <i name="atom">    824.51874349 </i>
+    <i name="e_fr_energy">    -42.23888237 </i>
+    <i name="e_wo_entrp">    -42.23888234 </i>
+    <i name="e_0_energy">    -42.23888235 </i>
+   </energy>
+  </scstep>
+  <scstep>
+   <time name="dav">    0.07    0.07</time>
+   <time name="total">    0.08    0.08</time>
+   <energy>
+    <i name="e_fr_energy">    -42.24040392 </i>
+    <i name="e_wo_entrp">    -42.24040389 </i>
+    <i name="e_0_energy">    -42.24040390 </i>
+   </energy>
+  </scstep>
+  <scstep>
+   <time name="dav">    0.06    0.06</time>
+   <time name="total">    0.08    0.08</time>
+   <energy>
+    <i name="e_fr_energy">    -42.24018432 </i>
+    <i name="e_wo_entrp">    -42.24018428 </i>
+    <i name="e_0_energy">    -42.24018430 </i>
+   </energy>
+  </scstep>
+  <scstep>
+   <time name="dav">    0.07    0.07</time>
+   <time name="total">    0.08    0.08</time>
+   <energy>
+    <i name="e_fr_energy">    -42.24016930 </i>
+    <i name="e_wo_entrp">    -42.24016927 </i>
+    <i name="e_0_energy">    -42.24016928 </i>
+   </energy>
+  </scstep>
+  <scstep>
+   <time name="dav">    0.06    0.06</time>
+   <time name="total">    0.07    0.07</time>
+   <energy>
+    <i name="alphaZ">     13.45658905 </i>
+    <i name="ewald">   -913.26048478 </i>
+    <i name="hartreedc">    -61.59684374 </i>
+    <i name="XCdc">    -71.66279987 </i>
+    <i name="pawpsdc">   3714.87330898 </i>
+    <i name="pawaedc">  -3575.08255578 </i>
+    <i name="eentropy">     -0.00000003 </i>
+    <i name="bandstr">     26.51387112 </i>
+    <i name="atom">    824.51874349 </i>
+    <i name="e_fr_energy">    -42.24017156 </i>
+    <i name="e_wo_entrp">    -42.24017153 </i>
+    <i name="e_0_energy">    -42.24017154 </i>
+   </energy>
+  </scstep>
+  <structure>
+   <crystal>
+    <varray name="basis" >
+     <v>       5.43000000       0.00000000       0.00000000 </v>
+     <v>       0.00000000       5.43000000       0.00000000 </v>
+     <v>       0.00000000       0.00000000       5.43000000 </v>
+    </varray>
+    <i name="volume">    160.10300700 </i>
+    <varray name="rec_basis" >
+     <v>       0.18416206       0.00000000       0.00000000 </v>
+     <v>       0.00000000       0.18416206       0.00000000 </v>
+     <v>       0.00000000       0.00000000       0.18416206 </v>
+    </varray>
+   </crystal>
+   <varray name="positions" >
+    <v>       0.00696675       0.99611066       0.01146036 </v>
+    <v>       0.24872583       0.24288470       0.25832261 </v>
+    <v>       0.00661401       0.50765489       0.48146443 </v>
+    <v>       0.25522426       0.75323571       0.74107500 </v>
+    <v>       0.50157865       0.00357239       0.50566381 </v>
+    <v>       0.74380763       0.24542305       0.75634741 </v>
+    <v>       0.48432978       0.49583381       0.99657381 </v>
+    <v>       0.75275310       0.75528478       0.24909257 </v>
+   </varray>
+  </structure>
+  <varray name="forces" >
+   <v>      -0.26949693       0.13062651      -1.05564060 </v>
+   <v>       0.32414343       0.30824084      -0.38629693 </v>
+   <v>      -0.70798309      -0.48925931       1.37393430 </v>
+   <v>      -0.65940475      -0.19578183       0.38632781 </v>
+   <v>       0.45344272      -0.21894286      -0.30948063 </v>
+   <v>       1.03041067       0.70284458      -0.05841744 </v>
+   <v>       0.74538327       0.17997074       0.36648538 </v>
+   <v>      -0.91699692      -0.41751504      -0.31697906 </v>
+  </varray>
+  <varray name="stress" >
+   <v>      31.05761260      -2.01792837       3.18658422 </v>
+   <v>      -2.01792840      32.07347724      -1.72969785 </v>
+   <v>       3.18658435      -1.72969793      29.92238416 </v>
+  </varray>
+  <energy>
+   <i name="e_fr_energy">    -42.24017156 </i>
+   <i name="e_wo_entrp">    -42.24017153 </i>
+   <i name="e_0_energy">    -42.24017154 </i>
+   <i name="kinetic">      0.40393077 </i>
+   <i name="lattice kinetic">      0.00000000 </i>
+   <i name="nosepot">     -0.19309310 </i>
+   <i name="nosekinetic">      0.08195470 </i>
+   <i name="total">    -41.94737920 </i>
+  </energy>
+  <time name="totalsc">    0.49    0.50</time>
+ </calculation>
+ <structure>
+  <crystal>
+   <varray name="basis" >
+    <v>       5.43000000       0.00000000       0.00000000 </v>
+    <v>       0.00000000       5.43000000       0.00000000 </v>
+    <v>       0.00000000       0.00000000       5.43000000 </v>
+   </varray>
+   <i name="volume">    160.10300700 </i>
+   <varray name="rec_basis" >
+    <v>       0.18416206       0.00000000       0.00000000 </v>
+    <v>       0.00000000       0.18416206       0.00000000 </v>
+    <v>       0.00000000       0.00000000       0.18416206 </v>
+   </varray>
+  </crystal>
+  <varray name="positions" >
+   <v>       0.00734331       0.99595550       0.00943339 </v>
+   <v>       0.24952790       0.24337516       0.25811803 </v>
+   <v>       0.00668771       0.50638889       0.48398201 </v>
+   <v>       0.25325981       0.75344352       0.74088665 </v>
+   <v>       0.50299556       0.00282558       0.50481208 </v>
+   <v>       0.74590887       0.24702908       0.75714752 </v>
+   <v>       0.48501162       0.49532386       0.99776258 </v>
+   <v>       0.74926522       0.75565841       0.24785774 </v>
+  </varray>
+ </structure>
+ <varray name="forces" >
+  <v>      -0.30289243       0.13262609      -0.80632670 </v>
+  <v>       0.23329084       0.18994343      -0.33462105 </v>
+  <v>      -0.79683781      -0.30408999       1.08903932 </v>
+  <v>      -0.41980573      -0.24556480       0.37493972 </v>
+  <v>       0.32492240      -0.08423484      -0.13385305 </v>
+  <v>       0.86997579       0.53811198      -0.17676807 </v>
+  <v>       0.62522470       0.30534511       0.23775989 </v>
+  <v>      -0.53387776      -0.53213698      -0.25017005 </v>
+ </varray>
+ <varray name="stress" >
+  <v>      29.82709475      -1.83000591       0.48941619 </v>
+  <v>      -1.83000591      30.33256388       2.05248260 </v>
+  <v>       0.48941619       2.05248260      28.65220157 </v>
+ </varray>
+ <energy>
+  <i name="e_fr_energy">    -42.31570693 </i>
+  <i name="e_wo_entrp">    -42.31570693 </i>
+  <i name="e_0_energy">    -42.31570693 </i>
+  <i name="kinetic">      0.53073391 </i>
+  <i name="lattice kinetic">      0.00000000 </i>
+  <i name="nosepot">     -0.22375471 </i>
+  <i name="nosekinetic">      0.05932412 </i>
+  <i name="total">    -41.94940361 </i>
+ </energy>
+ <time name="totalsc">    0.00    0.00</time>
+ <structure>
+  <crystal>
+   <varray name="basis" >
+    <v>       5.43000000       0.00000000       0.00000000 </v>
+    <v>       0.00000000       5.43000000       0.00000000 </v>
+    <v>       0.00000000       0.00000000       5.43000000 </v>
+   </varray>
+   <i name="volume">    160.10300700 </i>
+   <varray name="rec_basis" >
+    <v>       0.18416206       0.00000000       0.00000000 </v>
+    <v>       0.00000000       0.18416206       0.00000000 </v>
+    <v>       0.00000000       0.00000000       0.18416206 </v>
+   </varray>
+  </crystal>
+  <varray name="positions" >
+   <v>       0.00766126       0.99582652       0.00708887 </v>
+   <v>       0.25043334       0.24394112       0.25781561 </v>
+   <v>       0.00655830       0.50497638       0.48691675 </v>
+   <v>       0.25108157       0.75359861       0.74078567 </v>
+   <v>       0.50457242       0.00201708       0.50388017 </v>
+   <v>       0.74834815       0.24886054       0.75794435 </v>
+   <v>       0.48589226       0.49486606       0.99907650 </v>
+   <v>       0.74545270       0.75591369       0.24649208 </v>
+  </varray>
+ </structure>
+ <varray name="forces" >
+  <v>      -0.36717215       0.15620720      -0.53839766 </v>
+  <v>       0.14954604       0.07316928      -0.26920909 </v>
+  <v>      -0.91525554      -0.15740511       0.76928973 </v>
+  <v>      -0.14660562      -0.27791129       0.36735629 </v>
+  <v>       0.19529871       0.06008131       0.04920275 </v>
+  <v>       0.69894407       0.38140541      -0.25171325 </v>
+  <v>       0.48366633       0.38777284       0.05531717 </v>
+  <v>      -0.09842184      -0.62331964      -0.18184595 </v>
+ </varray>
+ <varray name="stress" >
+  <v>      28.42008740      -1.56736280      -2.55573028 </v>
+  <v>      -1.56736280      28.59493727       5.41742141 </v>
+  <v>      -2.55573028       5.41742141      27.82057066 </v>
+ </varray>
+ <energy>
+  <i name="e_fr_energy">    -42.37220575 </i>
+  <i name="e_wo_entrp">    -42.37220575 </i>
+  <i name="e_0_energy">    -42.37220575 </i>
+  <i name="kinetic">      0.63843968 </i>
+  <i name="lattice kinetic">      0.00000000 </i>
+  <i name="nosepot">     -0.24796448 </i>
+  <i name="nosekinetic">      0.03055063 </i>
+  <i name="total">    -41.95117992 </i>
+ </energy>
+ <time name="totalsc">    0.00    0.00</time>
+ <structure>
+  <crystal>
+   <varray name="basis" >
+    <v>       5.43000000       0.00000000       0.00000000 </v>
+    <v>       0.00000000       5.43000000       0.00000000 </v>
+    <v>       0.00000000       0.00000000       5.43000000 </v>
+   </varray>
+   <i name="volume">    160.10300700 </i>
+   <varray name="rec_basis" >
+    <v>       0.18416206       0.00000000       0.00000000 </v>
+    <v>       0.00000000       0.18416206       0.00000000 </v>
+    <v>       0.00000000       0.00000000       0.18416206 </v>
+   </varray>
+  </crystal>
+  <varray name="positions" >
+   <v>       0.00789659       0.99573293       0.00451649 </v>
+   <v>       0.25141172       0.24454743       0.25743228 </v>
+   <v>       0.00618795       0.50346966       0.49016131 </v>
+   <v>       0.24878281       0.75368792       0.74077559 </v>
+   <v>       0.50625953       0.00119337       0.50292557 </v>
+   <v>       0.75106031       0.25085989       0.75870652 </v>
+   <v>       0.48693107       0.49449088       0.00045457 </v>
+   <v>       0.74147003       0.75601792       0.24502767 </v>
+  </varray>
+ </structure>
+ <varray name="forces" >
+  <v>      -0.43110716       0.18183210      -0.24991483 </v>
+  <v>       0.05661856      -0.04497936      -0.19173773 </v>
+  <v>      -0.98888626      -0.01785551       0.42284746 </v>
+  <v>       0.14194035      -0.30475418       0.34491129 </v>
+  <v>       0.04961381       0.20901697       0.23732226 </v>
+  <v>       0.49749465       0.21221330      -0.30734383 </v>
+  <v>       0.33101480       0.44754357      -0.14035084 </v>
+  <v>       0.34331126      -0.68301689      -0.11573378 </v>
+ </varray>
+ <varray name="stress" >
+  <v>      27.40617823      -1.15586655      -5.49655000 </v>
+  <v>      -1.15586655      27.63752947       8.59360514 </v>
+  <v>      -5.49655000       8.59360514      27.53613450 </v>
+ </varray>
+ <energy>
+  <i name="e_fr_energy">    -42.40112282 </i>
+  <i name="e_wo_entrp">    -42.40112282 </i>
+  <i name="e_0_energy">    -42.40112282 </i>
+  <i name="kinetic">      0.70420062 </i>
+  <i name="lattice kinetic">      0.00000000 </i>
+  <i name="nosepot">     -0.26308747 </i>
+  <i name="nosekinetic">      0.00748967 </i>
+  <i name="total">    -41.95252000 </i>
+ </energy>
+ <time name="totalsc">    0.00    0.00</time>
+ <structure>
+  <crystal>
+   <varray name="basis" >
+    <v>       5.43000000       0.00000000       0.00000000 </v>
+    <v>       0.00000000       5.43000000       0.00000000 </v>
+    <v>       0.00000000       0.00000000       5.43000000 </v>
+   </varray>
+   <i name="volume">    160.10300700 </i>
+   <varray name="rec_basis" >
+    <v>       0.18416206       0.00000000       0.00000000 </v>
+    <v>       0.00000000       0.18416206       0.00000000 </v>
+    <v>       0.00000000       0.00000000       0.18416206 </v>
+   </varray>
+  </crystal>
+  <varray name="positions" >
+   <v>       0.00802618       0.99568404       0.00183237 </v>
+   <v>       0.25242278       0.24515354       0.25699284 </v>
+   <v>       0.00555811       0.50193031       0.49357430 </v>
+   <v>       0.24647750       0.75370105       0.74085342 </v>
+   <v>       0.50799072       0.00040771       0.50201381 </v>
+   <v>       0.75395004       0.25295068       0.75940438 </v>
+   <v>       0.48807377       0.49422303       0.00182246 </v>
+   <v>       0.73750089       0.75594964       0.24350643 </v>
+  </varray>
+ </structure>
+ <varray name="forces" >
+  <v>      -0.49002744       0.20771616       0.04559345 </v>
+  <v>      -0.04146260      -0.15834287      -0.10563196 </v>
+  <v>      -1.00735921       0.11498998       0.05818919 </v>
+  <v>       0.43219641      -0.32599911       0.30858260 </v>
+  <v>      -0.10410698       0.35412172       0.41925764 </v>
+  <v>       0.26831847       0.03452860      -0.33519842 </v>
+  <v>       0.17136186       0.47747300      -0.34215239 </v>
+  <v>       0.77107949      -0.70448748      -0.04864011 </v>
+ </varray>
+ <varray name="stress" >
+  <v>      26.89673016      -0.51377286      -8.19943246 </v>
+  <v>      -0.51377286      27.64047483      11.37080356 </v>
+  <v>      -8.19943246      11.37080356      27.89718020 </v>
+ </varray>
+ <energy>
+  <i name="e_fr_energy">    -42.39743504 </i>
+  <i name="e_wo_entrp">    -42.39743504 </i>
+  <i name="e_0_energy">    -42.39743504 </i>
+  <i name="kinetic">      0.71212439 </i>
+  <i name="lattice kinetic">      0.00000000 </i>
+  <i name="nosepot">     -0.26751648 </i>
+  <i name="nosekinetic">      0.00010016 </i>
+  <i name="total">    -41.95272698 </i>
+ </energy>
+ <time name="totalsc">    0.00    0.00</time>
+ <structure>
+  <crystal>
+   <varray name="basis" >
+    <v>       5.43000000       0.00000000       0.00000000 </v>
+    <v>       0.00000000       5.43000000       0.00000000 </v>
+    <v>       0.00000000       0.00000000       5.43000000 </v>
+   </varray>
+   <i name="volume">    160.10300700 </i>
+   <varray name="rec_basis" >
+    <v>       0.18416206       0.00000000       0.00000000 </v>
+    <v>       0.00000000       0.18416206       0.00000000 </v>
+    <v>       0.00000000       0.00000000       0.18416206 </v>
+   </varray>
+  </crystal>
+  <varray name="positions" >
+   <v>       0.00803162       0.99568777       0.99916549 </v>
+   <v>       0.25342121       0.24571834       0.25652762 </v>
+   <v>       0.00467496       0.50042331       0.49699472 </v>
+   <v>       0.24428637       0.75363174       0.74100910 </v>
+   <v>       0.50969190       0.99971325       0.50120998 </v>
+   <v>       0.75690144       0.25504574       0.76001601 </v>
+   <v>       0.48925735       0.49407645       0.00310093 </v>
+   <v>       0.73373514       0.75570340       0.24197614 </v>
+  </varray>
+ </structure>
+ <varray name="forces" >
+  <v>      -0.53859814       0.23081132       0.33397198 </v>
+  <v>      -0.14011516      -0.26096778      -0.01576529 </v>
+  <v>      -0.96730342       0.24389505      -0.31488502 </v>
+  <v>       0.70926683      -0.34169052       0.26136138 </v>
+  <v>      -0.25560856       0.48618413       0.58359306 </v>
+  <v>       0.01686197      -0.14709820      -0.33083126 </v>
+  <v>       0.00942873       0.47421301      -0.54146566 </v>
+  <v>       1.16606775      -0.68534700       0.02402082 </v>
+ </varray>
+ <varray name="stress" >
+  <v>      26.89964759       0.40245828     -10.55861982 </v>
+  <v>       0.40245828      28.59873825      13.57655701 </v>
+  <v>     -10.55861982      13.57655701      28.87435507 </v>
+ </varray>
+ <energy>
+  <i name="e_fr_energy">    -42.36167258 </i>
+  <i name="e_wo_entrp">    -42.36167258 </i>
+  <i name="e_0_energy">    -42.36167258 </i>
+  <i name="kinetic">      0.66069603 </i>
+  <i name="lattice kinetic">      0.00000000 </i>
+  <i name="nosepot">     -0.26105624 </i>
+  <i name="nosekinetic">      0.01032810 </i>
+  <i name="total">    -41.95170469 </i>
+ </energy>
+ <time name="totalsc">    0.00    0.00</time>
+ <structure>
+  <crystal>
+   <varray name="basis" >
+    <v>       5.43000000       0.00000000       0.00000000 </v>
+    <v>       0.00000000       5.43000000       0.00000000 </v>
+    <v>       0.00000000       0.00000000       5.43000000 </v>
+   </varray>
+   <i name="volume">    160.10300700 </i>
+   <varray name="rec_basis" >
+    <v>       0.18416206       0.00000000       0.00000000 </v>
+    <v>       0.00000000       0.18416206       0.00000000 </v>
+    <v>       0.00000000       0.00000000       0.18416206 </v>
+   </varray>
+  </crystal>
+  <varray name="positions" >
+   <v>       0.00790210       0.99574920       0.99663939 </v>
+   <v>       0.25436316       0.24620569       0.25606844 </v>
+   <v>       0.00356855       0.49900968       0.50026299 </v>
+   <v>       0.24231977       0.75347837       0.74122688 </v>
+   <v>       0.51129263       0.99915539       0.50056949 </v>
+   <v>       0.75979381       0.25705907       0.76053171 </v>
+   <v>       0.49041793       0.49405174       0.00421644 </v>
+   <v>       0.73034204       0.75529085       0.24048466 </v>
+  </varray>
+ </structure>
+ <varray name="forces" >
+  <v>      -0.57157555       0.24711666       0.60218183 </v>
+  <v>      -0.23486254      -0.34779002       0.07233952 </v>
+  <v>      -0.87284198       0.37168456      -0.68518022 </v>
+  <v>       0.95875376      -0.35158128       0.20772834 </v>
+  <v>      -0.39419189       0.59663488       0.72048453 </v>
+  <v>      -0.24844700      -0.32711795      -0.29509009 </v>
+  <v>      -0.14949815       0.43909969      -0.72884934 </v>
+  <v>       1.51266336      -0.62804654       0.10638542 </v>
+ </varray>
+ <varray name="stress" >
+  <v>      27.31352830       1.56835105     -12.50201891 </v>
+  <v>       1.56835105      30.31408931      15.08595942 </v>
+  <v>     -12.50201891      15.08595942      30.31196852 </v>
+ </varray>
+ <energy>
+  <i name="e_fr_energy">    -42.29980891 </i>
+  <i name="e_wo_entrp">    -42.29980891 </i>
+  <i name="e_0_energy">    -42.29980891 </i>
+  <i name="kinetic">      0.56357206 </i>
+  <i name="lattice kinetic">      0.00000000 </i>
+  <i name="nosepot">     -0.24496001 </i>
+  <i name="nosekinetic">      0.03115962 </i>
+  <i name="total">    -41.95003724 </i>
+ </energy>
+ <time name="totalsc">    0.00    0.00</time>
+ <structure>
+  <crystal>
+   <varray name="basis" >
+    <v>       5.43000000       0.00000000       0.00000000 </v>
+    <v>       0.00000000       5.43000000       0.00000000 </v>
+    <v>       0.00000000       0.00000000       5.43000000 </v>
+   </varray>
+   <i name="volume">    160.10300700 </i>
+   <varray name="rec_basis" >
+    <v>       0.18416206       0.00000000       0.00000000 </v>
+    <v>       0.00000000       0.18416206       0.00000000 </v>
+    <v>       0.00000000       0.00000000       0.18416206 </v>
+   </varray>
+  </crystal>
+  <varray name="positions" >
+   <v>       0.00763538       0.99586975       0.99435618 </v>
+   <v>       0.25521198       0.24658865       0.25564418 </v>
+   <v>       0.00228620       0.49774059       0.50324035 </v>
+   <v>       0.24066397       0.75324333       0.74148821 </v>
+   <v>       0.51273631       0.99876635       0.50013163 </v>
+   <v>       0.76251762       0.25891678       0.76095506 </v>
+   <v>       0.49149851       0.49413701       0.00510970 </v>
+   <v>       0.72745002       0.75473754       0.23907470 </v>
+  </varray>
+ </structure>
+ <varray name="forces" >
+  <v>      -0.58449355       0.25253539       0.83981799 </v>
+  <v>      -0.32190527      -0.41519025       0.15340477 </v>
+  <v>      -0.73444223       0.49917026      -1.04018097 </v>
+  <v>       1.16857948      -0.35490372       0.15249187 </v>
+  <v>      -0.51074400       0.67888797       0.82308123 </v>
+  <v>      -0.51687294      -0.49900578      -0.23401869 </v>
+  <v>      -0.29971964       0.37769747      -0.89494161 </v>
+  <v>       1.79959815      -0.53919134       0.20034541 </v>
+ </varray>
+ <varray name="stress" >
+  <v>      27.98032949       2.90560729     -13.98843010 </v>
+  <v>       2.90560729      32.46128759      15.83902451 </v>
+  <v>     -13.98843010      15.83902451      31.97394873 </v>
+ </varray>
+ <energy>
+  <i name="e_fr_energy">    -42.22174117 </i>
+  <i name="e_wo_entrp">    -42.22174117 </i>
+  <i name="e_0_energy">    -42.22174117 </i>
+  <i name="kinetic">      0.44325585 </i>
+  <i name="lattice kinetic">      0.00000000 </i>
+  <i name="nosepot">     -0.22160001 </i>
+  <i name="nosekinetic">      0.05159604 </i>
+  <i name="total">    -41.94848930 </i>
+ </energy>
+ <time name="totalsc">    0.00    0.00</time>
+ <structure>
+  <crystal>
+   <varray name="basis" >
+    <v>       5.43000000       0.00000000       0.00000000 </v>
+    <v>       0.00000000       5.43000000       0.00000000 </v>
+    <v>       0.00000000       0.00000000       5.43000000 </v>
+   </varray>
+   <i name="volume">    160.10300700 </i>
+   <varray name="rec_basis" >
+    <v>       0.18416206       0.00000000       0.00000000 </v>
+    <v>       0.00000000       0.18416206       0.00000000 </v>
+    <v>       0.00000000       0.00000000       0.18416206 </v>
+   </varray>
+  </crystal>
+  <varray name="positions" >
+   <v>       0.00723685       0.99604700       0.99238843 </v>
+   <v>       0.25594112       0.24685091       0.25527789 </v>
+   <v>       0.00088301       0.49665484       0.50581991 </v>
+   <v>       0.23937520       0.75293171       0.74177486 </v>
+   <v>       0.51398554       0.99856345       0.49991784 </v>
+   <v>       0.76498494       0.26056335       0.76130057 </v>
+   <v>       0.49245393       0.49431158       0.00573959 </v>
+   <v>       0.72513940       0.75407716       0.23778091 </v>
+  </varray>
+ </structure>
+ <varray name="forces" >
+  <v>      -0.57434218       0.24369526       1.03981261 </v>
+  <v>      -0.39850566      -0.46116751       0.22307172 </v>
+  <v>      -0.56622110       0.62420013      -1.36684560 </v>
+  <v>       1.33005443      -0.35041604       0.09982880 </v>
+  <v>      -0.59918029       0.72910627       0.88811848 </v>
+  <v>      -0.77639930      -0.65556805      -0.15740833 </v>
+  <v>      -0.43564625       0.29825249      -1.03145214 </v>
+  <v>       2.02024034      -0.42810255       0.30487446 </v>
+ </varray>
+ <varray name="stress" >
+  <v>      28.72020915       4.28876758     -14.99960624 </v>
+  <v>       4.28876758      34.67333760      15.83519335 </v>
+  <v>     -14.99960624      15.83519335      33.60826185 </v>
+ </varray>
+ <energy>
+  <i name="e_fr_energy">    -42.13905371 </i>
+  <i name="e_wo_entrp">    -42.13905371 </i>
+  <i name="e_0_energy">    -42.13905371 </i>
+  <i name="kinetic">      0.32240165 </i>
+  <i name="lattice kinetic">      0.00000000 </i>
+  <i name="nosepot">     -0.19392173 </i>
+  <i name="nosekinetic">      0.06307244 </i>
+  <i name="total">    -41.94750136 </i>
+ </energy>
+ <time name="totalsc">    0.00    0.00</time>
+ <structure>
+  <crystal>
+   <varray name="basis" >
+    <v>       5.43000000       0.00000000       0.00000000 </v>
+    <v>       0.00000000       5.43000000       0.00000000 </v>
+    <v>       0.00000000       0.00000000       5.43000000 </v>
+   </varray>
+   <i name="volume">    160.10300700 </i>
+   <varray name="rec_basis" >
+    <v>       0.18416206       0.00000000       0.00000000 </v>
+    <v>       0.00000000       0.18416206       0.00000000 </v>
+    <v>       0.00000000       0.00000000       0.18416206 </v>
+   </varray>
+  </crystal>
+  <varray name="positions" >
+   <v>       0.00671754       0.99627507       0.99077958 </v>
+   <v>       0.25653402       0.24698583       0.25498568 </v>
+   <v>       0.99941342       0.49577956       0.50792807 </v>
+   <v>       0.23848146       0.75254998       0.74207117 </v>
+   <v>       0.51502194       0.99855083       0.49993411 </v>
+   <v>       0.76713224       0.26196248       0.76158926 </v>
+   <v>       0.49325216       0.49455056       0.00608241 </v>
+   <v>       0.72344721       0.75334569       0.23662972 </v>
+  </varray>
+ </structure>
+ <varray name="forces" >
+  <v>      -0.53980045       0.21854234       1.19838826 </v>
+  <v>      -0.46300016      -0.48526153       0.27835539 </v>
+  <v>      -0.38321618       0.74202208      -1.65274224 </v>
+  <v>       1.43824366      -0.33664239       0.05261068 </v>
+  <v>      -0.65683051       0.74624835       0.91561137 </v>
+  <v>      -1.01513235      -0.78966835      -0.07671224 </v>
+  <v>      -0.55232075       0.20984598      -1.13173206 </v>
+  <v>       2.17205675      -0.30508648       0.41622085 </v>
+ </varray>
+ <varray name="stress" >
+  <v>      29.37500837       5.57887981     -15.53151653 </v>
+  <v>       5.57887981      36.62000626      15.12548298 </v>
+  <v>     -15.53151653      15.12548298      34.99274548 </v>
+ </varray>
+ <energy>
+  <i name="e_fr_energy">    -42.06291303 </i>
+  <i name="e_wo_entrp">    -42.06291303 </i>
+  <i name="e_0_energy">    -42.06291303 </i>
+  <i name="kinetic">      0.21794568 </i>
+  <i name="lattice kinetic">      0.00000000 </i>
+  <i name="nosepot">     -0.16489101 </i>
+  <i name="nosekinetic">      0.06275940 </i>
+  <i name="total">    -41.94709895 </i>
+ </energy>
+ <time name="totalsc">    0.00    0.00</time>
+ <structure>
+  <crystal>
+   <varray name="basis" >
+    <v>       5.43000000       0.00000000       0.00000000 </v>
+    <v>       0.00000000       5.43000000       0.00000000 </v>
+    <v>       0.00000000       0.00000000       5.43000000 </v>
+   </varray>
+   <i name="volume">    160.10300700 </i>
+   <varray name="rec_basis" >
+    <v>       0.18416206       0.00000000       0.00000000 </v>
+    <v>       0.00000000       0.18416206       0.00000000 </v>
+    <v>       0.00000000       0.00000000       0.18416206 </v>
+   </varray>
+  </crystal>
+  <varray name="positions" >
+   <v>       0.00609219       0.99654515       0.98954980 </v>
+   <v>       0.25698195       0.24699412       0.25477728 </v>
+   <v>       0.99792582       0.49513271       0.50951918 </v>
+   <v>       0.23798872       0.75210511       0.74236504 </v>
+   <v>       0.51584253       0.99872281       0.50017521 </v>
+   <v>       0.76891762       0.26309419       0.76184403 </v>
+   <v>       0.49387273       0.49482883       0.00612844 </v>
+   <v>       0.72237843       0.75257708       0.23564101 </v>
+  </varray>
+ </structure>
+ <varray name="forces" >
+  <v>      -0.48114370       0.17663829       1.31442928 </v>
+  <v>      -0.51460560      -0.48822528       0.31760556 </v>
+  <v>      -0.19916665       0.84629355      -1.88692342 </v>
+  <v>       1.49152301      -0.31219559       0.01220502 </v>
+  <v>      -0.68401093       0.73157890       0.90802641 </v>
+  <v>      -1.22241039      -0.89502015      -0.00308738 </v>
+  <v>      -0.64569394       0.12091529      -1.19097352 </v>
+  <v>       2.25550821      -0.17998499       0.52871805 </v>
+ </varray>
+ <varray name="stress" >
+  <v>      29.83097258       6.64929781     -15.58972969 </v>
+  <v>       6.64929781      38.05409218      13.79528433 </v>
+  <v>     -15.58972969      13.79528433      35.96702442 </v>
+ </varray>
+ <energy>
+  <i name="e_fr_energy">    -42.00259641 </i>
+  <i name="e_wo_entrp">    -42.00259641 </i>
+  <i name="e_0_energy">    -42.00259641 </i>
+  <i name="kinetic">      0.13963320 </i>
+  <i name="lattice kinetic">      0.00000000 </i>
+  <i name="nosepot">     -0.13707729 </i>
+  <i name="nosekinetic">      0.05295150 </i>
+  <i name="total">    -41.94708900 </i>
+ </energy>
+ <time name="totalsc">    0.00    0.00</time>
+ <calculation>
+  <scstep>
+   <time name="dav">    0.06    0.06</time>
+   <time name="total">    0.07    0.07</time>
+   <energy>
+    <i name="alphaZ">     13.45658905 </i>
+    <i name="ewald">   -912.66416400 </i>
+    <i name="hartreedc">    -61.35028978 </i>
+    <i name="XCdc">    -71.67933825 </i>
+    <i name="pawpsdc">   3714.33277564 </i>
+    <i name="pawaedc">  -3574.54183614 </i>
+    <i name="eentropy">     -0.00015082 </i>
+    <i name="bandstr">     26.21150033 </i>
+    <i name="atom">    824.51874349 </i>
+    <i name="e_fr_energy">    -41.71617047 </i>
+    <i name="e_wo_entrp">    -41.71601965 </i>
+    <i name="e_0_energy">    -41.71609506 </i>
+   </energy>
+  </scstep>
+  <scstep>
+   <time name="dav">    0.07    0.07</time>
+   <time name="total">    0.07    0.07</time>
+   <energy>
+    <i name="e_fr_energy">    -42.07967861 </i>
+    <i name="e_wo_entrp">    -42.07954729 </i>
+    <i name="e_0_energy">    -42.07961295 </i>
+   </energy>
+  </scstep>
+  <scstep>
+   <time name="dav">    0.06    0.06</time>
+   <time name="total">    0.06    0.06</time>
+   <energy>
+    <i name="e_fr_energy">    -42.08498990 </i>
+    <i name="e_wo_entrp">    -42.08485984 </i>
+    <i name="e_0_energy">    -42.08492487 </i>
+   </energy>
+  </scstep>
+  <scstep>
+   <time name="dav">    0.07    0.07</time>
+   <time name="total">    0.07    0.07</time>
+   <energy>
+    <i name="e_fr_energy">    -42.08513416 </i>
+    <i name="e_wo_entrp">    -42.08500421 </i>
+    <i name="e_0_energy">    -42.08506919 </i>
+   </energy>
+  </scstep>
+  <scstep>
+   <time name="dav">    0.06    0.06</time>
+   <time name="total">    0.08    0.08</time>
+   <energy>
+    <i name="e_fr_energy">    -41.97978427 </i>
+    <i name="e_wo_entrp">    -41.97971570 </i>
+    <i name="e_0_energy">    -41.97974999 </i>
+   </energy>
+  </scstep>
+  <scstep>
+   <time name="dav">    0.07    0.07</time>
+   <time name="total">    0.08    0.08</time>
+   <energy>
+    <i name="e_fr_energy">    -41.97486614 </i>
+    <i name="e_wo_entrp">    -41.97482157 </i>
+    <i name="e_0_energy">    -41.97484386 </i>
+   </energy>
+  </scstep>
+  <scstep>
+   <time name="dav">    0.06    0.06</time>
+   <time name="total">    0.07    0.07</time>
+   <energy>
+    <i name="e_fr_energy">    -41.97631718 </i>
+    <i name="e_wo_entrp">    -41.97626860 </i>
+    <i name="e_0_energy">    -41.97629289 </i>
+   </energy>
+  </scstep>
+  <scstep>
+   <time name="dav">    0.07    0.07</time>
+   <time name="total">    0.08    0.08</time>
+   <energy>
+    <i name="e_fr_energy">    -41.97667414 </i>
+    <i name="e_wo_entrp">    -41.97662928 </i>
+    <i name="e_0_energy">    -41.97665171 </i>
+   </energy>
+  </scstep>
+  <scstep>
+   <time name="dav">    0.07    0.07</time>
+   <time name="total">    0.08    0.08</time>
+   <energy>
+    <i name="e_fr_energy">    -41.97656744 </i>
+    <i name="e_wo_entrp">    -41.97652114 </i>
+    <i name="e_0_energy">    -41.97654429 </i>
+   </energy>
+  </scstep>
+  <scstep>
+   <time name="dav">    0.07    0.07</time>
+   <time name="total">    0.08    0.08</time>
+   <energy>
+    <i name="alphaZ">     13.45658905 </i>
+    <i name="ewald">   -912.66416400 </i>
+    <i name="hartreedc">    -61.63391662 </i>
+    <i name="XCdc">    -71.67250356 </i>
+    <i name="pawpsdc">   3728.44079507 </i>
+    <i name="pawaedc">  -3588.65987658 </i>
+    <i name="eentropy">     -0.00004663 </i>
+    <i name="bandstr">     26.23780467 </i>
+    <i name="atom">    824.51874349 </i>
+    <i name="e_fr_energy">    -41.97657510 </i>
+    <i name="e_wo_entrp">    -41.97652847 </i>
+    <i name="e_0_energy">    -41.97655178 </i>
+   </energy>
+  </scstep>
+  <structure>
+   <crystal>
+    <varray name="basis" >
+     <v>       5.43000000       0.00000000       0.00000000 </v>
+     <v>       0.00000000       5.43000000       0.00000000 </v>
+     <v>       0.00000000       0.00000000       5.43000000 </v>
+    </varray>
+    <i name="volume">    160.10300700 </i>
+    <varray name="rec_basis" >
+     <v>       0.18416206       0.00000000       0.00000000 </v>
+     <v>       0.00000000       0.18416206       0.00000000 </v>
+     <v>       0.00000000       0.00000000       0.18416206 </v>
+    </varray>
+   </crystal>
+   <varray name="positions" >
+    <v>       0.00537793       0.99684592       0.98870360 </v>
+    <v>       0.25728132       0.24688141       0.25465731 </v>
+    <v>       0.99646026       0.49472588       0.51056801 </v>
+    <v>       0.23788801       0.75160444       0.74264785 </v>
+    <v>       0.51645486       0.99906727       0.50062907 </v>
+    <v>       0.77031556       0.26395062       0.76208584 </v>
+    <v>       0.49430408       0.49512365       0.00587807 </v>
+    <v>       0.72191797       0.75180081       0.23483024 </v>
+   </varray>
+  </structure>
+  <varray name="forces" >
+   <v>      -0.29005622       0.11442736       1.41041496 </v>
+   <v>      -0.56580501      -0.44067616       0.36844075 </v>
+   <v>       0.08192152       0.91890230      -2.03314635 </v>
+   <v>       1.39788860      -0.26954581      -0.08426156 </v>
+   <v>      -0.65067563       0.69385624       0.88426328 </v>
+   <v>      -1.43057082      -0.94618923       0.05406570 </v>
+   <v>      -0.72602091       0.01423588      -1.15749006 </v>
+   <v>       2.18331144      -0.08393979       0.55746071 </v>
+  </varray>
+  <varray name="stress" >
+   <v>      30.64573629       7.82262460     -12.09926662 </v>
+   <v>       7.82262473      37.86679036      11.19574290 </v>
+   <v>     -12.09926665      11.19574294      35.97210312 </v>
+  </varray>
+  <energy>
+   <i name="e_fr_energy">    -41.97657510 </i>
+   <i name="e_wo_entrp">    -41.97652847 </i>
+   <i name="e_0_energy">    -41.97655178 </i>
+   <i name="kinetic">      0.09083097 </i>
+   <i name="lattice kinetic">      0.00000000 </i>
+   <i name="nosepot">     -0.11241143 </i>
+   <i name="nosekinetic">      0.03846398 </i>
+   <i name="total">    -41.95969158 </i>
+  </energy>
+  <time name="totalsc">    0.86    0.87</time>
+ </calculation>
+ <structure>
+  <crystal>
+   <varray name="basis" >
+    <v>       5.43000000       0.00000000       0.00000000 </v>
+    <v>       0.00000000       5.43000000       0.00000000 </v>
+    <v>       0.00000000       0.00000000       5.43000000 </v>
+   </varray>
+   <i name="volume">    160.10300700 </i>
+   <varray name="rec_basis" >
+    <v>       0.18416206       0.00000000       0.00000000 </v>
+    <v>       0.00000000       0.18416206       0.00000000 </v>
+    <v>       0.00000000       0.00000000       0.18416206 </v>
+   </varray>
+  </crystal>
+  <varray name="positions" >
+   <v>       0.00462103       0.99716271       0.98824169 </v>
+   <v>       0.25742818       0.24666405       0.25463360 </v>
+   <v>       0.99507502       0.49456346       0.51106989 </v>
+   <v>       0.23813794       0.75105741       0.74289820 </v>
+   <v>       0.51688083       0.99956959       0.50128355 </v>
+   <v>       0.77130161       0.26453740       0.76233115 </v>
+   <v>       0.49453780       0.49540988       0.00535103 </v>
+   <v>       0.72201760       0.75103549       0.23419088 </v>
+  </varray>
+ </structure>
+ <varray name="forces" >
+  <v>      -0.26623595       0.06982775       1.43696040 </v>
+  <v>      -0.60992520      -0.42248491       0.35175297 </v>
+  <v>       0.13344225       0.94983989      -2.14101307 </v>
+  <v>       1.41321830      -0.25729445      -0.10376473 </v>
+  <v>      -0.60693400       0.64229249       0.82223402 </v>
+  <v>      -1.51722901      -0.96072699       0.10276485 </v>
+  <v>      -0.73599812      -0.03429781      -1.16519925 </v>
+  <v>       2.18966173       0.01284402       0.69626481 </v>
+ </varray>
+ <varray name="stress" >
+  <v>      30.12105374       8.18584840     -11.88346366 </v>
+  <v>       8.18584840      37.64752269      10.07641836 </v>
+  <v>     -11.88346366      10.07641836      35.87712538 </v>
+ </varray>
+ <energy>
+  <i name="e_fr_energy">    -41.96120961 </i>
+  <i name="e_wo_entrp">    -41.96120961 </i>
+  <i name="e_0_energy">    -41.96120961 </i>
+  <i name="kinetic">      0.07191432 </i>
+  <i name="lattice kinetic">      0.00000000 </i>
+  <i name="nosepot">     -0.09210378 </i>
+  <i name="nosekinetic">      0.02396324 </i>
+  <i name="total">    -41.95743582 </i>
+ </energy>
+ <time name="totalsc">    0.00    0.00</time>
+ <structure>
+  <crystal>
+   <varray name="basis" >
+    <v>       5.43000000       0.00000000       0.00000000 </v>
+    <v>       0.00000000       5.43000000       0.00000000 </v>
+    <v>       0.00000000       0.00000000       5.43000000 </v>
+   </varray>
+   <i name="volume">    160.10300700 </i>
+   <varray name="rec_basis" >
+    <v>       0.18416206       0.00000000       0.00000000 </v>
+    <v>       0.00000000       0.18416206       0.00000000 </v>
+    <v>       0.00000000       0.00000000       0.18416206 </v>
+   </varray>
+  </crystal>
+  <varray name="positions" >
+   <v>       0.00382241       0.99748660       0.98815253 </v>
+   <v>       0.25741841       0.24634856       0.25469823 </v>
+   <v>       0.99376798       0.49464280       0.51102244 </v>
+   <v>       0.23873161       0.75046409       0.74311459 </v>
+   <v>       0.51714185       0.00021552       0.50212149 </v>
+   <v>       0.77187792       0.26486593       0.76259409 </v>
+   <v>       0.49458069       0.49567829       0.00455101 </v>
+   <v>       0.72265914       0.75029821       0.23374562 </v>
+  </varray>
+ </structure>
+ <varray name="forces" >
+  <v>      -0.15363932      -0.00337415       1.43326180 </v>
+  <v>      -0.62273126      -0.37899984       0.34065653 </v>
+  <v>       0.26060002       0.97286282      -2.17176797 </v>
+  <v>       1.31755506      -0.19691841      -0.12779545 </v>
+  <v>      -0.56247091       0.55714994       0.73726759 </v>
+  <v>      -1.58447014      -0.96488524       0.10674155 </v>
+  <v>      -0.74416036      -0.08995667      -1.09140137 </v>
+  <v>       2.08931691       0.10412155       0.77303732 </v>
+ </varray>
+ <varray name="stress" >
+  <v>      29.47899169       8.38183312     -10.59178858 </v>
+  <v>       8.38183312      36.76878092       7.83971774 </v>
+  <v>     -10.59178858       7.83971774      35.13976189 </v>
+ </varray>
+ <energy>
+  <i name="e_fr_energy">    -41.97537379 </i>
+  <i name="e_wo_entrp">    -41.97537379 </i>
+  <i name="e_0_energy">    -41.97537379 </i>
+  <i name="kinetic">      0.08163881 </i>
+  <i name="lattice kinetic">      0.00000000 </i>
+  <i name="nosepot">     -0.07662476 </i>
+  <i name="nosekinetic">      0.01269720 </i>
+  <i name="total">    -41.95766254 </i>
+ </energy>
+ <time name="totalsc">    0.00    0.00</time>
+ <structure>
+  <crystal>
+   <varray name="basis" >
+    <v>       5.43000000       0.00000000       0.00000000 </v>
+    <v>       0.00000000       5.43000000       0.00000000 </v>
+    <v>       0.00000000       0.00000000       5.43000000 </v>
+   </varray>
+   <i name="volume">    160.10300700 </i>
+   <varray name="rec_basis" >
+    <v>       0.18416206       0.00000000       0.00000000 </v>
+    <v>       0.00000000       0.18416206       0.00000000 </v>
+    <v>       0.00000000       0.00000000       0.18416206 </v>
+   </varray>
+  </crystal>
+  <varray name="positions" >
+   <v>       0.00300433       0.99780196       0.98842390 </v>
+   <v>       0.25725315       0.24594578       0.25484651 </v>
+   <v>       0.99255713       0.49496354       0.51043302 </v>
+   <v>       0.23964066       0.74983561       0.74329388 </v>
+   <v>       0.51725602       0.00098543       0.50312391 </v>
+   <v>       0.77204432       0.26494538       0.76287747 </v>
+   <v>       0.49443647       0.49591783       0.00349706 </v>
+   <v>       0.72380792       0.74960447       0.23350424 </v>
+  </varray>
+ </structure>
+ <varray name="forces" >
+  <v>      -0.03035412      -0.08245762       1.39374846 </v>
+  <v>      -0.62065707      -0.32440543       0.31689478 </v>
+  <v>       0.36466778       0.96265040      -2.13326850 </v>
+  <v>       1.18213567      -0.12365595      -0.14806762 </v>
+  <v>      -0.50586302       0.45517271       0.63458263 </v>
+  <v>      -1.59970119      -0.93422316       0.08225953 </v>
+  <v>      -0.72555000      -0.13160620      -0.97454784 </v>
+  <v>       1.93532194       0.17852523       0.82839855 </v>
+ </varray>
+ <varray name="stress" >
+  <v>      28.63165201       8.13488493      -8.97877131 </v>
+  <v>       8.13488493      35.29506069       5.43791673 </v>
+  <v>      -8.97877131       5.43791673      33.96269474 </v>
+ </varray>
+ <energy>
+  <i name="e_fr_energy">    -42.01361406 </i>
+  <i name="e_wo_entrp">    -42.01361406 </i>
+  <i name="e_0_energy">    -42.01361406 </i>
+  <i name="kinetic">      0.11576169 </i>
+  <i name="lattice kinetic">      0.00000000 </i>
+  <i name="nosepot">     -0.06574120 </i>
+  <i name="nosekinetic">      0.00568360 </i>
+  <i name="total">    -41.95790997 </i>
+ </energy>
+ <time name="totalsc">    0.00    0.00</time>
+ <structure>
+  <crystal>
+   <varray name="basis" >
+    <v>       5.43000000       0.00000000       0.00000000 </v>
+    <v>       0.00000000       5.43000000       0.00000000 </v>
+    <v>       0.00000000       0.00000000       5.43000000 </v>
+   </varray>
+   <i name="volume">    160.10300700 </i>
+   <varray name="rec_basis" >
+    <v>       0.18416206       0.00000000       0.00000000 </v>
+    <v>       0.00000000       0.18416206       0.00000000 </v>
+    <v>       0.00000000       0.00000000       0.18416206 </v>
+   </varray>
+  </crystal>
+  <varray name="positions" >
+   <v>       0.00219167       0.99809159       0.98904086 </v>
+   <v>       0.25693470       0.24546798       0.25507199 </v>
+   <v>       0.99145714       0.49552084       0.50931743 </v>
+   <v>       0.24083200       0.74918611       0.74343314 </v>
+   <v>       0.51724138       0.00185734       0.50426966 </v>
+   <v>       0.77180645       0.26478902       0.76317699 </v>
+   <v>       0.49411239       0.49612050       0.00221524 </v>
+   <v>       0.72542427       0.74896662       0.23347469 </v>
+  </varray>
+ </structure>
+ <varray name="forces" >
+  <v>       0.09871483      -0.16231637       1.32065062 </v>
+  <v>      -0.60377502      -0.26085435       0.28260561 </v>
+  <v>       0.44719230       0.91712149      -2.02542526 </v>
+  <v>       1.01220154      -0.03941554      -0.16686487 </v>
+  <v>      -0.44192036       0.34041769       0.51788363 </v>
+  <v>      -1.56282115      -0.87106362       0.03134489 </v>
+  <v>      -0.68067324      -0.15968407      -0.81742466 </v>
+  <v>       1.73108111       0.23579476       0.85723004 </v>
+ </varray>
+ <varray name="stress" >
+  <v>      27.67378383       7.43751888      -7.08097136 </v>
+  <v>       7.43751888      33.37950132       2.95458087 </v>
+  <v>      -7.08097136       2.95458087      32.45720140 </v>
+ </varray>
+ <energy>
+  <i name="e_fr_energy">    -42.07124386 </i>
+  <i name="e_wo_entrp">    -42.07124386 </i>
+  <i name="e_0_energy">    -42.07124386 </i>
+  <i name="kinetic">      0.16935805 </i>
+  <i name="lattice kinetic">      0.00000000 </i>
+  <i name="nosepot">     -0.05861956 </i>
+  <i name="nosekinetic">      0.00227288 </i>
+  <i name="total">    -41.95823249 </i>
+ </energy>
+ <time name="totalsc">    0.00    0.00</time>
+ <structure>
+  <crystal>
+   <varray name="basis" >
+    <v>       5.43000000       0.00000000       0.00000000 </v>
+    <v>       0.00000000       5.43000000       0.00000000 </v>
+    <v>       0.00000000       0.00000000       5.43000000 </v>
+   </varray>
+   <i name="volume">    160.10300700 </i>
+   <varray name="rec_basis" >
+    <v>       0.18416206       0.00000000       0.00000000 </v>
+    <v>       0.00000000       0.18416206       0.00000000 </v>
+    <v>       0.00000000       0.00000000       0.18416206 </v>
+   </varray>
+  </crystal>
+  <varray name="positions" >
+   <v>       0.00141208       0.99833742       0.98998410 </v>
+   <v>       0.25646745       0.24492933       0.25536635 </v>
+   <v>       0.99048088       0.49630343       0.50770313 </v>
+   <v>       0.24226616       0.74853325       0.74352898 </v>
+   <v>       0.51711560       0.00280615       0.50553422 </v>
+   <v>       0.77117748       0.26441491       0.76348138 </v>
+   <v>       0.49362020       0.49628093       0.00074056 </v>
+   <v>       0.72746015       0.74839458       0.23366128 </v>
+  </varray>
+ </structure>
+ <varray name="forces" >
+  <v>       0.22790361      -0.23734686       1.21613272 </v>
+  <v>      -0.57216878      -0.19056428       0.24022861 </v>
+  <v>       0.51159703       0.83573438      -1.85030806 </v>
+  <v>       0.81374866       0.05300187      -0.18619235 </v>
+  <v>      -0.37524382       0.21701264       0.39048457 </v>
+  <v>      -1.47555478      -0.77947100      -0.04121234 </v>
+  <v>      -0.61107496      -0.17596164      -0.62472938 </v>
+  <v>       1.48079303       0.27759490       0.85559623 </v>
+ </varray>
+ <varray name="stress" >
+  <v>      26.71597923       6.31061031      -4.94261212 </v>
+  <v>       6.31061031      31.21771988       0.46695280 </v>
+  <v>      -4.94261212       0.46695280      30.76449186 </v>
+ </varray>
+ <energy>
+  <i name="e_fr_energy">    -42.14139041 </i>
+  <i name="e_wo_entrp">    -42.14139041 </i>
+  <i name="e_0_energy">    -42.14139041 </i>
+  <i name="kinetic">      0.23556849 </i>
+  <i name="lattice kinetic">      0.00000000 </i>
+  <i name="nosepot">     -0.05394786 </i>
+  <i name="nosekinetic">      0.00109255 </i>
+  <i name="total">    -41.95867723 </i>
+ </energy>
+ <time name="totalsc">    0.00    0.00</time>
+ <structure>
+  <crystal>
+   <varray name="basis" >
+    <v>       5.43000000       0.00000000       0.00000000 </v>
+    <v>       0.00000000       5.43000000       0.00000000 </v>
+    <v>       0.00000000       0.00000000       5.43000000 </v>
+   </varray>
+   <i name="volume">    160.10300700 </i>
+   <varray name="rec_basis" >
+    <v>       0.18416206       0.00000000       0.00000000 </v>
+    <v>       0.00000000       0.18416206       0.00000000 </v>
+    <v>       0.00000000       0.00000000       0.18416206 </v>
+   </varray>
+  </crystal>
+  <varray name="positions" >
+   <v>       0.00069544       0.99852167       0.99122742 </v>
+   <v>       0.25585919       0.24434640       0.25571922 </v>
+   <v>       0.98964048       0.49729129       0.50563355 </v>
+   <v>       0.24389547       0.74789834       0.74357719 </v>
+   <v>       0.51689608       0.00380303       0.50688838 </v>
+   <v>       0.77018081       0.26384686       0.76377323 </v>
+   <v>       0.49297737       0.49639585       0.99911869 </v>
+   <v>       0.72985516       0.74789657       0.23406233 </v>
+  </varray>
+ </structure>
+ <varray name="forces" >
+  <v>       0.35103859      -0.30200305       1.08256638 </v>
+  <v>      -0.52608230      -0.11582941       0.19246240 </v>
+  <v>       0.56265510       0.71978843      -1.61275839 </v>
+  <v>       0.59364970       0.14997429      -0.20745110 </v>
+  <v>      -0.31004408       0.08915471       0.25539811 </v>
+  <v>      -1.34167140      -0.66516478      -0.12818073 </v>
+  <v>      -0.51958909      -0.18319256      -0.40333626 </v>
+  <v>       1.19004346       0.30727238       0.82129960 </v>
+ </varray>
+ <varray name="stress" >
+  <v>      25.87183376       4.80876762      -2.61761755 </v>
+  <v>       4.80876762      29.03331761      -1.95528319 </v>
+  <v>      -2.61761755      -1.95528319      29.04483014 </v>
+ </varray>
+ <energy>
+  <i name="e_fr_energy">    -42.21560000 </i>
+  <i name="e_wo_entrp">    -42.21560000 </i>
+  <i name="e_0_energy">    -42.21560000 </i>
+  <i name="kinetic">      0.30535734 </i>
+  <i name="lattice kinetic">      0.00000000 </i>
+  <i name="nosepot">     -0.05010516 </i>
+  <i name="nosekinetic">      0.00111219 </i>
+  <i name="total">    -41.95923564 </i>
+ </energy>
+ <time name="totalsc">    0.00    0.00</time>
+ <structure>
+  <crystal>
+   <varray name="basis" >
+    <v>       5.43000000       0.00000000       0.00000000 </v>
+    <v>       0.00000000       5.43000000       0.00000000 </v>
+    <v>       0.00000000       0.00000000       5.43000000 </v>
+   </varray>
+   <i name="volume">    160.10300700 </i>
+   <varray name="rec_basis" >
+    <v>       0.18416206       0.00000000       0.00000000 </v>
+    <v>       0.00000000       0.18416206       0.00000000 </v>
+    <v>       0.00000000       0.00000000       0.18416206 </v>
+   </varray>
+  </crystal>
+  <varray name="positions" >
+   <v>       0.00007241       0.99862845       0.99273492 </v>
+   <v>       0.25512257       0.24373840       0.25611813 </v>
+   <v>       0.98894793       0.49845366       0.50317193 </v>
+   <v>       0.24566293       0.74730574       0.74357274 </v>
+   <v>       0.51659993       0.00481533       0.50829735 </v>
+   <v>       0.76885287       0.26311509       0.76403069 </v>
+   <v>       0.49220806       0.49646375       0.99740659 </v>
+   <v>       0.73253331       0.74747957       0.23466765 </v>
+  </varray>
+ </structure>
+ <varray name="forces" >
+  <v>       0.46186838      -0.35149135       0.92290397 </v>
+  <v>      -0.46609830      -0.03905215       0.14215467 </v>
+  <v>       0.60566407       0.57273283      -1.32092391 </v>
+  <v>       0.35979362       0.24718406      -0.23108946 </v>
+  <v>      -0.24990016      -0.03894184       0.11541564 </v>
+  <v>      -1.16711697      -0.53523101      -0.22055351 </v>
+  <v>      -0.41051890      -0.18455645      -0.16230034 </v>
+  <v>       0.86630827       0.32935591       0.75439295 </v>
+ </varray>
+ <varray name="stress" >
+  <v>      25.25352320       3.02036906      -0.17380198 </v>
+  <v>       3.02036906      27.06209147      -4.25234968 </v>
+  <v>      -0.17380198      -4.25234968      27.46423385 </v>
+ </varray>
+ <energy>
+  <i name="e_fr_energy">    -42.28480711 </i>
+  <i name="e_wo_entrp">    -42.28480711 </i>
+  <i name="e_0_energy">    -42.28480711 </i>
+  <i name="kinetic">      0.36805677 </i>
+  <i name="lattice kinetic">      0.00000000 </i>
+  <i name="nosepot">     -0.04538375 </i>
+  <i name="nosekinetic">      0.00232692 </i>
+  <i name="total">    -41.95980717 </i>
+ </energy>
+ <time name="totalsc">    0.00    0.00</time>
+ <structure>
+  <crystal>
+   <varray name="basis" >
+    <v>       5.43000000       0.00000000       0.00000000 </v>
+    <v>       0.00000000       5.43000000       0.00000000 </v>
+    <v>       0.00000000       0.00000000       5.43000000 </v>
+   </varray>
+   <i name="volume">    160.10300700 </i>
+   <varray name="rec_basis" >
+    <v>       0.18416206       0.00000000       0.00000000 </v>
+    <v>       0.00000000       0.18416206       0.00000000 </v>
+    <v>       0.00000000       0.00000000       0.18416206 </v>
+   </varray>
+  </crystal>
+  <varray name="positions" >
+   <v>       0.99957203       0.99864564       0.99445937 </v>
+   <v>       0.25427613       0.24312678       0.25654875 </v>
+   <v>       0.98841496       0.49974834       0.50040291 </v>
+   <v>       0.24750290       0.74678145       0.74351016 </v>
+   <v>       0.51624389       0.00580746       0.50972096 </v>
+   <v>       0.76724465       0.26225605       0.76422999 </v>
+   <v>       0.49134326       0.49648450       0.99567115 </v>
+   <v>       0.73540218       0.74714977       0.23545671 </v>
+  </varray>
+ </structure>
+ <varray name="forces" >
+  <v>       0.55470751      -0.38243254       0.74102561 </v>
+  <v>      -0.39329661       0.03728142       0.09207244 </v>
+  <v>       0.64546235       0.40024280      -0.98635288 </v>
+  <v>       0.12091260       0.33977944      -0.25632174 </v>
+  <v>      -0.19750940      -0.16311304      -0.02678647 </v>
+  <v>      -0.95987530      -0.39749380      -0.30869318 </v>
+  <v>      -0.28953054      -0.18297065       0.08751792 </v>
+  <v>       0.51912939       0.34870636       0.65753830 </v>
+ </varray>
+ <varray name="stress" >
+  <v>      24.95308538       1.06061589       2.30717260 </v>
+  <v>       1.06061589      25.51927675      -6.37657650 </v>
+  <v>       2.30717260      -6.37657650      26.17654027 </v>
+ </varray>
+ <energy>
+  <i name="e_fr_energy">    -42.34064264 </i>
+  <i name="e_wo_entrp">    -42.34064264 </i>
+  <i name="e_0_energy">    -42.34064264 </i>
+  <i name="kinetic">      0.41305107 </i>
+  <i name="lattice kinetic">      0.00000000 </i>
+  <i name="nosepot">     -0.03825041 </i>
+  <i name="nosekinetic">      0.00562924 </i>
+  <i name="total">    -41.96021274 </i>
+ </energy>
+ <time name="totalsc">    0.00    0.00</time>
+ <structure>
+  <crystal>
+   <varray name="basis" >
+    <v>       5.43000000       0.00000000       0.00000000 </v>
+    <v>       0.00000000       5.43000000       0.00000000 </v>
+    <v>       0.00000000       0.00000000       5.43000000 </v>
+   </varray>
+   <i name="volume">    160.10300700 </i>
+   <varray name="rec_basis" >
+    <v>       0.18416206       0.00000000       0.00000000 </v>
+    <v>       0.00000000       0.18416206       0.00000000 </v>
+    <v>       0.00000000       0.00000000       0.18416206 </v>
+   </varray>
+  </crystal>
+  <varray name="positions" >
+   <v>       0.99921887       0.99856655       0.99634250 </v>
+   <v>       0.25334438       0.24253423       0.25699565 </v>
+   <v>       0.98805250       0.50112297       0.49743019 </v>
+   <v>       0.24934404       0.74635078       0.74338421 </v>
+   <v>       0.51584391       0.00674290       0.51111526 </v>
+   <v>       0.76542096       0.26131085       0.76434862 </v>
+   <v>       0.49041949       0.49645898       0.99398522 </v>
+   <v>       0.73835586       0.74691274       0.23639834 </v>
+  </varray>
+ </structure>
+ <varray name="forces" >
+  <v>       0.62509825      -0.39335973       0.54191454 </v>
+  <v>      -0.30934370       0.11068151       0.04460224 </v>
+  <v>       0.68533214       0.21003718      -0.62336113 </v>
+  <v>      -0.11381792       0.42275486      -0.28119627 </v>
+  <v>      -0.15444839      -0.27948610      -0.16853190 </v>
+  <v>      -0.72949357      -0.25965053      -0.38372995 </v>
+  <v>      -0.16327322      -0.18037393       0.33425822 </v>
+  <v>       0.15994641       0.36939675       0.53604425 </v>
+ </varray>
+ <varray name="stress" >
+  <v>      25.02842152      -0.93416098       4.73047507 </v>
+  <v>      -0.93416098      24.56194820      -8.28527331 </v>
+  <v>       4.73047507      -8.28527331      25.29227964 </v>
+ </varray>
+ <energy>
+  <i name="e_fr_energy">    -42.37685481 </i>
+  <i name="e_wo_entrp">    -42.37685481 </i>
+  <i name="e_0_energy">    -42.37685481 </i>
+  <i name="kinetic">      0.43231851 </i>
+  <i name="lattice kinetic">      0.00000000 </i>
+  <i name="nosepot">     -0.02760546 </i>
+  <i name="nosekinetic">      0.01186357 </i>
+  <i name="total">    -41.96027819 </i>
+ </energy>
+ <time name="totalsc">    0.00    0.00</time>
+ <structure>
+  <crystal>
+   <varray name="basis" >
+    <v>       5.43000000       0.00000000       0.00000000 </v>
+    <v>       0.00000000       5.43000000       0.00000000 </v>
+    <v>       0.00000000       0.00000000       5.43000000 </v>
+   </varray>
+   <i name="volume">    160.10300700 </i>
+   <varray name="rec_basis" >
+    <v>       0.18416206       0.00000000       0.00000000 </v>
+    <v>       0.00000000       0.18416206       0.00000000 </v>
+    <v>       0.00000000       0.00000000       0.18416206 </v>
+   </varray>
+  </crystal>
+  <varray name="positions" >
+   <v>       0.99903019       0.99839086       0.99831798 </v>
+   <v>       0.25235663       0.24198297       0.25744345 </v>
+   <v>       0.98786981       0.50251859       0.49436976 </v>
+   <v>       0.25111443       0.74603576       0.74319081 </v>
+   <v>       0.51541447       0.00758695       0.51243540 </v>
+   <v>       0.76345664       0.26032238       0.76436853 </v>
+   <v>       0.48947608       0.49638892       0.99242161 </v>
+   <v>       0.74128175       0.74677357       0.23745246 </v>
+  </varray>
+ </structure>
+ <varray name="forces" >
+  <v>       0.67034645      -0.38488326       0.33162321 </v>
+  <v>      -0.21647704       0.17865557       0.00158920 </v>
+  <v>       0.72606536       0.01147861      -0.24815114 </v>
+  <v>      -0.33533576       0.49134235      -0.30268597 </v>
+  <v>      -0.12110808      -0.38457138      -0.30706765 </v>
+  <v>      -0.48627261      -0.12836929      -0.43895359 </v>
+  <v>      -0.03869213      -0.17734517       0.56617671 </v>
+  <v>      -0.19852619       0.39369257       0.39746924 </v>
+ </varray>
+ <varray name="stress" >
+  <v>      25.47931192      -2.82365207       6.99523563 </v>
+  <v>      -2.82365207      24.25841133      -9.93688825 </v>
+  <v>       6.99523563      -9.93688825      24.85527178 </v>
+ </varray>
+ <energy>
+  <i name="e_fr_energy">    -42.39045284 </i>
+  <i name="e_wo_entrp">    -42.39045284 </i>
+  <i name="e_0_energy">    -42.39045284 </i>
+  <i name="kinetic">      0.42279387 </i>
+  <i name="lattice kinetic">      0.00000000 </i>
+  <i name="nosepot">     -0.01297797 </i>
+  <i name="nosekinetic">      0.02069220 </i>
+  <i name="total">    -41.95994474 </i>
+ </energy>
+ <time name="totalsc">    0.00    0.00</time>
+ <structure>
+  <crystal>
+   <varray name="basis" >
+    <v>       5.43000000       0.00000000       0.00000000 </v>
+    <v>       0.00000000       5.43000000       0.00000000 </v>
+    <v>       0.00000000       0.00000000       5.43000000 </v>
+   </varray>
+   <i name="volume">    160.10300700 </i>
+   <varray name="rec_basis" >
+    <v>       0.18416206       0.00000000       0.00000000 </v>
+    <v>       0.00000000       0.18416206       0.00000000 </v>
+    <v>       0.00000000       0.00000000       0.18416206 </v>
+   </varray>
+  </crystal>
+  <varray name="positions" >
+   <v>       0.99901430       0.99812455       0.00031645 </v>
+   <v>       0.25134475       0.24149289       0.25787812 </v>
+   <v>       0.98787360       0.50387491       0.49133991 </v>
+   <v>       0.25274777       0.74585272       0.74292781 </v>
+   <v>       0.51496782       0.00830965       0.51363912 </v>
+   <v>       0.76143044       0.25933177       0.76427843 </v>
+   <v>       0.48855152       0.49627678       0.99104635 </v>
+   <v>       0.74406979       0.74673673       0.23857381 </v>
+  </varray>
+ </structure>
+ <varray name="forces" >
+  <v>       0.68974444      -0.35939528       0.11691582 </v>
+  <v>      -0.11732082       0.23888098      -0.03591065 </v>
+  <v>       0.76553657      -0.18513655       0.12265455 </v>
+  <v>      -0.53546562       0.54143111      -0.31712202 </v>
+  <v>      -0.09682155      -0.47536525      -0.43950604 </v>
+  <v>      -0.24036840      -0.00867931      -0.47064708 </v>
+  <v>       0.07775712      -0.17306978       0.77279505 </v>
+  <v>      -0.54306174       0.42133408       0.25082037 </v>
+ </varray>
+ <varray name="stress" >
+  <v>      26.25214677      -4.48203707       8.99958083 </v>
+  <v>      -4.48203707      24.57636088     -11.28622199 </v>
+  <v>       8.99958083     -11.28622199      24.83446234 </v>
+ </varray>
+ <energy>
+  <i name="e_fr_energy">    -42.38218225 </i>
+  <i name="e_wo_entrp">    -42.38218225 </i>
+  <i name="e_0_energy">    -42.38218225 </i>
+  <i name="kinetic">      0.38728732 </i>
+  <i name="lattice kinetic">      0.00000000 </i>
+  <i name="nosepot">      0.00539955 </i>
+  <i name="nosekinetic">      0.03017929 </i>
+  <i name="total">    -41.95931609 </i>
+ </energy>
+ <time name="totalsc">    0.00    0.00</time>
+ <structure>
+  <crystal>
+   <varray name="basis" >
+    <v>       5.43000000       0.00000000       0.00000000 </v>
+    <v>       0.00000000       5.43000000       0.00000000 </v>
+    <v>       0.00000000       0.00000000       5.43000000 </v>
+   </varray>
+   <i name="volume">    160.10300700 </i>
+   <varray name="rec_basis" >
+    <v>       0.18416206       0.00000000       0.00000000 </v>
+    <v>       0.00000000       0.18416206       0.00000000 </v>
+    <v>       0.00000000       0.00000000       0.18416206 </v>
+   </varray>
+  </crystal>
+  <varray name="positions" >
+   <v>       0.99917036       0.99777862       0.00227130 </v>
+   <v>       0.25034052       0.24107998       0.25828807 </v>
+   <v>       0.98806748       0.50513592       0.48845071 </v>
+   <v>       0.25418868       0.74581087       0.74259557 </v>
+   <v>       0.51451335       0.00888796       0.51468987 </v>
+   <v>       0.75941819       0.25837503       0.76407466 </v>
+   <v>       0.48767990       0.49612571       0.98991311 </v>
+   <v>       0.74662152       0.74680592       0.23971671 </v>
+  </varray>
+ </structure>
+ <varray name="forces" >
+  <v>       0.68438827      -0.32045185      -0.09527528 </v>
+  <v>      -0.01468325       0.28928414      -0.06763904 </v>
+  <v>       0.79901727      -0.36940355       0.47342039 </v>
+  <v>      -0.70756955       0.56997351      -0.32080051 </v>
+  <v>      -0.08012528      -0.54943796      -0.56283292 </v>
+  <v>      -0.00099633       0.09622573      -0.47822237 </v>
+  <v>       0.18080619      -0.16567446       0.94580357 </v>
+  <v>      -0.86083732       0.44948445       0.10554617 </v>
+ </varray>
+ <varray name="stress" >
+  <v>      27.25088210      -5.80997518      10.65044100 </v>
+  <v>      -5.80997518      25.39619908     -12.28298875 </v>
+  <v>      10.65044100     -12.28298875      25.13742361 </v>
+ </varray>
+ <energy>
+  <i name="e_fr_energy">    -42.35615518 </i>
+  <i name="e_wo_entrp">    -42.35615518 </i>
+  <i name="e_0_energy">    -42.35615518 </i>
+  <i name="kinetic">      0.33339826 </i>
+  <i name="lattice kinetic">      0.00000000 </i>
+  <i name="nosepot">      0.02665914 </i>
+  <i name="nosekinetic">      0.03750067 </i>
+  <i name="total">    -41.95859711 </i>
+ </energy>
+ <time name="totalsc">    0.00    0.00</time>
+ <structure>
+  <crystal>
+   <varray name="basis" >
+    <v>       5.43000000       0.00000000       0.00000000 </v>
+    <v>       0.00000000       5.43000000       0.00000000 </v>
+    <v>       0.00000000       0.00000000       5.43000000 </v>
+   </varray>
+   <i name="volume">    160.10300700 </i>
+   <varray name="rec_basis" >
+    <v>       0.18416206       0.00000000       0.00000000 </v>
+    <v>       0.00000000       0.18416206       0.00000000 </v>
+    <v>       0.00000000       0.00000000       0.18416206 </v>
+   </varray>
+  </crystal>
+  <varray name="positions" >
+   <v>       0.99948981       0.99736723       0.00412345 </v>
+   <v>       0.24937327       0.24075551       0.25866466 </v>
+   <v>       0.98845163       0.50625432       0.48579577 </v>
+   <v>       0.25539585       0.74591204       0.74219723 </v>
+   <v>       0.51405740       0.00930663       0.51555856 </v>
+   <v>       0.75748709       0.25748084       0.76376056 </v>
+   <v>       0.48688837       0.49593967       0.98906023 </v>
+   <v>       0.74885658       0.74698376       0.24083955 </v>
+  </varray>
+ </structure>
+ <varray name="forces" >
+  <v>       0.65667664      -0.27200819      -0.29839225 </v>
+  <v>       0.08864411       0.32815887      -0.09399076 </v>
+  <v>       0.82012911      -0.53165447       0.79068418 </v>
+  <v>      -0.84692471       0.57521051      -0.31055783 </v>
+  <v>      -0.06911358      -0.60494020      -0.67399330 </v>
+  <v>       0.22409928       0.18479856      -0.46371449 </v>
+  <v>       0.26682027      -0.15289806       1.07954075 </v>
+  <v>      -1.14033112       0.47333298      -0.02957629 </v>
+ </varray>
+ <varray name="stress" >
+  <v>      28.35558931      -6.74276431      11.87198984 </v>
+  <v>      -6.74276431      26.53967916     -12.87868633 </v>
+  <v>      11.87198984     -12.87868633      25.63666968 </v>
+ </varray>
+ <energy>
+  <i name="e_fr_energy">    -42.31878532 </i>
+  <i name="e_wo_entrp">    -42.31878532 </i>
+  <i name="e_0_energy">    -42.31878532 </i>
+  <i name="kinetic">      0.27102966 </i>
+  <i name="lattice kinetic">      0.00000000 </i>
+  <i name="nosepot">      0.04948190 </i>
+  <i name="nosekinetic">      0.04029407 </i>
+  <i name="total">    -41.95797970 </i>
+ </energy>
+ <time name="totalsc">    0.00    0.00</time>
+ <structure>
+  <crystal>
+   <varray name="basis" >
+    <v>       5.43000000       0.00000000       0.00000000 </v>
+    <v>       0.00000000       5.43000000       0.00000000 </v>
+    <v>       0.00000000       0.00000000       5.43000000 </v>
+   </varray>
+   <i name="volume">    160.10300700 </i>
+   <varray name="rec_basis" >
+    <v>       0.18416206       0.00000000       0.00000000 </v>
+    <v>       0.00000000       0.18416206       0.00000000 </v>
+    <v>       0.00000000       0.00000000       0.18416206 </v>
+   </varray>
+  </crystal>
+  <varray name="positions" >
+   <v>       0.99995859       0.99690567       0.00582407 </v>
+   <v>       0.24846851       0.24052594       0.25900218 </v>
+   <v>       0.98902290       0.50719414       0.48344797 </v>
+   <v>       0.25634260       0.74615149       0.74173863 </v>
+   <v>       0.51360343       0.00955788       0.51622386 </v>
+   <v>       0.75569242       0.25666991       0.76334472 </v>
+   <v>       0.48619611       0.49572354       0.98851056 </v>
+   <v>       0.75071545       0.74727143       0.24190802 </v>
+  </varray>
+ </structure>
+ <varray name="forces" >
+  <v>       0.60969152      -0.21777139      -0.48667216 </v>
+  <v>       0.19001710       0.35423511      -0.11580414 </v>
+  <v>       0.82209444      -0.66380214       1.06400286 </v>
+  <v>      -0.95077182       0.55675526      -0.28425567 </v>
+  <v>      -0.06178142      -0.64059560      -0.76999428 </v>
+  <v>       0.42885145       0.25670003      -0.43086438 </v>
+  <v>       0.33394380      -0.13270585       1.17100013 </v>
+  <v>      -1.37204507       0.48718457      -0.14741235 </v>
+ </varray>
+ <varray name="stress" >
+  <v>      29.44453033      -7.25128922      12.61208982 </v>
+  <v>      -7.25128922      27.80883285     -13.03298962 </v>
+  <v>      12.61208982     -13.03298962      26.19831727 </v>
+ </varray>
+ <energy>
+  <i name="e_fr_energy">    -42.27740290 </i>
+  <i name="e_wo_entrp">    -42.27740290 </i>
+  <i name="e_0_energy">    -42.27740290 </i>
+  <i name="kinetic">      0.20976597 </i>
+  <i name="lattice kinetic">      0.00000000 </i>
+  <i name="nosepot">      0.07233924 </i>
+  <i name="nosekinetic">      0.03773253 </i>
+  <i name="total">    -41.95756515 </i>
+ </energy>
+ <time name="totalsc">    0.00    0.00</time>
+ <structure>
+  <crystal>
+   <varray name="basis" >
+    <v>       5.43000000       0.00000000       0.00000000 </v>
+    <v>       0.00000000       5.43000000       0.00000000 </v>
+    <v>       0.00000000       0.00000000       5.43000000 </v>
+   </varray>
+   <i name="volume">    160.10300700 </i>
+   <varray name="rec_basis" >
+    <v>       0.18416206       0.00000000       0.00000000 </v>
+    <v>       0.00000000       0.18416206       0.00000000 </v>
+    <v>       0.00000000       0.00000000       0.18416206 </v>
+   </varray>
+  </crystal>
+  <varray name="positions" >
+   <v>       0.00055951       0.99640885       0.00733503 </v>
+   <v>       0.24764756       0.24039351       0.25929730 </v>
+   <v>       0.98977481       0.50793124       0.48145923 </v>
+   <v>       0.25701521       0.74651927       0.74122815 </v>
+   <v>       0.51315255       0.00964011       0.51667125 </v>
+   <v>       0.75407690       0.25595553       0.76283892 </v>
+   <v>       0.48561474       0.49548327       0.98827353 </v>
+   <v>       0.75215872       0.74766822       0.24289659 </v>
+  </varray>
+ </structure>
+ <varray name="forces" >
+  <v>       0.54662579      -0.16076702      -0.65535632 </v>
+  <v>       0.28699418       0.36672072      -0.13413574 </v>
+  <v>       0.79888745      -0.75998816       1.28632674 </v>
+  <v>      -1.01808926       0.51553707      -0.24100616 </v>
+  <v>      -0.05631982      -0.65564882      -0.84800383 </v>
+  <v>       0.60883499       0.31233625      -0.38419092 </v>
+  <v>       0.38195988      -0.10375863       1.21945944 </v>
+  <v>      -1.54889323       0.48556858      -0.24309320 </v>
+ </varray>
+ <varray name="stress" >
+  <v>      30.41241434      -7.33939993      12.84361277 </v>
+  <v>      -7.33939993      29.02163829     -12.72476576 </v>
+  <v>      12.84361277     -12.72476576      26.70748049 </v>
+ </varray>
+ <energy>
+  <i name="e_fr_energy">    -42.23895037 </i>
+  <i name="e_wo_entrp">    -42.23895037 </i>
+  <i name="e_0_energy">    -42.23895037 </i>
+  <i name="kinetic">      0.15711796 </i>
+  <i name="lattice kinetic">      0.00000000 </i>
+  <i name="nosepot">      0.09372740 </i>
+  <i name="nosekinetic">      0.03074616 </i>
+  <i name="total">    -41.95735886 </i>
+ </energy>
+ <time name="totalsc">    0.00    0.00</time>
+ <structure>
+  <crystal>
+   <varray name="basis" >
+    <v>       5.43000000       0.00000000       0.00000000 </v>
+    <v>       0.00000000       5.43000000       0.00000000 </v>
+    <v>       0.00000000       0.00000000       5.43000000 </v>
+   </varray>
+   <i name="volume">    160.10300700 </i>
+   <varray name="rec_basis" >
+    <v>       0.18416206       0.00000000       0.00000000 </v>
+    <v>       0.00000000       0.18416206       0.00000000 </v>
+    <v>       0.00000000       0.00000000       0.18416206 </v>
+   </varray>
+  </crystal>
+  <varray name="positions" >
+   <v>       0.00127417       0.99589032       0.00862774 </v>
+   <v>       0.24692804       0.24035704       0.25954826 </v>
+   <v>       0.99069761       0.50845249       0.47986303 </v>
+   <v>       0.25741021       0.74700162       0.74067654 </v>
+   <v>       0.51270423       0.00955644       0.51689155 </v>
+   <v>       0.75267191       0.25534495       0.76225625 </v>
+   <v>       0.48514959       0.49522605       0.98834815 </v>
+   <v>       0.75316424       0.74817109       0.24378849 </v>
+  </varray>
+ </structure>
+ <varray name="forces" >
+  <v>       0.47038324      -0.10321043      -0.80066857 </v>
+  <v>       0.37730373       0.36530556      -0.15005330 </v>
+  <v>       0.74610642      -0.81691437       1.45387681 </v>
+  <v>      -1.04924451       0.45362538      -0.18124456 </v>
+  <v>      -0.05126173      -0.64983448      -0.90541892 </v>
+  <v>       0.76099162       0.35250021      -0.32822474 </v>
+  <v>       0.41198594      -0.06563076       1.22597444 </v>
+  <v>      -1.66626470       0.46415889      -0.31424117 </v>
+ </varray>
+ <varray name="stress" >
+  <v>      31.17802111      -7.03789517      12.56348949 </v>
+  <v>      -7.03789517      30.03114190     -11.95164307 </v>
+  <v>      12.56348949     -11.95164307      27.08364634 </v>
+ </varray>
+ <energy>
+  <i name="e_fr_energy">    -42.20902151 </i>
+  <i name="e_wo_entrp">    -42.20902151 </i>
+  <i name="e_0_energy">    -42.20902151 </i>
+  <i name="kinetic">      0.11789870 </i>
+  <i name="lattice kinetic">      0.00000000 </i>
+  <i name="nosepot">      0.11235199 </i>
+  <i name="nosekinetic">      0.02146030 </i>
+  <i name="total">    -41.95731051 </i>
+ </energy>
+ <time name="totalsc">    0.00    0.00</time>
+ <structure>
+  <crystal>
+   <varray name="basis" >
+    <v>       5.43000000       0.00000000       0.00000000 </v>
+    <v>       0.00000000       5.43000000       0.00000000 </v>
+    <v>       0.00000000       0.00000000       5.43000000 </v>
+   </varray>
+   <i name="volume">    160.10300700 </i>
+   <varray name="rec_basis" >
+    <v>       0.18416206       0.00000000       0.00000000 </v>
+    <v>       0.00000000       0.18416206       0.00000000 </v>
+    <v>       0.00000000       0.00000000       0.18416206 </v>
+   </varray>
+  </crystal>
+  <varray name="positions" >
+   <v>       0.00208408       0.99536202       0.00968117 </v>
+   <v>       0.24632467       0.24041273       0.25975412 </v>
+   <v>       0.99177794       0.50875416       0.47867819 </v>
+   <v>       0.25753161       0.74758218       0.74009672 </v>
+   <v>       0.51225692       0.00931341       0.51687947 </v>
+   <v>       0.75149975       0.25484098       0.76160970 </v>
+   <v>       0.48480140       0.49496038       0.98872596 </v>
+   <v>       0.75372364       0.74877414       0.24457466 </v>
+  </varray>
+ </structure>
+ <varray name="forces" >
+  <v>       0.38337962      -0.04650909      -0.91968954 </v>
+  <v>       0.45875156       0.35013227      -0.16446770 </v>
+  <v>       0.66146791      -0.83386966       1.56564590 </v>
+  <v>      -1.04556252       0.37399492      -0.10662208 </v>
+  <v>      -0.04567134      -0.62331463      -0.93988751 </v>
+  <v>       0.88337652       0.37809595      -0.26702283 </v>
+  <v>       0.42609825      -0.01886440       1.19282337 </v>
+  <v>      -1.72184001       0.42033465      -0.36077961 </v>
+ </varray>
+ <varray name="stress" >
+  <v>      31.68711379      -6.39795785      11.79070968 </v>
+  <v>      -6.39795785      30.73316245     -10.73299478 </v>
+  <v>      11.79070968     -10.73299478      27.27910489 </v>
+ </varray>
+ <energy>
+  <i name="e_fr_energy">    -42.19132337 </i>
+  <i name="e_wo_entrp">    -42.19132337 </i>
+  <i name="e_0_energy">    -42.19132337 </i>
+  <i name="kinetic">      0.09441966 </i>
+  <i name="lattice kinetic">      0.00000000 </i>
+  <i name="nosepot">      0.12724701 </i>
+  <i name="nosekinetic">      0.01229826 </i>
+  <i name="total">    -41.95735844 </i>
+ </energy>
+ <time name="totalsc">    0.00    0.00</time>
+ <structure>
+  <crystal>
+   <varray name="basis" >
+    <v>       5.43000000       0.00000000       0.00000000 </v>
+    <v>       0.00000000       5.43000000       0.00000000 </v>
+    <v>       0.00000000       0.00000000       5.43000000 </v>
+   </varray>
+   <i name="volume">    160.10300700 </i>
+   <varray name="rec_basis" >
+    <v>       0.18416206       0.00000000       0.00000000 </v>
+    <v>       0.00000000       0.18416206       0.00000000 </v>
+    <v>       0.00000000       0.00000000       0.18416206 </v>
+   </varray>
+  </crystal>
+  <varray name="positions" >
+   <v>       0.00297095       0.99483443       0.01047997 </v>
+   <v>       0.24585013       0.24055469       0.25991403 </v>
+   <v>       0.99299848       0.50884020       0.47791264 </v>
+   <v>       0.25738866       0.74824272       0.73950379 </v>
+   <v>       0.51180864       0.00892016       0.51663259 </v>
+   <v>       0.75057592       0.25444336       0.76091147 </v>
+   <v>       0.48456792       0.49469620       0.98939329 </v>
+   <v>       0.75383930       0.74946824       0.24525223 </v>
+  </varray>
+ </structure>
+ <varray name="forces" >
+  <v>       0.28744213       0.00858096      -1.01018896 </v>
+  <v>       0.52918339       0.32184588      -0.17803004 </v>
+  <v>       0.54494809      -0.81255904       1.62287508 </v>
+  <v>      -1.00899072       0.28029997      -0.01981286 </v>
+  <v>      -0.03913616      -0.57667536      -0.94936008 </v>
+  <v>       0.97488832       0.39002348      -0.20390266 </v>
+  <v>       0.42697106       0.03511178       1.12306114 </v>
+  <v>      -1.71530612       0.35337232      -0.38464161 </v>
+ </varray>
+ <varray name="stress" >
+  <v>      31.91181578      -5.48509483      10.56427143 </v>
+  <v>      -5.48509483      31.07397294      -9.10604092 </v>
+  <v>      10.56427143      -9.10604092      27.28259461 </v>
+ </varray>
+ <energy>
+  <i name="e_fr_energy">    -42.18750683 </i>
+  <i name="e_wo_entrp">    -42.18750683 </i>
+  <i name="e_0_energy">    -42.18750683 </i>
+  <i name="kinetic">      0.08703112 </i>
+  <i name="lattice kinetic">      0.00000000 </i>
+  <i name="nosepot">      0.13783245 </i>
+  <i name="nosekinetic">      0.00518722 </i>
+  <i name="total">    -41.95745605 </i>
+ </energy>
+ <time name="totalsc">    0.00    0.00</time>
+ <structure>
+  <crystal>
+   <varray name="basis" >
+    <v>       5.43000000       0.00000000       0.00000000 </v>
+    <v>       0.00000000       5.43000000       0.00000000 </v>
+    <v>       0.00000000       0.00000000       5.43000000 </v>
+   </varray>
+   <i name="volume">    160.10300700 </i>
+   <varray name="rec_basis" >
+    <v>       0.18416206       0.00000000       0.00000000 </v>
+    <v>       0.00000000       0.18416206       0.00000000 </v>
+    <v>       0.00000000       0.00000000       0.18416206 </v>
+   </varray>
+  </crystal>
+  <varray name="positions" >
+   <v>       0.00391649       0.99431703       0.01101289 </v>
+   <v>       0.24551572       0.24077531       0.26002679 </v>
+   <v>       0.99433727       0.50872087       0.47756633 </v>
+   <v>       0.25699448       0.74896359       0.73891491 </v>
+   <v>       0.51135737       0.00838807       0.51615104 </v>
+   <v>       0.74991101       0.25414975       0.76017267 </v>
+   <v>       0.48444524       0.49444486       0.99033251 </v>
+   <v>       0.75352241       0.75024052       0.24582287 </v>
+  </varray>
+ </structure>
+ <varray name="forces" >
+  <v>       0.18394290       0.06177336      -1.07047270 </v>
+  <v>       0.58642509       0.28157230      -0.19105187 </v>
+  <v>       0.39882148      -0.75682774       1.62845414 </v>
+  <v>      -0.94189369       0.17666495       0.07562369 </v>
+  <v>      -0.03180200      -0.51092276      -0.93215319 </v>
+  <v>       1.03502422       0.38912959      -0.14132164 </v>
+  <v>       0.41756490       0.09414034       1.02022592 </v>
+  <v>      -1.64808289       0.26446996      -0.38930434 </v>
+ </varray>
+ <varray name="stress" >
+  <v>      31.84924688      -4.37245983       8.93558932 </v>
+  <v>      -4.37245983      31.04426546      -7.12340149 </v>
+  <v>       8.93558932      -7.12340149      27.11230767 </v>
+ </varray>
+ <energy>
+  <i name="e_fr_energy">    -42.19726338 </i>
+  <i name="e_wo_entrp">    -42.19726338 </i>
+  <i name="e_0_energy">    -42.19726338 </i>
+  <i name="kinetic">      0.09465582 </i>
+  <i name="lattice kinetic">      0.00000000 </i>
+  <i name="nosepot">      0.14392356 </i>
+  <i name="nosekinetic">      0.00110451 </i>
+  <i name="total">    -41.95757949 </i>
+ </energy>
+ <time name="totalsc">    0.00    0.00</time>
+ <structure>
+  <crystal>
+   <varray name="basis" >
+    <v>       5.43000000       0.00000000       0.00000000 </v>
+    <v>       0.00000000       5.43000000       0.00000000 </v>
+    <v>       0.00000000       0.00000000       5.43000000 </v>
+   </varray>
+   <i name="volume">    160.10300700 </i>
+   <varray name="rec_basis" >
+    <v>       0.18416206       0.00000000       0.00000000 </v>
+    <v>       0.00000000       0.18416206       0.00000000 </v>
+    <v>       0.00000000       0.00000000       0.18416206 </v>
+   </varray>
+  </crystal>
+  <varray name="positions" >
+   <v>       0.00490175       0.99381886       0.01127209 </v>
+   <v>       0.24533157       0.24106539       0.26009058 </v>
+   <v>       0.99576720       0.50841152       0.47763313 </v>
+   <v>       0.25636557       0.74972392       0.73834926 </v>
+   <v>       0.51090125       0.00773089       0.51543782 </v>
+   <v>       0.74951181       0.25395635       0.75940344 </v>
+   <v>       0.48442872       0.49421904       0.99152238 </v>
+   <v>       0.75279214       0.75107403       0.24629130 </v>
+  </varray>
+ </structure>
+ <varray name="forces" >
+  <v>       0.07396176       0.11309963      -1.09932427 </v>
+  <v>       0.62826715       0.23094002      -0.20346495 </v>
+  <v>       0.22758468      -0.67230870       1.58641994 </v>
+  <v>      -0.84690151       0.06749235       0.17549384 </v>
+  <v>      -0.02430113      -0.42753750      -0.88706771 </v>
+  <v>       1.06371308       0.37619827      -0.08091350 </v>
+  <v>       0.40085383       0.15550495       0.88813242 </v>
+  <v>      -1.52317787       0.15661098      -0.37927576 </v>
+ </varray>
+ <varray name="stress" >
+  <v>      31.52212783      -3.13722335       6.96901869 </v>
+  <v>      -3.13722335      30.67647999      -4.85094990 </v>
+  <v>       6.96901869      -4.85094990      26.81007023 </v>
+ </varray>
+ <energy>
+  <i name="e_fr_energy">    -42.21859582 </i>
+  <i name="e_wo_entrp">    -42.21859582 </i>
+  <i name="e_0_energy">    -42.21859582 </i>
+  <i name="kinetic">      0.11516054 </i>
+  <i name="lattice kinetic">      0.00000000 </i>
+  <i name="nosepot">      0.14570477 </i>
+  <i name="nosekinetic">      0.00000602 </i>
+  <i name="total">    -41.95772449 </i>
+ </energy>
+ <time name="totalsc">    0.00    0.00</time>
+ <structure>
+  <crystal>
+   <varray name="basis" >
+    <v>       5.43000000       0.00000000       0.00000000 </v>
+    <v>       0.00000000       5.43000000       0.00000000 </v>
+    <v>       0.00000000       0.00000000       5.43000000 </v>
+   </varray>
+   <i name="volume">    160.10300700 </i>
+   <varray name="rec_basis" >
+    <v>       0.18416206       0.00000000       0.00000000 </v>
+    <v>       0.00000000       0.18416206       0.00000000 </v>
+    <v>       0.00000000       0.00000000       0.18416206 </v>
+   </varray>
+  </crystal>
+  <varray name="positions" >
+   <v>       0.00590624       0.99334906       0.01125315 </v>
+   <v>       0.24530635       0.24141407       0.26010290 </v>
+   <v>       0.99725548       0.50793183       0.47810154 </v>
+   <v>       0.25552193       0.75050173       0.73782775 </v>
+   <v>       0.51043875       0.00696515       0.51449967 </v>
+   <v>       0.74938167       0.25385807       0.75861334 </v>
+   <v>       0.48451366       0.49403247       0.99293769 </v>
+   <v>       0.75167592       0.75194762       0.24666397 </v>
+  </varray>
+ </structure>
+ <varray name="forces" >
+  <v>      -0.04149003       0.16278346      -1.09602778 </v>
+  <v>       0.65248645       0.17209481      -0.21481472 </v>
+  <v>       0.03778132      -0.56600300       1.50157986 </v>
+  <v>      -0.72685535      -0.04278108       0.27515899 </v>
+  <v>      -0.01765714      -0.32851550      -0.81358355 </v>
+  <v>       1.06125742       0.35198834      -0.02357811 </v>
+  <v>       0.37959465       0.21613475       0.73082447 </v>
+  <v>      -1.34511732       0.03429821      -0.35955915 </v>
+ </varray>
+ <varray name="stress" >
+  <v>      30.97335504      -1.85488106       4.74086586 </v>
+  <v>      -1.85488106      30.04081925      -2.36549405 </v>
+  <v>       4.74086586      -2.36549405      26.43678615 </v>
+ </varray>
+ <energy>
+  <i name="e_fr_energy">    -42.24819722 </i>
+  <i name="e_wo_entrp">    -42.24819722 </i>
+  <i name="e_0_energy">    -42.24819722 </i>
+  <i name="kinetic">      0.14556091 </i>
+  <i name="lattice kinetic">      0.00000000 </i>
+  <i name="nosepot">      0.14367731 </i>
+  <i name="nosekinetic">      0.00106152 </i>
+  <i name="total">    -41.95789748 </i>
+ </energy>
+ <time name="totalsc">    0.00    0.00</time>
+ <structure>
+  <crystal>
+   <varray name="basis" >
+    <v>       5.43000000       0.00000000       0.00000000 </v>
+    <v>       0.00000000       5.43000000       0.00000000 </v>
+    <v>       0.00000000       0.00000000       5.43000000 </v>
+   </varray>
+   <i name="volume">    160.10300700 </i>
+   <varray name="rec_basis" >
+    <v>       0.18416206       0.00000000       0.00000000 </v>
+    <v>       0.00000000       0.18416206       0.00000000 </v>
+    <v>       0.00000000       0.00000000       0.18416206 </v>
+   </varray>
+  </crystal>
+  <varray name="positions" >
+   <v>       0.00690720       0.99291733       0.01095573 </v>
+   <v>       0.24544666       0.24180889       0.26006074 </v>
+   <v>       0.99876372       0.50730504       0.47895456 </v>
+   <v>       0.25448783       0.75127410       0.73737247 </v>
+   <v>       0.50996854       0.00611063       0.51334837 </v>
+   <v>       0.74952013       0.25384850       0.75781173 </v>
+   <v>       0.48469560       0.49389948       0.99454846 </v>
+   <v>       0.75021031       0.75283602       0.24694793 </v>
+  </varray>
+ </structure>
+ <varray name="forces" >
+  <v>      -0.16122935       0.21112161      -1.06050544 </v>
+  <v>       0.65700194       0.10767618      -0.22434178 </v>
+  <v>      -0.16229140      -0.44574329       1.37921115 </v>
+  <v>      -0.58486932      -0.14990022       0.36979319 </v>
+  <v>      -0.01311238      -0.21647928      -0.71204773 </v>
+  <v>       1.02832652       0.31729078       0.03040255 </v>
+  <v>       0.35611383       0.27279256       0.55256542 </v>
+  <v>      -1.11993984      -0.09675835      -0.33507736 </v>
+ </varray>
+ <varray name="stress" >
+  <v>      30.26548268      -0.59657624       2.33561048 </v>
+  <v>      -0.59657624      29.23775094       0.24726997 </v>
+  <v>       2.33561048       0.24726997      26.06859297 </v>
+ </varray>
+ <energy>
+  <i name="e_fr_energy">    -42.28190297 </i>
+  <i name="e_wo_entrp">    -42.28190297 </i>
+  <i name="e_0_energy">    -42.28190297 </i>
+  <i name="kinetic">      0.18214311 </i>
+  <i name="lattice kinetic">      0.00000000 </i>
+  <i name="nosepot">      0.13858583 </i>
+  <i name="nosekinetic">      0.00306934 </i>
+  <i name="total">    -41.95810470 </i>
+ </energy>
+ <time name="totalsc">    0.00    0.00</time>
+ <structure>
+  <crystal>
+   <varray name="basis" >
+    <v>       5.43000000       0.00000000       0.00000000 </v>
+    <v>       0.00000000       5.43000000       0.00000000 </v>
+    <v>       0.00000000       0.00000000       5.43000000 </v>
+   </varray>
+   <i name="volume">    160.10300700 </i>
+   <varray name="rec_basis" >
+    <v>       0.18416206       0.00000000       0.00000000 </v>
+    <v>       0.00000000       0.18416206       0.00000000 </v>
+    <v>       0.00000000       0.00000000       0.18416206 </v>
+   </varray>
+  </crystal>
+  <varray name="positions" >
+   <v>       0.00787901       0.99253422       0.01038480 </v>
+   <v>       0.24575590       0.24223582       0.25996098 </v>
+   <v>       0.00024858       0.50655734       0.48016883 </v>
+   <v>       0.25329255       0.75201749       0.73700592 </v>
+   <v>       0.50948941       0.00519086       0.51200213 </v>
+   <v>       0.74992203       0.25391959       0.75700835 </v>
+   <v>       0.48497035       0.49383436       0.99631904 </v>
+   <v>       0.74844218       0.75371033       0.24714996 </v>
+  </varray>
+ </structure>
+ <varray name="forces" >
+  <v>      -0.28366727       0.25838209      -0.99349517 </v>
+  <v>       0.64007018       0.04073502      -0.23106937 </v>
+  <v>      -0.36302134      -0.31958173       1.22481272 </v>
+  <v>      -0.42443123      -0.25001008       0.45469561 </v>
+  <v>      -0.01189097      -0.09472554      -0.58393190 </v>
+  <v>       0.96596928       0.27295310       0.08127161 </v>
+  <v>       0.33213662       0.32229262       0.35780989 </v>
+  <v>      -0.85516527      -0.23004548      -0.31009339 </v>
+ </varray>
+ <varray name="stress" >
+  <v>      29.47935177       0.57569789      -0.15421839 </v>
+  <v>       0.57569789      28.39256811       2.89672105 </v>
+  <v>      -0.15421839       2.89672105      25.78499521 </v>
+ </varray>
+ <energy>
+  <i name="e_fr_energy">    -42.31519436 </i>
+  <i name="e_wo_entrp">    -42.31519436 </i>
+  <i name="e_0_energy">    -42.31519436 </i>
+  <i name="kinetic">      0.22062091 </i>
+  <i name="lattice kinetic">      0.00000000 </i>
+  <i name="nosepot">      0.13132702 </i>
+  <i name="nosekinetic">      0.00490462 </i>
+  <i name="total">    -41.95834181 </i>
+ </energy>
+ <time name="totalsc">    0.00    0.00</time>
+ <structure>
+  <crystal>
+   <varray name="basis" >
+    <v>       5.43000000       0.00000000       0.00000000 </v>
+    <v>       0.00000000       5.43000000       0.00000000 </v>
+    <v>       0.00000000       0.00000000       5.43000000 </v>
+   </varray>
+   <i name="volume">    160.10300700 </i>
+   <varray name="rec_basis" >
+    <v>       0.18416206       0.00000000       0.00000000 </v>
+    <v>       0.00000000       0.18416206       0.00000000 </v>
+    <v>       0.00000000       0.00000000       0.18416206 </v>
+   </varray>
+  </crystal>
+  <varray name="positions" >
+   <v>       0.00879311       0.99221122       0.00955196 </v>
+   <v>       0.24623299       0.24267955       0.25980079 </v>
+   <v>       0.00166320       0.50571690       0.48171366 </v>
+   <v>       0.25197107       0.75270831       0.73674980 </v>
+   <v>       0.50900003       0.00423309       0.51048674 </v>
+   <v>       0.75057627       0.25406134       0.75621360 </v>
+   <v>       0.48533393       0.49385044       0.99820749 </v>
+   <v>       0.74642940       0.75453915       0.24727596 </v>
+  </varray>
+ </structure>
+ <varray name="forces" >
+  <v>      -0.40658887       0.30467353      -0.89669710 </v>
+  <v>       0.60051447      -0.02538010      -0.23397985 </v>
+  <v>      -0.55416031      -0.19500184       1.04391057 </v>
+  <v>      -0.24947219      -0.33991288       0.52562079 </v>
+  <v>      -0.01490028       0.03273643      -0.43202565 </v>
+  <v>       0.87565127       0.21996907       0.12957958 </v>
+  <v>       0.30864245       0.36164120       0.15128038 </v>
+  <v>      -0.55968654      -0.35872540      -0.28768873 </v>
+ </varray>
+ <varray name="stress" >
+  <v>      28.70350165       1.61698829      -2.63089353 </v>
+  <v>       1.61698829      27.63878585       5.48612344 </v>
+  <v>      -2.63089353       5.48612344      25.66125918 </v>
+ </varray>
+ <energy>
+  <i name="e_fr_energy">    -42.34372832 </i>
+  <i name="e_wo_entrp">    -42.34372832 </i>
+  <i name="e_0_energy">    -42.34372832 </i>
+  <i name="kinetic">      0.25643663 </i>
+  <i name="lattice kinetic">      0.00000000 </i>
+  <i name="nosepot">      0.12284431 </i>
+  <i name="nosekinetic">      0.00586006 </i>
+  <i name="total">    -41.95858731 </i>
+ </energy>
+ <time name="totalsc">    0.00    0.00</time>
+ <structure>
+  <crystal>
+   <varray name="basis" >
+    <v>       5.43000000       0.00000000       0.00000000 </v>
+    <v>       0.00000000       5.43000000       0.00000000 </v>
+    <v>       0.00000000       0.00000000       5.43000000 </v>
+   </varray>
+   <i name="volume">    160.10300700 </i>
+   <varray name="rec_basis" >
+    <v>       0.18416206       0.00000000       0.00000000 </v>
+    <v>       0.00000000       0.18416206       0.00000000 </v>
+    <v>       0.00000000       0.00000000       0.18416206 </v>
+   </varray>
+  </crystal>
+  <varray name="positions" >
+   <v>       0.00961850       0.99196065       0.00847662 </v>
+   <v>       0.24687115       0.24312411       0.25957827 </v>
+   <v>       0.00295971       0.50481288       0.48355027 </v>
+   <v>       0.25056419       0.75332377       0.73662358 </v>
+   <v>       0.50849881       0.00326792       0.50883618 </v>
+   <v>       0.75146470       0.25426156       0.75543884 </v>
+   <v>       0.48578224       0.49395906       0.00016561 </v>
+   <v>       0.74424070       0.75529006       0.24733062 </v>
+  </varray>
+ </structure>
+ <varray name="forces" >
+  <v>      -0.52701146       0.34975006      -0.77293935 </v>
+  <v>       0.53798573      -0.08720523      -0.23223069 </v>
+  <v>      -0.72559756      -0.07819069       0.84186035 </v>
+  <v>      -0.06449985      -0.41721763       0.57917855 </v>
+  <v>      -0.02244313       0.16122633      -0.26053567 </v>
+  <v>       0.75928618       0.15952925       0.17599687 </v>
+  <v>       0.28582270       0.38821136      -0.06205867 </v>
+  <v>      -0.24354260      -0.47610344      -0.26927139 </v>
+ </varray>
+ <varray name="stress" >
+  <v>      28.02708565       2.50143271      -4.99628903 </v>
+  <v>       2.50143271      27.10461230       7.91902601 </v>
+  <v>      -4.99628903       7.91902601      25.76036237 </v>
+ </varray>
+ <energy>
+  <i name="e_fr_energy">    -42.36385281 </i>
+  <i name="e_wo_entrp">    -42.36385281 </i>
+  <i name="e_0_energy">    -42.36385281 </i>
+  <i name="kinetic">      0.28525652 </i>
+  <i name="lattice kinetic">      0.00000000 </i>
+  <i name="nosepot">      0.11401601 </i>
+  <i name="nosekinetic">      0.00577676 </i>
+  <i name="total">    -41.95880353 </i>
+ </energy>
+ <time name="totalsc">    0.00    0.00</time>
+ <structure>
+  <crystal>
+   <varray name="basis" >
+    <v>       5.43000000       0.00000000       0.00000000 </v>
+    <v>       0.00000000       5.43000000       0.00000000 </v>
+    <v>       0.00000000       0.00000000       5.43000000 </v>
+   </varray>
+   <i name="volume">    160.10300700 </i>
+   <varray name="rec_basis" >
+    <v>       0.18416206       0.00000000       0.00000000 </v>
+    <v>       0.00000000       0.18416206       0.00000000 </v>
+    <v>       0.00000000       0.00000000       0.18416206 </v>
+   </varray>
+  </crystal>
+  <varray name="positions" >
+   <v>       0.01032291       0.99179522       0.00718651 </v>
+   <v>       0.24765701       0.24355368       0.25929287 </v>
+   <v>       0.00409226       0.50387414       0.48563168 </v>
+   <v>       0.24911787       0.75384283       0.73664307 </v>
+   <v>       0.50798366       0.00232812       0.50709219 </v>
+   <v>       0.75256138       0.25450574       0.75469632 </v>
+   <v>       0.48631080       0.49416850       0.00213988 </v>
+   <v>       0.74195411       0.75593178       0.24731748 </v>
+  </varray>
+ </structure>
+ <varray name="forces" >
+  <v>      -0.64116398       0.39283934      -0.62617650 </v>
+  <v>       0.45317509      -0.14135808      -0.22535639 </v>
+  <v>      -0.86822425       0.02654137       0.62375446 </v>
+  <v>       0.12534277      -0.48037779       0.61316246 </v>
+  <v>      -0.03391837       0.28548434      -0.07505752 </v>
+  <v>       0.61921095       0.09307312       0.22111080 </v>
+  <v>       0.26315513       0.39986525      -0.27703513 </v>
+  <v>       0.08242267      -0.57606755      -0.25440216 </v>
+ </varray>
+ <varray name="stress" >
+  <v>      27.52712643       3.22394665      -7.15534262 </v>
+  <v>       3.22394665      26.89382185      10.10268777 </v>
+  <v>      -7.15534262      10.10268777      26.12057879 </v>
+ </varray>
+ <energy>
+  <i name="e_fr_energy">    -42.37304956 </i>
+  <i name="e_wo_entrp">    -42.37304956 </i>
+  <i name="e_0_energy">    -42.37304956 </i>
+  <i name="kinetic">      0.30361018 </i>
+  <i name="lattice kinetic">      0.00000000 </i>
+  <i name="nosepot">      0.10554914 </i>
+  <i name="nosekinetic">      0.00494285 </i>
+  <i name="total">    -41.95894739 </i>
+ </energy>
+ <time name="totalsc">    0.00    0.00</time>
+ <structure>
+  <crystal>
+   <varray name="basis" >
+    <v>       5.43000000       0.00000000       0.00000000 </v>
+    <v>       0.00000000       5.43000000       0.00000000 </v>
+    <v>       0.00000000       0.00000000       5.43000000 </v>
+   </varray>
+   <i name="volume">    160.10300700 </i>
+   <varray name="rec_basis" >
+    <v>       0.18416206       0.00000000       0.00000000 </v>
+    <v>       0.00000000       0.18416206       0.00000000 </v>
+    <v>       0.00000000       0.00000000       0.18416206 </v>
+   </varray>
+  </crystal>
+  <varray name="positions" >
+   <v>       0.01087448       0.99172746       0.00571725 </v>
+   <v>       0.24857028       0.24395369       0.25894569 </v>
+   <v>       0.00502054       0.50292799       0.48790357 </v>
+   <v>       0.24768167       0.75424724       0.73681920 </v>
+   <v>       0.50745210       0.00144692       0.50530272 </v>
+   <v>       0.75383250       0.25477735       0.75399897 </v>
+   <v>       0.48691444       0.49448306       0.00407333 </v>
+   <v>       0.73965400       0.75643629       0.24723927 </v>
+  </varray>
+ </structure>
+ <varray name="forces" >
+  <v>      -0.74459600       0.43249246      -0.46135997 </v>
+  <v>       0.34793071      -0.18482608      -0.21346741 </v>
+  <v>      -0.97476699       0.11705232       0.39442071 </v>
+  <v>       0.31435170      -0.52865419       0.62676569 </v>
+  <v>      -0.04769863       0.39994840       0.11767797 </v>
+  <v>       0.45816705       0.02235462       0.26519575 </v>
+  <v>       0.23962438       0.39507907      -0.48829346 </v>
+  <v>       0.40698777      -0.65344660      -0.24093927 </v>
+ </varray>
+ <varray name="stress" >
+  <v>      27.25868537       3.79859028      -9.02124418 </v>
+  <v>       3.79859028      27.07102536      11.95027482 </v>
+  <v>      -9.02124418      11.95027482      26.74558105 </v>
+ </varray>
+ <energy>
+  <i name="e_fr_energy">    -42.37023655 </i>
+  <i name="e_wo_entrp">    -42.37023655 </i>
+  <i name="e_0_energy">    -42.37023655 </i>
+  <i name="kinetic">      0.30951405 </i>
+  <i name="lattice kinetic">      0.00000000 </i>
+  <i name="nosepot">      0.09789453 </i>
+  <i name="nosekinetic">      0.00384013 </i>
+  <i name="total">    -41.95898784 </i>
+ </energy>
+ <time name="totalsc">    0.00    0.00</time>
+ <structure>
+  <crystal>
+   <varray name="basis" >
+    <v>       5.43000000       0.00000000       0.00000000 </v>
+    <v>       0.00000000       5.43000000       0.00000000 </v>
+    <v>       0.00000000       0.00000000       5.43000000 </v>
+   </varray>
+   <i name="volume">    160.10300700 </i>
+   <varray name="rec_basis" >
+    <v>       0.18416206       0.00000000       0.00000000 </v>
+    <v>       0.00000000       0.18416206       0.00000000 </v>
+    <v>       0.00000000       0.00000000       0.18416206 </v>
+   </varray>
+  </crystal>
+  <varray name="positions" >
+   <v>       0.01124369       0.99176898       0.00411091 </v>
+   <v>       0.24958433       0.24431194       0.25853951 </v>
+   <v>       0.00571283       0.50199908       0.49030615 </v>
+   <v>       0.24630645       0.75452235       0.73715735 </v>
+   <v>       0.50690130       0.00065589       0.50351943 </v>
+   <v>       0.75523725       0.25505826       0.75335991 </v>
+   <v>       0.48758716       0.49490246       0.00590810 </v>
+   <v>       0.73742699       0.75678104       0.24709864 </v>
+  </varray>
+ </structure>
+ <varray name="forces" >
+  <v>      -0.83242193       0.46651730      -0.28416494 </v>
+  <v>       0.22523595      -0.21514703      -0.19729539 </v>
+  <v>      -1.04037096       0.19329994       0.15852631 </v>
+  <v>       0.49639078      -0.56193263       0.62062030 </v>
+  <v>      -0.06118468       0.49907174       0.31020139 </v>
+  <v>       0.27926074      -0.05050618       0.30800405 </v>
+  <v>       0.21400296       0.37306097      -0.69045580 </v>
+  <v>       0.71908713      -0.70436410      -0.22543592 </v>
+ </varray>
+ <varray name="stress" >
+  <v>      27.24884337       4.25156908     -10.51835573 </v>
+  <v>       4.25156908      27.65193262      13.38312306 </v>
+  <v>     -10.51835573      13.38312306      27.60661692 </v>
+ </varray>
+ <energy>
+  <i name="e_fr_energy">    -42.35587186 </i>
+  <i name="e_wo_entrp">    -42.35587186 </i>
+  <i name="e_0_energy">    -42.35587186 </i>
+  <i name="kinetic">      0.30286592 </i>
+  <i name="lattice kinetic">      0.00000000 </i>
+  <i name="nosepot">      0.09119832 </i>
+  <i name="nosekinetic">      0.00288842 </i>
+  <i name="total">    -41.95891919 </i>
+ </energy>
+ <time name="totalsc">    0.00    0.00</time>
+ <structure>
+  <crystal>
+   <varray name="basis" >
+    <v>       5.43000000       0.00000000       0.00000000 </v>
+    <v>       0.00000000       5.43000000       0.00000000 </v>
+    <v>       0.00000000       0.00000000       5.43000000 </v>
+   </varray>
+   <i name="volume">    160.10300700 </i>
+   <varray name="rec_basis" >
+    <v>       0.18416206       0.00000000       0.00000000 </v>
+    <v>       0.00000000       0.18416206       0.00000000 </v>
+    <v>       0.00000000       0.00000000       0.18416206 </v>
+   </varray>
+  </crystal>
+  <varray name="positions" >
+   <v>       0.01140528       0.99192972       0.00241373 </v>
+   <v>       0.25066741       0.24461955       0.25807843 </v>
+   <v>       0.00614829       0.50110867       0.49277676 </v>
+   <v>       0.24504173       0.75465760       0.73765736 </v>
+   <v>       0.50632859       0.99998277       0.50179455 </v>
+   <v>       0.75672926       0.25532956       0.75279188 </v>
+   <v>       0.48832209       0.49542164       0.00758826 </v>
+   <v>       0.73535734       0.75695049       0.24689901 </v>
+  </varray>
+ </structure>
+ <varray name="forces" >
+  <v>      -0.89966417       0.49204106      -0.10060595 </v>
+  <v>       0.08904493      -0.23059457      -0.17813805 </v>
+  <v>      -1.06288542       0.25687921      -0.07935806 </v>
+  <v>       0.66509799      -0.58046659       0.59665655 </v>
+  <v>      -0.07108019       0.57772440       0.49485846 </v>
+  <v>       0.08594066      -0.12301554       0.34862883 </v>
+  <v>       0.18525895       0.33381204      -0.87821048 </v>
+  <v>       1.00828725      -0.72638001      -0.20383130 </v>
+ </varray>
+ <varray name="stress" >
+  <v>      27.48630417       4.61595638     -11.58659358 </v>
+  <v>       4.61595638      28.60049591      14.33312414 </v>
+  <v>     -11.58659358      14.33312414      28.64419625 </v>
+ </varray>
+ <energy>
+  <i name="e_fr_energy">    -42.33183851 </i>
+  <i name="e_wo_entrp">    -42.33183851 </i>
+  <i name="e_0_energy">    -42.33183851 </i>
+  <i name="kinetic">      0.28545260 </i>
+  <i name="lattice kinetic">      0.00000000 </i>
+  <i name="nosepot">      0.08529937 </i>
+  <i name="nosekinetic">      0.00232244 </i>
+  <i name="total">    -41.95876410 </i>
+ </energy>
+ <time name="totalsc">    0.00    0.00</time>
+ <structure>
+  <crystal>
+   <varray name="basis" >
+    <v>       5.43000000       0.00000000       0.00000000 </v>
+    <v>       0.00000000       5.43000000       0.00000000 </v>
+    <v>       0.00000000       0.00000000       5.43000000 </v>
+   </varray>
+   <i name="volume">    160.10300700 </i>
+   <varray name="rec_basis" >
+    <v>       0.18416206       0.00000000       0.00000000 </v>
+    <v>       0.00000000       0.18416206       0.00000000 </v>
+    <v>       0.00000000       0.00000000       0.18416206 </v>
+   </varray>
+  </crystal>
+  <varray name="positions" >
+   <v>       0.01133967       0.99221728       0.00067344 </v>
+   <v>       0.25178431       0.24487168       0.25756728 </v>
+   <v>       0.00631787       0.50027440       0.49525271 </v>
+   <v>       0.24393314       0.75464659       0.73831431 </v>
+   <v>       0.50573189       0.99944967       0.50017774 </v>
+   <v>       0.75825855       0.25557236       0.75230667 </v>
+   <v>       0.48911175       0.49603110       0.00906238 </v>
+   <v>       0.73352281       0.75693690       0.24664547 </v>
+  </varray>
+ </structure>
+ <varray name="forces" >
+  <v>      -0.94165081       0.50569732       0.08337186 </v>
+  <v>      -0.05598463      -0.23029064      -0.15767067 </v>
+  <v>      -1.04292128       0.31030624      -0.31454135 </v>
+  <v>       0.81424930      -0.58459212       0.55765213 </v>
+  <v>      -0.07388032       0.63165131       0.66440503 </v>
+  <v>      -0.11799219      -0.19231031       0.38542244 </v>
+  <v>       0.15288191       0.27816101      -1.04640292 </v>
+  <v>       1.26529802      -0.71862283      -0.17223651 </v>
+ </varray>
+ <varray name="stress" >
+  <v>      27.93431866       4.92064181     -12.18437126 </v>
+  <v>       4.92064181      29.83365364      14.74857950 </v>
+  <v>     -12.18437126      14.74857950      29.77302696 </v>
+ </varray>
+ <energy>
+  <i name="e_fr_energy">    -42.30113273 </i>
+  <i name="e_wo_entrp">    -42.30113273 </i>
+  <i name="e_0_energy">    -42.30113273 </i>
+  <i name="kinetic">      0.26055953 </i>
+  <i name="lattice kinetic">      0.00000000 </i>
+  <i name="nosepot">      0.07977290 </i>
+  <i name="nosekinetic">      0.00223800 </i>
+  <i name="total">    -41.95856231 </i>
+ </energy>
+ <time name="totalsc">    0.00    0.00</time>
+ <structure>
+  <crystal>
+   <varray name="basis" >
+    <v>       5.43000000       0.00000000       0.00000000 </v>
+    <v>       0.00000000       5.43000000       0.00000000 </v>
+    <v>       0.00000000       0.00000000       5.43000000 </v>
+   </varray>
+   <i name="volume">    160.10300700 </i>
+   <varray name="rec_basis" >
+    <v>       0.18416206       0.00000000       0.00000000 </v>
+    <v>       0.00000000       0.18416206       0.00000000 </v>
+    <v>       0.00000000       0.00000000       0.18416206 </v>
+   </varray>
+  </crystal>
+  <varray name="positions" >
+   <v>       0.01103389       0.99263639       0.99893671 </v>
+   <v>       0.25289830       0.24506780       0.25701084 </v>
+   <v>       0.00622390       0.49951061       0.49767374 </v>
+   <v>       0.24302043       0.75448678       0.73911976 </v>
+   <v>       0.50511034       0.99907182       0.49871354 </v>
+   <v>       0.75977332       0.25576871       0.75191458 </v>
+   <v>       0.48994829       0.49671749       0.01028528 </v>
+   <v>       0.73199152       0.75674040       0.24634555 </v>
+  </varray>
+ </structure>
+ <varray name="forces" >
+  <v>      -0.95437012       0.50394210       0.26226852 </v>
+  <v>      -0.20481267      -0.21422453      -0.13768116 </v>
+  <v>      -0.98348222       0.35629280      -0.54214489 </v>
+  <v>       0.93808209      -0.57451777       0.50682920 </v>
+  <v>      -0.06644100       0.65784100       0.81254044 </v>
+  <v>      -0.32835625      -0.25524524       0.41605602 </v>
+  <v>       0.11702259       0.20773689      -1.19015470 </v>
+  <v>       1.48235758      -0.68182525      -0.12771344 </v>
+ </varray>
+ <varray name="stress" >
+  <v>      28.53264898       5.18209157     -12.28778917 </v>
+  <v>       5.18209157      31.23646493      14.59416350 </v>
+  <v>     -12.28778917      14.59416350      30.89872417 </v>
+ </varray>
+ <energy>
+  <i name="e_fr_energy">    -42.26742426 </i>
+  <i name="e_wo_entrp">    -42.26742426 </i>
+  <i name="e_0_energy">    -42.26742426 </i>
+  <i name="kinetic">      0.23232775 </i>
+  <i name="lattice kinetic">      0.00000000 </i>
+  <i name="nosepot">      0.07401073 </i>
+  <i name="nosekinetic">      0.00273159 </i>
+  <i name="total">    -41.95835419 </i>
+ </energy>
+ <time name="totalsc">    0.00    0.00</time>
+ <structure>
+  <crystal>
+   <varray name="basis" >
+    <v>       5.43000000       0.00000000       0.00000000 </v>
+    <v>       0.00000000       5.43000000       0.00000000 </v>
+    <v>       0.00000000       0.00000000       5.43000000 </v>
+   </varray>
+   <i name="volume">    160.10300700 </i>
+   <varray name="rec_basis" >
+    <v>       0.18416206       0.00000000       0.00000000 </v>
+    <v>       0.00000000       0.18416206       0.00000000 </v>
+    <v>       0.00000000       0.00000000       0.18416206 </v>
+   </varray>
+  </crystal>
+  <varray name="positions" >
+   <v>       0.01048181       0.99318845       0.99724727 </v>
+   <v>       0.25397265       0.24521159       0.25641313 </v>
+   <v>       0.00587859       0.49882893       0.49998393 </v>
+   <v>       0.24233622       0.75417896       0.74006322 </v>
+   <v>       0.50446492       0.99885716       0.49743972 </v>
+   <v>       0.76122151       0.25590231       0.75162397 </v>
+   <v>       0.49082399       0.49746444       0.01121899 </v>
+   <v>       0.73082032       0.75636817       0.24600976 </v>
+  </varray>
+ </structure>
+ <varray name="forces" >
+  <v>      -0.93479361       0.48346435       0.43132057 </v>
+  <v>      -0.35227091      -0.18325399      -0.11975856 </v>
+  <v>      -0.88945632       0.39701889      -0.75704668 </v>
+  <v>       1.03155120      -0.55021749       0.44727464 </v>
+  <v>      -0.04650455       0.65484640       0.93430499 </v>
+  <v>      -0.54054949      -0.30852237       0.43762276 </v>
+  <v>       0.07862528       0.12487558      -1.30492813 </v>
+  <v>       1.65339840      -0.61821137      -0.06878958 </v>
+ </varray>
+ <varray name="stress" >
+  <v>      29.20921101       5.40032086     -11.89155857 </v>
+  <v>       5.40032086      32.67444647      13.85368475 </v>
+  <v>     -11.89155857      13.85368475      31.92668326 </v>
+ </varray>
+ <energy>
+  <i name="e_fr_energy">    -42.23457556 </i>
+  <i name="e_wo_entrp">    -42.23457556 </i>
+  <i name="e_0_energy">    -42.23457556 </i>
+  <i name="kinetic">      0.20507776 </i>
+  <i name="lattice kinetic">      0.00000000 </i>
+  <i name="nosepot">      0.06732267 </i>
+  <i name="nosekinetic">      0.00400780 </i>
+  <i name="total">    -41.95816732 </i>
+ </energy>
+ <time name="totalsc">    0.00    0.00</time>
+ <structure name="finalpos" >
+  <crystal>
+   <varray name="basis" >
+    <v>       5.43000000       0.00000000       0.00000000 </v>
+    <v>       0.00000000       5.43000000       0.00000000 </v>
+    <v>       0.00000000       0.00000000       5.43000000 </v>
+   </varray>
+   <i name="volume">    160.10300700 </i>
+   <varray name="rec_basis" >
+    <v>       0.18416206       0.00000000       0.00000000 </v>
+    <v>       0.00000000       0.18416206       0.00000000 </v>
+    <v>       0.00000000       0.00000000       0.18416206 </v>
+   </varray>
+  </crystal>
+  <varray name="positions" >
+   <v>       0.00968404       0.99387119       0.99564477 </v>
+   <v>       0.25497184       0.24531064       0.25577678 </v>
+   <v>       0.00530195       0.49823915       0.50213263 </v>
+   <v>       0.24190554       0.75372677       0.74113347 </v>
+   <v>       0.50379888       0.99880643       0.49638664 </v>
+   <v>       0.76255164       0.25595910       0.75144092 </v>
+   <v>       0.49173162       0.49825335       0.01183291 </v>
+   <v>       0.73005448       0.75583337       0.24565189 </v>
+  </varray>
+  <varray name="velocities" >
+   <v>      -0.00079777       0.00068274      -0.00160250 </v>
+   <v>       0.00099919       0.00009905      -0.00063635 </v>
+   <v>      -0.00057663      -0.00058978       0.00214869 </v>
+   <v>      -0.00043068      -0.00045219       0.00107024 </v>
+   <v>      -0.00066604      -0.00005073      -0.00105308 </v>
+   <v>       0.00133013       0.00005680      -0.00018305 </v>
+   <v>       0.00090763       0.00078892       0.00061392 </v>
+   <v>      -0.00076584      -0.00053480      -0.00035787 </v>
+  </varray>
+ </structure>
+</modeling>

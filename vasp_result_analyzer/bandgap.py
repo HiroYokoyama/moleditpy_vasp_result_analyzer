@@ -4,7 +4,9 @@ Which bands are occupied comes from, in order:
 
 1. the Fermi energy of a self-consistent run: below it is occupied, and a
    band with eigenvalues on both sides of it makes the run metallic;
-2. the number of electrons (a spin-unpolarized run with no Fermi energy, as
+2. the number of electrons (each spin's, where NUPDOWN fixes the moment and
+   only one of the two Fermi energies is known; else a spin-unpolarized run
+   with no Fermi energy, as
    a non-SCF run with ICHARG >= 10 has: its E-fermi was bisected again on its
    own k points, a path's spacing in line mode, and is not the Fermi level):
    the lowest N/2 bands, or N bands in a noncollinear run;
@@ -19,6 +21,9 @@ import math
 
 #: Eigenvalues within this of the reference level count as at it (eV).
 _TOLERANCE = 1e-4
+#: Gaps of two spin channels closer than this are the same one (eV): the
+#: eigenvalues are printed with four decimals.
+_SPIN_TIE = 1e-3
 
 
 def _finite(value):
@@ -46,6 +51,8 @@ def _electrons(data):
 
 def _references(data, channels):
     """{channel: level (eV)} below which bands are occupied, or {}."""
+    if data.get("fermi_of_one_spin"):
+        return {}
     fermi = data.get("fermi_energy_ev")
     if fermi is not None and math.isfinite(fermi):
         return {channel: fermi for channel in channels}
@@ -60,22 +67,26 @@ NSCF_FERMI = "E-fermi of this non-SCF run"
 
 
 def _occupied_count(data, channels):
-    """Occupied bands per k point from the electron count, or None."""
-    if set(channels) != {"none"}:
-        return None  # spin-polarized: the split between spins is not printed
+    """{channel: occupied bands per k point} from the electron count, or None."""
     electrons = _electrons(data)
     if electrons is None:
         return None
-    per_band = 1 if data.get("noncollinear") else 2
-    count = electrons / per_band
-    if abs(count - round(count)) > 1e-6:
+    if set(channels) == {"none"}:
+        counts = {"none": electrons / (1 if data.get("noncollinear") else 2)}
+    elif data.get("fermi_of_one_spin"):
+        moment = data["parameters"]["NUPDOWN"]
+        counts = {"up": (electrons + moment) / 2, "down": (electrons - moment) / 2}
+    else:
+        return None  # spin-polarized: the split between spins is not printed
+    if any(abs(count - round(count)) > 1e-6 for count in counts.values()):
         return None  # half-filled band: a metal, which needs smearing
-    return int(round(count))
+    return {channel: int(round(count)) for channel, count in counts.items()}
 
 
 def _highest(edges):
     """The edge (energy, k index, band index) of highest energy, or None."""
-    return max(edges, key=lambda e: e[0]) if edges else None
+    # Of touching bands the top one: "band 4" of silicon, not 2.
+    return max(edges, key=lambda e: (e[0], e[2])) if edges else None
 
 
 def _lowest(edges):
@@ -172,7 +183,7 @@ def band_gap(data):
     result = {"method": method, "channels": {}}
     for channel, per_k in channels.items():
         if occupied is not None:
-            vbm, cbm, crossing = _edges_by_count(per_k, occupied)
+            vbm, cbm, crossing = _edges_by_count(per_k, occupied[channel])
         else:
             vbm, cbm, crossing = _edges_by_level(per_k, references[channel])
         result["channels"][channel] = _summary(
@@ -209,6 +220,22 @@ def _summary(channel, per_k, vbm, cbm, crossing, level):
     return out
 
 
+def _settle_spin_tie(result):
+    """Take both edges from one spin channel when the other is no better.
+
+    The channels of a non-magnetic or antiferromagnetic run are degenerate,
+    and the last printed digit alone would put the VBM in one and the CBM in
+    the other: a "spin-flip" gap that is only rounding.
+    """
+    if result["vbm"]["channel"] == result["cbm"]["channel"]:
+        return
+    own = [p for p in result["channels"].values() if p["gap"] is not None]
+    best = min(own, key=lambda p: p["gap"], default=None)
+    if best is not None and best["gap"] <= result["gap"] + _SPIN_TIE:
+        for key in ("vbm", "cbm", "gap"):
+            result[key] = best[key]
+
+
 def _overall(result):
     """The run's edges: the highest VBM and lowest CBM over every channel."""
     parts = list(result["channels"].values())
@@ -227,6 +254,7 @@ def _overall(result):
         result["metal"] = True
         return
     result["gap"] = max(0.0, result["cbm"]["energy"] - result["vbm"]["energy"])
+    _settle_spin_tie(result)
     result["spin_flip"] = result["vbm"]["channel"] != result["cbm"]["channel"]
     result["direct"] = (
         not result["spin_flip"]
@@ -262,19 +290,25 @@ def kpoint_text(data, k_index):
     return f"k point {k_index + 1}"
 
 
+def gap_name(data):
+    """"Band gap", or what the eigenvalues of a GW run make it."""
+    return "Quasiparticle gap (GW)" if data.get("calculation") == "gw" else "Band gap"
+
+
 def gap_rows(data):
     """[label, value] rows for the Properties table; empty without a gap to give."""
     result = band_gap(data)
     if not result:
         return []
+    name = gap_name(data)
     if result["metal"]:
-        return [["Band gap", metal_text(result)]]
+        return [[name, metal_text(result)]]
     rows = []
     if result["gap"] is None:
         if result["vbm"] and not result["cbm"]:
-            rows.append(["Band gap", "no empty band computed (raise NBANDS)"])
+            rows.append([name, "no empty band computed (raise NBANDS)"])
         return rows
-    rows.append(["Band gap", f"{result['gap']:.4f} eV ({gap_kind(result)})"])
+    rows.append([name, f"{result['gap']:.4f} eV ({gap_kind(result)})"])
     for name, key in (("Valence band maximum", "vbm"), ("Conduction band minimum", "cbm")):
         edge = result[key]
         text = (

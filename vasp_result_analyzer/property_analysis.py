@@ -64,8 +64,12 @@ def property_rows(data):
                 ),
             ]
         )
+    final, pv = data.get("final_energy_ry"), data.get("pv_ry")
+    if data.get("calculation") == "gw":
+        rows.append(["Eigenvalues", "quasiparticle energies of the GW step, not an SCF's"])
     for label, energy in (
-        ("Free energy F (TOTEN)", data.get("final_energy_ry")),
+        ("Enthalpy F + PV (PSTRESS)", final if pv is not None else None),
+        ("Free energy F (TOTEN)", final if pv is None or final is None else final - pv),
         ("Energy (σ→0)", sigma0_energy_ry(data)),
     ):
         if energy is None:
@@ -73,6 +77,8 @@ def property_rows(data):
         text = f"{energy * RY_TO_EV:.6f} eV ({energy:.8f} Ry)"
         if data.get("non_self_consistent"):
             text += "; non-self-consistent (ICHARG >= 10), not a total energy"
+        elif data.get("single_diagonalization"):
+            text += "; one exact diagonalization (NELM = 1) of the orbitals read in, no SCF"
         rows.append([label, text])
     if data.get("optimized_energy_ry") is not None:
         label = f"Final {data.get('optimized_quantity') or 'energy'}"
@@ -85,6 +91,12 @@ def property_rows(data):
     fermi = data.get("fermi_energy_ev")
     if fermi is not None:
         rows.append(["Fermi energy", f"{fermi:.4f} eV"])
+    if data.get("fermi_of_one_spin"):
+        text = (
+            "NUPDOWN fixes the moment, so each spin has a Fermi energy of its own; "
+            "vasprun.xml has only one. The OUTCAR of the run, beside it, has both"
+        )
+        rows.append(["Fermi energy note", text])
     if data.get("nscf_fermi_energy_ev") is not None:
         text = (
             f"{data['nscf_fermi_energy_ev']:.4f} eV (bisected again on this run's k points;"
@@ -143,6 +155,11 @@ def property_rows(data):
     if data.get("site_moments") and data.get("site_moments_warning"):
         rows.append(["Moments note", data["site_moments_warning"]])
     rows.extend(["Bands note", note] for note in data.get("band_warnings") or [])
+    if data.get("force_field_steps"):
+        text = f"{data['force_field_steps']} of {len(data['scan_steps'])} (no electronic steps)"
+        rows.append(["ML force-field steps", text])
+    if data.get("positions_note"):
+        rows.append(["Positions note", data["positions_note"]])
     missed = data.get("unconverged_scf") or []
     if missed:
         rows.append(["SCF not converged", unconverged_text(data, missed)])

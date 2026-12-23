@@ -8,6 +8,8 @@ import stat
 import time
 import uuid
 
+from .detect import is_vasprun_name
+
 # Known dummy / pseudo-atom labels used in quantum-chemistry output files.
 _DUMMY_SYMBOLS: frozenset[str] = frozenset(
     {"*", "-", "X", "DA", "DU", "DUM", "DUMMY", "Q", "BQ", "LP"}
@@ -188,7 +190,7 @@ def sync_main_window_file(mw, path: str, context=None) -> None:
 
 
 def list_vasp_output_files(directory: str) -> list[str]:
-    """Sorted names of the ``.xml`` files in *directory* (vasprun.xml and its copies).
+    """Sorted names of the ``.xml`` files in *directory* and vasprun.xml's suffixed copies.
 
     Only bare filenames are returned; an empty list when the directory cannot
     be listed.
@@ -197,7 +199,7 @@ def list_vasp_output_files(directory: str) -> list[str]:
         return sorted(
             f
             for f in os.listdir(directory)
-            if f.lower().endswith(".xml")
+            if is_vasprun_name(f)
         )
     except OSError as exc:
         logging.debug("list_vasp_output_files: cannot list '%s': %s", directory, exc)

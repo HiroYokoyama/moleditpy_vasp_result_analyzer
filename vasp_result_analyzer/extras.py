@@ -16,10 +16,12 @@ KIND_TITLES = {
 
 
 def outcar_beside(path):
-    """The OUTCAR in the folder of *path*, or ""."""
-    folder = os.path.dirname(path) if path else ""
-    outcar = os.path.join(folder, "OUTCAR") if folder else ""
-    return outcar if outcar and os.path.isfile(outcar) else ""
+    """The OUTCAR of *path*'s run in its folder (OUTCAR.relax1 for vasprun.xml.relax1), or ""."""
+    if not path:
+        return ""
+    folder, name = os.path.split(os.path.abspath(path))
+    outcar = os.path.join(folder, "OUTCAR" + name.partition(".xml")[2])
+    return outcar if os.path.isfile(outcar) else ""
 
 
 def available(path):

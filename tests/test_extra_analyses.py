@@ -12,6 +12,7 @@ import importlib
 import math
 import os
 import re
+import shutil
 import sys
 import tempfile
 import unittest
@@ -495,6 +496,20 @@ class TestNEB(unittest.TestCase):
 
 
 class TestAvailable(unittest.TestCase):
+    def test_a_suffixed_copy_has_its_own_outcar_only(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "vasprun.xml.relax1")
+            shutil.copy(os.path.join(SAMPLES, "si_elastic", "OUTCAR"), tmp)
+            # OUTCAR is of the later run vasprun.xml, not of the first relaxation.
+            self.assertEqual(X.available(path), [])
+            self.assertEqual(
+                [kind for kind, _ in X.available(os.path.join(tmp, "vasprun.xml"))],
+                ["elastic"],
+            )
+            own = os.path.join(tmp, "OUTCAR.relax1")
+            os.rename(os.path.join(tmp, "OUTCAR"), own)
+            self.assertEqual(X.outcar_beside(path), own)
+
     def test_beside_each_kind(self):
         def kinds(path):
             return [k for k, _t in X.available(path)]
