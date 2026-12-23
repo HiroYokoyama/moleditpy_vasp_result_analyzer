@@ -3,6 +3,12 @@
 Dates are those of the releases. Bugs that gave wrong results are marked
 **Wrong results**, with the versions they affected.
 
+## 0.4.3 — 2026-12-23
+
+- The unit-cell box and the supercells use moleditpy-periodic-shared 1.6.0
+  (1.4.0 before), as the input generators do. No result, box or supercell of
+  this plugin changes.
+
 ## 0.4.2 — 2026-12-23
 
 The findings of a scan of the whole plugin (issue #15).
