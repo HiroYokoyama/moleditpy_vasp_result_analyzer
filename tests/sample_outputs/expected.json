@@ -147,16 +147,16 @@
   "total_force_ev_a": 0.1743733878588777,
   "version": "6.5.1",
   "volume CHGCAR": {
-   "abs_sum": 0.0,
-   "entries": 6,
-   "sum": 0.0,
-   "text": 3173700682
+   "abs_sum": 383.775264,
+   "entries": 5,
+   "sum": 383.749719,
+   "text": 3418246639
   },
   "volume LOCPOT": {
-   "abs_sum": 0.0,
+   "abs_sum": 484.56552,
    "entries": 5,
-   "sum": 0.0,
-   "text": 4153263619
+   "sum": 268.738615,
+   "text": 258341467
   }
  },
  "al111_slab_locpot_dipole": {
@@ -313,16 +313,16 @@
   },
   "version": "6.5.1",
   "volume CHGCAR": {
-   "abs_sum": 0.0,
-   "entries": 6,
-   "sum": 0.0,
-   "text": 332263322
+   "abs_sum": 383.789048,
+   "entries": 5,
+   "sum": 383.76598,
+   "text": 3418246639
   },
   "volume LOCPOT": {
-   "abs_sum": 0.0,
+   "abs_sum": 488.270475,
    "entries": 5,
-   "sum": 0.0,
-   "text": 4142187440
+   "sum": 268.506589,
+   "text": 258341467
   }
  },
  "au_soc_bands": {
@@ -1961,10 +1961,10 @@
   "total_force_ev_a": 1.1927436486857212,
   "version": "6.5.1",
   "volume CHGCAR": {
-   "abs_sum": 0.0,
-   "entries": 6,
-   "sum": 0.0,
-   "text": 2378310281
+   "abs_sum": 1472.079455,
+   "entries": 5,
+   "sum": 1472.076933,
+   "text": 3418246639
   }
  },
  "h2o_dimer_ab": {
@@ -2115,10 +2115,10 @@
   "total_force_ev_a": 2.0081262387571814,
   "version": "6.5.1",
   "volume CHGCAR": {
-   "abs_sum": 0.0,
-   "entries": 6,
-   "sum": 0.0,
-   "text": 2673849558
+   "abs_sum": 1480.135636,
+   "entries": 5,
+   "sum": 1480.133185,
+   "text": 3418246639
   }
  },
  "h2o_dimer_b": {
@@ -2269,10 +2269,10 @@
   "total_force_ev_a": 1.273086634352401,
   "version": "6.5.1",
   "volume CHGCAR": {
-   "abs_sum": 0.0,
-   "entries": 6,
-   "sum": 0.0,
-   "text": 1128725103
+   "abs_sum": 1472.154112,
+   "entries": 5,
+   "sum": 1472.152102,
+   "text": 3418246639
   }
  },
  "h2o_elf": {
@@ -2423,16 +2423,16 @@
   "total_force_ev_a": 1.3895964799997607,
   "version": "6.5.1",
   "volume CHGCAR": {
-   "abs_sum": 0.0,
-   "entries": 6,
-   "sum": 0.0,
-   "text": 1202320540
+   "abs_sum": 1316.235319,
+   "entries": 5,
+   "sum": 1316.232962,
+   "text": 3418246639
   },
   "volume ELFCAR": {
-   "abs_sum": 0.0,
+   "abs_sum": 1151.016211,
    "entries": 5,
-   "sum": 0.0,
-   "text": 3478273223
+   "sum": 1151.016211,
+   "text": 3089815437
   }
  },
  "h2o_relax": {
@@ -3500,22 +3500,22 @@
   "total_force_ev_a": 0.0,
   "version": "6.5.1",
   "volume AECCAR0": {
-   "abs_sum": 0.0,
-   "entries": 6,
-   "sum": 0.0,
-   "text": 3825947721
+   "abs_sum": 12980.412892,
+   "entries": 5,
+   "sum": 12980.412829,
+   "text": 3418246639
   },
   "volume AECCAR2": {
-   "abs_sum": 0.0,
-   "entries": 6,
-   "sum": 0.0,
-   "text": 4208696528
+   "abs_sum": 194.321587,
+   "entries": 5,
+   "sum": 194.262136,
+   "text": 3418246639
   },
   "volume CHGCAR": {
-   "abs_sum": 0.0,
-   "entries": 6,
-   "sum": 0.0,
-   "text": 4156950971
+   "abs_sum": 144.994889,
+   "entries": 5,
+   "sum": 144.619738,
+   "text": 3418246639
   }
  },
  "si_bands": {
@@ -4221,16 +4221,16 @@
   "total_force_ev_a": 0.0,
   "version": "6.5.1",
   "volume CHGCAR": {
-   "abs_sum": 0.0,
-   "entries": 6,
-   "sum": 0.0,
-   "text": 4156950971
+   "abs_sum": 144.994889,
+   "entries": 5,
+   "sum": 144.619738,
+   "text": 3418246639
   },
   "volume ELFCAR": {
-   "abs_sum": 0.0,
+   "abs_sum": 89.430711,
    "entries": 5,
-   "sum": 0.0,
-   "text": 2181496503
+   "sum": 89.430711,
+   "text": 3089815437
   }
  },
  "si_error": {
@@ -6604,16 +6604,16 @@
   "termination_status": "Running or stopped early (0 complete ionic steps)",
   "version": "6.5.1",
   "volume PARCHG 0004 ALLK": {
-   "abs_sum": 0.0,
-   "entries": 6,
-   "sum": 0.0,
-   "text": 169708442
+   "abs_sum": 136.036699,
+   "entries": 5,
+   "sum": 136.036161,
+   "text": 3418246639
   },
   "volume PARCHG 0005 ALLK": {
-   "abs_sum": 0.0,
-   "entries": 6,
-   "sum": 0.0,
-   "text": 238990658
+   "abs_sum": 136.036171,
+   "entries": 5,
+   "sum": 136.035767,
+   "text": 3418246639
   }
  },
  "si_phonon_fd": {

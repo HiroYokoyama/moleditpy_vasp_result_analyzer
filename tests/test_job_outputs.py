@@ -99,7 +99,15 @@ def _read(case):
         volumetric = _module("volumetric")
         for path in volumetric.files_beside(_samples.expanded(case)):
             volume = volumetric.read(path)
-            data["volume " + os.path.basename(path).replace(".", " ")] = volumetric.summary(volume)
+            grid = volume["blocks"][0]
+            # As numbers: the mean of a LOCPOT is rounding noise around zero.
+            data["volume " + os.path.basename(path).replace(".", " ")] = {
+                "grid": [int(n) for n in volume["grid"]],
+                "volume": float(volume["volume"]),
+                "unit": volume["unit"],
+                "values": [float(v) for v in (grid.min(), grid.max(), grid.mean())],
+                "electrons": volumetric.electrons(volume, 0),
+            }
     return data
 
 
