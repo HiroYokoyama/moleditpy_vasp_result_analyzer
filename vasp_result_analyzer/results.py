@@ -89,6 +89,7 @@ def md_rows(steps):
     """
     rows = []
     for n, step in enumerate(steps, start=1):
+        n = step.get("md_step") or n  # a force-field run writes every NBLOCK-th
         if step.get("temperature_k") is None and step.get("constant_ry") is None:
             continue
         rows.append(

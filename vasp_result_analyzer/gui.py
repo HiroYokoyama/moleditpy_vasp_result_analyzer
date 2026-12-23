@@ -1161,6 +1161,7 @@ class VASPResultAnalyzerDialog(QDialog):
                 free_axes=self.parser.data.get("free_axes"),
                 parent_dlg=self,
                 atom_types=self.parser.data.get("atom_types"),
+                note=self.parser.data.get("positions_note") or "",
             )
 
         self._show("traj_dlg", factory, "Optimization / MD")

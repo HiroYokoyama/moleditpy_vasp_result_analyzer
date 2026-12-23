@@ -90,6 +90,8 @@ def reference_level(data):
     so that it is not taken for the Fermi level.
     """
     if data.get("fermi_energy_ev") is not None:
+        if data.get("fermi_of_one_spin"):
+            return data["fermi_energy_ev"], "Fermi energy of one spin only (NUPDOWN)"
         return data["fermi_energy_ev"], "Fermi energy"
     if data.get("nscf_fermi_energy_ev") is not None:
         return data["nscf_fermi_energy_ev"], NSCF_FERMI_NAME

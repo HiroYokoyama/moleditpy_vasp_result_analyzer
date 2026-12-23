@@ -38,7 +38,7 @@ from .utils import get_default_export_path, notify
 COLUMNS = (
     ("time_ps", "Time (ps)"),
     ("temperature_k", "Temperature (K)"),
-    ("ekin_ev", "Kinetic energy (eV)"),
+    ("ekin_ev", "Kinetic energy (eV)"),  # with a moving cell's own, as OSZICAR's EK
     ("energy_ev", "Potential energy (eV)"),
     ("constant_ev", "Conserved energy (eV)"),
 )

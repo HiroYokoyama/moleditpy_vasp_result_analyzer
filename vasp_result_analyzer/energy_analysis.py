@@ -23,6 +23,7 @@ TERM_NAMES = {
     "e_fr_energy": "Free energy F (TOTEN)",
     "e_wo_entrp": "Energy without entropy",
     "e_0_energy": "Energy (σ→0)",
+    "PV": "Pressure times volume (PSTRESS)",
 }
 
 
@@ -59,6 +60,10 @@ def energy_rows(data):
             keys.add(c["label"])
         rows.append([label, f"{value:.8f}", f"{value * RY_TO_EV:.6f}"])
     total = data.get("final_energy_ry")
+    pv = data.get("pv_ry")
+    if rows and total is not None and pv is not None:
+        rows.append(["Enthalpy F + PV", f"{total:.8f}", f"{total * RY_TO_EV:.6f}"])
+        total -= pv
     if rows and total is not None and "e_fr_energy" not in keys:
         rows.append(
             [term_label("e_fr_energy"), f"{total:.8f}", f"{total * RY_TO_EV:.6f}"]
@@ -69,8 +74,8 @@ def energy_rows(data):
 def sigma0_energy_ry(data):
     """Energy(σ→0) of the last ionic step, Ry, or None when not printed.
 
-    The electronic steps' value, with what VASP adds after them (a van der
-    Waals correction), as OUTCAR's last "energy(sigma->0)" has it.
+    The electronic steps' value, with the van der Waals correction VASP adds
+    after them but without the P V of PSTRESS, as OUTCAR's last "energy(sigma->0)" has it.
     """
     for c in data.get("energy_components") or []:
         if c["label"] == "e_0_energy":

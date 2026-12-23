@@ -195,7 +195,11 @@ class VolumetricDialog(PlotDialog):  # pylint: disable=too-many-instance-attribu
         out = []
         data = hub_data(self.hub)
         same_run = os.path.dirname(self.vol["path"]) == _folder_of(self.hub)
-        fermi = data.get("fermi_energy_ev") if same_run else None
+        # With a level for each spin (NUPDOWN), the higher one.
+        fermi = data.get("fermi_energy_ev")
+        if fermi is None:
+            fermi = max(data.get("fermi_energies_ev") or [None])
+        fermi = fermi if same_run else None
         for side in ("upper", "lower"):
             ax.axhline(levels[side], color="#c0392b", linewidth=0.8, linestyle="--")
         if abs(levels["upper"] - levels["lower"]) > FLAT_EV:

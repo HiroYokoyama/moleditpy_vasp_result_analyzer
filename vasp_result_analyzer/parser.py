@@ -27,8 +27,14 @@ RY_TO_HARTREE = 0.5
 #: Boltzmann constant in eV/K (CODATA 2018).
 KB_EV = 8.617333262e-5
 
+#: 1 kbar Angstrom^3 in eV.
+KBAR_A3_EV = 1.0 / 1602.176634
+
 #: How much text is handed to the XML parser at a time.
 _CHUNK = 1 << 16
+
+
+_UNIT_CELL = [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]]
 
 
 class ParseCancelled(Exception):
@@ -127,6 +133,7 @@ class VASPParser:
         self._calculations = []
         self._atoms = []
         self._open = []
+        self._loose = []
         self._nothing_written = False
         self._outcar_reached = False
         self._reset_data()
@@ -158,7 +165,8 @@ class VASPParser:
             "optimized_quantity": None,
             "bfgs": None,
             "fermi_energy_ev": None,
-            "fermi_energies_ev": None,
+            "fermi_energies_ev": None,  # [up, down] when they differ (NUPDOWN)
+            "fermi_of_one_spin": False,  # NUPDOWN: fermi_energy_ev is one spin's level only
             "homo_ev": None,
             "lumo_ev": None,
             "scan_steps": [],
@@ -169,6 +177,10 @@ class VASPParser:
             "pressure_kbar": None,
             "stress_kbar": None,
             "non_self_consistent": False,  # ICHARG >= 10: no total energy or stress
+            "single_diagonalization": False,  # ALGO = Exact, NELM = 1: no SCF in this run
+            "pv_ry": None,  # P V within final_energy_ry (PSTRESS): that energy is an enthalpy
+            "force_field_steps": None,  # steps an ML force field made, without electronic steps
+            "positions_note": None,  # where the positions of such steps are from
             "energy_components": [],
             "settings": [],
             "incar": {},  # the <incar> block as VASP echoed it
@@ -246,11 +258,15 @@ class VASPParser:
         """Build the element tree, keeping what precedes a truncation.
 
         ``self._calculations`` lists only the ``<calculation>`` elements whose
-        end tag was read: a step VASP was still writing is left out.
+        end tag was read: a step VASP was still writing is left out. A step
+        made by an ML force field has no such element: VASP writes its parts
+        directly under the root, ending with the time, and they are put into
+        one here.
         """
         self.root = None
         self.complete = False
         self._calculations = []
+        self._loose = []
         self._atoms = []
         self.data["xml_error"] = None
         text = self.raw_content.lstrip("\ufeff \t\r\n")
@@ -296,8 +312,17 @@ class VASPParser:
             self._open.pop()
             if element.tag == "calculation":
                 self._calculations.append(element)
+                self._loose = []
             elif element is self.root:
                 self.complete = True
+            elif len(self._open) == 1 and not element.get("name", "").endswith("pos"):
+                if element.tag in ("structure", "varray", "energy"):
+                    self._loose.append(element)
+                elif element.tag == "time" and self._loose:
+                    step = ET.Element("calculation", {"force_field": "T"})
+                    step.extend(self._loose)
+                    self._calculations.append(step)
+                    self._loose = []
 
     # -- steps ---------------------------------------------------------------
 
@@ -343,7 +368,11 @@ class VASPParser:
         params = _all_parameters(root.find("parameters"))
         self.data["parameters"] = params
         self.data["noncollinear"] = bool(params.get("LNONCOLLINEAR") or params.get("LSORBIT"))
-        self.data["calculation"] = self._calculation_kind(params)
+        algo = str(self.data["incar"].get("ALGO") or "").upper()
+        # The empty bands before GW or optics: from the orbitals read in.
+        one_step = params.get("IALGO") == 90 and params.get("NELM") == 1
+        self.data["single_diagonalization"] = one_step
+        self.data["calculation"] = self._calculation_kind(params, algo, one_step)
         settings = []
         for label, key in (
             ("Electrons", "NELECT"),
@@ -358,14 +387,17 @@ class VASPParser:
             ("NSW", "NSW"),
             ("EDIFF", "EDIFF"),
             ("EDIFFG", "EDIFFG"),
+            ("Target pressure PSTRESS (kbar)", "PSTRESS"),
         ):
+            if key == "PSTRESS" and not params.get(key):
+                continue
             if key in params and params[key] not in (None, ""):
                 settings.append([label, _format(params[key])])
         self.data["settings"] = settings
 
     @staticmethod
-    def _calculation_kind(params):
-        """scf, nscf, bands, relax, vc-relax, md, vc-md, ts-search, irc or phonon; or None."""
+    def _calculation_kind(params, algo="", one_step=False):
+        """scf, nscf, bands, gw, relax, vc-relax, md, vc-md, ts-search, irc, phonon; or None."""
         if not params:
             return None
         ibrion = params.get("IBRION")
@@ -384,7 +416,9 @@ class VASPParser:
             return "ts-search"  # the improved dimer method: a saddle point, not a minimum
         if nsw > 0 and ibrion == 40:
             return "irc"  # a path down from a transition state, with no end criterion
-        return "scf"
+        if "GW" in algo or "G0W0" in algo:
+            return "gw"
+        return "nscf" if one_step else "scf"
 
     def parse_structure(self):
         """Atoms, the initial structure and selective dynamics."""
@@ -473,6 +507,7 @@ class VASPParser:
     def parse_steps(self):
         """One record per complete ionic step: energy, forces, stress, MD terms."""
         params = self.data["parameters"]
+        calculations = self._calculations
         md = (self.data["calculation"] or "").endswith("md")
         # Selective-dynamics flags fix fractional coordinates, whether the
         # POSCAR is Direct or Cartesian (si_seldyn_direct / _cart move alike).
@@ -486,9 +521,19 @@ class VASPParser:
         # Information on how far a cell relaxation is from zero stress; with a
         # target pressure (PSTRESS) the reference is left unstated.
         cell_info = self.data["calculation"] == "vc-relax" and not params.get("PSTRESS")
-        potim_fs = params.get("POTIM") if isinstance(params.get("POTIM"), float) else None
         n_atoms = len(self._atoms)
-        dof = _degrees_of_freedom(self.data["free_axes"], n_atoms)
+        langevin = _algorithm(self.data, "MDALGO") == 3
+        dof = _degrees_of_freedom(self.data["free_axes"], n_atoms, langevin)
+        cell_dof = 0
+        if langevin and self.data["calculation"] == "vc-md":
+            cell_dof = _cell_degrees_of_freedom(self.data["incar"])
+        # A pure force-field run writes every NBLOCK-th step only.
+        nblock = params.get("NBLOCK") or 1
+        if not all(c.get("force_field") and c.find("structure") is None for c in calculations):
+            nblock = 1
+        # A finite-difference run displaces along x, y, z, also where a flag
+        # is set on a skew cell; a relaxation moves along the cell vectors.
+        cartesian_flags = self._displacement_run()
         steps = []
         energies = []
         skipped = []
@@ -503,7 +548,8 @@ class VASPParser:
                 # eigenvalues, DOS and dielectric functions in a calculation
                 # without structure, energy or SCF steps. No ionic step.
                 continue
-            if structure is None:
+            force_field = bool(calc.get("force_field"))
+            if structure is None and not (force_field and calc.find("structure") is None):
                 skipped.append({"ionic_step": n, "reason": "no readable structure"})
                 continue
             if e_ev is None or not math.isfinite(e_ev):
@@ -517,7 +563,9 @@ class VASPParser:
             # VASP writes the full forces; it moves atoms, and tests EDIFFG,
             # on what is left once the fixed lattice directions are removed.
             free_forces, force_axes = _free_forces(
-                forces, free_axes, structure["lattice"]
+                forces,
+                free_axes,
+                _UNIT_CELL if cartesian_flags or structure is None else structure["lattice"],
             )
             step = {
                 "type": "md_step" if md else "opt_cycle",
@@ -525,13 +573,16 @@ class VASPParser:
                 "step": len(steps) + 1,
                 "energy": e_ry * RY_TO_HARTREE,
                 "energy_ry": e_ry,
-                "atoms": structure["atoms"],
-                "coords": structure["coords"],
-                "lattice": structure["lattice"],
-                "volume": cell_volume(structure["lattice"]),
                 "convergence": _convergence(free_forces, force_axes, thresholds),
                 "gradients": gradient_records(free_forces, force_axes),
             }
+            if structure is not None:
+                _set_structure(step, structure)
+                pv = self._pv_ev(calc, energy, step["volume"])
+                if pv is not None:
+                    step["pv_ry"] = pv / RY_TO_EV
+            if force_field:
+                step["force_field"] = True
             if forces:
                 step["forces_ev_a"] = forces
                 step["total_force_ev_a"] = math.sqrt(
@@ -555,14 +606,16 @@ class VASPParser:
                         "converged": "INFO",
                     }
             if md:
-                step["md_step"] = n
-                if potim_fs:
-                    # Step 1 is the starting structure, at t = 0.
-                    step["time_ps"] = (n - 1) * potim_fs * 1e-3
+                self._set_md_step(step, n * nblock)
                 kinetic = energy.get("kinetic")
                 if kinetic is not None and math.isfinite(kinetic):
+                    # A moving cell has a kinetic energy too: OSZICAR's EK and
+                    # T are of the ions and the cell together.
+                    cell_kinetic = energy.get("lattice kinetic") if cell_dof else None
+                    if cell_kinetic is not None and math.isfinite(cell_kinetic):
+                        kinetic += cell_kinetic
                     step["ekin_ry"] = kinetic / RY_TO_EV
-                    step["temperature_k"] = 2.0 * kinetic / (dof * KB_EV)
+                    step["temperature_k"] = 2.0 * kinetic / ((dof + cell_dof) * KB_EV)
                 total = energy.get("total")
                 if total is not None and math.isfinite(total):
                     step["constant_ry"] = total / RY_TO_EV
@@ -577,6 +630,7 @@ class VASPParser:
         if last:
             self.data["final_energy_ry"] = last["energy_ry"]
             self.data["final_energy_ev"] = last["energy_ry"] * RY_TO_EV
+            self.data["pv_ry"] = last.get("pv_ry")
         self.data["gradients"] = last.get("gradients", [])
         self.data["forces_ev_a"] = last.get("forces_ev_a", [])
         self.data["total_force_ev_a"] = last.get("total_force_ev_a")
@@ -591,8 +645,9 @@ class VASPParser:
             for step in steps:
                 step.pop("pressure_kbar", None)
                 step.pop("stress_kbar", None)
+        self.data["force_field_steps"] = sum(1 for s in steps if s.get("force_field")) or None
         if (
-            last
+            last.get("coords")
             and not self._displacement_run()
             and (
                 self._last_step_skipped() is not None
@@ -602,6 +657,32 @@ class VASPParser:
             # finalpos is the last calculation's structure; shown only with its energy.
             self._show(last)
         self.data["energy_components"] = self._energy_terms()
+
+    def _set_md_step(self, step, number):
+        """The step's number in the MD run and its time; step 1, the start, is at t = 0."""
+        step["md_step"] = number
+        potim_fs = self.data["parameters"].get("POTIM")
+        if isinstance(potim_fs, float) and potim_fs:
+            step["time_ps"] = (number - 1) * potim_fs * 1e-3
+
+    def _pv_ev(self, calc, energy, volume):
+        """P V (eV) that VASP added to the ionic step's energy (PSTRESS), or None."""
+        pstress = self.data["parameters"].get("PSTRESS")
+        scsteps = _ground_state_steps(calc, self._linear_response())
+        if not pstress or not scsteps:
+            return None
+        scf = _named(scsteps[-1].find("energy")).get("e_fr_energy")
+        total = energy.get("e_fr_energy")
+        if scf is None or total is None:
+            return None
+        pv = pstress * volume * KBAR_A3_EV
+        # A van der Waals correction is in the difference as well.
+        if abs(total - scf - pv) <= 1e-4 * max(1.0, abs(pv)) or self._ivdw():
+            return pv
+        return None
+
+    def _ivdw(self):
+        return self.data["incar"].get("IVDW") or self.data["parameters"].get("IVDW")
 
     def _last_step_skipped(self):
         """The skipped_steps entry of the last complete calculation, or None."""
@@ -647,16 +728,23 @@ class VASPParser:
             scf_final is not None
             and step_final is not None
             and math.isfinite(step_final - scf_final)
-            and abs(step_final - scf_final) > 1e-6
         ):
-            ivdw = self.data["incar"].get("IVDW") or self.data["parameters"].get("IVDW")
-            terms.append(
-                {
-                    "label": "Edisp" if ivdw else "Ionic-step energy not in the SCF terms",
-                    "value": (step_final - scf_final) / RY_TO_EV,
-                    "unit": "Ry",
-                }
-            )
+            beyond = (step_final - scf_final) / RY_TO_EV
+            pv = self.data["pv_ry"]
+            if pv is not None:
+                terms.append({"label": "PV", "value": pv, "unit": "Ry"})
+                beyond -= pv
+            # P V is known to about 1e-5 eV: the volume is of printed vectors.
+            if abs(beyond) * RY_TO_EV > (1e-6 if pv is None else 1e-4):
+                terms.append(
+                    {
+                        "label": "Edisp"
+                        if self._ivdw()
+                        else "Ionic-step energy not in the SCF terms",
+                        "value": beyond,
+                        "unit": "Ry",
+                    }
+                )
         return terms
 
     def parse_scf_traces(self):
@@ -697,7 +785,8 @@ class VASPParser:
                 )
             last_change = iterations[-1]["accuracy"] if iterations else None
             if (
-                isinstance(nelm, int)
+                not self.data["single_diagonalization"]
+                and isinstance(nelm, int)
                 and 0 < nelm <= len(scsteps)
                 and not (last_change is not None and last_change < ediff)
             ):
@@ -749,6 +838,12 @@ class VASPParser:
                     self.data["nscf_fermi_energy_ev"] = fermi
                 else:
                     self.data["fermi_energy_ev"] = fermi
+                    # A fixed moment gives each spin a level of its own;
+                    # vasprun.xml has one. parse_beside looks for both.
+                    moment = self.data["parameters"].get("NUPDOWN")
+                    self.data["fermi_of_one_spin"] = (
+                        spin == 2 and isinstance(moment, float) and moment >= 0
+                    )
         channels = _eigenvalues(_first_child(calc, "eigenvalues"))
         if not channels:
             return
@@ -900,6 +995,12 @@ class VASPParser:
             data["converged"] = False
         else:
             data["converged"] = self._ediffg_reached()
+        if data["converged"] and data["scan_steps"]:
+            # VASP judged the relaxation finished; the change between a trial
+            # and a corrector step (IBRION = 2) is not what it compared.
+            change = data["scan_steps"][-1]["convergence"].get("energy change", {})
+            if change.get("converged") == "NO":
+                change["converged"] = "INFO"
         if (
             calc.endswith("relax")
             and data["termination_status"] == "Terminated normally"
@@ -920,7 +1021,10 @@ class VASPParser:
 
         Negative: every free force component below |EDIFFG| (eV/Angstrom),
         unknown for a cell relaxation whose forces pass; positive: the
-        energy change of the last step below EDIFFG (eV).
+        energy change of the last step below EDIFFG (eV). A larger change is
+        no proof against it in a conjugate-gradient relaxation (IBRION = 2),
+        whose last step may correct a trial step (si_pstress_relax: 0.097 eV
+        against 1E-4, "reached required accuracy"): None then.
         """
         steps = self.data["scan_steps"]
         if not steps:
@@ -936,7 +1040,9 @@ class VASPParser:
             return None if self.data["calculation"] == "vc-relax" else True
         # parse_steps compared the change with EDIFFG.
         change = steps[-1]["convergence"].get("energy change", {})
-        return change.get("converged") == "YES"
+        if change.get("converged") == "YES":
+            return True
+        return None if self.data["parameters"].get("IBRION") == 2 and change else False
 
     # -- OUTCAR and OSZICAR -------------------------------------------------
 
@@ -966,11 +1072,71 @@ class VASPParser:
             if message:
                 self.data["error"] = {"routine": "VASP", "code": None, "message": message}
             self._site_moments(outcar)
+            self._spin_fermi_levels(outcar)
         oszicar = (suffix and _read_beside(folder, "OSZICAR" + suffix)) or (
             _read_beside(folder, "OSZICAR")
         )
         if oszicar:
             self._read_oszicar(oszicar)
+        if any("coords" not in step for step in self.data["scan_steps"]):
+            self._read_xdatcar(
+                (suffix and _read_beside(folder, "XDATCAR" + suffix))
+                or _read_beside(folder, "XDATCAR")
+            )
+
+    def _spin_fermi_levels(self, outcar):
+        """Both Fermi energies of a run with a fixed moment (NUPDOWN), from OUTCAR."""
+        level = self.data["fermi_energy_ev"]
+        if not self.data["fermi_of_one_spin"] or level is None:
+            return
+        levels = [(float(v), int(spin)) for v, spin in _SPIN_FERMI.findall(outcar)]
+        pairs = [
+            (up, down)
+            for (up, first), (down, second) in zip(levels, levels[1:])
+            if (first, second) == (1, 2) and min(abs(up - level), abs(down - level)) < 1e-3
+        ]
+        if not pairs:
+            return
+        self.data["fermi_of_one_spin"] = False
+        up, down = pairs[0 if self._displacement_run() else -1]
+        if abs(up - down) > 1e-4:
+            self.data["fermi_energies_ev"] = [up, down]
+            self.data["fermi_energy_ev"] = None
+
+    def _read_xdatcar(self, text):
+        """Positions of the force-field steps vasprun.xml has only the energies of.
+
+        XDATCAR has no date: it is taken when it has the atoms and the cell
+        of this run, a frame with the number of every step, and ends next to
+        the final positions.
+        """
+        steps = self.data["scan_steps"]
+        missing = [s for s in steps if "coords" not in s]
+        what = f"{len(missing)} force-field step(s) in vasprun.xml have energies only"
+        self.data["positions_note"] = (
+            f"{what}; no XDATCAR of this run beside it to take the positions from"
+        )
+        frames = {}
+        for number, lattice, rows in _xdatcar_frames(text):
+            frames[number] = {
+                "atoms": list(self._atoms),
+                "coords": [frac_to_cart(p, lattice) for p in rows],
+                "fractional": rows,
+                "lattice": lattice,
+            }
+        found = [frames.get(s.get("md_step")) for s in missing]
+        if not all(found) or len(frames) != len(steps):
+            return
+        if any(len(f["coords"]) != len(self._atoms) for f in found):
+            return
+        final = [s for s in self.root.findall("structure") if s.get("name") == "finalpos"]
+        final = self._structure(final[0]) if final else None
+        if final is None or not _next_to(found[-1], final):
+            return
+        for step, frame in zip(missing, found):
+            _set_structure(step, frame)
+        self.data["structures"].extend(found)
+        self.data["positions_note"] = f"{what}; their positions are from XDATCAR"
 
     def _site_moments(self, outcar):
         """Charge and moment of each atom from OUTCAR's last tables.
@@ -1019,9 +1185,9 @@ class VASPParser:
         if not finals or len(finals) != len(steps):
             return
         try:
-            last_ev = float(finals[-1][0])
+            last_ev = float(finals[-1][1])
             # The magnetization of the step the run is shown by.
-            mag = [float(v) for v in finals[0 if self._displacement_run() else -1][1].split()]
+            mag = [float(v) for v in finals[0 if self._displacement_run() else -1][2].split()]
         except ValueError:
             return
         final_ev = steps[-1]["energy_ry"] * RY_TO_EV
@@ -1029,6 +1195,10 @@ class VASPParser:
         if not abs(last_ev - final_ev) <= max(1e-4, 1e-7 * abs(final_ev)):
             return
         self.data["oszicar_read"] = True
+        for final, step in zip(finals, steps):
+            # The step's own number: a force-field run writes every NBLOCK-th.
+            if "md_step" in step and step["md_step"] != int(final[0]):
+                self._set_md_step(step, int(final[0]))
         if self.data["noncollinear"] and len(mag) == 3:
             self.data["total_magnetization_vector"] = mag
             self.data["total_magnetization"] = math.sqrt(sum(v * v for v in mag))
@@ -1040,9 +1210,11 @@ class VASPParser:
 _OUTCAR_DATE = re.compile(r"executed on\s+\S+\s+date\s+(\S+)\s+(\S+)")
 #: A STOPCAR stop, LSTOP (soft) or LABORT (hard).
 _STOP = re.compile(r"(?:hard|soft) stop (?:was set|encountered)")
-#: An OSZICAR ionic step: its free energy and, for a magnetic run, mag=.
+#: A spin's Fermi energy, printed above its eigenvalues.
+_SPIN_FERMI = re.compile(r"Fermi energy:\s+(-?\d+\.\d+)\s+spin component ([12])\b")
+#: An OSZICAR ionic step: its number, free energy and, for a magnetic run, mag=.
 _OSZICAR_STEP = re.compile(
-    r"^\s*\d+\s+(?:T=.*?)?F=\s*(\S+).*?(?:mag=\s*([-\d.E+\s]+?))?\s*$",
+    r"^\s*(\d+)\s+(?:T=.*?)?F=\s*(\S+).*?(?:mag=\s*([-\d.E+\s]+?))?\s*$",
     re.MULTILINE,
 )
 #: Files beside vasprun.xml larger than this are not read whole.
@@ -1051,6 +1223,7 @@ _BESIDE_MAX_BYTES = 50_000_000
 #: step's tables, "reached required accuracy", a STOPCAR stop, an error).
 _HEAD_BYTES = 1 << 16
 _TAIL_BYTES = 20 << 20
+_XDATCAR_FRAME = re.compile(r"\s*Direct configuration=\s*(\d+)")
 _BOX_EDGE = re.compile(r"^\s*\|(.*)\|\s*$")
 _ART = re.compile(r"^[\sERO#]+$")
 
@@ -1289,12 +1462,75 @@ def _axes_of(free_axes, i):
     return [True, True, True]
 
 
-def _degrees_of_freedom(free_axes, n_atoms):
+def _set_structure(step, structure):
+    for key in ("atoms", "coords", "lattice"):
+        step[key] = structure[key]
+    step["volume"] = cell_volume(structure["lattice"])
+
+
+def _algorithm(data, key):
+    """An INCAR number that some versions leave out of ``<parameters>``."""
+    value = data["incar"].get(key)
+    return data["parameters"].get(key) if value is None else value
+
+
+def _cell_degrees_of_freedom(incar):
+    """9 for a freely moving cell, 3 per axis LATTICE_CONSTRAINTS leaves free."""
+    flags = incar.get("LATTICE_CONSTRAINTS")
+    if isinstance(flags, str):
+        flags = [f.strip(".").upper().startswith("T") for f in flags.split()]
+    return 3 * sum(map(bool, flags)) if isinstance(flags, list) and len(flags) == 3 else 9
+
+
+def _xdatcar_frames(text):
+    """(number, lattice, fractional rows) of each configuration in an XDATCAR.
+
+    The seven header lines are written once, or before every configuration
+    of a run whose cell moves.
+    """
+    lattice, count = None, 0
+    lines = text.splitlines()
+    head = 0
+    while head < len(lines):
+        match = _XDATCAR_FRAME.match(lines[head])
+        if match is None and _XDATCAR_FRAME.match("".join(lines[head + 7 : head + 8])):
+            scale = _num(lines[head + 1])
+            rows = [[_num(v) * scale for v in line.split()] for line in lines[head + 2 : head + 5]]
+            counts = [_num(v, int) for v in lines[head + 6].split()]
+            valid = scale > 0 and all(len(r) == 3 for r in rows) and None not in counts
+            lattice, count = (rows, sum(counts)) if valid else (None, 0)
+            head += 7
+            continue
+        if match is None or lattice is None:
+            head += 1
+            continue
+        rows = [[_num(v) for v in line.split()[:3]] for line in lines[head + 1 : head + 1 + count]]
+        if len(rows) == count and all(len(r) == 3 and all(map(math.isfinite, r)) for r in rows):
+            yield int(match.group(1)), lattice, rows
+        head += 1 + count
+
+
+def _next_to(structure, other, limit=0.5):
+    """Whether every atom of two structures is within *limit* Angstrom, and the cells agree."""
+    lattice = structure["lattice"]
+    if any(abs(a - b) > 0.05 for u, v in zip(lattice, other["lattice"]) for a, b in zip(u, v)):
+        return False
+    for p, q in zip(structure["fractional"], other["fractional"]):
+        shift = frac_to_cart([a - b - round(a - b) for a, b in zip(p, q)], lattice)
+        if math.sqrt(sum(v * v for v in shift)) > limit:
+            return False
+    return True
+
+
+def _degrees_of_freedom(free_axes, n_atoms, langevin=False):
     """The degrees of freedom VASP's MD temperature is divided by.
 
-    3N - 3 (the centre of mass is fixed); with selective dynamics, the
+    3N - 3 (the centre of mass is fixed), 3N with the Langevin thermostat
+    (MDALGO = 3), which does not fix it; with selective dynamics, the
     number of free coordinates.
     """
+    if langevin and not free_axes:
+        return 3 * n_atoms
     if free_axes and any(not all(axes) for axes in free_axes):
         return max(sum(bool(f) for axes in free_axes for f in axes), 1)
     return max(3 * n_atoms - 3, 1)

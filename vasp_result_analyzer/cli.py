@@ -144,7 +144,8 @@ def _append_electronic_lines(lines, data):
             f"Fermi:       up {fermis[0]:.4f} eV, down {fermis[1]:.4f} eV"
         )
     elif fermi is not None:
-        lines.append(f"Fermi:       {fermi:.4f} eV")
+        note = " (of one spin only: NUPDOWN)" if data.get("fermi_of_one_spin") else ""
+        lines.append(f"Fermi:       {fermi:.4f} eV{note}")
     elif data.get("nscf_fermi_energy_ev") is not None:
         lines.append(
             f"E-fermi:     {data['nscf_fermi_energy_ev']:.4f} eV"
@@ -160,10 +161,11 @@ def _append_electronic_lines(lines, data):
 
     gap = band_gap(data)
     if gap is not None:
+        kind = ", GW quasiparticle" if data.get("calculation") == "gw" else ""
         if gap.get("metal"):
             lines.append("Band gap:    none (metal)")
         elif gap.get("gap") is not None:
-            lines.append(f"Band gap:    {gap['gap']:.4f} eV ({gap_kind(gap)})")
+            lines.append(f"Band gap:    {gap['gap']:.4f} eV ({gap_kind(gap)}{kind})")
 
     _append_magnetization_and_bands(lines, data)
 
@@ -197,7 +199,15 @@ def summary_lines(path, data):
         e_ev = data.get("final_energy_ev")
         if e_ev is None:
             e_ev = e_ry * _RY_TO_EV
-        note = " non-self-consistent, not a total energy" if data.get("non_self_consistent") else ""
+        pv = data.get("pv_ry")
+        if pv is not None:
+            lines.append(f"Enthalpy:    {e_ev:.6f} eV (F + PV)")
+            e_ev -= pv * _RY_TO_EV
+        note = ""
+        if data.get("non_self_consistent"):
+            note = " non-self-consistent, not a total energy"
+        elif data.get("single_diagonalization"):
+            note = " (one exact diagonalization, no SCF)"
         lines.append(f"Energy:      {e_ev:.6f} eV{note}")
 
     _append_electronic_lines(lines, data)
@@ -218,7 +228,11 @@ def summary_lines(path, data):
                 step_line += " (convergence unknown)"
             else:
                 step_line += " (converged)" if converged else " (not converged)"
+        if data.get("force_field_steps"):
+            step_line += f", {data['force_field_steps']} by an ML force field"
         lines.append(step_line)
+    if data.get("positions_note"):
+        lines.append(f"Positions:   {data['positions_note']}")
 
     if data.get("wall_time"):
         lines.append(f"Wall time:   {data['wall_time']}")
