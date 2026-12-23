@@ -1,0 +1,8 @@
+SYSTEM = Si scf before GW
+PREC = Normal
+ENCUT = 250
+ISMEAR = 0
+SIGMA = 0.05
+EDIFF = 1E-8
+LWAVE = .TRUE.
+LCHARG = .FALSE.

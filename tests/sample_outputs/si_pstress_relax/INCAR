@@ -1,0 +1,13 @@
+SYSTEM = Si cell relaxation at 10 GPa
+PREC = Normal
+ENCUT = 300
+ISMEAR = 0
+SIGMA = 0.05
+EDIFF = 1E-6
+IBRION = 2
+ISIF = 3
+NSW = 20
+EDIFFG = 1E-4
+PSTRESS = 100
+LWAVE = .FALSE.
+LCHARG = .FALSE.

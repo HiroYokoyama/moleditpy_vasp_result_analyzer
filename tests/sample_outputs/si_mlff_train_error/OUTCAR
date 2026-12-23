@@ -1,0 +1,130 @@
+ vasp.6.5.1 10Mar25 (build Jul 17 2026 19:19:58) complex                        
+  
+ executed on             LinuxIFC date 2026.12.23  06:12:13
+ running    4 mpi-ranks, on    1 nodes
+ distrk:  each k-point on    4 cores,    1 groups
+ distr:  one band on NCORE=   1 cores,    4 groups
+
+
+--------------------------------------------------------------------------------------------------------
+
+
+ INCAR:
+   SYSTEM = Si8 MLFF train
+   PREC = Normal
+   ENCUT = 300
+   ISMEAR = 0
+   SIGMA = 0.05
+   EDIFF = 1E-5
+   ISYM = 0
+   IBRION = 0
+   NSW = 60
+   POTIM = 2
+   TEBEG = 300
+   MDALGO = 2
+   SMASS = 0
+   RANDOM_SEED = 12345 0 0
+   LWAVE = .FALSE.
+   LCHARG = .FALSE.
+   ML_LMLFF = .TRUE.
+   ML_MODE = train
+
+ POTCAR:    PAW_PBE Si 05Jan2001                  
+ POTCAR:    PAW_PBE Si 05Jan2001                  
+   POTCAR_HEADER_REMOVED
+ 
+   number of l-projection  operators is LMAX  =           4
+   number of lm-projection operators is LMMAX =           8
+ 
+  PAW_PBE Si 05Jan2001                  :
+ energy of atom  1       EATOM= -103.0669
+ kinetic energy error for atom=    0.0021 (will be added to EATOM!!)
+ 
+ 
+ POSCAR: Si diamond conventional
+  positions in direct lattice
+  No initial velocities read in
+
+
+
+  MD-specific parameters
+                MDALGO =   2
+                 CNEXP =     9.000   14.000
+ exchange-correlation table for PE
+   RHO(1)=    0.500       N(1)  =     2000
+   RHO(2)=  100.500       N(2)  =     4000
+ 
+
+
+--------------------------------------------------------------------------------------------------------
+
+
+ ion  position               nearest neighbor table
+   1  0.000  0.000  0.000-   2 2.35   4 2.35   6 2.35   8 2.35
+   2  0.250  0.250  0.250-   1 2.35   3 2.35   5 2.35   7 2.35
+   3  0.000  0.500  0.500-   2 2.35   4 2.35   6 2.35   8 2.35
+   4  0.250  0.750  0.750-   1 2.35   3 2.35   5 2.35   7 2.35
+   5  0.500  0.000  0.500-   2 2.35   4 2.35   6 2.35   8 2.35
+   6  0.750  0.250  0.750-   1 2.35   3 2.35   5 2.35   7 2.35
+   7  0.500  0.500  0.000-   2 2.35   4 2.35   6 2.35   8 2.35
+   8  0.750  0.750  0.250-   1 2.35   3 2.35   5 2.35   7 2.35
+ 
+
+IMPORTANT INFORMATION: All symmetrisations will be switched off!
+NOSYMM: (Re-)initialisation of all symmetry stuff for point group C_1.
+
+
+----------------------------------------------------------------------------------------
+
+                                     Primitive cell                                     
+
+  volume of cell :     160.1030
+
+  direct lattice vectors                    reciprocal lattice vectors
+     5.430000000  0.000000000  0.000000000     0.184162063  0.000000000  0.000000000
+     0.000000000  5.430000000  0.000000000     0.000000000  0.184162063  0.000000000
+     0.000000000  0.000000000  5.430000000     0.000000000  0.000000000  0.184162063
+
+  length of vectors
+     5.430000000  5.430000000  5.430000000     0.184162063  0.184162063  0.184162063
+
+  position of ions in fractional coordinates (direct lattice)
+     0.000000000  0.000000000  0.000000000
+     0.250000000  0.250000000  0.250000000
+     0.000000000  0.500000000  0.500000000
+     0.250000000  0.750000000  0.750000000
+     0.500000000  0.000000000  0.500000000
+     0.750000000  0.250000000  0.750000000
+     0.500000000  0.500000000  0.000000000
+     0.750000000  0.750000000  0.250000000
+
+  ion indices of the primitive-cell ions
+   primitive index   ion index
+                 1           1
+                 2           2
+                 3           3
+                 4           4
+                 5           5
+                 6           6
+                 7           7
+                 8           8
+
+----------------------------------------------------------------------------------------
+
+ -----------------------------------------------------------------------------
+|                                                                             |
+|     EEEEEEE  RRRRRR   RRRRRR   OOOOOOO  RRRRRR      ###     ###     ###     |
+|     E        R     R  R     R  O     O  R     R     ###     ###     ###     |
+|     E        R     R  R     R  O     O  R     R     ###     ###     ###     |
+|     EEEEE    RRRRRR   RRRRRR   O     O  RRRRRR       #       #       #      |
+|     E        R   R    R   R    O     O  R   R                               |
+|     E        R    R   R    R   O     O  R    R      ###     ###     ###     |
+|     EEEEEEE  R     R  R     R  OOOOOOO  R     R     ###     ###     ###     |
+|                                                                             |
+|     ML_INTERFACE: ERROR: ML_MODE = train is not possible with ISIF = 0      |
+|     or 1 because the stress tensor is required, exiting ...                 |
+|                                                                             |
+|       ---->  I REFUSE TO CONTINUE WITH THIS SICK JOB ... BYE!!! <----       |
+|                                                                             |
+ -----------------------------------------------------------------------------
+
