@@ -556,3 +556,25 @@ def test_attach_cell_keeps_the_neb_image(host, cell_option):
     assert drawn(host)[1] == shown and len(shown) == 4
     window.close()
     flush()
+
+
+def test_a_force_field_run_shows_its_real_steps(host):
+    hub = open_case(host, "si_mlff_run_outblock5")
+    hub.show_trajectory()
+    dlg = hub.traj_dlg
+    dlg.slider.setValue(19)
+    flush()
+    assert "MD step 100" in dlg.lbl_info.text()
+    assert dlg.md_panel.rows[-1]["step"] == 100
+    assert dlg.structure_panel is not None
+    assert drawn(host)[1] == xs(dlg.steps[19]["coords"])
+    dlg.close()
+    flush()
+
+
+def test_the_energy_axis_names_an_enthalpy(host):
+    hub = open_case(host, "si_pstress_relax")
+    hub.show_trajectory()
+    assert "Enthalpy F + PV" in hub.traj_dlg.canvas.axes.get_ylabel()
+    hub.traj_dlg.close()
+    flush()

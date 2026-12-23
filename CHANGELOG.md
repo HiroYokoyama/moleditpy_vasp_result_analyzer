@@ -24,11 +24,29 @@ The findings of a scan of the whole plugin (issue #15).
   last printed digit could make it "spin-flip".
 - **`xyz` on the command line** (0.4.1 and earlier): the last step's energy was
   written on an MD run's final positions, which VASP never computed.
+- **Runs with an ML force field** (ML_LMLFF; 0.4.1 and earlier): the steps made
+  by the force field were left out, so an on-the-fly training run lost most of
+  its steps and had a wrong time axis, and a pure force-field run had none.
+  With ML_OUTBLOCK the steps keep their real numbers and times. Positions that
+  vasprun.xml does not hold are read from the run's XDATCAR.
+- **Fixed moment** (NUPDOWN; 0.4.1 and earlier): the Fermi energy of one spin
+  was used for both, in the gap, bands, DOS and projected DOS. Both are read
+  from the OUTCAR; without it the plugin says that only one is known.
+- **MD with the Langevin thermostat or a moving cell** (0.4.1 and earlier): the
+  temperature was divided by too few degrees of freedom (325 instead of 283 K
+  in an 8-atom cell), and the cell's kinetic energy was missing.
+- **Relaxation under a target pressure** (PSTRESS; 0.4.1 and earlier): the
+  enthalpy F + PV was labelled free energy, and Energy (σ→0) had PV added.
 
 ### Fixed
 
 - A cell relaxation that used all NSW steps, with no OUTCAR to tell, is
-  "convergence unknown" and no longer "geometry not converged".
+  "convergence unknown" and no longer "geometry not converged". So is a
+  conjugate-gradient one with an energy criterion whose last change is larger.
+- GW runs are named so, with a "Quasiparticle gap (GW)", and one exact
+  diagonalization (ALGO = Exact, NELM = 1) is no longer an "SCF not converged".
+- Forces of a finite-difference phonon run with partly fixed atoms: the fixed
+  directions are x, y, z, along which VASP displaces.
 - The VBM row names the top one of touching bands (band 4 of silicon, not 2).
 - `vasprun.xml.relax1` is read with its own `OUTCAR.relax1` and
   `OSZICAR.relax1`, and listed by Select from Directory and the Open dialog.

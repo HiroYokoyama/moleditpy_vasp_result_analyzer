@@ -1091,9 +1091,10 @@ class VASPParser:
             return
         levels = [(float(v), int(spin)) for v, spin in _SPIN_FERMI.findall(outcar)]
         pairs = [
-            (up, down)
-            for (up, first), (down, second) in zip(levels, levels[1:])
-            if (first, second) == (1, 2) and min(abs(up - level), abs(down - level)) < 1e-3
+            (up, levels[n][0])
+            for n, (up, spin) in enumerate(levels[:-1], start=1)
+            if (spin, levels[n][1]) == (1, 2)
+            and min(abs(up - level), abs(levels[n][0] - level)) < 1e-3
         ]
         if not pairs:
             return
@@ -1529,11 +1530,9 @@ def _degrees_of_freedom(free_axes, n_atoms, langevin=False):
     (MDALGO = 3), which does not fix it; with selective dynamics, the
     number of free coordinates.
     """
-    if langevin and not free_axes:
-        return 3 * n_atoms
     if free_axes and any(not all(axes) for axes in free_axes):
         return max(sum(bool(f) for axes in free_axes for f in axes), 1)
-    return max(3 * n_atoms - 3, 1)
+    return 3 * n_atoms if langevin else max(3 * n_atoms - 3, 1)
 
 
 def _axis_aligned(lattice, tol=1e-6):

@@ -6603,13 +6603,13 @@
   },
   "termination_status": "Running or stopped early (0 complete ionic steps)",
   "version": "6.5.1",
-  "volume PARCHG.0004.ALLK": {
+  "volume PARCHG 0004 ALLK": {
    "abs_sum": 0.0,
    "entries": 6,
    "sum": 0.0,
    "text": 169708442
   },
-  "volume PARCHG.0005.ALLK": {
+  "volume PARCHG 0005 ALLK": {
    "abs_sum": 0.0,
    "entries": 6,
    "sum": 0.0,

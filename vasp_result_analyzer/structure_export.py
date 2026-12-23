@@ -118,7 +118,8 @@ def to_poscar(atoms, coords, lattice, title="structure", free_axes=None, atom_ty
     POTCAR entry per atom) the run's own groups are kept, so two entries of
     one element (Fe1, Fe2 with different U) stay apart; without them atoms
     are grouped by element, keeping their order within each. With
-    *free_axes* (per atom, which of x, y, z may move) the file has
+    *free_axes* (per atom, the T/F flags, which VASP applies along the
+    cell vectors in Direct and in Cartesian mode) the file has
     Selective dynamics flags.
     """
     frac, lattice = _check(atoms, coords, lattice)

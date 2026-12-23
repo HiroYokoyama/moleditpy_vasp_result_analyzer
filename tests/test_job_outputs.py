@@ -98,7 +98,7 @@ def _read(case):
         volumetric = _module("volumetric")
         for path in volumetric.files_beside(_samples.expanded(case)):
             volume = volumetric.read(path)
-            data["volume " + os.path.basename(path)] = volumetric.summary(volume)
+            data["volume " + os.path.basename(path).replace(".", " ")] = volumetric.summary(volume)
     return data
 
 
