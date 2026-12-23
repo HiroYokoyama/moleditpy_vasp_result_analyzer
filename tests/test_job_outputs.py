@@ -91,6 +91,7 @@ def _read(case):
             data["elastic"] = _module("elastic").read_outcar(outcar)
     elif os.path.isdir(_file(case, "00")):
         data["neb"] = _module("neb").read_neb(os.path.join(_samples.SAMPLES, case))
+        del data["neb"]["directory"]  # where the checkout is
         for image in data["neb"]["images"]:
             image["path"] = None
     folder = os.path.join(_samples.SAMPLES, case)
