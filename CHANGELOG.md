@@ -3,6 +3,12 @@
 Dates are those of the releases. Bugs that gave wrong results are marked
 **Wrong results**, with the versions they affected.
 
+## 0.4.4 — 2026-12-25
+
+- Trajectory window: the box shown for the point under the mouse was cut off at the right
+  and top edges of the graph. It now opens on the side where it fits.
+- The box stayed open after the mouse had left the graph.
+
 ## 0.4.3 — 2026-12-23
 
 - The unit-cell box and the supercells use moleditpy-periodic-shared 1.6.0
