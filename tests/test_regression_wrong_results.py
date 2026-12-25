@@ -13,6 +13,7 @@ import shutil
 import sys
 import tempfile
 import unittest
+import xml.etree.ElementTree as ET
 
 sys.path.insert(0, os.path.dirname(__file__))
 import synthetic
@@ -235,6 +236,114 @@ class TestMDTemperature(unittest.TestCase):
         free = [[False] * 3] * 4 + [[True] * 3] * 4
         self.assertEqual(P._degrees_of_freedom(free, 8), 12)
         self.assertEqual(P._degrees_of_freedom([[True] * 3] * 8, 8), 21)
+
+
+@unittest.skipUnless(HAVE_SAMPLES, "no sample outputs")
+class TestHybridPathGap(unittest.TestCase):
+    """The mesh's Fermi energy lies anywhere in the mesh's gap, even below the path's VBM."""
+
+    def _data(self, fermi):
+        path = os.path.join(SAMPLES, "si_hse_bands", "vasprun.xml")
+        with open(path, encoding="latin-1") as f:
+            root = ET.fromstring(f.read().partition("?>")[2])
+        # A 2x2x2 Monkhorst-Pack mesh without Gamma: points 2 and 5 of the sample's eight.
+        dropped = [i for i in range(8) if i not in (1, 4)]
+
+        def drop(parent, tag):
+            rows = parent.findall(tag)
+            for i in dropped:
+                parent.remove(rows[i])
+
+        for varray in root.find("kpoints").findall("varray"):
+            drop(varray, "v")
+        calc = root.findall("calculation")[-1]
+        drop(calc.find("eigenvalues/array/set/set"), "set")
+        calc.find("dos/i[@name='efermi']").text = f" {fermi:.8f} "
+        return parse_text(ET.tostring(root, encoding="unicode"), "").data
+
+    def _gap(self, data):
+        return sys.modules[P.__package__ + ".bandgap"].band_gap(data)
+
+    def test_path_above_the_mesh_fermi_energy_is_no_metal(self):
+        # Bisected on that mesh with SIGMA = 0.05; band 4 reaches 5.4771 eV on the path.
+        gap = self._gap(self._data(4.94826109))
+        self.assertFalse(gap["metal"])
+        self.assertAlmostEqual(gap["gap"], 6.6741 - 5.4771, places=4)
+
+    def test_same_gap_as_with_a_fermi_energy_in_the_gap(self):
+        gap = self._gap(self._data(6.0))
+        self.assertAlmostEqual(gap["gap"], 6.6741 - 5.4771, places=4)
+        self.assertEqual(gap["method"], "Fermi energy")
+
+    def test_a_band_crossing_on_the_mesh_stays_a_metal(self):
+        data = self._data(4.0)
+        mesh = data["bands"]["eigenvalues"]["none"][:2]
+        self.assertNotEqual(*(sum(e < 4.0 for e in values) for values in mesh))
+        self.assertTrue(self._gap(data)["metal"])
+
+
+@unittest.skipUnless(HAVE_SAMPLES, "no sample outputs")
+class TestAllElectronicStepsUsed(unittest.TestCase):
+    """VASP stops when dE and d eps are both below EDIFF; vasprun.xml has only dE.
+
+    fe_nupdown as if NELM had been 12: there dE = -5.5E-7 and d eps = -1.4E-6,
+    with EDIFF = 1E-6, and VASP went on.
+    """
+
+    def _data(self, outcar_line=None, oszicar_steps=None):
+        sample = os.path.join(SAMPLES, "fe_nupdown")
+        with open(os.path.join(sample, "vasprun.xml"), encoding="latin-1") as f:
+            xml = f.read()
+        steps = list(re.finditer(r"\s*<scstep>.*?</scstep>", xml, re.S))
+        energy = re.findall(r'name="e_fr_energy">\s*(\S+)', steps[11].group())[-1]
+        xml = xml[: steps[11].end()] + xml[steps[-1].end() :]
+        xml = re.sub(r'(name="NELM">)\s*60', r"\g<1>    12", xml)
+        head, tail = xml.rsplit("</scstep>", 1)
+        tail = re.sub(r'(name="e_fr_energy">)\s*\S+', rf"\g<1> {energy}", tail, count=1)
+        with tempfile.TemporaryDirectory() as folder:
+            if outcar_line:
+                text = outcar("fe_nupdown").replace(
+                    "aborting loop because EDIFF is reached", outcar_line
+                )
+                with open(os.path.join(folder, "OUTCAR"), "w", encoding="latin-1") as f:
+                    f.write(text)
+            if oszicar_steps:
+                with open(os.path.join(sample, "OSZICAR"), encoding="latin-1") as f:
+                    lines = f.read().splitlines()
+                n = next(i for i, l in enumerate(lines) if " F=" in l)
+                first = n - 14  # the sample's 14 electronic steps
+                final = re.sub(r"F=\s*\S+", f"F= {float(energy):.8E}", lines[n])
+                kept = lines[:first] + lines[first : first + oszicar_steps] + [final]
+                with open(os.path.join(folder, "OSZICAR"), "w", encoding="latin-1") as f:
+                    f.write("\n".join(kept) + "\n")
+            return parse_text(
+                head + "</scstep>" + tail, os.path.join(folder, "vasprun.xml")
+            ).data
+
+    def test_outcar_says_unconverged(self):
+        data = self._data("aborting loop EDIFF was not reached (unconverged)")
+        self.assertTrue(data["outcar_read"])
+        self.assertEqual(data["unconverged_scf"], [1])
+        self.assertEqual(data["termination_status"], "Terminated (SCF not converged)")
+
+    def test_outcar_says_converged(self):
+        data = self._data("aborting loop because EDIFF is reached")
+        self.assertEqual((data["unconverged_scf"], data["unknown_scf"]), ([], []))
+        self.assertEqual(data["termination_status"], "Terminated normally")
+
+    def test_oszicar_has_the_band_energy_change(self):
+        data = self._data(oszicar_steps=12)
+        self.assertTrue(data["oszicar_read"])
+        self.assertEqual(data["unconverged_scf"], [1])
+
+    def test_neither_file_leaves_it_unknown(self):
+        data = self._data()
+        self.assertEqual((data["unconverged_scf"], data["unknown_scf"]), ([], [1]))
+        self.assertIn("SCF convergence unknown", data["termination_status"])
+
+    def test_fused_oszicar_columns_tell_nothing(self):
+        text = "DAV:  12  -0.8E+01  -0.5E-06******\n   1 F= -.8E+01 E0= -.8E+01\n"
+        self.assertEqual(P._oszicar_reached(text, 1e-6), {})
 
 
 if __name__ == "__main__":

@@ -71,7 +71,8 @@ behind the progress dialog:
   unknown. IBRION 40 is `irc`, a path down from a transition state with no
   convergence of its own.
 - **Status.** `Terminated normally` once `</modeling>` is read; an ionic step
-  with NELM electronic steps counts as an unconverged SCF; a relax that used
+  with NELM electronic steps counts as an unconverged SCF unless OUTCAR or
+  OSZICAR says that EDIFF was reached; a relax that used
   NSW steps is `geometry not converged`; a truncated file is `Running or
   stopped early`.
 - **OUTCAR and OSZICAR beside the file** (`parse_beside`). vasprun.xml has no

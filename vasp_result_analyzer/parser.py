@@ -18,6 +18,7 @@ import re
 import xml.etree.ElementTree as ET
 from xml.parsers import expat
 
+from .bandgap import filled_on_mesh
 from .constants import BOHR_TO_ANGSTROM, RY_TO_EV
 from .geometry import cell_volume, frac_to_cart, is_isolated
 
@@ -146,6 +147,9 @@ class VASPParser:
             "input_file": None,
             "termination_status": "Running",
             "unconverged_scf": [],  # 1-based ionic steps whose SCF hit NELM
+            # Of the steps that used all NELM, those whose convergence no file tells.
+            "unknown_scf": [],
+            "filled_on_mesh": {},  # {channel: bands}; see bandgap.filled_on_mesh
             "error": None,
             "xml_error": None,  # {"line", "column", "message"} of malformed XML
             "calculation": None,
@@ -751,6 +755,7 @@ class VASPParser:
         """One block per ionic step, every electronic step's energy and change."""
         traces = []
         missed = []
+        unknown = []
         nelm = self.data["parameters"].get("NELM")
         ediff = self.data["parameters"].get("EDIFF")
         if not isinstance(ediff, float) or ediff <= 0:
@@ -788,12 +793,24 @@ class VASPParser:
                 not self.data["single_diagonalization"]
                 and isinstance(nelm, int)
                 and 0 < nelm <= len(scsteps)
-                and not (last_change is not None and last_change < ediff)
             ):
-                # NELM steps without the energy settling: VASP gave up.
-                missed.append(n)
+                if last_change is not None and last_change < ediff:
+                    # VASP also wants the band-energy change ("d eps") below
+                    # EDIFF, which only OUTCAR and OSZICAR have (parse_beside).
+                    unknown.append(n)
+                else:
+                    # NELM steps without the energy settling: VASP gave up.
+                    missed.append(n)
         self.data["scf_traces"] = traces
         self.data["unconverged_scf"] = missed
+        self.data["unknown_scf"] = unknown
+
+    def _settle_scf(self, reached):
+        """Sort the ``unknown_scf`` steps by *reached*, {ionic step: converged}."""
+        data = self.data
+        missed = [n for n in data["unknown_scf"] if reached.get(n) is False]
+        data["unconverged_scf"] = sorted(data["unconverged_scf"] + missed)
+        data["unknown_scf"] = [n for n in data["unknown_scf"] if n not in reached]
 
     def parse_bands(self):
         """K points, eigenvalues and the Fermi energy (E-fermi of a non-SCF run kept apart)."""
@@ -940,6 +957,7 @@ class VASPParser:
             else:
                 data["termination_status"] = "Error termination (not a vasprun.xml)"
             return
+        data["filled_on_mesh"] = filled_on_mesh(data)
         calc = data["calculation"] or ""
         nsw = data["parameters"].get("NSW") or 0
         steps = len(self._calculations)
@@ -976,6 +994,10 @@ class VASPParser:
             data["termination_status"] = (
                 f"Terminated (SCF not converged in {len(missed)} of {steps} steps)"
             )
+        elif data["unknown_scf"]:
+            data["termination_status"] = (
+                "Terminated (all NELM steps used; SCF convergence unknown)"
+            )
         else:
             data["termination_status"] = "Terminated normally"
         if calc == "ts-search":
@@ -993,6 +1015,8 @@ class VASPParser:
             or skipped_last is not None
         ):
             data["converged"] = False
+        elif data["unknown_scf"] and data["unknown_scf"][-1] == steps:
+            data["converged"] = None
         else:
             data["converged"] = self._ediffg_reached()
         if data["converged"] and data["scan_steps"]:
@@ -1073,6 +1097,7 @@ class VASPParser:
                 self.data["error"] = {"routine": "VASP", "code": None, "message": message}
             self._site_moments(outcar)
             self._spin_fermi_levels(outcar)
+            self._settle_scf(_scf_reached(outcar))
         oszicar = (suffix and _read_beside(folder, "OSZICAR" + suffix)) or (
             _read_beside(folder, "OSZICAR")
         )
@@ -1196,6 +1221,9 @@ class VASPParser:
         if not abs(last_ev - final_ev) <= max(1e-4, 1e-7 * abs(final_ev)):
             return
         self.data["oszicar_read"] = True
+        ediff = self.data["parameters"].get("EDIFF")
+        if isinstance(ediff, float) and ediff > 0:
+            self._settle_scf(_oszicar_reached(text, ediff))
         for final, step in zip(finals, steps):
             # The step's own number: a force-field run writes every NBLOCK-th.
             if "md_step" in step and step["md_step"] != int(final[0]):
@@ -1218,6 +1246,13 @@ _OSZICAR_STEP = re.compile(
     r"^\s*(\d+)\s+(?:T=.*?)?F=\s*(\S+).*?(?:mag=\s*([-\d.E+\s]+?))?\s*$",
     re.MULTILINE,
 )
+#: OUTCAR's head of an electronic step, "Iteration      1(  12)", or its line
+#: at the end of a converged SCF.
+_ITERATION = re.compile(
+    r"-\s*Iteration\s+(\d+)\(\s*\d+\)|aborting loop because EDIFF is reached"
+)
+#: An OSZICAR electronic step: algorithm, number, E, dE, d eps.
+_OSZICAR_ELECTRONIC = re.compile(r"^\s*[A-Z]{3}:\s*\d+\s+\S+\s+(\S+)\s+(\S+)")
 #: Files beside vasprun.xml larger than this are not read whole.
 _BESIDE_MAX_BYTES = 50_000_000
 #: Of a larger OUTCAR: the start (date and time) and the end (the last ionic
@@ -1227,6 +1262,39 @@ _TAIL_BYTES = 20 << 20
 _XDATCAR_FRAME = re.compile(r"\s*Direct configuration=\s*(\d+)")
 _BOX_EDGE = re.compile(r"^\s*\|(.*)\|\s*$")
 _ART = re.compile(r"^[\sERO#]+$")
+
+
+def _scf_reached(outcar):
+    """{ionic step: whether its SCF reached EDIFF} of the steps in an OUTCAR."""
+    reached = {}
+    step = None
+    for match in _ITERATION.finditer(outcar):
+        if match.group(1):
+            step = int(match.group(1))
+            reached[step] = False
+        elif step is not None:
+            reached[step] = True
+    return reached
+
+
+def _oszicar_reached(text, ediff):
+    """{ionic step: whether dE and d eps of its last electronic step are below EDIFF}."""
+    reached = {}
+    last = None
+    for line in text.splitlines():
+        electronic = _OSZICAR_ELECTRONIC.match(line)
+        if electronic:
+            try:
+                last = max(abs(float(v)) for v in electronic.groups()) < ediff
+            except ValueError:  # fused or overflowed columns
+                last = None
+            continue
+        final = _OSZICAR_STEP.match(line)
+        if final:
+            if last is not None:
+                reached[int(final.group(1))] = last
+            last = None
+    return reached
 
 
 def _xml_error(error, original, fed):

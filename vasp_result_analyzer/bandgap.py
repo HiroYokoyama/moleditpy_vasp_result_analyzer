@@ -83,6 +83,40 @@ def _occupied_count(data, channels):
     return {channel: int(round(count)) for channel, count in counts.items()}
 
 
+#: The method name of a gap found with the bands filled on the SCF's k points.
+MESH_COUNT = "bands filled on the weighted k points"
+
+
+def filled_on_mesh(data):
+    """{channel: bands below the Fermi energy at every k point with a weight}.
+
+    Only for a run whose band path is not part of the k points that gave the
+    Fermi energy (weight-0 points, KPOINTS_OPT). That energy is then anywhere
+    in the gap of the mesh, so the path's VBM may lie above it, or its CBM
+    below. A channel with a band crossing it on the mesh is left out.
+    """
+    path = set(data.get("band_path_indices") or [])
+    if not path and not data.get("bands_kpoints_opt"):
+        return {}
+    channels = _channels(data)
+    references = _references(data, channels)
+    if not references:
+        return {}
+    electrons = _occupied_count(data, channels) or {}
+    out = {}
+    for channel, per_k in channels.items():
+        counts = {
+            sum(e <= references[channel] + _TOLERANCE for e in values)
+            for k, values in enumerate(per_k)
+            if k not in path
+        }
+        if len(counts) == 1:
+            count = counts.pop()
+            if count and electrons.get(channel, count) == count:
+                out[channel] = count
+    return out
+
+
 def _highest(edges):
     """The edge (energy, k index, band index) of highest energy, or None."""
     # Of touching bands the top one: "band 4" of silicon, not 2.
@@ -162,7 +196,7 @@ def band_gap(data):
     - ``direct_gap``: {"gap", "k_index", "channel"}, the smallest gap at one
       k point within one spin channel;
     - ``channels``: per spin channel, the same keys without ``channels``;
-    - ``method``: "Fermi energy", "electron count" or NSCF_FERMI.
+    - ``method``: "Fermi energy", "electron count", MESH_COUNT or NSCF_FERMI.
     """
     channels = _channels(data)
     if not channels:
@@ -186,9 +220,14 @@ def band_gap(data):
             vbm, cbm, crossing = _edges_by_count(per_k, occupied[channel])
         else:
             vbm, cbm, crossing = _edges_by_level(per_k, references[channel])
-        result["channels"][channel] = _summary(
-            channel, per_k, vbm, cbm, crossing, references.get(channel)
-        )
+        level = references.get(channel)
+        filled = (data.get("filled_on_mesh") or {}).get(channel)
+        if crossing and level is not None and filled:
+            # The Fermi energy is the mesh's; the path only passes it.
+            vbm, cbm, crossing = _edges_by_count(per_k, filled)
+            level = None
+            result["method"] = MESH_COUNT
+        result["channels"][channel] = _summary(channel, per_k, vbm, cbm, crossing, level)
     _overall(result)
     return result
 
@@ -275,7 +314,7 @@ def gap_kind(result):
 
 def metal_text(result):
     """Why the run counts as a metal, for the gap rows and the Bands window."""
-    if result.get("method") == "electron count":
+    if result.get("method") in ("electron count", MESH_COUNT):
         return "none: the occupied and empty bands overlap (metal)"
     if result.get("method") == NSCF_FERMI:
         return f"none: bands cross the {NSCF_FERMI} (metal)"

@@ -6,7 +6,7 @@ is fitted to the edge point and the next two points of the path on each
 side, d being the distance along the path in 1/Angstrom; each side is one
 direction. The value therefore depends on the spacing of the path: the
 points must lie in the parabolic part of the band, within some tens of meV
-of the edge. The mass of a hole is given positive (the band curves down).
+of the edge. A side whose path turns before the third point has no value. The mass of a hole is given positive (the band curves down).
 
 A point where the path jumps, or a degenerate edge (two bands touching),
 is handled as it is: the band index of the edge is followed, which at a
@@ -26,6 +26,16 @@ FIT_POINTS = 2
 NONPARABOLIC_EV = 0.25
 
 
+#: The path turns where the cosine between two steps is below this.
+_STRAIGHT = 0.999
+
+
+def _turns(first, step):
+    """Whether *step* points another way than *first*."""
+    dot = sum(a * b for a, b in zip(first, step))
+    return dot < _STRAIGHT * math.hypot(*first) * math.hypot(*step)
+
+
 def _kdist(a, b, scale):
     return math.dist(a, b) * scale
 
@@ -36,6 +46,7 @@ def _side(kpoints, values, edge, step, jumps, scale):
     out = [(0.0, values[edge])]
     d = 0.0
     i = edge
+    first = None
     while len(out) <= FIT_POINTS:
         j = i + step
         if j < 0 or j >= len(kpoints):
@@ -47,6 +58,12 @@ def _side(kpoints, values, edge, step, jumps, scale):
         if gap < 1e-9:  # a repeated point (end of one segment, start of the next)
             i = j
             continue
+        # A corner: past it the curvature is that of another direction.
+        vector = [b - a for a, b in zip(kpoints[i], kpoints[j])]
+        if first is None:
+            first = vector
+        elif _turns(first, vector):
+            break
         d += gap
         out.append((d, values[j]))
         i = j

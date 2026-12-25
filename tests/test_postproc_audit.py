@@ -13,8 +13,10 @@ import math
 import os
 import re
 import sys
+import tempfile
 import types
 import unittest
+import xml.etree.ElementTree as ET
 from unittest.mock import MagicMock, patch
 
 sys.path.insert(0, os.path.dirname(__file__))
@@ -330,19 +332,76 @@ class TestEpsilonWindow(unittest.TestCase):
 
 
 @unittest.skipUnless(HAVE_SAMPLES, "no sample outputs")
+class TestProjectedDOSZero(unittest.TestCase):
+    """A non-SCF run's E-fermi is not the Fermi level: the zero of the other windows."""
+
+    def _dialog(self, case):
+        with gui_harness.qt_available():
+            return W.PDOSDialog(hub_for(case))
+
+    def test_insulator_is_zeroed_at_its_valence_band_maximum(self):
+        dialog = self._dialog("si_bands")
+        self.assertEqual(dialog.zero_label, "E_VBM")
+        self.assertAlmostEqual(dialog.fermi, 5.8415, places=4)
+
+    def test_metal_names_the_level_for_what_it_is(self):
+        dialog = self._dialog("au_soc_bands")
+        self.assertEqual(dialog.zero_label, W.NSCF_FERMI_NAME)
+        self.assertIn("not the Fermi level", dialog.zero_note)
+
+    def test_scf_run_keeps_its_fermi_energy(self):
+        fermi = 5.0
+        self.assertEqual(
+            W.plot_zero({"fermi_energy_ev": fermi}, fermi), (fermi, "E_F", "")
+        )
+
+
+@unittest.skipUnless(HAVE_SAMPLES, "no sample outputs")
 class TestFatBandsPath(unittest.TestCase):
     def test_path_jumps(self):
         # G -> X in 5 steps, then a jump to K -> G.
         line1 = [[0.1 * i, 0.0, 0.0] for i in range(6)]
         line2 = [[0.0, 0.5 - 0.1 * i, 0.5] for i in range(6)]
         kpoints = line1 + line2
-        jumps = W.path_jumps(kpoints, None)
+        jumps = W.path_jumps(kpoints, 5e-5, True, None)
         self.assertEqual(jumps, {5})
         xs = W.path_distances(kpoints, jumps)
         self.assertAlmostEqual(xs[5], xs[6])  # no length across the jump
         self.assertAlmostEqual(xs[-1], 0.5 + 0.5)
-        self.assertEqual(W.path_jumps(kpoints, set()), set())
-        self.assertEqual(W.path_jumps(kpoints, {5}), {5})
+        self.assertEqual(W.path_jumps(kpoints, 5e-5, True, set()), set())
+        self.assertEqual(W.path_jumps(kpoints, 5e-5, True, {5}), {5})
+
+    def test_jump_with_few_points_per_segment(self):
+        # L-G-X-U|K-G of the sample at 4 points per segment: the jump is no longer
+        # than the other steps, but the line-mode KPOINTS says where it is.
+        path = os.path.join(SAMPLES, "si_fatbands_jump", "vasprun.xml")
+        with open(path, encoding="latin-1") as f:
+            root = ET.fromstring(f.read().partition("?>")[2])
+
+        def thin(parent, tag):
+            for i, element in enumerate(parent.findall(tag)):
+                if i % 10 not in (0, 3, 6, 9):
+                    parent.remove(element)
+
+        for varray in root.find("kpoints").findall("varray"):
+            thin(varray, "v")
+        calc = root.findall("calculation")[-1]
+        for where in ("eigenvalues", "projected/eigenvalues", "projected"):
+            thin(calc.find(where + "/array/set").find("set"), "set")
+        with open(os.path.join(os.path.dirname(path), "KPOINTS"), encoding="utf-8") as f:
+            kpoints = f.read().replace("\n10\n", "\n4\n")
+        with tempfile.TemporaryDirectory() as folder, gui_harness.qt_available():
+            with open(os.path.join(folder, "KPOINTS"), "w", encoding="utf-8") as f:
+                f.write(kpoints)
+            hub = hub_for("si_fatbands_jump")
+            hub.file_path = os.path.join(folder, "vasprun.xml")
+            hub.parser = P.VASPParser()
+            hub.parser.load_from_memory(
+                ET.tostring(root, encoding="unicode"), hub.file_path
+            )
+            dialog = W.FatBandsDialog(hub)
+        self.assertEqual(dialog.jumps, {11})
+        self.assertAlmostEqual(dialog.table[1][0][-1], 2.319, places=3)
 
     def test_fat_bands_path_has_no_jump_for_si(self):
         with gui_harness.qt_available():

@@ -3,6 +3,25 @@
 Dates are those of the releases. Bugs that gave wrong results are marked
 **Wrong results**, with the versions they affected.
 
+## 0.4.5 — 2026-12-25
+
+### Wrong results
+
+- **Band gap of a hybrid or KPOINTS_OPT band path** (0.4.4 and earlier): a
+  semiconductor was called a metal when the valence band maximum of the path
+  lay above the Fermi energy, which comes from the SCF mesh only (#19).
+- **SCF convergence** (0.4.4 and earlier): a step that used all NELM electronic
+  steps passed as converged when only the total energy change was below EDIFF.
+  VASP also tests the band-energy change, which is now read from OUTCAR or
+  OSZICAR; without them the status says that the convergence is unknown (#20).
+- **Projected DOS of a non-SCF band run** (ICHARG >= 10; 0.4.4 and earlier):
+  zeroed at that run's own E-fermi and labelled E - E_F. It now has the zero of
+  the Bands and Fat bands windows, named on the axis (#21).
+- **Effective mass beside a corner of the path** (0.4.4 and earlier): fitted
+  across two directions. That side now has no value (#22).
+- **Fat bands of a path with few points per segment** (0.4.4 and earlier): a
+  jump of the path was drawn as a step and added to the path length (#23).
+
 ## 0.4.4 — 2026-12-25
 
 - Trajectory window: the box shown for the point under the mouse was cut off at the right
