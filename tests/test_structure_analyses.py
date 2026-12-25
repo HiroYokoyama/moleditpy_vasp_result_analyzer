@@ -421,3 +421,36 @@ class TestForceFieldTrajectory(unittest.TestCase):
         np.testing.assert_allclose(MD.msd(common)["msd"]["All"], MD.msd(fifth)["msd"]["All"])
         np.testing.assert_allclose(MD.rdf(common)["g"], MD.rdf(fifth)["g"])
         self.assertGreater(MD.msd(fifth)["msd"]["All"][-1], 0)
+
+class TestMassAtAPathCorner(unittest.TestCase):
+    """Silicon's conduction valley (m_l = 0.98, m_t = 0.19) along G-X-W."""
+
+    UNIT = 2 * math.pi / 5.43
+
+    def _masses(self, n):
+        def segment(a, b):
+            return [
+                [p + (q - p) * i / (n - 1) for p, q in zip(a, b)] for i in range(n)
+            ]
+
+        def energy(k):
+            across = (k[1] ** 2 + k[2] ** 2) / 0.19
+            along = (k[0] - 0.85) ** 2 / 0.98
+            return EM.HBAR2_OVER_ME / 2 * self.UNIT**2 * (along + across)
+
+        path = segment((0, 0, 0), (1, 0, 0)) + segment((1, 0, 0), (1, 0.5, 0))
+        band = [energy(k) for k in path]
+        edge = min(range(len(band)), key=band.__getitem__)
+        found = EM.edge_masses(path, band, edge, self.UNIT)
+        return {m["direction"]: m["mass"] for m in found}
+
+    def test_no_value_across_the_corner(self):
+        masses = self._masses(10)  # one point between the edge and X
+        self.assertEqual(list(masses), [-1])
+        self.assertAlmostEqual(masses[-1], 0.98, places=6)
+
+    def test_both_sides_when_the_points_are_on_one_line(self):
+        masses = self._masses(15)  # the second point is X itself
+        self.assertAlmostEqual(masses[-1], 0.98, places=6)
+        self.assertAlmostEqual(masses[1], 0.98, places=6)
+

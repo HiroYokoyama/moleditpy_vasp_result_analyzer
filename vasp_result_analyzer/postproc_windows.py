@@ -52,6 +52,7 @@ from .bands_analysis import (
     NSCF_FERMI_NAME,
     bands_reference,
     path_distances,
+    path_jumps,
     reference_level,
     split_at_jumps,
 )
@@ -137,15 +138,17 @@ def path_ticks(
     return klabels.merged_ticks(xs, labels)
 
 
-def path_jumps(kpoints, input_jumps):
-    """{i: the path jumps from point i to i + 1}, found as the Bands window does.
+def plot_zero(data, fermi):
+    """(energy, label, note) of the zero, the same as in the Bands window.
 
-    *input_jumps* come from the KPOINTS beside the run (None without one);
-    only a step much longer than the others is a jump.
+    The E-fermi of a non-SCF run is not the Fermi level: an insulator is
+    measured from its valence band maximum instead, and a metal's zero is
+    named for what it is. *fermi* is the hub's level (``hub_fermi``).
     """
-    if input_jumps is None:
-        return klabels.detect_jumps(kpoints, klabels.path_vertices(kpoints))
-    return klabels.long_jumps(kpoints, input_jumps) if input_jumps else set()
+    references, name, note = bands_reference(data, band_gap(data))
+    if name == "valence band maximum":
+        return references["none"], "E_VBM", note
+    return fermi, NSCF_FERMI_NAME if name == NSCF_FERMI_NAME else "E_F", note
 
 
 def draw_ticks(ax, ticks, lines=True):
@@ -332,11 +335,17 @@ class PDOSDialog(PlotDialog):
         self.pdos = data
         self.fermi, self.fermi_source = hub_fermi(self.hub)
         self.fermi_spin = hub_fermi_spin(self.hub)
+        self.fermi, self.zero_label, self.zero_note = plot_zero(
+            hub_data(self.hub), self.fermi
+        )
         self.combo_group = self.combo("Group by:", GROUPINGS, self.regroup)
         self.chk_total = self.check("Total DOS", True, self.update_plot)
         self.chk_fill = self.check("Fill", True, self.update_plot)
         self.chk_shift = self.check(
-            "Zero at E_F", True, self.update_plot, enabled=self.fermi is not None
+            f"Zero at {self.zero_label}",
+            True,
+            self.update_plot,
+            enabled=self.fermi is not None,
         )
         self.controls.addStretch()
         self.groups = {}
@@ -344,6 +353,12 @@ class PDOSDialog(PlotDialog):
         with_side_list(self, self.list)
         self.ax = self.figure.add_subplot(111)
         self.regroup()
+
+    def _zero_text(self):
+        if self.fermi is None:
+            return "; no Fermi level in this vasprun.xml"
+        source = f" {self.fermi_source}" if self.zero_label == "E_F" else ""
+        return f"; {self.zero_label} {self.fermi:.3f} eV{source}"
 
     def regroup(self, *_args):
         self.guarded("regrouping", self._regroup)
@@ -409,7 +424,7 @@ class PDOSDialog(PlotDialog):
             # VASP's DOS grid runs far above E_F; the toolbar pans out to it.
             low = self.fermi - shift - 15
             ax.set_xlim(max(xs[0], low) if xs else low, self.fermi - shift + 10)
-        ax.set_xlabel("E - E_F (eV)" if shifting else "Energy (eV)")
+        ax.set_xlabel(f"E - {self.zero_label} (eV)" if shifting else "Energy (eV)")
         ax.set_ylabel(
             "PDOS (states/eV)" + (" (spin down below 0)" if self.pdos["spin"] else "")
         )
@@ -418,12 +433,9 @@ class PDOSDialog(PlotDialog):
         ax.legend(loc="best", fontsize=8)
         self.lbl_info.setText(
             f"{len(self.pdos['projections'])} projections (atom x l), {len(xs)} energies"
-            + (
-                f"; E_F {self.fermi:.3f} eV {self.fermi_source}"
-                if self.fermi is not None
-                else "; no Fermi level in this vasprun.xml"
-            )
+            + self._zero_text()
             + ". The projections miss what lies outside the PAW spheres."
+            + (f" {self.zero_note}" if self.zero_note else "")
         )
         self.table = (headers, columns)
         self.figure.tight_layout()
@@ -452,12 +464,7 @@ class FatBandsDialog(PlotDialog):
         data = hub_data(parent)
         # The same zero as the Bands window: along a path, the E-fermi of a
         # non-SCF run is not the Fermi level.
-        references, name, self.zero_note = bands_reference(data, band_gap(data))
-        self.zero_label = "E_F"
-        if name == "valence band maximum":
-            self.fermi, self.zero_label = references["none"], "E_VBM"
-        elif name == NSCF_FERMI_NAME:
-            self.zero_label = NSCF_FERMI_NAME
+        self.fermi, self.zero_label, self.zero_note = plot_zero(data, self.fermi)
         self.ibrav = klabels.bravais_index(data)
         self.axes = klabels.axes_in_alat(data)
         self.combo_group = self.combo("Group by:", GROUPINGS, self.regroup)
@@ -485,12 +492,18 @@ class FatBandsDialog(PlotDialog):
             self.update_plot,
         )
         self.controls.addStretch()
-        self.input_labels, input_jumps = self._kpoints_labels()
+        self.input_labels, input_jumps, exact = self._kpoints_labels()
         # A mesh (not a line-mode path) is drawn against the k-point index.
         self.is_path = hub_data(parent).get("kpoints_mode") == "listgenerated"
         n_k = len(self.proj["kpoints"]) // (2 if self.proj["spin"] else 1)
         self.jumps = (
-            path_jumps(self.proj["kpoints"][:n_k], input_jumps)
+            path_jumps(
+                self.proj["kpoints"][:n_k],
+                klabels.LISTING_PRECISION,
+                True,
+                input_jumps,
+                exact,
+            )
             if self.is_path
             else set()
         )
@@ -509,19 +522,22 @@ class FatBandsDialog(PlotDialog):
         self.regroup()
 
     def _kpoints_labels(self):
-        """({k index: name}, jumps or None) from a line-mode KPOINTS beside the run."""
+        """({k index: name}, jumps or None, exact) from the KPOINTS beside the run.
+
+        *exact*: the jumps are written in it (line mode).
+        """
         n_k = len(self.proj["kpoints"]) // (2 if self.proj["spin"] else 1)
-        jumps = None
+        jumps, exact = None, False
         for candidate in klabels.input_candidates(self.path):
             if os.path.isfile(candidate):
                 path = klabels.read_input_path(candidate, n_k)
                 if not path:
                     continue
                 if jumps is None:
-                    jumps = path["jumps"]
+                    jumps, exact = path["jumps"], bool(path.get("exact"))
                 if path["labels"]:
-                    return path["labels"], path["jumps"]
-        return {}, jumps
+                    return path["labels"], path["jumps"], bool(path.get("exact"))
+        return {}, jumps, exact
 
     def _charge_table(self):
         rows = self.proj["charges"]

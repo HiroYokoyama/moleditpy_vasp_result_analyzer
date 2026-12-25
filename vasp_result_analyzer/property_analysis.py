@@ -21,7 +21,7 @@ from .tables import _make_table
 
 
 def unconverged_text(data, missed):
-    """Which ionic steps used NELM electronic steps without the energy change reaching EDIFF."""
+    """Which ionic steps used NELM electronic steps without reaching EDIFF."""
     params = data.get("parameters") or {}
     word = "steps" if len(missed) > 1 else "step"
     steps = ", ".join(str(n) for n in missed)
@@ -31,7 +31,7 @@ def unconverged_text(data, missed):
     ediff_text = f"EDIFF = {ediff:g} eV" if isinstance(ediff, float) else "EDIFF"
     return (
         f"ionic {word} {steps}: {nelm_text} electronic steps used "
-        f"without the energy change reaching {ediff_text}"
+        f"without reaching {ediff_text}"
     )
 
 
@@ -163,6 +163,11 @@ def property_rows(data):
     missed = data.get("unconverged_scf") or []
     if missed:
         rows.append(["SCF not converged", unconverged_text(data, missed)])
+    unknown = data.get("unknown_scf") or []
+    if unknown:
+        steps = ", ".join(str(n) for n in unknown)
+        text = f"ionic step {steps}: all NELM steps used; needs the run's OUTCAR or OSZICAR"
+        rows.append(["SCF convergence unknown", text])
     if data.get("wall_time"):
         rows.append(["Wall time", data["wall_time"]])
     return rows

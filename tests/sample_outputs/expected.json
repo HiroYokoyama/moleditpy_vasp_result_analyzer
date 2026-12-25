@@ -4895,6 +4895,12 @@
   },
   "fermi_energy_ev": 5.69316424,
   "fermi_of_one_spin": false,
+  "filled_on_mesh": {
+   "abs_sum": 4.0,
+   "entries": 1,
+   "sum": 4.0,
+   "text": 2140143823
+  },
   "final_energy_ev": -12.41392617,
   "final_energy_ry": -0.9124067445725178,
   "forces_ev_a": {
@@ -5182,6 +5188,12 @@
   },
   "fermi_energy_ev": 6.06365117,
   "fermi_of_one_spin": false,
+  "filled_on_mesh": {
+   "abs_sum": 4.0,
+   "entries": 1,
+   "sum": 4.0,
+   "text": 2140143823
+  },
   "final_energy_ev": -10.7979914,
   "final_energy_ry": -0.793637729617337,
   "forces_ev_a": {
