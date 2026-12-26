@@ -1,33 +1,65 @@
-# VASP Result Analyzer for MoleditPy
+# MoleditPy VASP Result Analyzer Plugin
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25331500.svg)](https://doi.org/10.5281/zenodo.25331500)
 [![Tests](https://github.com/HiroYokoyama/moleditpy_vasp_result_analyzer/actions/workflows/tests.yml/badge.svg)](https://github.com/HiroYokoyama/moleditpy_vasp_result_analyzer/actions/workflows/tests.yml)
 [![MoleditPy](https://img.shields.io/badge/MoleditPy->=5.0.0-3577F7)](https://github.com/HiroYokoyama/python_molecular_editor)
 [![](https://img.shields.io/static/v1?label=Sponsor&message=%E2%9D%A4&logo=GitHub&color=%23fe8e86)](https://github.com/sponsors/HiroYokoyama)
 [![GitHub tag](https://img.shields.io/github/v/tag/HiroYokoyama/moleditpy_vasp_result_analyzer?label=version)](https://github.com/HiroYokoyama/moleditpy_vasp_result_analyzer/tags)
 [![GitHub Downloads](https://img.shields.io/github/downloads/HiroYokoyama/moleditpy_vasp_result_analyzer/total)](https://github.com/HiroYokoyama/moleditpy_vasp_result_analyzer/releases)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25331500.svg)](https://doi.org/10.5281/zenodo.25331500)
 
 A [MoleditPy](https://github.com/HiroYokoyama/python_molecular_editor)
 plugin that reads VASP's `vasprun.xml`: one window that loads the result and
 puts the structure and its cell in MoleditPy's 3D view, and one window per
 kind of result.
 
+VASP is proprietary software. This plugin is an independent project and is not
+affiliated with or endorsed by VASP Software GmbH. You need your own licensed copy of
+VASP to produce the files it reads.
+
+## Screenshots
+
+The analyzer works beside the MoleditPy window rather than inside a viewer of its
+own. Pick a phonon mode or a relaxation or MD step, and MoleditPy's 3D view follows:
+modes as arrows and animation, steps as geometries inside the unit cell.
+
+![TO mode of 3C-SiC at Gamma moving in a 2 x 2 x 2 supercell](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_vasp_result_analyzer/main/img/modes.gif)
+
+| MD playback | Relaxation playback |
+|---|---|
+| ![Molecular dynamics of silicon, energy against step](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_vasp_result_analyzer/main/img/md.gif) | ![Water relaxation played back step by step](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_vasp_result_analyzer/main/img/optimization.gif) |
+
+**Main window**: the file, the run's status and the VASP version, one button per
+result (enabled when the file holds it), and a supercell control.
+
 ![MoleditPy with the analyzer open on a silicon vc-relax run, shown as a 3 x 3 x 3 supercell](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_vasp_result_analyzer/main/img/main.png)
 
-| | |
+| SCF trace | Bands |
 |---|---|
 | ![Total energy per SCF iteration for bcc iron](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_vasp_result_analyzer/main/img/scf.png) | ![Silicon band structure along L-Γ-X-W-K, named from KPOINTS, with the valence band maximum and conduction band minimum marked](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_vasp_result_analyzer/main/img/bands.png) |
+
+| DOS | Forces |
+|---|---|
 | ![Spin-polarized DOS of bcc iron from the eigenvalues in vasprun.xml](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_vasp_result_analyzer/main/img/dos.png) | ![Forces on each atom of a water relax, in eV/Å](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_vasp_result_analyzer/main/img/forces.png) |
+
+| Optimization | Molecular dynamics |
+|---|---|
 | ![Energy against step for a silicon vc-relax](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_vasp_result_analyzer/main/img/optimization.png) | ![Energy against step for a silicon MD run](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_vasp_result_analyzer/main/img/md.png) |
+
+**Properties**: run settings, energies, energy terms and k points.
 
 ![Run settings of a silicon vc-relax](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_vasp_result_analyzer/main/img/properties.png)
 
-Post-processing, from what VASP wrote into the same vasprun.xml:
+**Post-processing**: what VASP wrote into the same `vasprun.xml`.
 
-| | |
+| Projected DOS | Fat bands |
 |---|---|
 | ![Projected DOS of bcc iron by element and orbital, spin up and down](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_vasp_result_analyzer/main/img/pdos.png) | ![Silicon bands along L-Γ-X-W-K with the s, p and d weight of each state as the marker size](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_vasp_result_analyzer/main/img/fatbands.png) |
+
+| Dielectric function | Gamma-point modes |
+|---|---|
 | ![Dielectric function of silicon from LOPTICS](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_vasp_result_analyzer/main/img/epsilon.png) | ![Gamma-point modes of 3C-SiC from DFPT: IR spectrum, mode table and the displacement arrows of the TO mode in a 2 x 2 x 2 supercell](https://raw.githubusercontent.com/HiroYokoyama/moleditpy_vasp_result_analyzer/main/img/modes_3d.png) |
+
+All taken from the runs in `tests/sample_outputs`.
 
 ## Features
 
@@ -84,11 +116,19 @@ Post-processing, from what VASP wrote into the same vasprun.xml:
   - **NEB**: open the run's folder (image folders 00, 01, ...) for the
     energy of each image along the reaction coordinate, the barriers and
     each image in the 3D view.
-- **Command line**: `moleditpy -r vasp_result_analyzer parse vasprun.xml`
-  prints a summary (`--json` the parsed data); `xyz` writes the structure.
 
 Energies are shown in eV and forces in eV/Å, VASP's own units; the
 Optimization / MD window also offers kJ/mol, kcal/mol and Hartree.
+
+## Command line
+
+The plugin also runs without opening a window, through MoleditPy:
+
+```bash
+moleditpy -r vasp_result_analyzer parse vasprun.xml                    # summary
+moleditpy -r vasp_result_analyzer parse vasprun.xml --json             # the parsed data
+moleditpy -r vasp_result_analyzer xyz vasprun.xml --all -o steps.xyz   # every step
+```
 
 ## Installation
 
@@ -104,6 +144,11 @@ From a checkout, run `git submodule update --init` and
 `vasp_result_analyzer` folder as a plugin.
 
 No other plugin is needed.
+
+## Requirements
+
+- MoleditPy 5.0 or later
+- numpy, pyvista, matplotlib, Pillow, PySide6, rdkit (all provided by MoleditPy)
 
 ## Development
 
