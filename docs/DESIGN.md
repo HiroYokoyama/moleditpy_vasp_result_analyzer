@@ -5,7 +5,7 @@ Gaussian, GAMESS, ORCA and Quantum ESPRESSO result analyzers show theirs: one
 hub window that loads the result, puts the structure in the main 3D view, and
 opens one window per kind of result.
 
-Status: **released (0.3.2)**. Started from the Quantum ESPRESSO
+Status: **released** (see `CHANGELOG.md`). Started from the Quantum ESPRESSO
 Result Analyzer 1.1.1: its hub, windows, CLI, supercell, settings file and
 test harness were kept; its pw.x parser and post-processing windows were
 replaced or removed.
@@ -114,7 +114,7 @@ behind the progress dialog:
 ## Sample outputs and privacy
 
 Tests of physical results use only outputs of textbook systems (Si, 3C-SiC,
-alpha-quartz, bcc Fe, fcc Au, and water, ammonia and O2 molecules), 35 real
+alpha-quartz, bcc Fe, fcc Au, and water, ammonia and O2 molecules), real
 VASP 6.5.1 runs (`tests/sample_outputs/README.md`). Before an output is committed, `tools/sanitize_vasp_output.py`
 replaces hosts, users and absolute paths, and refuses to write a file that
 still holds a path, an address, an e-mail address or POTCAR data.

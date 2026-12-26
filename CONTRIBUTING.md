@@ -64,7 +64,7 @@ python run_tests.py -p pytest_cov --cov=vasp_result_analyzer --cov-report=term-m
 
 Treat the figure with some care: much of this codebase is Qt dialogs, and a
 constructor running without raising counts as covered. The parsing, the
-chemical-shift and peak arithmetic, the exporters and the settings round-trips
+numerical analysis, the exporters and the settings round-trips
 are where the tests actually pin behaviour.
 
 **Writing tests for dialogs**
