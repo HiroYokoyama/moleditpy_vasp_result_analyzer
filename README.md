@@ -178,6 +178,14 @@ button and by Esc, Save GIF, File > New. It runs locally only, not in CI:
 python run_tests.py tests_qt
 ```
 
+## Other result analyzers
+
+- [ORCA Result Analyzer](../../../moleditpy_orca_result_analyzer_plugin/): ORCA output
+- [Gaussian Result Analyzer](../../../moleditpy_gaussian_result_analyzer/): Gaussian output and formatted checkpoints
+- [GAMESS Result Analyzer](../../../moleditpy_gamess_result_analyzer/): GAMESS (US) output
+- [Molden Analyzer](../../../moleditpy_molden_analyzer/): Molden files from ORCA, Psi4, PySCF, Molpro, xtb and others
+- [Quantum ESPRESSO Result Analyzer](../../../moleditpy_quantum_espresso_result_analyzer/): `pw.x` output and the files of the post-processing programs
+
 ## License Note on Sample Output Files
 
 The test fixtures in `tests/sample_outputs/` are input and output files
