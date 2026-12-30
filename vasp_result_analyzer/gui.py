@@ -33,6 +33,12 @@ from .loading import load_vasp_parser, loading_in_progress
 from .postproc import available as postproc_available
 from .results import dos_available
 from .settings import load_section, save_section
+from .document import (
+    clear_document,
+    confirm_new_document,
+    is_same_file,
+    start_history,
+)
 from .utils import (
     attach_cell_to,
     cell_property_json,
@@ -231,6 +237,7 @@ class VASPResultAnalyzerDialog(QDialog):
         self.draw_error = None
         # True while windows are closed without redrawing the structure behind them.
         self._suppress_restore = False
+        self.opening = False  # while the document is cleared for a file
         self.settings_file = os.path.join(os.path.dirname(__file__), "settings.json")
         structure_settings = load_section(self.settings_file, "structure_settings")
         self.attach_cell = bool(structure_settings.get("attach_cell", True))
@@ -688,6 +695,14 @@ class VASPResultAnalyzerDialog(QDialog):
         if path:
             self.load_file(path)
 
+    def _clear_document(self):
+        """Empty MoleditPy's document, which closes every analyzer but this one."""
+        self.opening = True
+        try:
+            clear_document(self.mw)
+        finally:
+            self.opening = False
+
     def load_file(self, path):
         """Load *path* and refresh the window and the 3D view.
 
@@ -719,15 +734,22 @@ class VASPResultAnalyzerDialog(QDialog):
             if new_parser is None:  # cancelled by the user
                 notify(self, "Loading cancelled", 3000)
                 return
+            new_document = not is_same_file(path, self.file_path)
+            if new_document and not confirm_new_document(self.mw):
+                return
             # Only now: a cancelled or failed load keeps the open file's windows.
             if not self.close_for_new_data():
                 self.redraw_structure()  # the file stays: so does its structure
                 return
+            if new_document:
+                self._clear_document()
             self.parser = new_parser
             self.file_path = path
             sync_main_window_file(self.mw, path, self.context)
             self.update_file_info_labels()
             drawn = self.load_structure_3d(fit_camera=True)
+            if new_document:
+                start_history(self.mw)
             self.update_button_states()
             if drawn:
                 notify(self, f"Successfully loaded: {os.path.basename(path)}", 5000)

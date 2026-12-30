@@ -1,7 +1,7 @@
 """Plugin entry points and metadata for the VASP Result Analyzer plugin."""
 
 PLUGIN_NAME = "VASP Result Analyzer"
-PLUGIN_VERSION = "0.4.5"
+PLUGIN_VERSION = "0.4.6"
 PLUGIN_AUTHOR = "HiroYokoyama"
 PLUGIN_DESCRIPTION = (
     "Analyzer for VASP results (vasprun.xml): structure and cell, "
@@ -59,7 +59,18 @@ def _open_vasp_file(path, context):
     if parser is None:  # cancelled by the user
         return False
 
+    from .document import (
+        clear_document,
+        confirm_new_document,
+        is_same_file,
+        start_history,
+    )
+
     existing = context.get_window("analyzer")
+    # Reading the file shown again is no new document.
+    new_document = not is_same_file(path, getattr(existing, "file_path", None))
+    if new_document and not confirm_new_document(mw):
+        return False
     if existing is not None:
         try:
             # The new file's structure is drawn next: not the old one once more.
@@ -73,6 +84,8 @@ def _open_vasp_file(path, context):
     try:
         from .utils import sync_main_window_file
 
+        if new_document:
+            clear_document(mw)
         sync_main_window_file(mw, path, context)
 
         from .gui import VASPResultAnalyzerDialog
@@ -85,7 +98,10 @@ def _open_vasp_file(path, context):
         win.activateWindow()
 
         QApplication.processEvents()
-        if not win.load_structure_3d(fit_camera=True):
+        drawn = win.load_structure_3d(fit_camera=True)
+        if new_document:
+            start_history(mw)
+        if not drawn:
             win.warn_not_drawn()
         QApplication.processEvents()
     # Plugin boundary, as above
@@ -126,7 +142,8 @@ def _open_vasp_analyzer_empty(context):
 def _on_document_reset(context):
     """Close the analyzer window on File->New, so it no longer shows the old file."""
     win = context.get_window("analyzer")
-    if win is not None:
+    # Not while that window clears the document for the file it is opening.
+    if win is not None and getattr(win, "opening", False) is not True:
         try:
             win._suppress_restore = True
             win.close()
