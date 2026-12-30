@@ -3,6 +3,16 @@
 Dates are those of the releases. Bugs that gave wrong results are marked
 **Wrong results**, with the versions they affected.
 
+## 0.4.6 — 2026-12-30
+
+### Fixed
+
+- **Opening another output file starts a new document in MoleditPy**, as its own File > Open does:
+  - A molecule that was not saved was replaced without a question. MoleditPy now asks whether to save it; Cancel leaves everything as it was.
+  - The 2D drawing, the 3D constraints and the undo history of the molecule before stayed behind the new structure. They are cleared now.
+  - Windows of other plugins that show the molecule before can close with it, as on File > New.
+  - Nothing of this happens when the same file is read again.
+
 ## 0.4.5 — 2026-12-25
 
 ### Wrong results
